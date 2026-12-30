@@ -231,7 +231,7 @@ gunnar: You have your mother's hands. You hold the knot down with your thumb.
 
 ## Eleven steps, for the second time (13)
 ```
-> The smoke is gone. There are forty people on the sand who were just trying to capture one another. Nobody knows where to look.
+> The smoke is gone. There are forty people on the sand who had all come to free somebody from the others. They have been opening the gates for each other the whole time. Nobody knows where to look.
 > The two of them walk. Twenty steps. Fifteen. At eleven they both stop.
 ragna: You're shorter than I thought.
 arlo: You're louder. I mean that kindly.
