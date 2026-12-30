@@ -73,4 +73,5 @@ Numbered, so that a comment can name them. (As they stood before the first round
 |---|---|
 | Story, people, chapters, texts, side things | final version for the level plan, 2026-12-29, after two rounds |
 | Checked by the author | who knows what, numbers, names against the first game, quoted texts, voice patterns in the sample scenes |
-| Not yet | level plan; personal rules; a reading without the outline, scene by scene, once they are written |
+| Levels | `SPOILERS-6.md`, first version, 2026-12-29, under review. Its part 12 lists what it asks of the other files |
+| Not yet | personal rules; a reading without the outline, scene by scene, once they are written |
