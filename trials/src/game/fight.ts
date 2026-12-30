@@ -9,6 +9,7 @@ import { sfx } from '../audio/sfx.ts';
 import { play } from '../audio/music.ts';
 import { BATTLES, type Def, type Gift } from '../story/battles.ts';
 import * as R from '../rules/battle.ts';
+import { helped, mayRide, partners, swapPlaces, unswapped, worn } from '../rules/knacks.ts';
 import { ground, inOrder, think, threat, type Order } from '../rules/ai.ts';
 import { bars, call, carryBar, coming, flowName, heir, lasts, marked, pull, shift, smash, turns, type Sailed } from '../rules/ground.ts';
 import {
@@ -92,7 +93,16 @@ type State = 'busy' | 'idle' | 'picked' | 'menu' | 'aim' | 'place' | 'drop' | 'p
 export type Outcome = { won: boolean; b: Battle };
 /** how a battle is left before it is over; `map`: before it has begun, to bring other people */
 export type Leave = 'title' | 'again' | 'round' | 'before' | 'map';
-type Plan = { u: Unit; reach: R.Reach; from: [number, number]; spent: number; canto: boolean; foes: Set<string>; friends: Set<string> };
+type Plan = {
+  u: Unit;
+  reach: R.Reach;
+  from: [number, number];
+  spent: number;
+  canto: boolean;
+  foes: Set<string>;
+  friends: Set<string>;
+  /** has traded places with this one, which can still be taken back */ swap?: Unit;
+};
 
 /** which of several things that look the same is meant: where it stands from here */
 const whereabouts = (u: Unit, v: Unit) =>
@@ -115,6 +125,10 @@ export class Fight implements Scene {
   /** a trade or a purchase ends the walk: it is kept with the person, so that leaving the game doesn't give it back */
   private get left() {
     return this.plan?.u.past === 'busy';
+  }
+  /** walks no further from here, with or without a way back */
+  private get still() {
+    return this.left || !!this.plan?.swap;
   }
   private set left(on: boolean) {
     // (whoever has acted and only rides on may not act again)
@@ -366,6 +380,19 @@ export class Fight implements Scene {
       if (tied.has(u.id) && !this.talkTo.has(u.id))
         badge('#5a1c34', tied.get(u.id)!, ['.........', '.##...##.', '.#.#.#.#.', '.##.#.##.', '...###...', '..#...#..', '.........'], 0, -9);
       if (this.talkTo.has(u.id)) badge('#fff6dc', '#3a2436', ['.........', '...#.#.#.', '.........', '  ..     '], 0, -6 - T);
+      // rule 18 beside the health: a full shield as long as the next attack does half, an empty one once that is used up
+      if (u.knack === 18 && !p.moving) {
+        const spent = worn(this.b, u);
+        badge(
+          '#14304a',
+          spent ? '#5f7488' : '#fff2d8',
+          spent
+            ? ['.........', '.#######.', '.#.....#.', '.#.....#.', '.#.....#.', '.#.....#.', '..#...#..', '...###...', '.........']
+            : ['.........', '.#######.', '.#######.', '.#######.', '.#######.', '.#######.', '..#####..', '...###...', '.........'],
+          -16,
+          Math.round((Y - top) / z) + 1,
+        );
+      }
     }
     this.threads(c, k);
     this.omens(c, k);
@@ -1569,6 +1596,11 @@ export class Fight implements Scene {
   }
   /** a fight shown on the map itself */
   private async quick(a: Unit, d: Unit, f: R.Fight) {
+    if (f.halved) {
+      this.fx.number(this.at(d), 'Halved!', 'miss');
+      sfx('block');
+      await this.app.wait(0.5 / settings.speed);
+    }
     const pa = this.view.pieces.get(a.id)!,
       pd = this.view.pieces.get(d.id)!;
     this.shown.set(a.id, f.hpA0).set(d.id, f.hpD0);
@@ -1621,6 +1653,7 @@ export class Fight implements Scene {
       before = v.hp,
       r = R.heals(this.b, u, c, v),
       p = this.view.pieces.get(u.id)!;
+    helped(u);
     this.seal();
     p.turnTo(v.x, v.y);
     p.keen = true;
@@ -1910,7 +1943,10 @@ export class Fight implements Scene {
     this.view.point(u.x, u.y);
     this.light(m);
     this.view.arrow.mesh.visible = false;
-    const card = unitCard(u, { b: this.b });
+    const card = unitCard(u, {
+      b: this.b,
+      ...(canto && u.knack === 3 && { note: `${u.name} has helped, and may still walk. Tap a blue tile, or Stay.` }),
+    });
     if (!canto && this.toMove().length > 1) this.withNext(card);
     this.panel(
       card,
@@ -1978,7 +2014,7 @@ export class Fight implements Scene {
       if (near.foes.includes(v)) return this.toAim(v, 'attack', near.foes);
       if (near.friends.includes(v)) return this.toAim(v, 'staff', near.friends);
     }
-    if (this.left) return; // the walk is over
+    if (this.still) return; // the walk is over
     if (v && P.foes.has(v.id)) return void this.reachFor(v, 'attack');
     if (v && P.friends.has(v.id)) return void this.reachFor(v, 'staff');
     if (v && v.side === 'player' && v !== u && !v.done && !this.moved && !P.canto) {
@@ -2065,12 +2101,47 @@ export class Fight implements Scene {
       this.rest();
       return;
     }
+    if (P.swap) {
+      // (first the swap, then the walk)
+      const v = P.swap;
+      this.unswap();
+      for (const w of [u, v]) this.view.pieces.get(w.id)!.place(w.x, w.y);
+      this.view.sync(this.b.units);
+      return this.toMenu();
+    }
     if (this.moved) {
       this.stand(u, ...P.from, P.spent);
       this.view.pieces.get(u.id)!.place(u.x, u.y);
     }
     void this.view.show(u.x, u.y);
     this.pick(u);
+  }
+  /** both back to where they stood before the swap */
+  private unswap() {
+    const P = this.plan!;
+    if (P.swap) swapPlaces(this.b, P.u, P.swap);
+    P.swap = undefined;
+  }
+  /** Rule 5: trades places with a friend beside them. It counts with the deed that follows, or with Wait; until then Back undoes it. */
+  private async swap(list: Unit[]) {
+    const P = this.plan!,
+      u = P.u,
+      v = await this.pointAt(list, 'Swap places', 'Swap', `Nobody beside ${u.name} can swap places here.`, (q) => unswapped(this.b, u, q) ?? '');
+    if (!v) return this.toMenu();
+    this.state = 'busy';
+    this.panel();
+    this.light(new Map());
+    this.view.unpoint();
+    sfx('tap');
+    const a: [number, number] = [u.x, u.y],
+      z: [number, number] = [v.x, v.y];
+    await Promise.all([this.view.pieces.get(u.id)!.walk([a, z]), this.view.pieces.get(v.id)!.walk([z, a])]);
+    swapPlaces(this.b, u, v);
+    P.swap = v;
+    this.view.pieces.get(v.id)!.rest();
+    this.view.pieces.get(u.id)!.keen = true;
+    this.view.sync(this.b.units);
+    this.toMenu();
   }
   /** whoever carries somebody takes them along */
   private stand(u: Unit, x: number, y: number, spent: number) {
@@ -2079,12 +2150,16 @@ export class Fight implements Scene {
   }
   /** what somebody carries has changed, and that counts at once; a walk that can still be taken back isn't kept with it */
   private stow() {
-    const { u, from, spent } = this.plan!,
-      here = [u.x, u.y, u.spent] as const,
-      open = !this.left && this.moved;
-    if (open) this.stand(u, ...from, spent);
+    const P = this.plan!,
+      { u, from, spent, swap } = P;
+    if (this.left) return this.keep(this.b);
+    this.unswap();
+    const here = [u.x, u.y, u.spent] as const;
+    this.stand(u, ...from, spent);
     this.keep(this.b);
-    if (open) this.stand(u, ...here);
+    this.stand(u, ...here);
+    if (swap) swapPlaces(this.b, u, swap);
+    P.swap = swap;
   }
   /**
    * What somebody of the company has just done counts from here on: called after the rules have done their part, and before a word is said about it.
@@ -2103,7 +2178,7 @@ export class Fight implements Scene {
   }
   /** a rider who has done something and may still go on */
   private rides(u: Unit) {
-    return u.hp > 0 && !!R.cls(u).canto && R.movement(u) - u.spent > 0 && !this.b.flags.seized && !u.carriedBy;
+    return mayRide(u) && !this.b.flags.seized;
   }
   /** while aiming: another tile to do it from, somebody else who can be reached, or back to the choices */
   private tapAim(x: number, y: number, v?: Unit) {
@@ -2111,7 +2186,7 @@ export class Fight implements Scene {
       P = this.plan!,
       k = R.key(this.b, x, y),
       kind = A.kind;
-    if (this.left || kind === 'steal' || v === P.u) return this.toMenu();
+    if (this.still || kind === 'steal' || v === P.u) return this.toMenu();
     if (v) return (kind === 'attack' ? P.foes : P.friends).has(v.id) ? void this.reachFor(v, kind) : this.toMenu();
     if (!this.spots(A.d, kind).has(k)) return this.toMenu();
     const { d, w } = A;
@@ -2128,7 +2203,7 @@ export class Fight implements Scene {
   /** the tiles from which somebody can be reached with any of that */
   private spots(v: Unit, kind: 'attack' | 'staff', list = this.means(v, kind)): Set<number> {
     const s = new Set<number>();
-    if (this.left) return s;
+    if (this.still) return s;
     for (const k of this.plan!.reach.keys()) {
       const [x, y] = R.unkey(this.b, k),
         n = R.dist({ x, y }, v);
@@ -2197,7 +2272,7 @@ export class Fight implements Scene {
     this.watched = u.id;
     this.view.point(u.x, u.y);
     const m = new Map<number, Tint>();
-    if (!this.left) for (const k of P.reach.keys()) m.set(k, 'move');
+    if (!this.still) for (const k of P.reach.keys()) m.set(k, 'move');
     for (const v of near.friends) m.set(R.key(b, v.x, v.y), 'help');
     for (const v of near.foes) m.set(R.key(b, v.x, v.y), 'hit');
     this.light(m);
@@ -2294,6 +2369,11 @@ export class Fight implements Scene {
     const ropes = roped(b, u);
     if ((d as { ropes?: boolean }).ropes && u.side === 'player' && !u.carries)
       push('support', 'Rope', () => void this.lesson('rope').then(() => this.pullIn(ropes.map((r) => r.v))), ropes.length ? 'gold' : 'off');
+    // (offered where nobody can swap, too: that is where somebody asks why)
+    if (u.knack === 5 && !P.swap && !this.left) {
+      const l = partners(b, u);
+      push('swap', 'Swap places', () => void this.lesson('swap').then(() => this.swap(l)), l.length ? 'gold' : 'off');
+    }
     if (near.friends.length)
       push('staff', 'Heal', () => this.toAim(near.friends.sort((x, y) => x.hp / x.stats.hp - y.hp / y.stats.hp)[0]!, 'staff', near.friends), 'green');
     const tunes = near.beside.filter((v) => R.canPlay(u, v));
@@ -2394,7 +2474,7 @@ export class Fight implements Scene {
         );
       });
     push('wait', 'Wait', () => {
-      const w = this.left ? null : { id: u.id, x: P.from[0], y: P.from[1], spent: P.spent };
+      const w = this.left ? null : { id: u.id, x: P.from[0], y: P.from[1], spent: P.spent, swap: P.swap?.id };
       void this.rest(true, w);
     });
     this.panel(
@@ -3128,6 +3208,7 @@ export class Fight implements Scene {
     // put down beside the one they have come for: what they say to each other comes first, as with every talk
     const down = () => {
       R.drop(b, u, x, y);
+      helped(u);
       this.seal();
     };
     if (own) await this.greet(own, down);
@@ -3173,6 +3254,7 @@ export class Fight implements Scene {
       if (R.verdict(this.b)) return void (await this.check());
       return this.toMenu();
     }
+    helped(u);
     await this.after();
   }
   /** somebody beside the piper has heard it, and can walk and act once more */
@@ -3318,7 +3400,7 @@ export class Fight implements Scene {
     this.idle();
   }
   /** who has just waited without doing anything, and where they came from: this can be taken back until somebody else acts */
-  private waited: { id: string; x: number; y: number; spent: number } | null = null;
+  private waited: { id: string; x: number; y: number; spent: number; swap?: string } | null = null;
   private unwait() {
     const w = this.waited;
     if (!w || this.state !== 'idle') return;
@@ -3326,6 +3408,8 @@ export class Fight implements Scene {
     this.waited = null;
     sfx('back');
     u.done = false;
+    const v = w.swap ? R.byId(this.b, w.swap) : undefined;
+    if (v) swapPlaces(this.b, u, v);
     u.x = w.x;
     u.y = w.y;
     u.spent = w.spent;
@@ -3336,6 +3420,7 @@ export class Fight implements Scene {
     }
     this.view.sync(this.b.units);
     this.view.pieces.get(u.id)!.place(u.x, u.y);
+    if (v) this.view.pieces.get(v.id)!.place(v.x, v.y);
     this.cover(); // (in the dark: what only the walk had shown is out of sight again)
     if (this.def.plates) {
       swing(this.b);
@@ -3439,6 +3524,7 @@ export class Fight implements Scene {
     const P = this.plan,
       u = P?.u;
     if (P && u && !this.left && !P.canto && this.moved) {
+      this.unswap();
       u.x = P.from[0];
       u.y = P.from[1];
       u.spent = P.spent;

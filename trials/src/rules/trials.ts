@@ -450,6 +450,11 @@ export function judge(b: Battle): 'won' | 'lost' | undefined {
     if (dist(a, c) === 1 && !a.carriedBy && !c.carriedBy) return 'won';
     return b.turn > g.turns ? 'lost' : undefined;
   }
+  if (g.kind === 'clear') {
+    if (isDown(b) > mostDown(ours(b).length)) return 'lost';
+    if (!b.flags.more && !b.units.some((u) => u.side === 'enemy' && u.hp > 0)) return 'won';
+    return b.turn > g.turns ? 'lost' : undefined;
+  }
   if (g.kind === 'keep') {
     if (b.flags.taken || isDown(b) > mostDown(ours(b).length)) return 'lost';
     return b.turn > limit(b) ? 'won' : undefined;
@@ -462,7 +467,7 @@ export function judge(b: Battle): 'won' | 'lost' | undefined {
   }
   return;
 }
-export const isTrial = (b: Battle) => b.goal.kind === 'sight' || b.goal.kind === 'join' || b.goal.kind === 'keep' || b.goal.kind === 'ferry';
+export const isTrial = (b: Battle) => ['sight', 'join', 'keep', 'ferry', 'clear'].includes(b.goal.kind);
 /** what the line under the goal says */
 export function count(b: Battle): string {
   const g = b.goal;
@@ -473,6 +478,10 @@ export function count(b: Battle): string {
   if (g.kind === 'join') {
     const [a, c] = leads(b) as [Unit, Unit];
     return `${a.name} and ${c.name} are ${dist(a, c)} steps apart`;
+  }
+  if (g.kind === 'clear') {
+    const n = b.units.filter((u) => u.side === 'enemy' && u.hp > 0).length;
+    return `${n} ${n === 1 ? 'foe is' : 'foes are'} left${b.flags.more ? ', and more are coming' : ''}`;
   }
   if (g.kind === 'keep') {
     const n = limit(b) - b.turn + 1,
@@ -493,6 +502,7 @@ export function lostBy(b: Battle): string {
   if (down) return `${down.name} is down.`;
   if (isDown(b) > mostDown(ours(b).length)) return 'Too many of your people are down.';
   if (g.kind === 'ferry') return `The boats are full, and one more person has fallen in. ${ferry(b).safe} of ${g.need} had made it to the rock.`;
+  if (g.kind === 'clear') return 'Time is up, and not all of them are beaten.';
   if (g.kind === 'join') return 'Time is up, and the two of them have not met.';
   return 'The water has taken the rest of the street before the two of them could see each other.';
 }

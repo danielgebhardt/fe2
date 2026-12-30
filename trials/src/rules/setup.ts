@@ -75,6 +75,7 @@ const own = (f: Foe): Partial<Unit> => ({
   ...(f.firm && { firm: true }),
   ...(f.seeks && { seeks: f.seeks }),
   ...(f.heeds && { heeds: f.heeds }),
+  ...(f.knack && { knack: f.knack }),
 });
 export function foe(f: Foe, x: number, y: number, key: string): Unit {
   if (f.hero) {

@@ -509,6 +509,7 @@ const G: Record<string, string> = {
   drop: 'M12 3v11M7 10l5 5 5-5M5 20h14',
   item: 'M8 8V5h8v3M5 8h14l1 12H4zM9 12h6',
   trade: 'M4 9h14l-4-4M20 15H6l4 4',
+  swap: 'M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4',
   wait: 'M12 3a9 9 0 1 0 .01 0M12 7v5l4 2',
   back: 'M10 6l-6 6 6 6M4 12h16',
   chest: 'M4 10c0-4 3-5 8-5s8 1 8 5v9H4zM4 12h16M12 11v4',

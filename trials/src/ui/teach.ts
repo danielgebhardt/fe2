@@ -63,6 +63,24 @@ export const LESSONS: Record<string, { sign: string; title: string; text: (b?: B
       el('p', {}, 'You are faster: pick somebody up and set them down again in the same turn, and the next of yours can take them from there.'),
     ],
   },
+  clear: {
+    sign: 'people',
+    title: 'Rules of their own',
+    text: () => [
+      el('p', {}, 'Each of these five has one rule that nobody else has. Tap somebody to read theirs under their name.'),
+      el('p', {}, 'Two more things to see: the shield beside Rolf is full while the next attack on him does half, and empty once that is used up.'),
+      el('p', {}, 'A foe without a health bar isn’t hurt yet. That is what Petra looks for.'),
+    ],
+  },
+  swap: {
+    sign: 'swap',
+    title: 'Swapping places',
+    text: () => [
+      el('p', {}, 'Ines walks up to a friend, and the two trade places. Then she can still attack or help from there, but not walk on.'),
+      el('p', {}, 'The friend loses nothing by it: whoever hasn’t had their turn yet still has all of it.'),
+      el('p', {}, 'Until she attacks, helps or waits, Back undoes it.'),
+    ],
+  },
   rope: {
     sign: 'support',
     title: 'The rope',

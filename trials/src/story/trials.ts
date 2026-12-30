@@ -1,4 +1,4 @@
-/** The three test battles: nobody in them is anybody, and nothing in them tells a story. Not listed among the battles of `BATTLES` (they can be asked for by name), so that the checks that go through all of those leave them alone. */
+/** The test battles: nobody in them is anybody, and nothing in them tells a story. Not listed among the battles of `BATTLES` (they can be asked for by name), so that the checks that go through all of those leave them alone. */
 import type { Def, Foe, Guest } from './battles.ts';
 
 const p = (name: string, cls: string, lv: number, items: string[], o: Partial<Guest> & { as: string }): Guest => {
@@ -9,6 +9,78 @@ const man = (cls: string, lv: number, items: string[], o: Partial<Foe> = {}): Fo
 
 const LV = 10;
 export const TRIALS: Def[] = [
+  {
+    id: 'x5',
+    name: 'To Each Their Own',
+    no: 'Test battle 4',
+    place: 'A gap in an old wall',
+    rows: [
+      '...........',
+      '....hh.....',
+      '..f.....f..',
+      'ff.......ff',
+      'fff.....fff',
+      'fff.....fff',
+      'ff##..#####',
+      'ff##..#####',
+      'fff.....f..',
+      'ff.........',
+      'f....h.....',
+      '...........',
+      '...........',
+      '...........',
+    ],
+    marks: [
+      '     L     ',
+      '    aa     ',
+      '           ',
+      '    s l    ',
+      '   f       ',
+      '           ',
+      '           ',
+      '           ',
+      '           ',
+      '    AB     ',
+      '           ',
+      '  C DE     ',
+      '           ',
+      '           ',
+    ],
+    start: { A: 'x5a', B: 'x5b', C: 'x5c', D: 'x5d', E: 'x5e' },
+    guests: {
+      x5a: p('Rolf', 'soldier', LV, ['ironlance', 'javelin', 'vulnerary'], { plus: { hp: 6, def: 1 }, as: 'm2', look: 'blue', knack: 18 }),
+      x5b: p('Ines', 'mercenary', LV, ['ironsword', 'vulnerary'], { as: 'f1', look: 'blue', knack: 5 }),
+      x5c: p('Colin', 'cavalier', LV, ['ironsword', 'ironlance', 'vulnerary'], { as: 'm1', look: 'blue', knack: 1 }),
+      x5d: p('Petra', 'archer', LV, ['ironbow', 'vulnerary'], { as: 'f2', look: 'blue', knack: 17 }),
+      x5e: p('Alma', 'cleric', LV, ['heal', 'vulnerary'], { as: 'f1', look: 'blue', knack: 3 }),
+    },
+    foes: {
+      a: man('archer', 6, ['ironbow'], { ai: 'wait', sight: 3 }),
+      s: man('mercenary', 6, ['ironsword']),
+      l: man('soldier', 6, ['ironlance']),
+      f: man('fighter', 6, ['ironaxe']),
+      L: man('mercenary', 8, ['steelsword'], { ai: 'wait', sight: 4 }),
+    },
+    waves: [
+      {
+        turn: 3,
+        who: [
+          ['f', 2, 0],
+          ['l', 8, 0],
+          ['s', 9, 0],
+        ],
+      },
+    ],
+    goal: { kind: 'clear', turns: 10 },
+    goalText: 'Beat all of them within 10 turns',
+    how: 'Everybody here has one rule of their own. Tap somebody to read theirs.',
+    lose: 'Lost if two of your people are down, or after 10 turns.',
+    ask: ['Did you know who has which rule, or did you have to look it up?', 'Which rule was fun to use, and which one could go?'],
+    mood: 'day',
+    ground: 'green',
+    song: 'battle',
+    slots: 0,
+  },
   {
     id: 'x4',
     name: 'Open the Way',

@@ -1,4 +1,4 @@
-/** The page of the three test battles: which one, the battle itself, and what the player is asked afterwards. Kept in one place of its own (`fe2-trials.*`), after every step. */
+/** The page of the test battles: which one, the battle itself, and what the player is asked afterwards. Kept in one place of its own (`fe2-trials.*`), after every step. */
 import type { App } from './app.ts';
 import { Fight } from './fight.ts';
 import { play } from '../audio/music.ts';
@@ -9,7 +9,9 @@ import { start, type Company } from '../rules/setup.ts';
 import { count, isDown } from '../rules/trials.ts';
 import type { Battle } from '../rules/types.ts';
 import { BATTLES } from '../story/battles.ts';
+import { KNACKS } from '../rules/knacks.ts';
 import { TRIALS } from '../story/trials.ts';
+import { face } from '../art/faces.ts';
 import { button, el, hide, quotes, show } from '../ui/dom.ts';
 import { sheet } from '../ui/pages.ts';
 import { settingsList } from '../ui/settings.ts';
@@ -18,7 +20,7 @@ import { settingsList } from '../ui/settings.ts';
 type Result = { won: number; lost: number; turn?: number; down?: number };
 type Kept = { v: 1; battle?: Battle; round?: Battle; before?: Battle; defeat?: string; done: Record<string, Result> };
 const PLACE = `${KEY}.trials.v1`,
-  /** a battle kept by an older version of a map can't go on: this number goes up when a map or a rule changes */ MAPS = 2;
+  /** a battle kept by an older version of a map can't go on: this number goes up when a map or a rule changes */ MAPS = 3;
 export const nobody = (): Company => ({ units: [], bonds: {}, ranks: {}, gold: 0, convoy: [], casual: true, even: true });
 
 const fresh = (): Kept => ({ v: 1, done: {} });
@@ -87,7 +89,7 @@ export class Trials {
             'p',
             {},
             quotes(
-              "Three small battles to try new rules in. They belong to no story, and they don't touch your Banneret game. Play them in any order, as often as you like.",
+              "Four small battles to try new rules in. They belong to no story, and they don't touch your Banneret game. Play them in any order, as often as you like. The new one is on top.",
             ),
           ),
           on
@@ -96,12 +98,12 @@ export class Trials {
                 id: 'continue',
               })
             : null,
-          ...TRIALS.filter((d) => !d.shelved).map((d, i) => {
+          ...TRIALS.filter((d) => !d.shelved).map((d) => {
             const r = this.kept.done[d.id];
             return el(
               'button',
               { type: 'button', class: 'trial', id: `play-${d.id}`, on: () => again(d.id) },
-              el('b', 'no', String(i + 1)),
+              el('b', 'no', d.no.replace(/\D/g, '')),
               el(
                 'span',
                 'label',
@@ -150,8 +152,17 @@ export class Trials {
           'ask brief',
           el('b', 'name', d.name),
           el('p', {}, quotes(d.goalText)),
-          el('p', 'small', quotes(d.how!)),
+          // (where everybody's rule stands below, that says it all)
+          Object.values(d.guests!).some((g) => g.knack) ? null : el('p', 'small', quotes(d.how!)),
           el('p', 'small', quotes(d.lose!)),
+          // who has which rule, before anybody has to look for it
+          el(
+            'div',
+            'owns',
+            ...Object.entries(d.guests!)
+              .filter(([, g]) => g.knack)
+              .map(([id, g]) => el('div', 'own', el('div', 'mug', face(g.face ?? id)), el('div', {}, el('b', {}, g.name), el('span', {}, KNACKS[g.knack!])))),
+          ),
           el(
             'div',
             'keys',

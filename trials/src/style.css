@@ -3844,3 +3844,50 @@ button.goal {
     flex: none;
   }
 }
+/* a personal rule: on the card, on the page about somebody, and before the battle */
+.line.knack {
+  display: block;
+  color: #ffe08a;
+  font-size: 15px;
+  line-height: 1.2;
+}
+p.knack {
+  color: #ffe08a;
+}
+.forecast .warn.good {
+  color: #a8e0a0;
+}
+.own {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  margin-bottom: 6px;
+}
+.own .mug {
+  flex: none;
+  width: 48px;
+  height: 48px;
+}
+.own b {
+  display: block;
+  color: #ffe08a;
+}
+.own span {
+  display: block;
+  font-size: 15px;
+  line-height: 1.2;
+}
+.owns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0 14px;
+}
+/* (what is said may be longer than a low screen, the way on is always in sight) */
+.ask.brief > .keys {
+  position: sticky;
+  bottom: -14px;
+  margin: 0 0 -14px;
+  padding: 4px 0 14px;
+  background: #1d1b3d;
+}
