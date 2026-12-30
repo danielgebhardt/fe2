@@ -4,24 +4,24 @@ Written on December 29, 2026 for Daniel. "You" is always Daniel, and "I" is Opus
 
 ## In short
 
-- **25 battles in the story,** ten on the side, and a tower with twelve floors. Two chapters in the second half have no battle.
+- **25 battles in the story,** ten on the side, and a tower with twelve floors. Two chapters have no battle.
 - **Twelve kinds of goals** instead of Banneret's 21. Each one comes at least twice, and the second time there is a twist.
-- **Only seven battles of the story bring a new rule.** In all the others only the ground counts, or you know the rule already.
+- **Little to read.** Before a battle there is nothing to read, one sentence, or at most two. Only seven battles of the story bring a new rule.
 - **The difficulty of Banneret's chapters 5 and 9 is the measure,** from about the fourth battle on.
-- **About 14 hours for the story and 19 to 20 for everything.** Banneret is planned at about 20 and 30. More on that at the end.
+- **About 14 to 15 hours for the story and about 20 for everything.** Banneret is planned at about 20 and 30. More on that at the end.
 
 ## The rhythm
 
-The battles of the story in order. **P** is plain: nothing to read, the ground decides. **N** has a new rule. **B** brings one back that you know, with a twist.
+The battles of the story in order. **P** is plain: nothing to read, the ground decides. **1** has one sentence, mostly a rule you know with a twist. **N** has a new rule, two sentences at most.
 
 | Part | Battles |
 | --- | --- |
-| First quarter | P N P N B P N |
-| Second quarter | P N B P N P B |
-| Third quarter | B N P P B |
-| Last quarter | B B P N B B |
+| First quarter | P N P N 1 1 N |
+| Second quarter | P N 1 P N 1 N |
+| Third quarter | 1 1 1 P 1 |
+| Last quarter | 1 1 P N 1 1 |
 
-New rules never come twice in a row, also not if you play every side battle in between. The last battle has no new rule at all. It is made of things you can do by then.
+New rules never come twice in a row, also not if you play every side battle in between. Where the story has no plain battle for a while, the side battles that open then are plain. The last battle has no new rule at all. It is made of things you can do by then.
 
 ## The twelve goals
 
@@ -37,19 +37,19 @@ New rules never come twice in a row, also not if you play every side battle in b
 | Fetch something and get out with it | 1 |
 | Don't let them get away with it | 1 |
 | Win people over by talking to them | 1 |
-| Two groups of yours meet up | 2 |
+| Two named people reach each other | 2 |
 | Carry people to safety | 1 |
 
 Each of the ten side battles has a different goal. So the ones that come only once in the story come a second time there.
 
-"Everybody gets away" comes five times because it changes the most: once you may not be seen, once others are in your way who mustn't be hurt, once the way out is closing.
+"Everybody gets away" comes five times because it changes the most: once you may not be seen, once people are in your way whom you can't strike, once the way out is closing.
 
 ## Some of the new rules
 
-- **People who would rather not fight you.** They leave you alone as long as you leave them alone.
+- **Foes who hold back** until one of them is struck.
 - **Ground that gives way.** You see one turn ahead which tiles will be gone.
 - **Two groups on one map.** You lead both, and one button takes you from one to the other.
-- **Guards who walk rounds.** The tiles they see are marked, and so are those they will see next turn. In Banneret the watchers stood still.
+- **Guards who walk rounds.** The tiles they will see after their next steps are marked. In Banneret the watchers stood still.
 - **Foes who grab something and run.** You can catch up with them and take it back.
 
 I keep the other two to myself.
@@ -58,18 +58,19 @@ I keep the other two to myself.
 
 - Harbors, farmyards, a village on the coast, large houses from inside, a big hall, a city, a beach, open plains, woods and walls, fog, night, storm and snow. Four of the places come back later, and then you enter from another side.
 - Nearly every map is one screen wide on your phone when you zoom out, and the biggest ones are about 25 tiles high. I measured that in Banneret.
-- You lead three to eight people in most battles of the first half and ten to twelve after that. The very last one is for everybody.
+- You lead between three and twelve people, more as the game goes on. The very last battle is for everybody.
 
 ## How hard
 
-- **From about the fourth battle on there are about two foes for each of you, often more,** in nearly every battle where fighting is the point. In chapter 10 you missed that.
+- **More foes for each turn.** You missed foes in chapter 10. It had two for each of you, just like chapter 5, but spread over twice as many turns. So I now count how many there are for each of you and each turn, and where fighting is the point it is as many as in chapter 9.
 - **No empty last turns.** Every battle has something that arrives, opens or runs out in its last third.
 - **Where you can sneak past, being seen costs something.** The guards who come then are the strongest of that part of the game. You found the ones in chapter 11 too easy.
-- **Four peaks,** one at the end of each quarter, and four easy ones in between to catch your breath.
-- **In ten battles nobody can be lost for good, in Classic either.** Whoever is struck down sits out the rest of the battle. These ten are harder than the others, because they can afford to be, and each can still be lost. The page before the battle tells you.
+- **Four peaks,** one at the end of each quarter, and three easier ones and two chapters without a battle in between to catch your breath.
+- **Ten battles have blunted weapons, as in Banneret's tower.** Nobody can be lost for good there, in Classic either. Most of them are harder than the others, because they can afford to be, and they are lost when more than a third of you are out. The page before the battle tells you.
+- **Clocks leave room.** Where turns are limited, there are at least two more than a good player needs.
 - **Foes keep up with a strong company** from the first side battle on.
 
-On paper a player about as good as you should lose nobody or one person in most battles, and one or two in the ten where they only sit out.
+On paper a player about as good as you should lose nobody or one person in most battles, and one or two in the harder ones of those ten.
 
 ## The tower
 
@@ -96,13 +97,13 @@ There are 18, two more than you need, so one that you miss doesn't shut anybody 
 
 Eight come from the story, six from side battles and the tower, and four are for sale. So whoever wants everybody promoted has to save up for two of them.
 
-Everything on the side closes before the last part of the story, the shops too. The game tells you in time.
+At some point late in the story the shops and everything on the side close. The game tells you in time.
 
 ## Three risky things
 
-Nobody has played these yet. They would come as small test battles without a story, before anything else is built, and you could try them on your phone:
+Nobody has played these yet. They would come as three small test battles without a story, before anything else is built, and you could try them on your phone:
 
-1. two groups on one map,
+1. two groups on one map, in smoke,
 2. foes who grab and run,
 3. carrying people off ground that gives way.
 
@@ -110,7 +111,7 @@ If one of them is no fun, it is replaced before the story depends on it.
 
 ## What you can steer
 
-- **Length.** The battles are full but shorter than Banneret's, about half an hour each in the first half and 40 minutes later on. If you want more, I would add side battles, about half an hour each, and not make maps bigger.
-- **The ten battles in which nobody is lost for good.** If that is too many for you in Classic, some of them can become ordinary ones.
+- **Length.** The battles are full but shorter than Banneret's, about half an hour each at first and 40 minutes later on. If you want more, I would add side battles, about half an hour each, and not make maps bigger.
+- **The ten battles with blunted weapons.** If that is too many for you in Classic, some of them can become ordinary ones. After the second test battle I would ask you whether it mattered to you when somebody was out.
 - **Difficulty.** The measure is chapters 5 and 9. Tell me if later battles should go beyond that.
 - **Goals.** Tell me which of the twelve you would like to see more or less of.
