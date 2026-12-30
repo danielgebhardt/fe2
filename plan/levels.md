@@ -52,8 +52,9 @@ Each of the ten side battles has a different goal. So the ones that come only on
 - **Two groups on one map,** as in Banneret's chapter 12, and one button takes you from one to the other.
 - **Guards who walk rounds.** The tiles they will see after their next steps are marked. In Banneret the watchers stood still.
 - **Foes who grab something and run.** You can catch up with them and take it back.
+- **Plates and gates,** as in the first test battle. A gate stays up only while one of yours stands on its plate, and each group holds the gates of the other.
 
-I keep the other two to myself.
+I keep the last one to myself.
 
 ## Ground and size
 
@@ -119,13 +120,11 @@ At some point late in the story the shops and everything on the side close. The 
 
 ## Three risky things
 
-Nobody has played these yet. They would come as three small test battles without a story, before anything else is built, and you could try them on your phone:
+You have played these as three small test battles without a story, on December 30, 2026:
 
-1. two groups on one map,
-2. foes who grab and run,
-3. carrying people off ground that gives way.
-
-If one of them is no fun, it is replaced before the story depends on it.
+1. **Two groups on one map.** The version with smoke was more confusing than fun, so it is out. The one with plates and gates worked well and takes its place. The battle in the story has been planned again around it, on a map of its own.
+2. **Foes who grab and run.** Fun, but very hard. The rule stays, and the foes in the real battles are no stronger than your people.
+3. **Carrying people off ground that gives way.** It stays, with what you missed: nobody is left on a piece that can't be reached, and the map shows whom the rope can pull.
 
 ## What you have decided
 
