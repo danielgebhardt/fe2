@@ -4,7 +4,7 @@ This belongs to changes 1 and 2 of [the ten changes](ten-changes.md). "You" is a
 
 Everybody in the company gets one rule of their own, chosen from the 20 candidates below. Crests come one at a time, and a crest also adds something new to the person's rule. So the question with every crest is who gets it first. Whoever plays everything can promote everybody by the end. No plot here, and no names: who gets which rule follows once the people are known.
 
-**Daniel agreed to all of this on December 29, 2026:** all 20 rules stay until the tests decide, and so do the crest plan and the experience rule. Fable and Astra (Jarvis) had reviewed it twice before. What became of the first 24 candidates is [at the end of the list](#what-became-of-the-first-24).
+**Daniel agreed to all of this on December 29, 2026:** all 20 rules stay until the tests decide, and so do the crest plan and the experience rule. What each rule means exactly is in [the rule pages](rule-pages.md), which also say which cards got clearer words. Where the two differ, the rule pages count. Fable and Astra (Jarvis) had reviewed it twice before. What became of the first 24 candidates is [at the end of the list](#what-became-of-the-first-24).
 
 ## What every personal rule has to fulfill
 
@@ -23,7 +23,7 @@ Everybody in the company gets one rule of their own, chosen from the 20 candidat
 
 Three limits hold for every rule that moves people or gives something extra:
 
-- **Nobody ever gets a second turn.** Whoever has finished stays finished, no matter who carries them, gives them a drink or trades places with them.
+- **No personal rule gives anybody a second turn.** Whoever has finished stays finished, no matter who carries them, gives them a drink or trades places with them.
 - **One deed and one extra a turn.** The extra is what the rule allows on top: trading places once, or picking up or putting down once. No rule gives back what has been used.
 - **Extra steps don't add up.** Whoever may walk on after a deed, by a rule or on a horse, uses the longer of the two, once a turn.
 
@@ -113,8 +113,8 @@ Foes have no personal rules, so most rules never meet each other. These are left
 ## Seven steps, and a way out at each
 
 1. **You pick from the list above.** Done: all 20 stay for now.
-2. **People and rules are matched** in the story plan. The first people you get have the simplest rules, and new ones arrive one at a time.
-3. **Each rule gets a page of its own:** the exact words, when it is decided, what the screen shows, all the meetings from above, and two examples worked out in numbers. The other reviewers try to break it on paper.
+2. **People and rules are matched** in the story plan. Done. The first people you get have the simplest rules, and new ones arrive one at a time.
+3. **Each rule gets a page of its own:** the exact words, when it is decided, what the screen shows, all the meetings from above, and two examples worked out in numbers. The other reviewers try to break it on paper. Done, in two rounds: [the rule pages](rule-pages.md).
 4. **All rules are asked in one place.** The forecast, the fight, the danger tiles, "What can hit me here?" and the foes' own planning get their answer from the same function. Looking at a forecast never uses anything up. With every rule switched off, whole battles have to come out exactly as before, down to the dice.
 5. **Three very different rules come first:** 1, 18 and 5. If they pass everything below, the rest follow, each as a small piece that can be switched off.
    - Thousands of random fights compare the forecast with what happens, and the dangerous meetings get a test of their own. Then the rule is taken out once, to see that a test notices.
@@ -131,7 +131,7 @@ A rule that fails twice is replaced by a spare. The game also works with every r
 
 ## Crests: one at a time, enough for everybody in the end
 
-There is one crest for each person who needs one. Until about chapter 14, fewer than half of your people can have one. This is a first draft for 18 people and 26 chapters. The level plan settles the exact places.
+There are enough crests for everybody who needs one. Until about chapter 14, fewer than half of your people can have one. This was the first draft. Since then [the level plan](https://github.com/danielgebhardt/fe2/pull/3) has settled the exact places, a little earlier in the middle of the game, and its table counts. Two of the 18 people are promoted without a crest, and what a crest adds to their rule comes with that. So there are two crests to spare.
 
 | After chapter | Your people | From the story | From side battles and the tower | For sale | Crests in all |
 | --- | --- | --- | --- | --- | --- |
