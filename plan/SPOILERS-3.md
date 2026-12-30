@@ -125,7 +125,7 @@ A battle in which something has to be protected (18 the barn, 21 the sledges, 23
 - **He says it as it is:** "I am Gunnar Krag. I am your father. Nobody here can hear me say it." She laughs, and then she doesn't. She asks him why he gave her away. He says: "Because I was ashamed." She thinks that he means the giving away. He hears that she has misunderstood, and doesn't correct it, because she hasn't *asked*. (15.)
 - He tells her about the Stone Field, and what he shouted there. "The Peacemaker never said that you were dead. She is a careful woman. I believe that she had doubts herself."
 - **Battle:** Thane Orm's people come down from the north and empty the storehouse of the village. They are thin. They take only food. Orm's sister-in-law **Aud** leads them: "We're not here for anybody's blood. We're here for the flour." *Idea:* special: stop them from carrying off the sacks, without its being necessary to kill anybody; or let them have some of it. What is given is remembered (12 and 18).
-- **After:** one of the thin people is still sitting on the storehouse steps, out of breath. Ragna asks her for her name, much too loudly, and gets it: Una. (She is the witness in 12.) The villagers have been saved by a dead girl and a man who isn't there. They talk about the weather, and put an extra plate on the wall, for nobody.
+- **After:** one of the thin people is the last to leave. Ragna asks her for her name, much too loudly, and gets it: Una. (She is the witness in 12.) The villagers have been saved by a dead girl and a man who isn't there. They talk about the weather, and put an extra plate on the wall, for nobody.
 - **Changed:** Gunnar is along. Morris tells about the soup on the ice, by the fire, for no particular reason.
 
 ## 10. Krag Hall
