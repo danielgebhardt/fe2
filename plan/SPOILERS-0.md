@@ -74,4 +74,5 @@ Numbered, so that a comment can name them. (As they stood before the first round
 | Story, people, chapters, texts, side things | final version for the level plan, 2026-12-29, after two rounds |
 | Checked by the author | who knows what, numbers, names against the first game, quoted texts, voice patterns in the sample scenes |
 | Personal rules | matched to the people, 2026-12-29 (`SPOILERS-2`, "Personal rules"); not tested yet |
-| Not yet | level plan; a reading without the outline, scene by scene, once they are written |
+| Asks of the level plan | all 16 worked in, 2026-12-29 (`SPOILERS-6`, part 12) |
+| Not yet | a reading without the outline, scene by scene, once they are written |

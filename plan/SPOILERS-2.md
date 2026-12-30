@@ -200,7 +200,7 @@ Estmark's marshal, who gave the other order. Funny and kind by day. He couldn't 
 - **Before:** found on the shore of Halfway on the morning after the Night of the Thaw, eleven years old, the daughter of a cook in the southern camp. Josephine took her in. She has lived fourteen years in the small room beside the stairs. She has seen the two big rooms being furnished, with presents for two children who only existed on paper.
 - **She is seen from the prologue on,** silent, one step behind Josephine, with a tray or a cake (P, 2, 4, 12). Nobody says her name before 14.
 - She does everything right, always, and has never been told so. She knows nothing of the plan. Josephine has told her: "They'll all come at midwinter, and it will be ended for good." She takes that for a signing. In 15 Arlo and Ragna tell her what it really means. She half believes them, and does what she has learned: she asks for a sheet with the signatures of both countries, since the keeper can't be relieved without one. In 24 there is only one name on it, and she goes without it.
-- **Her turn:** 24, when the fourth shutter opens. She stands on duty before the iron door and asks through it: "Was there a room for me?" Josephine doesn't understand the question. "But you *live* here, dear." In 25 Karin opens the gate of Halfway for everybody, against orders.
+- **Her turn:** 24, when the fourth shutter opens (or earlier, when the first of us reaches the gallery). She stands on duty before the iron door and asks through it: "Was there a room for me?" Josephine doesn't understand the question. "But you *live* here, dear." In 25 Karin opens the gate of Halfway for everybody, against orders.
 - **Voice:** clipped, correct, official. "I'm not upset. I'm reporting."
 - **After the end:** she commands what is left of the Guard, which now pulls people out of the water, whoever they are. She has moved into the big room with the window.
 
@@ -224,6 +224,8 @@ He looked after the horses at Krag Hall, and lent Arlo his gloves on the morning
 - **Vigdis, 74,** weather prophet. Rude and always right. She says in April on which day the strait will freeze. Everybody younger than she is is "child," also Gunnar.
 - **Pekka, 16,** drives a dog sledge. The lead dog is called **Pudding**. He brings half of the flour (21) and wants to be told that he is brave.
 - **Lavinia Crewe, 52,** professional mourner. She cried at Arlo's memorial for three days, and regards his being alive as a breach of contract (7 and a side battle).
+- **Four who only lead a battle,** with a line or two each. None of them knows anything about Josephine's plan. **Skipper Dunn** (7), a wrecker with a long boat hook. **Aud** (9), Orm's sister-in-law, as thin as a rake, with a big axe. **Ivar** (17), Falk's sergeant, who hides among the neighbors, and his brother **Ulf** (24), who has the biggest shield in the house and holds the gallery before the iron door. The two brothers think that they are guarding the Light from the other country.
+- **Una,** one of Orm's people. She speaks for Ragna in 12, because Ragna asked for her name in 9.
 - **Nils and Toby Lamb,** 19 and 18 when they died. They speak only once, in 26.
 
 ---
