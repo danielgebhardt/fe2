@@ -18,12 +18,13 @@ Fable and Astra (Jarvis) have reviewed the first version. Both say to keep the i
 8. Nothing of it lasts longer than the battle.
 9. If two people nearby give the same kind of help, it counts once. If several rules make the same blow weaker, only the strongest of them counts.
 10. **The card says whose turn it counts in.** "When they attack" is their own turn only. If it also counts when they strike back, the card says so.
-11. **Standing still and waiting is never the best way to use it.**
-12. **A crest adds something new instead of making the number bigger,** and all these additions are worth about the same.
+11. **It never pays to wait for its own sake.** Holding a bridge or a good hill can be right. Turns in which nothing happens can't.
+12. **A crest adds something new instead of only making the number bigger,** and all these additions are worth about the same.
 
-Two limits hold for every rule that moves people or gives something extra:
+Three limits hold for every rule that moves people or gives something extra:
 
-- **Nobody ever gets a second turn.** Whoever has finished stays finished, no matter who carries them or trades places with them.
+- **Nobody ever gets a second turn.** Whoever has finished stays finished, no matter who carries them, gives them a drink or trades places with them.
+- **One deed and one extra a turn.** The extra is what the rule allows on top: trading places once, or picking up or putting down once. No rule gives back what has been used.
 - **Extra steps don't add up.** Whoever may walk on after a deed, by a rule or on a horse, uses the longer of the two, once a turn.
 
 Ordinary foes have no personal rules, so there is nothing extra to read about them. Their leaders have tricks of their own, as in Banneret.
@@ -38,7 +39,7 @@ There are 20 for 16 to 18 people, and two spares. Thirteen of them are about whe
 | --- | --- | --- | --- |
 | 1 | Forests and hills cost only one step. | Fords and marshes, too. | No use to riders who can't enter a forest, or to anybody who flies |
 | 2 | Walks past foes as if they weren't there. | May walk up to two tiles after attacking. | Goals that are won by reaching a tile |
-| 3 | May walk up to two tiles after helping somebody. | Their staves reach one tile farther. | Helping means healing, giving a drink, picking up or putting down, and nothing else |
+| 3 | May walk up to two tiles after helping somebody. | Their staves reach one tile farther. | Helping means healing, giving a drink, picking up or putting down, and nothing else. The crest is for somebody with staves |
 | 4 | May walk up to two tiles after beating a foe in their own turn. | May then still open a chest or a door, or visit a house. | Riders can do part of it already |
 | 5 | May trade places with a friend next to them, and then still attack or help. | With a friend up to two tiles away. | Ground the other one can't stand on, and goals that are won by reaching a tile |
 | 6 | Foes who walk or ride have to stop when they come next to them. | Foes who fly, too. | Foes who plan a way over several turns have to know it. Whoever already stands there may walk away |
@@ -47,10 +48,10 @@ There are 20 for 16 to 18 people, and two spares. Thirteen of them are about whe
 
 | # | On the card | A crest adds | Watch |
 | --- | --- | --- | --- |
-| 7 | May give a friend next to them a drink from their own bag. It works at once. | Up to three tiles away. | It is this person's deed for the turn. The friend keeps theirs |
-| 8 | May pick somebody up or put somebody down, and then still attack or help. | Carrying doesn't slow them down. | Once a turn. Whoever is put down has finished, as today |
-| 9 | A foe they hit walks only half as far in its next turn. | Also when they hit by striking back. | Leaders who stand still don't care |
-| 10 | Foes who fight hand to hand go for them first, if they can reach them. | Foes with bows and magic, too. | Foes who are after somebody or something else by order don't, and the card of such a foe says so |
+| 7 | May give a friend next to them a healing drink from their own bag. It works at once. | Up to three tiles away. | It is this person's deed for the turn, and the friend keeps theirs. Nothing that raises a number for good |
+| 8 | May pick somebody up or put somebody down, and then still attack or help. | They keep their full skill and speed while carrying. | Up or down, not both in one turn. Whoever is put down has finished, as today |
+| 9 | A foe they hit walks only half as far in its next turn. | Until then, that foe can't strike twice, either. | Only a blow that does damage counts, and two don't add up. Leaders who stand still don't care |
+| 10 | Foes who fight hand to hand go for them first, if they can reach them. | Foes with bows and magic, too. | A tough person on a good tile could draw everybody. If that wins every battle, it holds for a few foes a turn only. Foes with orders of their own, or who couldn't do any damage, don't follow it |
 | 11 | Friends who begin the turn next to them get back a tenth of their health. | Also friends two tiles away. | The tower floor without healing |
 | 12 | Friends next to them take a quarter less damage. | Also friends two tiles away. | Friendships help people who stand close as well |
 | 13 | Their blows always land on a foe with less than half its health, also when they strike back. | The same for friends next to them. | Foes who can't be hurt at all |
@@ -59,24 +60,26 @@ There are 20 for 16 to 18 people, and two spares. Thirteen of them are about whe
 
 | # | On the card | A crest adds | Watch |
 | --- | --- | --- | --- |
-| 14 | The weapon triangle never counts against them, whoever attacks. | It counts double in their favor. | Tower floors that change the triangle |
+| 14 | The weapon triangle never counts against them, whoever attacks. | When attacked, they answer with whichever of their weapons is best. | Tower floors that change the triangle |
 | 15 | Nobody strikes them twice for being faster. | They need only half the usual lead in speed to strike twice. | Weapons that always strike twice still do |
 | 16 | When they attack, a forest or fort doesn't protect the foe. | The same for friends next to them. | The forecast has to show why |
 | 17 | When they attack a foe who isn't hurt yet, they do a third more damage. | That foe can't strike twice in this fight. | Leaders, and the last chapters |
 | 18 | The first foe who attacks them in each foes' turn does half the damage. | That foe can't strike twice in this fight. | Every blow is halved by itself, and an attack that misses uses it up, too |
 | 19 | Once in each foes' turn they strike first when attacked. | Every time. | Only the first blow comes first, and their weapon has to reach the foe |
-| 20 | Once in a battle, a blow that would strike them down leaves them with 1 health. | With a quarter of their health. | Going back a turn has to bring it back |
+| 20 | Once in a battle, a blow that would strike them down leaves them with 1 health. | That fight ends there, so no second blow can follow. | Going back a turn has to bring it back |
 
 **Spares**
 
 - When they attack without having walked, their bow reaches one tile farther. It rewards standing still, so it comes last.
 - Once in each foes' turn they can strike back at a foe one tile beyond their weapon's reach. Striking back from any distance was too strong: a tough person could have cleared a map during the foes' turn.
 
+**The hardest to build** are 6, 9 and 10. They reach into how foes walk and whom they go for, so the danger tiles and the foes' own planning have to agree with them. They are also among the best for planning. The story shouldn't depend on anybody having one of these three, in case it fails.
+
 ### What became of the first 24
 
 | First version | Now |
 | --- | --- |
-| 1, 2, 5, 6, 8, 14, 15, 16, 17 | Kept as 1, 2, 14, 15, 13, 20, 3, 4, 11, most with a different crest |
+| 1, 2, 5, 6, 8, 14, 15, 16, 17 | Kept as 1, 2, 14, 15, 13, 20, 3, 4 and 11, most with a different crest |
 | 12, 20, 22, 24 | Kept as 18, 12, 6, 5. The crests of the first three were too strong |
 | 4 | Kept as 16, and now says when it counts |
 | 9 | Kept as 17, with a third more damage instead of half |
@@ -124,7 +127,7 @@ A rule that fails twice is replaced by a spare. The game also works with every r
 
 **If the whole idea fails in step 5 or 7,** the way out is one rule for the whole company that you pick from two before each battle. The tower's quirks already work like that, so it costs little. It gives nobody a character of their own, which is why it is only the way out.
 
-**What is measured already.** Fable tried ten rules of the first version in Banneret's battles, 960 on paper for each line. Without any rule 2.07 people fell in an average battle of chapters 5 to 9. With one rule on everybody at once it was between 1.32 (number 18, the strongest) and 2.03. A crest's better numbers on everybody brought it to 0.70. So no rule is too strong, and crests are far stronger than rules, which the next part takes up.
+**What is measured already.** Fable tried ten rules of the first version in Banneret's battles, 960 on paper for each line. Without any rule 2.07 people fell in an average battle of chapters 5 to 9. With one rule on everybody at once it was between 1.32 (number 18, the strongest) and 2.03. A crest's better numbers on everybody brought it to 0.70. So none of the ten is too strong, and crests are far stronger than any of them, which the next part takes up. The other rules and all the crest additions haven't been measured yet. That happens in step 5.
 
 ## Crests: one at a time, enough for everybody in the end
 
@@ -146,8 +149,8 @@ There is one crest for each person who needs one. Until about chapter 14, fewer 
 - **The numbers don't depend on when.** Everybody grows by a table of their own that a crest doesn't change, and nobody's experience starts over. Somebody promoted in chapter 8 and somebody promoted in chapter 24 end up with the same numbers. The first one has them for 16 chapters longer.
 - **The limits fit 40 levels.** In Banneret the numbers that count in a fight stop at 20 before a promotion, and on paper most people reach that in their best one around level 24. Here everybody's limits are high enough for level 40 without a crest, and a crest raises them by exactly what it adds. So nobody stands still, and a late crest isn't cut off.
 - **Only between battles, and you can take it back until the next battle begins.** Everything is then as it was: class, numbers, experience, weapons. Nobody changes class in the middle of a fight.
-- **In Classic, the crest comes home when its wearer falls.** Losing the person is the price. If the crest were lost, too, the best place for it would be somebody in the back row, and a company that plays only the story could run out of crests for good.
-- **Foes who keep up can see crests.** Today they only look at numbers. An extra step, a second weapon and a better rule would escape them, so each crest among your best eight counts for a fixed number of points.
+- **In Classic, the crest comes home when its wearer falls.** This is only for somebody who is lost for good, once the battle is over. Losing the person is the price. If the crest were lost, too, the best place for it would be somebody in the back row, and a company that plays only the story could run out of crests for good.
+- **Foes who keep up can see crests.** Today they only look at numbers. An extra step, a second weapon and a better rule would escape them, so each crest counts for a fixed number of points on top, only for what the numbers don't show already. A crest still has to leave you clearly better off.
 - **The hard cases are played on paper as well:** only the story, the first crests on the wrong people, all the gold spent on weapons, and two or three people lost. If somebody can get stuck there, the story gets another crest. Nothing is added before that.
 
 ## Experience: a crest doesn't slow anybody down
@@ -167,7 +170,7 @@ People with a crest do beat more foes, so they still pull ahead. This is a small
 Three levels ahead is a fair reward for being chosen early, and it can't run away. The same rule has three more effects:
 
 - Somebody who joined late or stayed at home catches up quickly once you take them along.
-- Fighting the same tower floor again and again teaches less each time you rise, without a special rule.
+- Fighting the same tower floor again and again teaches less and less. It never stops completely: far above it, one level takes about 50 fights.
 - Everybody still gains levels at home as in Banneret, up to two behind the ones who fight, so nobody is too weak to be picked.
 
 **To be measured before it is fixed:** that your best people reach about level 36 to 38 by the last chapter and nobody reaches 40 long before it, that all four crests for sale can be paid for, and that a company with only the story's eight crests can win everything in the story.
