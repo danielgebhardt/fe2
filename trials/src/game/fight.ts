@@ -675,7 +675,8 @@ export class Fight implements Scene {
   private light(tiles: Map<number, Tint> = this.lit, foe = tiles === this.lit && this.foeLit) {
     this.lit = tiles;
     this.foeLit = foe;
-    const soft = this.danger ? this.threats() : this.always();
+    // (while somebody is chosen no danger is shown: its stripes over a tile look as if whoever stands there couldn't be)
+    const soft = this.state === 'point' ? undefined : this.danger ? this.threats() : this.always();
     if (this.def.prey) this.view.aims([...this.def.prey.to, this.def.prey.bell]);
     this.view.hint([...coming(this.b), ...this.levers, ...[rises(this.b) ?? []].filter((p): p is [number, number] => !!p.length)]);
     if (this.b.goal.kind === 'fetch' && this.b.read !== undefined) this.view.aims(this.b.goal.tiles);
@@ -1784,7 +1785,11 @@ export class Fight implements Scene {
     if (this.state === 'point') {
       // (whoever can't be meant says why, or a tap that does nothing looks like a fault)
       const C = this.chosen!,
-        v = this.who(x, y);
+        // (a tap on somebody's head lands on the tile behind them, where somebody else may stand)
+        fy = this.app.stage.tileAt(sx, sy)[1],
+        head = C.list.find((q) => q.x === x && q.y === y + 1 && fy - Math.floor(fy) > 0.45),
+        at = this.who(x, y),
+        v = at && C.list.includes(at) ? at : (head ?? at);
       if (!v || (v === C.v && !C.no)) return;
       const no = C.list.includes(v) ? '' : C.why(v);
       if (!no) C.v = v;
