@@ -97,9 +97,11 @@ This is your idea. A battle hands you certain people with fixed stats and weapon
 | **The other side:** a battle you have won, but now you lead the foes | 6 | 3 |
 
 - Teams only have people you have already met. Some are at a level or in a class that you haven't reached yet.
+- The set battles are hard because there are many foes, not because the foes are stronger than your people. They are measured so that good decisions win them, and not lucky rolls.
 - Each battle has three marks: win it, win it within a number of turns, and win it without losing anybody.
 - Rewards are only for show, such as colors for your banner or a new look for a weapon.
-- "The other side" is the riskiest of the three, because the computer has to lead your company well. I would try one before planning the other five further.
+- Losing costs nothing, and you can go back to the start of a turn, as in the story. The turn limit is the hard mark.
+- "The other side" is the riskiest of the three. It can be built, but nobody knows yet whether beating your own company is fun. I would try one before planning the other five further.
 - For later: an endless fight with a team from a fixed budget, and set battles in which you pick six of ten people.
 
 ## Crests
@@ -122,7 +124,7 @@ At some point late in the story the shops and everything on the side close. The 
 
 You have played these as three small test battles without a story, on December 30, 2026:
 
-1. **Two groups on one map.** The version with smoke was more confusing than fun, so it is out. The one with plates and gates worked well and takes its place. The battle in the story has been planned again around it, on a map of its own.
+1. **Two groups on one map.** The version with smoke was more confusing than fun, so it is out. The one with plates and gates worked well and takes its place. The battle in the story has been planned again around it, on a map of its own. On paper the first draft of that map was far too hard, so it has been changed until good players win it more than eight times out of ten.
 2. **Foes who grab and run.** Fun, but very hard. The rule stays, and the foes in the real battles are no stronger than your people.
 3. **Carrying people off ground that gives way.** It stays, with what you missed: nobody is left on a piece that can't be reached, and the map shows whom the rope can pull.
 
