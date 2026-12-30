@@ -78,6 +78,7 @@ Eight cards say it more exactly now. The rules behind them are the ones that wer
 - **Counts:** for every step, also extra steps and riding on. The danger tiles know it.
 - **Doesn't count:** ground the holder can't enter at all stays shut. Somebody the holder carries comes along at the holder's price. The ground still protects as always.
 - **You see:** more blue tiles.
+- **From the test battle (December 30, 2026):** it was hardly used, because the forest stood only along the edges. It needs levels where forest or hills lie on a way worth taking.
 - **Example 1:** a rider with 7 steps crosses two forest tiles. That takes 6, and 1 is left. With the rule it takes 2, and 5 are left.
 - **Example 2:** somebody on foot with 5 steps crosses two tiles of a ford. That takes 4, and 1 is left. With the crest 3 are left.
 - **Test first:** somebody on foot who gets onto mountains for one step, with a bow. If that is too good, mountains keep their price.

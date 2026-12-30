@@ -121,7 +121,15 @@ Foes have no personal rules, so most rules never meet each other. These are left
    - Every rule is tried in Banneret's battles, in the new game's copy, with and without it, from chapter 5 to the last ones. The practice players have to know how to use it, or the numbers mean nothing.
    - Some practice players try to cheat: the farthest one person can be carried, the strongest pair, the most experience from one tower floor.
 6. **What the tests decide:** a rule that changes nothing gets stronger or goes. No rule may be worth more than a crest. All crest additions have to end up about equal.
-7. **You play two test battles** with a few of the rules on your phone, before any chapter is built.
+7. **You play a test battle** with a few of the rules on your phone, before any chapter is built. Done, see below.
+
+**What came of the test battle** (you played it on December 30, 2026: five people with rules 1, 3, 5, 17 and 18). Your words: "I think that worked well. I still had to look them up because it was so new, but you had the description there so it wasn't hard to remind myself. I think all the rules work. The movement in forest/hills didn't get used much, but could be useful on the right unit in game."
+
+- **Personal rules are in,** and so are these five. The way out below isn't needed.
+- **The rule is always one tap away.** It stands in words on the card of whoever is tapped, on their page, and on the page before a battle for everybody who comes along. Nobody has to know one by heart.
+- **Rule 1 needs the right person and the right ground.** In the test a rider had it, who gains the most from it, and the forest still stood only along the edges. So whoever has it gets levels where a forest or a hill is a way worth taking.
+- **Rule 18 needs somebody who gets hurt.** On paper a knight in heavy armor took next to nothing from ordinary foes, so half of it was worth nothing.
+- **Still open:** the other fifteen rules and all crest additions, which are tested as in steps 4 to 6.
 
 A rule that fails twice is replaced by a spare. The game also works with every rule switched off, so this can't hold up the rest.
 
