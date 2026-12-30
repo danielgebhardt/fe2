@@ -249,7 +249,7 @@ Measured in the first game as it is now *(paper: `Two Banks`, 22x22, twelve peop
 
 ## Battles in which nobody dies (ten of 25)
 The worry: without anything to lose there is no tension, and somebody throws people away. And from 10 to 13 there are four of them in a row, so in Classic nobody can be lost in the story from 9 until 15.
-**Daniel, 2026-12-29: keep all ten** (and is asked again after the second test battle). **Position: keep all ten, make them the bold ones, and don't bet everything on them.** Because nobody can be lost, they may be harder: 1.0 to 2.0 people sit down per battle for the planner in seven of them. What is at stake is something else:
+**Daniel, 2026-12-29: keep all ten.** Asked again after the second test battle, 2026-12-30: "As long as I know ahead of time that its ok to have someone knocked out, that doesn't bother me." **So it is a fixed rule that the page before each of the ten says both things: nobody can be lost for good here, and how many may be out.** **Position: keep all ten, make them the bold ones, and don't bet everything on them.** Because nobody can be lost, they may be harder: 1.0 to 2.0 people sit down per battle for the planner in seven of them. What is at stake is something else:
 1. **One line for all ten, with the real number: "You can lose up to 3 people here."** It is a third of the places that the company could fill, rounded up: 1 of 3, 2 of 6, 3 of 7 or 8, 4 of 10 to 12. The number is fixed when the battle begins, and it goes by who has been *lost* before and not by who comes along, so bringing fewer people buys nothing. Those who are led only for this battle count like ours; helpers from "Few" don't. It isn't a second counter: beside the number of the turn stand small stools, as many as may be taken, and each person who sits down takes one. One more than that, and the battle is lost. So everybody who is lost is felt at once, and the cheapest way (the lead runs, everybody else stays behind) is closed. The same in side battles A, C, G and H; the tower keeps its own rule.
 2. **Each has something else as well by which it can be lost,** by a clock or a place. The table says what.
 3. **Whoever sits down is out of this battle** and gets no experience from the rest of it.
@@ -272,7 +272,7 @@ The worry: without anything to lose there is no tension, and somebody throws peo
 **The Classic battles of the first half carry their own weight.** 2, 6, 7 and 9 are at the measure (0.4 to 0.7 each, 6 for each of the two companies), so both companies can really lose somebody before 13. 7 is a full fight and not a breather.
 **On the field** nothing new is needed: it is the tower's blunted weapons (`witnessed` leaves `fell:` out there already). Whoever has no health left sits down, says a word, and is gone from the map at the end of the turn. Only the figure, the words and the stools are new. Foes sit down, too, and say something different from "defeated."
 **Four in a row (10 to 13):** between them lie side battles D and E and the tower, and D and E are Classic. More important: the four are as different as they can be (a plain fight, a night of sneaking, three rings, two companies). I wouldn't change it.
-**What nobody knows:** whether a hard battle feels hard when nobody can be lost. The small 8 in part 11 is such a battle, and Daniel is asked exactly this after it: *did it matter to you when somebody sat down?* If the answer is no, 4, 10 and 16 are the first to become ordinary ones (the story allows it in 10 and 16 only with a line changed).
+**Settled after the second test battle:** all ten stay, as long as it is said beforehand. If one of them feels too light once the story is played, 4, 10 and 16 are the first to become ordinary ones (the story allows it in 10 and 16 only with a line changed).
 
 ## The clocks of 25 and 26
 **25: no common clock. Every floe has its own, and it can be seen** (whole, cracked, gone). What would be lost first is on the map, and nowhere else.
@@ -996,7 +996,7 @@ Two rounds, 2026-12-29: Fable (F-1 to F-21) and Jarvis (J-1 to J-9, once, on the
 3. How many are burned in a turn in 26, with the room full? Half of it lit, or a quarter?
 4. Do five sledges get across in 21, or is it three?
 5. Do more hands save more in 25, with Falk's men in the way?
-6. Does it matter to Daniel when somebody sits down? If not, 4, 10 and 16 become ordinary battles first.
+6. *(Settled, 2026-12-30: all ten battles in which nobody dies stay, and the page before says so.)*
 
 **Left for Daniel, after part 3 has been played:** whether 15, 16 and 17 are too many in a row with something to know. If so, 17 becomes plain (Falk's people have their red rings from the start), and nothing else changes.
 

@@ -131,7 +131,7 @@ You have played these as three small test battles without a story, on December 3
 On December 29, 2026:
 
 - **Length:** longer, by optional battles that don't touch the balance (see "Extra battles with a fixed team").
-- **Blunted weapons:** all ten battles stay. I ask you again after the second test battle whether it felt tense.
+- **Blunted weapons:** all ten battles stay. The page before each one says that nobody can be lost for good and how many of you may be knocked out.
 - **Bosses:** each has an answer of their own at a notch, and it stays a surprise. How Banneret's chapters 13 and up feel to you decides whether something changes.
 - **Difficulty:** like Banneret's chapters 5, 9 and 12, and only the peaks go beyond that. The really hard things are in the set battles. A Hard setting comes at the earliest once the story is complete.
 - **Goals:** the story stays as planned. Most of the extra battles are real fights with a twist, and only two or three are about sneaking or running.
