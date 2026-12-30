@@ -59,6 +59,8 @@ import {
   stacks,
   stamp,
   type Blind,
+  plates,
+  swing,
 } from '../rules/trials.ts';
 import { asleep } from '../rules/column.ts';
 import { cornersOf, grip, holder, spread, zone } from '../rules/corners.ts';
@@ -85,7 +87,7 @@ import { battleMenu } from '../ui/battlemenu.ts';
 import { itemsPage } from '../ui/pages.ts';
 import { shopPage, tradePage } from '../ui/supplies.ts';
 
-type State = 'busy' | 'idle' | 'picked' | 'menu' | 'aim' | 'place' | 'drop';
+type State = 'busy' | 'idle' | 'picked' | 'menu' | 'aim' | 'place' | 'drop' | 'point';
 export type Outcome = { won: boolean; b: Battle };
 /** how a battle is left before it is over; `map`: before it has begun, to bring other people */
 export type Leave = 'title' | 'again' | 'round' | 'before' | 'map';
@@ -446,6 +448,33 @@ export class Fight implements Scene {
       c.textBaseline = 'middle';
       c.fillText(String(i + 1), x, y + z * 0.5);
     });
+    // the number of every plate, and the same on its gate
+    for (const p of plates(this.b))
+      for (const [i, [x, y]] of [p.at, p.gate].entries()) {
+        const [X, Y] = on(x, y),
+          Q = Y + (i ? -15 : 8) * z;
+        c.fillStyle = 'rgba(20,8,14,.8)';
+        c.fillRect(X - 8 * z, Q - 7 * z, 16 * z, 14 * z);
+        c.fillStyle = p.open ? '#2f8d4a' : '#8a5a10';
+        c.fillRect(X - 7 * z, Q - 6 * z, 14 * z, 12 * z);
+        c.fillStyle = '#fff6e0';
+        c.font = `700 ${12 * z}px "Alegreya Sans", sans-serif`;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(p.n, X, Q + z * 0.5);
+      }
+    if (this.chosen) {
+      const { v } = this.chosen,
+        u = this.plan!.u,
+        a = on(u.x, u.y, 0.4),
+        b = on(v.x, v.y, 0.4),
+        n = Math.max(2, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 4 / z));
+      for (let j = 1; j < n; j++) {
+        const [x, y] = [a[0] + ((b[0] - a[0]) * j) / n, a[1] + ((b[1] - a[1]) * j) / n];
+        dot(x, y, 4, 'rgba(20,8,14,.7)');
+        dot(x, y, 2, '#ffd864');
+      }
+    }
     const who = carrier(this.b);
     if (who && !this.view.pieces.get(who.id)?.moving) {
       const way = abduct(this.b, who);
@@ -908,7 +937,7 @@ export class Fight implements Scene {
       const L = named ?? this.first();
       play(this.def.song);
       void this.view.show(L.x, L.y);
-      if (this.def.smoke) void this.survey();
+      if (this.def.smoke || this.def.plates) void this.survey();
     }
     const name = { player: 'Your turn', enemy: this.def.friendly ? 'Their turn' : 'Enemy turn', ally: 'Allies' }[side];
     const flag = show(this.app.ui, el('div', `phase ${side}`, el('i', {}), el('b', {}, name), el('i', {})));
@@ -1005,7 +1034,7 @@ export class Fight implements Scene {
   /** the button that goes to the other group */
   private groups() {
     // (nobody left to move: the big button is all that counts)
-    if (!this.def.smoke || !this.toMove().length) return null;
+    if ((!this.def.smoke && !this.def.plates) || !this.toMove().length) return null;
     const [cx, cy] = this.view.middle(),
       two = leads(this.b),
       far = [...two].sort((p, q) => R.dist(q, { x: cx, y: cy }) - R.dist(p, { x: cx, y: cy }))[0]!,
@@ -1123,6 +1152,7 @@ export class Fight implements Scene {
       if (u.side !== side || u.hp <= 0 || u.done || u.carriedBy) continue;
       do {
         await this.carry(u, think(b, u));
+        await this.swung();
         if (await this.check()) {
           hide(tip);
           return;
@@ -1750,6 +1780,15 @@ export class Fight implements Scene {
     if (this.placeTap) return this.placeTap(x, y);
     if (this.state === 'idle') return this.tapIdle(x, y);
     if (this.state === 'drop') return this.tapDrop(x, y);
+    if (this.state === 'point') {
+      const v = this.chosen!.list.find((q) => q.x === x && q.y === y);
+      if (v && v !== this.chosen!.v) {
+        this.chosen!.v = v;
+        sfx('pick');
+        this.showSpot();
+      }
+      return;
+    }
     if (this.state === 'aim') {
       const v = this.who(x, y);
       if (v && this.aim!.list.includes(v)) {
@@ -1890,6 +1929,10 @@ export class Fight implements Scene {
     }
     if (this.state === 'drop') {
       this.toMenu();
+      return true;
+    }
+    if (this.state === 'point') {
+      this.chosen!.done(null);
       return true;
     }
     if (this.state === 'menu') {
@@ -2042,6 +2085,7 @@ export class Fight implements Scene {
     const u = this.plan?.u,
       b = this.b;
     if (!u || b.phase !== 'player') return;
+    swing(b);
     if (this.rides(u)) u.past = 'ride';
     else if (u.hp > 0) u.done = true;
     b.over = R.verdict(b);
@@ -2386,14 +2430,57 @@ export class Fight implements Scene {
     await this.after();
   }
   /** somebody on the other end of a rope */
+  /** Who is meant, shown on the map where they stand, never by a page that covers them: a gold tile under whoever is chosen, green ones under the others, who are chosen by a tap, and a line from the one who does it. */
+  private chosen: { list: Unit[]; v: Unit; title: string; verb: string; done: (v: Unit | null) => void } | null = null;
+  private pointAt(list: Unit[], title: string, verb: string): Promise<Unit | null> {
+    this.state = 'point';
+    return new Promise((r) => {
+      this.chosen = {
+        list,
+        v: list[0]!,
+        title,
+        verb,
+        done: (v) => {
+          this.chosen = null;
+          r(v);
+        },
+      };
+      this.showSpot();
+    });
+  }
+  private showSpot() {
+    const { list, v, title, verb, done } = this.chosen!,
+      u = this.plan!.u,
+      n = R.dist(u, v),
+      way = v.y < u.y ? 'above' : v.y > u.y ? 'below' : v.x < u.x ? 'to the left of' : 'to the right of';
+    this.light(new Map(list.map((q) => [R.key(this.b, q.x, q.y), q === v ? 'goal' : 'help'])));
+    this.view.point(v.x, v.y);
+    this.panel(
+      el(
+        'div',
+        'card tip',
+        el('b', 'name', title),
+        el(
+          'span',
+          {},
+          quotes(
+            `${v.side === 'ally' ? 'The person' : v.name} ${n > 1 ? `${n} tiles ` : 'right '}${way} ${u.name}, on the gold tile.${list.length > 1 ? ' Tap a green tile to choose somebody else.' : ''}`,
+          ),
+        ),
+      ),
+      el(
+        'div',
+        'keys',
+        button([sign('back'), 'Back'], () => done(null), { sound: 'back' }),
+        button(verb, () => done(v), { class: 'main', id: 'do' }),
+      ),
+    );
+    void this.view.show((u.x + v.x) / 2, (u.y + v.y) / 2);
+  }
   private async pullIn(list: Unit[]) {
     const u = this.plan!.u;
-    let v = list[0]!;
-    if (list.length > 1) {
-      const p = await this.which(list, 'Who should be pulled over?', (q) => whereabouts(u, q));
-      if (!p) return this.toMenu();
-      v = p;
-    } else if (!(await this.ask(`Pull ${v.side === 'ally' ? 'this person' : v.name} over here with the rope?`, 'Pull', 'Not yet'))) return this.toMenu();
+    const v = await this.pointAt(list, 'Pull with the rope', 'Pull');
+    if (!v) return this.toMenu();
     this.state = 'busy';
     this.panel();
     this.light(new Map());
@@ -3022,9 +3109,11 @@ export class Fight implements Scene {
     const u = this.plan!.u;
     let v = list[0]!;
     if (list.length > 1) {
-      const p = await this.which(list, list.every((v) => R.cls(v).thing) ? 'Which one should be picked up?' : 'Who should be picked up?', (v) =>
-        R.cls(v).thing ? whereabouts(u, v) : '',
-      );
+      const p = await (this.b.goal.kind === 'ferry'
+        ? this.pointAt(list, 'Pick up', 'Pick up')
+        : this.which(list, list.every((v) => R.cls(v).thing) ? 'Which one should be picked up?' : 'Who should be picked up?', (v) =>
+            R.cls(v).thing ? whereabouts(u, v) : '',
+          ));
       if (!p) return this.toMenu();
       v = p;
     }
@@ -3127,11 +3216,31 @@ export class Fight implements Scene {
     await this.after();
   }
   /** after a deed: riders may go on, everybody else has done enough */
+  /** what the gates look like by now: the plates have already moved them, or do it here */
+  private gates: string | undefined;
+  private async swung() {
+    if (!this.def.plates) return;
+    const b = this.b,
+      list = () => plates(b).filter((p) => p.open),
+      was = this.gates ?? '';
+    swing(b);
+    const now = list().map((p) => p.n);
+    this.gates = now.join('');
+    if (this.gates === was) return;
+    const moved = plates(b).find((p) => was.includes(p.n) !== p.open)!;
+    await this.view.show(...moved.gate);
+    sfx('door');
+    this.view.field.change(b.rows, R.seen(b));
+    for (const p of plates(b)) if (was.includes(p.n) !== p.open) this.fx.dust([p.gate[0] + 0.5, 0.1, p.gate[1] + 0.8], 1, 1);
+    this.app.wake();
+    await this.app.wait(0.45 / settings.speed);
+  }
   private async after() {
     const u = this.plan!.u;
     this.talkTo.clear();
     this.cover();
     await this.holds();
+    await this.swung();
     if (await this.check()) return;
     if (this.rides(u)) {
       u.past = 'ride';
@@ -3165,6 +3274,7 @@ export class Fight implements Scene {
     // (whoever has found a foe in the dark by it knows more than before, and that can't be taken back)
     if ([...lost].some((id) => !this.lost.has(id))) this.waited = null;
     await this.holds();
+    await this.swung();
     if (await this.check()) return;
     this.keep(this.b);
     this.idle();
@@ -3189,6 +3299,14 @@ export class Fight implements Scene {
     this.view.sync(this.b.units);
     this.view.pieces.get(u.id)!.place(u.x, u.y);
     this.cover(); // (in the dark: what only the walk had shown is out of sight again)
+    if (this.def.plates) {
+      swing(this.b);
+      this.gates = plates(this.b)
+        .filter((p) => p.open)
+        .map((p) => p.n)
+        .join('');
+      this.view.field.change(this.b.rows, R.seen(this.b));
+    }
     this.keep(this.b);
     this.pick(u);
     void this.view.show(u.x, u.y);
@@ -3196,7 +3314,10 @@ export class Fight implements Scene {
   private undo() {
     const w = this.waited;
     return w
-      ? button([sign('back'), this.def.smoke && this.toMove().length ? 'Undo' : 'Undo wait'], () => this.unwait(), { sound: 'back', id: 'unwait' })
+      ? button([sign('back'), (this.def.smoke || this.def.plates) && this.toMove().length ? 'Undo' : 'Undo wait'], () => this.unwait(), {
+          sound: 'back',
+          id: 'unwait',
+        })
       : null;
   }
   /** is it over? */

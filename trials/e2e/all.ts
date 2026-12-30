@@ -8,9 +8,9 @@ import { WHOLE } from '../src/story/route.ts';
 /** everything that comes before this battle */
 const upTo = (id: string) => WHOLE.slice(0, WHOLE.indexOf(id)).join(',');
 const CHECKS: Record<string, string[]> = {
-  trials: ['e2e/trials.ts', 'x1,x2,x3', '--size=412x892', '--close'],
-  'trials-small': ['e2e/trials.ts', 'x1,x2,x3', '--size=360x640', '--seed=13'],
-  'trials-wide': ['e2e/trials.ts', 'x1,x2,x3', '--size=740x360', '--seed=6'],
+  trials: ['e2e/trials.ts', 'x4,x2,x3', '--size=412x892', '--close'],
+  'trials-small': ['e2e/trials.ts', 'x4,x2,x3', '--size=360x640', '--seed=13'],
+  'trials-wide': ['e2e/trials.ts', 'x4,x2,x3', '--size=740x360', '--seed=6'],
   turns: ['e2e/turns.ts', '412x892'],
   'turns-small': ['e2e/turns.ts', '360x640'],
   'turns-wide': ['e2e/turns.ts', '740x360'],

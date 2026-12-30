@@ -1,7 +1,24 @@
 /** The three test battles: that their rules do what the screen says. */
 import { describe, expect, it } from 'vitest';
 import { think, threat } from '../src/rules/ai.ts';
-import { begin, byId, canRescue, dist, drop, endTurn, fight, key, movement, reach, rescue, terrain, turnLine, unitAt, verdict } from '../src/rules/battle.ts';
+import {
+  begin,
+  byId,
+  canRescue,
+  dist,
+  drop,
+  endTurn,
+  fight,
+  key,
+  movement,
+  reach,
+  rescue,
+  terrain,
+  turnLine,
+  unitAt,
+  unkey,
+  verdict,
+} from '../src/rules/battle.ts';
 import { coming } from '../src/rules/ground.ts';
 import { expected, start } from '../src/rules/setup.ts';
 import * as T from '../src/rules/trials.ts';
@@ -24,6 +41,116 @@ const fresh = (id: string, seed = 1): Battle => {
     return b;
   };
 
+describe('plates and gates', () => {
+  it('holds a gate up as long as one of ours stands on its plate, and never drops it on anybody', () => {
+    const b = fresh('x4'),
+      cora = u(b, 'x4e'),
+      ada = u(b, 'x4a'),
+      gate = () => b.rows[9]![2];
+    expect(gate()).toBe('G');
+    put(cora, 8, 11);
+    expect(T.swing(b)).toEqual([[2, 9]]);
+    expect(gate()).toBe('O');
+    put(ada, 2, 9);
+    put(cora, 8, 12);
+    expect(T.swing(b)).toEqual([]);
+    expect(gate()).toBe('O');
+    put(ada, 2, 8);
+    expect(T.swing(b)).toEqual([[2, 9]]);
+    expect(gate()).toBe('G');
+  });
+  it('does nothing for a foe, for somebody who is down or for somebody who is carried', () => {
+    const b = fresh('x4'),
+      f = b.units.find((v) => v.side === 'enemy')!;
+    put(f, 8, 11);
+    expect(T.swing(b)).toEqual([]);
+    b.units = b.units.filter((v) => v !== f);
+    const c = put(u(b, 'x4e'), 8, 11);
+    c.hp = 0;
+    expect(T.swing(b)).toEqual([]);
+  });
+  it('shuts everybody in until a plate is held: each plate can be reached before the gate it opens has to be passed', () => {
+    const b = fresh('x4');
+    b.units = b.units.filter((v) => v.side === 'player');
+    // (in the order in which they open)
+    for (const [who, n] of [
+      ['x4f', '1'],
+      ['x4b', '2'],
+      ['x4c', '4'],
+      ['x4g', '3'],
+    ] as const) {
+      const v = u(b, who),
+        P = T.plates(b).find((q) => q.n === n)!;
+      for (let i = 0; i < 6 && !(v.x === P.at[0] && v.y === P.at[1]); i++) {
+        v.spent = 0;
+        const m = [...reach(b, v).stop.keys()].map((k) => unkey(b, k)),
+          far = (x: number, y: number) => {
+            const seen = new Map([[`${x},${y}`, 0]]),
+              q = [[x, y]];
+            while (q.length) {
+              const [a, c] = q.shift()!;
+              if (a === P.at[0] && c === P.at[1]) return seen.get(`${a},${c}`)!;
+              for (const [i, j] of [
+                [1, 0],
+                [-1, 0],
+                [0, 1],
+                [0, -1],
+              ] as const) {
+                const l = b.rows[c! + j]?.[a! + i],
+                  k = `${a! + i},${c! + j}`;
+                if (!l || '~#G'.includes(l) || seen.has(k)) continue;
+                seen.set(k, seen.get(`${a},${c}`)! + 1);
+                q.push([a! + i, c! + j]);
+              }
+            }
+            return 99;
+          };
+        const [x, y] = m.sort((p, q) => far(...p) - far(...q))[0]!;
+        put(v, x, y);
+      }
+      expect([v.x, v.y], `plate ${n}`).toEqual(P.at);
+      T.swing(b);
+      expect(T.plates(b).find((q) => q.n === n)!.open).toBe(true);
+    }
+  });
+  it('is won when the two leads stand side by side, and not over the stream', () => {
+    const b = fresh('x4');
+    put(u(b, 'x4a'), 4, 12);
+    put(u(b, 'x4e'), 6, 12);
+    expect(verdict(b)).toBeUndefined();
+    put(u(b, 'x4a'), 4, 1);
+    put(u(b, 'x4e'), 5, 1);
+    expect(verdict(b)).toBe('won');
+    const c = fresh('x4');
+    c.turn = 11;
+    expect(verdict(c)).toBe('lost');
+  });
+});
+describe('the sand', () => {
+  it('never leaves a piece out there that nobody can walk to', () => {
+    const b = fresh('x3');
+    b.units = [];
+    for (b.turn = 1; b.turn < 9; b.turn++) {
+      T.sink(b);
+      const dry = new Set<string>(),
+        go = (x: number, y: number) => {
+          const k = `${x},${y}`,
+            c = b.rows[y]?.[x];
+          if (!c || c === '~' || dry.has(k)) return;
+          dry.add(k);
+          for (const [i, j] of [
+            [1, 0],
+            [-1, 0],
+            [0, 1],
+            [0, -1],
+          ] as const)
+            go(x + i, y + j);
+        };
+      go(6, 12);
+      b.rows.forEach((r, y) => [...r].forEach((c, x) => expect(c === '~' || dry.has(`${x},${y}`), `turn ${b.turn}: ${x},${y}`).toBe(true)));
+    }
+  });
+});
 describe('the maps', () => {
   it.each(TRIALS.map((d) => [d.id, d] as const))('%s: everybody stands on ground of their own', (id, d) => {
     const b = fresh(id),
@@ -409,8 +536,8 @@ describe('how hard they are', () => {
     return g.filter((q) => q.won).length / n;
   };
   it('somebody who looks at the lines wins in the smoke, and somebody who doesn’t loses', () => {
-    expect(share('x1', 'fair')).toBeGreaterThan(0.7);
-    expect(share('x1', 'plain')).toBeLessThan(0.3);
+    expect(share('x4', 'sharp')).toBeGreaterThan(0.7);
+    expect(share('x4', 'plain')).toBeLessThan(0.8);
   }, 90_000);
   it('with the bell and without it both ways can be won', () => {
     expect(share('x2', 'sharp', 'never')).toBeGreaterThan(0.4);

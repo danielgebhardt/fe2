@@ -32,6 +32,19 @@ export const LESSONS: Record<string, { sign: string; title: string; text: (b?: B
       el('p', {}, 'End your turn beside a burning stack to put it out. Its smoke is gone after the next turn.'),
     ],
   },
+  join: {
+    sign: 'door',
+    title: 'Plates and gates',
+    text: () => [
+      el(
+        'p',
+        {},
+        'Each plate holds up the gate with the same number, but only while one of yours stands on it. When they step off, the gate comes down again.',
+      ),
+      el('p', {}, 'The gate moves as soon as somebody has had their turn on the plate, so the others can walk through in the same turn.'),
+      el('p', {}, 'A gate never comes down on anybody who stands under it. Foes stay behind a closed gate until you open it.'),
+    ],
+  },
   keep: {
     sign: 'bell',
     title: 'Carriers',

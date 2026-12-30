@@ -146,31 +146,33 @@ export function groundCard(b: Battle, x: number, y: number, far?: string | null)
     el(
       'span',
       'facts',
-      'DX'.includes(b.rows[y]![x]!)
-        ? locked(b, x, y)
-        : 'Yy'.includes(b.rows[y]![x]!)
-          ? 'Whoever stands beside it can turn it.'
-          : BATTLES[b.id]?.smoke && 'RU'.includes(b.rows[y]![x]!)
-            ? 'Whoever ends your turn beside it puts it out. Foes who end theirs beside it light it again.'
-            : 'RU'.includes(b.rows[y]![x]!)
-              ? b.rows[y]![x] === 'R'
-                ? 'Whoever stands beside it can light it.'
-                : BATTLES[b.id]?.dark
-                  ? `It lights everything within ${COUNT[LAMP]} tiles.`
-                  : BATTLES[b.id]?.cold
-                    ? `Whoever is within ${COUNT[WARM]} tiles stays warm.`
-                    : 'It is burning.'
-              : no
-                ? t.cost.fly < 99
-                  ? 'Only fliers can cross'
-                  : 'Nobody can cross'
-                : t.def || t.avo || t.heal
-                  ? [
-                      t.def ? el('span', {}, 'Defense ', el('b', {}, `+${t.def}`)) : null,
-                      t.avo ? el('span', {}, 'Avoid ', el('b', {}, `+${t.avo}`)) : null,
-                      t.heal ? el('span', {}, 'Heals ', el('b', {}, `${t.heal}%`)) : null,
-                    ]
-                  : 'No cover',
+      BATTLES[b.id]?.plates?.[b.rows[y]![x]!]
+        ? `Gate ${b.rows[y]![x]} stays open while one of yours stands here.`
+        : 'DX'.includes(b.rows[y]![x]!)
+          ? locked(b, x, y)
+          : 'Yy'.includes(b.rows[y]![x]!)
+            ? 'Whoever stands beside it can turn it.'
+            : BATTLES[b.id]?.smoke && 'RU'.includes(b.rows[y]![x]!)
+              ? 'Whoever ends your turn beside it puts it out. Foes who end theirs beside it light it again.'
+              : 'RU'.includes(b.rows[y]![x]!)
+                ? b.rows[y]![x] === 'R'
+                  ? 'Whoever stands beside it can light it.'
+                  : BATTLES[b.id]?.dark
+                    ? `It lights everything within ${COUNT[LAMP]} tiles.`
+                    : BATTLES[b.id]?.cold
+                      ? `Whoever is within ${COUNT[WARM]} tiles stays warm.`
+                      : 'It is burning.'
+                : no
+                  ? t.cost.fly < 99
+                    ? 'Only fliers can cross'
+                    : 'Nobody can cross'
+                  : t.def || t.avo || t.heal
+                    ? [
+                        t.def ? el('span', {}, 'Defense ', el('b', {}, `+${t.def}`)) : null,
+                        t.avo ? el('span', {}, 'Avoid ', el('b', {}, `+${t.avo}`)) : null,
+                        t.heal ? el('span', {}, 'Heals ', el('b', {}, `${t.heal}%`)) : null,
+                      ]
+                    : 'No cover',
     ),
     slow ? el('span', 'slow', slow) : null,
     far ? el('span', 'far', far) : null,

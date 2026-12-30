@@ -846,6 +846,11 @@ More of it is there than the first version of this table said (Fable went throug
 **For the reviewers of each part:** every rule is taken out once to see whether a test notices; every battle is played in a browser by taps, closed at every moment, and with the smallest and the largest company. And for each rule of its own one question, the same as for 13: **can the battle be won as if the rule weren't there?**
 
 ## The three test battles
+**What came of them (Daniel played them on a phone, 2026-12-30; what stands here counts more than the sketches below and the battles they were for):**
+- **1, smoke: out.** Read as confusing even with the lines and the first stack out; it was won by keeping everybody away from each other, which is a way round the rule and not the rule. Daniel's pick instead: **plates and gates.** A gate stays up while one of ours stands on its plate, and the plates of one group open the gates of the other. **13 has to be planned again around that** before it is built: the smoke stays as the picture of the first scene and as the reason why nobody knows the other company, but nobody strikes blindly. Whether the ground of 13 can carry gates (sluices, the ferry house) is open. Side battle **I** keeps its four tiles of sight and loses the blind blows.
+- **2, blankets: in.** "Fun, but really challenging"; the rule is fine as it is. The foes were much stronger than the company in the test, which the real one must not be.
+- **3, ice: in, with two changes.** (a) No piece may be left out there that nobody can walk to: the ground goes from the far end inward, and what leads to the rock goes last. The numbers of the sketch below break that. (b) Who is meant is always shown on the map itself, never by a page that covers them. It needs 8 of 12 with 4 places in the boats; players on paper won too easily with 5.
+
 A sketch, the order of things, and when each has passed. No names, faces or prizes from the story. The order at the end of a turn is the one in part 2, number 16.
 
 **1. Smoke.** 12x16, four and four, twelve foes, aim six turns, clock eight.

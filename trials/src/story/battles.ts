@@ -243,6 +243,11 @@ export type Def = {
   /** one foe that comes on and can't be stopped: the tiles it reaches next turn always show */ hunter?: string;
   // ---- the test battles (`rules/trials.ts`)
   /** burning stacks (`U`, dead ones `R`) lay smoke over everything within two tiles, and the company is in two groups */ smoke?: boolean;
+  /** plates (`1` to `4` on the map) and the gate (`G`) each of them holds open while one of the company stands on it */ plates?: Record<
+    string,
+    [number, number]
+  >;
+  /** tried and put away: not on the page any more, kept for its rules and their tests */ shelved?: boolean;
   /** the size of the map, a digit where the ground is under water from the start of that turn on */ sinks?: string[];
   /** everybody of the company has a rope */ ropes?: boolean;
   /** the one they want to carry off, where to, and where the bell stands */ prey?: { id: string; to: [number, number][]; bell: [number, number] };

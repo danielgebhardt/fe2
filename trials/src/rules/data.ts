@@ -60,6 +60,7 @@ export const TERRAIN: Record<string, Terrain> = {
   B: T('Barricade', 0, 0, X, X, X, X, X, { see: true }),
   b: T('Cracked barricade', 0, 0, X, X, X, X, X, { see: true }),
   G: T('Portcullis', 0, 0, X, X, X, X, X, { see: true }),
+  ...Object.fromEntries('1234'.split('').map((n) => [n, T(`Plate ${n}`, 0, 0, 1, 1, 1, 1, 1)])),
   O: T('Raised portcullis', 1, 10, 1, 1, 1, 1, 1),
   z: T('Tidal sand', 0, 0, 1, 2, 2, 1, 1),
   P: T('Deck', 0, 10, 1, 1, 1, 1, 1),

@@ -129,6 +129,8 @@ export type Goal =
   | { kind: 'corners'; x: number; y: number }
   /** the two leads, each with a group of their own, can see each other over at most so many steps (`rules/trials.ts`) */
   | { kind: 'sight'; turns: number; far: number }
+  /** the two leads stand side by side */
+  | { kind: 'join'; turns: number }
   /** somebody isn't carried off before the turns are over; a bell makes it a turn shorter each time, `rings` times at most */
   | { kind: 'keep'; turns: number; rings: number }
   /** so many people get to solid ground; there are only so many places in the boats for those who fall in */
