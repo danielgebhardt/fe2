@@ -1,0 +1,42 @@
+name: Check
+on:
+  pull_request:
+    paths: ['trials/**', '.github/workflows/check.yml']
+defaults:
+  run:
+    working-directory: trials
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: trials/.nvmrc
+          cache: npm
+          cache-dependency-path: trials/package-lock.json
+      - run: npm ci
+      - run: npx prettier --check .
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npx tsx e2e/phone.ts
+  # the battles played by taps
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        checks: [trials, trials-small, trials-wide, turns, round, books pace, told, closing1, closing5]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: trials/.nvmrc
+          cache: npm
+          cache-dependency-path: trials/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e -- ${{ matrix.checks }}
