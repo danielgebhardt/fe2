@@ -255,7 +255,7 @@ Side battles and evenings have a condition each (`SPOILERS-5`): both people ther
 
 ---
 ## Personal rules
-Daniel has agreed to the twenty rules in `personal-rules-and-crests.md` (2026-12-29). All of them are built and tested, and the tests decide which ones go. Here is who gets which. The exact words, the crest's addition and the numbers stand only there.
+Daniel has agreed to the twenty rules in `personal-rules-and-crests.md` (2026-12-29). All of them are built and tested, and the tests decide which ones go. Here is who gets which. The exact words, the crest's addition and the numbers stand only there and in `rule-pages.md`.
 
 | | Who | Class | Joins | Rule | On the card | Why this one | If it is dropped |
 |---|---|---|---|---|---|---|---|
@@ -285,10 +285,10 @@ Daniel has agreed to the twenty rules in `personal-rules-and-crests.md` (2026-12
 - **Of the three that are hardest to build (6, 9, 10) only one is given out,** and to the one who joins last, so there is the most time for it. If it fails, Stellan has S2, and nothing in the story changes.
 - **The first ones are the simplest:** 14 in the prologue, where it goes along with the lesson about the triangle, then 1, 15 and 17.
 - **How many can fail:** 6, 9 and 10 and one of the others, without anybody being left without a rule or two people having the same one. The chain is short: S2 goes to whoever needs it first. For the next one, Siv takes S1 and hands on her 1, to anybody who doesn't fly (a rider gets the most out of it). If more than that fails, 6 and 9 come in, provided that they have passed. If they haven't, new ones are needed, and that is a question for Daniel.
-- **The two leads have rules that can't win a "Get there" by themselves:** nothing that moves them. Zeb (2), Octavia (5) and Egil (8) can move themselves or a lead, so each of those battles says whether the lead may be carried *or traded* onto the gold tile.
+- **The two leads have rules that can't win a "Get there" by themselves:** nothing that moves them. Zeb (2), Octavia (5) and Egil (8) can move themselves or a lead, and a trade counts like a walk on every map (`rule-pages.md`). So no battle needs a sentence about trading, but each "Get there" has to stand up to four tiles more in one turn. Whether the lead may be carried is still said in each of them.
 - **Karin** is only led for two battles and has none, and neither has anybody else before they join for good. Stellan and Gunnar in the prologue and Harriet in 3 have none yet, either: nobody learns a rule that is gone again after the battle.
 - **Gunnar's sign up to 20** (people from Vardal don't see him) isn't his personal rule. While it is up, nobody from there attacks him, so 18 has nothing to do. The two never have to be explained at the same time.
-- **Isak's playing** (whoever hears him can act again) is what his class can do, as in the first game. The limit "nobody ever gets a second turn" is about the personal rules. The rules plan has to say so.
+- **Isak's playing** (whoever hears him can act again) is what his class can do, as in the first game. The limit "nobody ever gets a second turn" is about the personal rules. `rule-pages.md` says so.
 - **No scene, no notice and no goal mentions a personal rule or counts on one,** since any of them can still be dropped or exchanged. "Why this one" is for us. It stands on no screen. On the card stands only the rule itself.
 - **In Classic a crest comes home when somebody falls for good.** So no scene says that a crest is lost, or what became of it.
 
