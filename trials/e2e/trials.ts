@@ -203,7 +203,12 @@ for (const id of ids) {
         if ((await state()) !== 'point') return;
         const chosen = () =>
           p.evaluate(() => (window as never as { __bn: { game: { fight: { chosen: { v: { id: string } } | null } } } }).__bn.game.fight.chosen?.v.id);
-        if ((await chosen()) !== v!.id) await tapTile(v!.x, v!.y);
+        // (somebody who can't be meant says why, and then there is nothing to press but Back)
+        await tapTile(pl.x, pl.y);
+        if (await p.locator('#do').count()) fail(`${u.name} can be chosen by themselves`);
+        await whole(`${id}, a reason`);
+        if (deeds % 3 === 0) await shot(`${id}-no${deeds}`);
+        await tapTile(v!.x, v!.y);
         if ((await chosen()) !== v!.id) fail(`${v!.name} at ${v!.x},${v!.y} can't be chosen`);
         await whole(`${id}, ${button}`);
         await shot(`${id}-point${deeds}`);

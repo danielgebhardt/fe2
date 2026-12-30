@@ -305,6 +305,25 @@ export function roped(b: Battle, u: Unit): { v: Unit; at: [number, number] }[] {
     return [];
   });
 }
+/** why the rope doesn't reach this one, in a sentence for whoever has tapped them; nothing if it does */
+export function unroped(b: Battle, u: Unit, v: Unit): string | null {
+  if (v === u) return `${u.name} is the one who holds the rope.`;
+  if (roped(b, u).some((q) => q.v === v)) return null;
+  const who = v.side === 'ally' ? 'This person' : v.name,
+    [dx, dy] = [v.x - u.x, v.y - u.y],
+    n = dist(u, v);
+  if (foes(u, v)) return 'The rope is only for your own side.';
+  if (n === 1) return `${who} is already right beside ${u.name}.`;
+  if (dx && dy) return `${who} is not in a straight line with ${u.name}.`;
+  if (n > ROPE) return `${who} is ${n} tiles away, and the rope reaches ${ROPE}.`;
+  for (let i = 1; i < n; i++)
+    if (unitAt(b, u.x + Math.sign(dx) * i, u.y + Math.sign(dy) * i))
+      return `Somebody stands between ${u.name} and ${v.side === 'ally' ? 'this person' : v.name}.`;
+  const [i, j] = [Math.sign(dx), Math.sign(dy)];
+  for (let k = 1; k <= n; k++)
+    if (terrain(b, u.x + i * k, u.y + j * k).cost.fly >= 99 && letter(b, u.x + i * k, u.y + j * k) !== '~') return 'There is a wall in between.';
+  return `There is no free tile beside ${u.name} to pull ${v.side === 'ally' ? 'this person' : v.name} to.`;
+}
 export function haul(b: Battle, u: Unit, v: Unit) {
   const q = roped(b, u).find((r) => r.v === v)!;
   [v.x, v.y] = q.at;

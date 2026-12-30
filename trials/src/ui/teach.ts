@@ -68,6 +68,7 @@ export const LESSONS: Record<string, { sign: string; title: string; text: (b?: B
     title: 'The rope',
     text: () => [
       el('p', {}, 'The rope pulls somebody who is two or three tiles away in a straight line right beside you, over water too. Nobody may stand in between.'),
+      el('p', {}, 'Everybody the rope reaches stands on a gold tile. Tap anybody else to read why it doesn’t reach them.'),
       el('p', {}, 'Whoever is pulled can still act this turn. The one who pulls has had their turn.'),
     ],
   },

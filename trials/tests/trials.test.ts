@@ -506,6 +506,24 @@ describe('ground that goes under', () => {
     put(d, 5, 10);
     expect(T.roped(b, a)).toEqual([]);
   });
+  it('whoever the rope doesn’t reach has a reason that is true', () => {
+    const b = only(fresh('x3'), 'x3a', 'x3b', 'x3c'),
+      a = put(u(b, 'x3a'), 5, 8),
+      c = u(b, 'x3b'),
+      d = put(u(b, 'x3c'), 0, 12),
+      why = (x: number, y: number) => T.unroped(b, a, put(c, x, y));
+    expect(why(5, 5)).toBeNull();
+    expect(why(7, 8)).toBeNull();
+    expect(why(5, 7)).toMatch(/already right beside/);
+    expect(why(6, 6)).toMatch(/not in a straight line/);
+    expect(why(5, 4)).toMatch(/4 tiles away, and the rope reaches 3/);
+    put(d, 5, 6);
+    expect(why(5, 5)).toMatch(/stands between/);
+    // and in the battle as it begins everybody has a reason or is reached, never both
+    const f = fresh('x3');
+    for (const p of f.units.filter((q) => q.side === 'player'))
+      for (const q of f.units.filter((v) => v !== p)) expect(!T.unroped(f, p, q)).toBe(T.roped(f, p).some((r) => r.v === q));
+  });
   it('foes don’t strike people who only want to get to the rock', () => {
     const b = fresh('x3'),
       p = b.units.find((v) => T.isFetched(b, v))!;

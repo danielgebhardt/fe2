@@ -53,6 +53,7 @@ import {
   relight,
   ring,
   roped,
+  unroped,
   shove,
   sink,
   smoky,
@@ -463,8 +464,8 @@ export class Fight implements Scene {
         c.textBaseline = 'middle';
         c.fillText(p.n, X, Q + z * 0.5);
       }
-    if (this.chosen) {
-      const { v } = this.chosen,
+    if (this.chosen?.v && !this.chosen.no) {
+      const v = this.chosen.v,
         u = this.plan!.u,
         a = on(u.x, u.y, 0.4),
         b = on(v.x, v.y, 0.4),
@@ -1781,12 +1782,15 @@ export class Fight implements Scene {
     if (this.state === 'idle') return this.tapIdle(x, y);
     if (this.state === 'drop') return this.tapDrop(x, y);
     if (this.state === 'point') {
-      const v = this.chosen!.list.find((q) => q.x === x && q.y === y);
-      if (v && v !== this.chosen!.v) {
-        this.chosen!.v = v;
-        sfx('pick');
-        this.showSpot();
-      }
+      // (whoever can't be meant says why, or a tap that does nothing looks like a fault)
+      const C = this.chosen!,
+        v = this.who(x, y);
+      if (!v || (v === C.v && !C.no)) return;
+      const no = C.list.includes(v) ? '' : C.why(v);
+      if (!no) C.v = v;
+      C.no = no;
+      sfx(no ? 'tap' : 'pick');
+      this.showSpot();
       return;
     }
     if (this.state === 'aim') {
@@ -2281,8 +2285,10 @@ export class Fight implements Scene {
     const may = canRing(b, u);
     if (may === true) push('bell', 'Ring', () => void this.ringIt(), 'gold');
     else if (may) push('bell', 'Ring', () => void notice(this.app, may), 'off');
+    // (the rope is offered where it reaches nobody, too: that is where somebody asks why)
     const ropes = roped(b, u);
-    if (ropes.length) push('support', 'Rope', () => void this.lesson('rope').then(() => this.pullIn(ropes.map((r) => r.v))), 'gold');
+    if ((d as { ropes?: boolean }).ropes && u.side === 'player' && !u.carries)
+      push('support', 'Rope', () => void this.lesson('rope').then(() => this.pullIn(ropes.map((r) => r.v))), ropes.length ? 'gold' : 'off');
     if (near.friends.length)
       push('staff', 'Heal', () => this.toAim(near.friends.sort((x, y) => x.hp / x.stats.hp - y.hp / y.stats.hp)[0]!, 'staff', near.friends), 'green');
     const tunes = near.beside.filter((v) => R.canPlay(u, v));
@@ -2429,17 +2435,28 @@ export class Fight implements Scene {
     await notice(this.app, `Help comes when turn ${limit(b)} is over now.`);
     await this.after();
   }
-  /** somebody on the other end of a rope */
-  /** Who is meant, shown on the map where they stand, never by a page that covers them: a gold tile under whoever is chosen, green ones under the others, who are chosen by a tap, and a line from the one who does it. */
-  private chosen: { list: Unit[]; v: Unit; title: string; verb: string; done: (v: Unit | null) => void } | null = null;
-  private pointAt(list: Unit[], title: string, verb: string): Promise<Unit | null> {
+  /** Who is meant, shown on the map where they stand, never by a page that covers them: a gold tile under everybody who can be, and a line to the one who is chosen. A tap chooses another, or says why somebody can't be. */
+  private chosen: {
+    list: Unit[];
+    v: Unit | null;
+    no: string;
+    title: string;
+    verb: string;
+    none: string;
+    why: (v: Unit) => string;
+    done: (v: Unit | null) => void;
+  } | null = null;
+  private pointAt(list: Unit[], title: string, verb: string, none: string, why: (v: Unit) => string): Promise<Unit | null> {
     this.state = 'point';
     return new Promise((r) => {
       this.chosen = {
         list,
-        v: list[0]!,
+        v: list[0] ?? null,
+        no: '',
         title,
         verb,
+        none,
+        why,
         done: (v) => {
           this.chosen = null;
           r(v);
@@ -2449,12 +2466,13 @@ export class Fight implements Scene {
     });
   }
   private showSpot() {
-    const { list, v, title, verb, done } = this.chosen!,
+    const { list, v, no, title, verb, none, done } = this.chosen!,
       u = this.plan!.u,
-      n = R.dist(u, v),
-      way = v.y < u.y ? 'above' : v.y > u.y ? 'below' : v.x < u.x ? 'to the left of' : 'to the right of';
-    this.light(new Map(list.map((q) => [R.key(this.b, q.x, q.y), q === v ? 'goal' : 'help'])));
-    this.view.point(v.x, v.y);
+      n = v ? R.dist(u, v) : 0,
+      way = !v ? '' : v.y < u.y ? 'above' : v.y > u.y ? 'below' : v.x < u.x ? 'to the left of' : 'to the right of';
+    this.light(new Map(list.map((q) => [R.key(this.b, q.x, q.y), 'goal'])));
+    if (v) this.view.point(v.x, v.y);
+    else this.view.point(u.x, u.y);
     this.panel(
       el(
         'div',
@@ -2464,7 +2482,10 @@ export class Fight implements Scene {
           'span',
           {},
           quotes(
-            `${v.side === 'ally' ? 'The person' : v.name} ${n > 1 ? `${n} tiles ` : 'right '}${way} ${u.name}, on the gold tile.${list.length > 1 ? ' Tap a green tile to choose somebody else.' : ''}`,
+            no ||
+              (v
+                ? `${v.side === 'ally' ? 'The person' : v.name} ${n > 1 ? `${n} tiles ` : 'right '}${way} ${u.name}.${list.length > 1 ? ' Everybody on a gold tile can be chosen by a tap.' : ''}`
+                : none),
           ),
         ),
       ),
@@ -2472,14 +2493,20 @@ export class Fight implements Scene {
         'div',
         'keys',
         button([sign('back'), 'Back'], () => done(null), { sound: 'back' }),
-        button(verb, () => done(v), { class: 'main', id: 'do' }),
+        ...(v && !no ? [button(verb, () => done(v), { class: 'main', id: 'do' })] : []),
       ),
     );
-    void this.view.show((u.x + v.x) / 2, (u.y + v.y) / 2);
+    if (v) void this.view.show((u.x + v.x) / 2, (u.y + v.y) / 2);
   }
   private async pullIn(list: Unit[]) {
     const u = this.plan!.u;
-    const v = await this.pointAt(list, 'Pull with the rope', 'Pull');
+    const v = await this.pointAt(
+      list,
+      'Pull with the rope',
+      'Pull',
+      `The rope reaches nobody from here. It pulls somebody who is two or three tiles from ${u.name} in a straight line, with nobody in between.`,
+      (q) => unroped(this.b, u, q) ?? '',
+    );
     if (!v) return this.toMenu();
     this.state = 'busy';
     this.panel();
@@ -3110,7 +3137,13 @@ export class Fight implements Scene {
     let v = list[0]!;
     if (list.length > 1) {
       const p = await (this.b.goal.kind === 'ferry'
-        ? this.pointAt(list, 'Pick up', 'Pick up')
+        ? this.pointAt(list, 'Pick up', 'Pick up', '', (q) =>
+            q === u
+              ? `${u.name} is the one who picks somebody up.`
+              : R.dist(u, q) > 1
+                ? `Only somebody right beside ${u.name} can be picked up.`
+                : 'This one can’t be picked up.',
+          )
         : this.which(list, list.every((v) => R.cls(v).thing) ? 'Which one should be picked up?' : 'Who should be picked up?', (v) =>
             R.cls(v).thing ? whereabouts(u, v) : '',
           ));
