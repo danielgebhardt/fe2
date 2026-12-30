@@ -34,8 +34,8 @@ In the first half of the game each lead has a company of eight.
 - **Before:** At six he was led across the ice by the hand, in a coat that was too thin. Everybody at Krag Hall was kind to him, because the Peace says that the guest shall want for nothing. He got the best chair, the first bowl, and never a job. When he broke something, it didn't matter. At nine he asked whether he could have a hook by the door for his coat, like the others. Gunnar said no, gently: "You are going home one day." He has never asked for anything since.
 - **He is good at** seeing what other people need, reading a sentence for what it really says (he sat under the Lawspeaker's table for years), and being no trouble.
 - **He wants** to be somebody's, and thinks that he has to earn it by not being noticed.
-- **His mistake:** he waits politely. In 5 he waits until the Queen has finished her sentence, and by then the stone is down. In 19 he decides that he is the one person everybody could do without.
-- **His way:** 8 calls his mother "ma'am" | 11 leaves a house without saying goodbye for the first time | 15 says "No," and doesn't add "thank you" | 16 tells a whole city what it doesn't want to hear | 19 falls back into his old mistake, and it nearly costs his life | 20 gets a hook | 22 says "Mother" | last scene: breaks a bowl, and is shouted at.
+- **His mistake:** he waits politely. In 5 he is the only one who could repeat Gunnar's question, and waits until the Queen has finished her sentence. In 19 he reads "guest" and believes that it means him.
+- **His way:** 8 calls his mother "ma'am" | 11 leaves a house without saying goodbye for the first time | 15 says "No," and doesn't add "thank you" | 16 tells a whole city what it doesn't want to hear | 19 falls back into his old mistake, and it nearly costs his life | 20 says "Yes" (to the hook) | 22 says "Mother" | last scene: complains, breaks a bowl, is shouted at, and may carry wood for it.
 - **Voice:** complete, polite sentences. Understatement. When he disagrees, he says, "I'm sure that's right," and does something else. Says "It's no trouble" often up to 19, and never after 20. His jokes are so quiet that people notice them a line later.
   - "Thank you, that's very kind. I'm being hunted, though, so perhaps only half a cup."
   - "I don't want to interrupt, but the boat is on fire."
@@ -47,7 +47,7 @@ In the first half of the game each lead has a company of eight.
 - **She is good at** talking to strangers, hitting things, and saying what everybody is thinking. She is loud, warm, unfair in a quarrel and sorry an hour later.
 - **She wants** somebody to come after her when she leaves. Nobody ever has, because in Estmark you let people go.
 - **Her mistake:** she goes first. She never promises anything, and says so: "I don't do that."
-- **Her way:** 4 leaves through a window, angry at the only mother she knows | 9 talks for a whole evening to a man whom nobody else hears | 13 sees the other one at last and quarrels with him within a minute | 15 to 17 punishes her father with his own country's punishment, and doesn't hear him | 17 is the only one who says aloud that she did | 18 gives her word for the first time and lays a stone | 19 and 20 runs after somebody | 21 keeps her word | last scene: unpacks the bag.
+- **Her way:** 4 leaves through a window, angry at the only mother she knows | 9 talks for a whole evening to a man whom nobody else hears | 13 sees the other one at last and quarrels with him within a minute | 15 to 17 punishes her father with his own country's punishment, and doesn't hear him | 17 is the only one who says aloud that she did | 18 makes a promise for the first time and lays a stone | 19 and 20 runs after somebody | 21 keeps her word | last scene: unpacks the bag.
 - **Voice:** short, direct, sheep and weather, exclamation marks. "Fine" means that nothing is fine. She interrupts. She never says "I promise" before 18.
   - "I'm not lost! I just don't know where anything is!"
   - "You've got a rule for *that?* We've got a rule against rules!"
@@ -55,7 +55,7 @@ In the first half of the game each lead has a company of eight.
 - **After the end:** on every boat that crosses the strait, because she promised to be back on Friday, and she always is. Her stone is in the wall of Thane Orm's storehouse.
 
 ### The two together
-They have never been closer than a hundred steps before the prologue, and they have written to each other four times a year for fourteen years. Each knows the other's mother better than the other does. They are not siblings, not a couple, and there is no word for it. "The other one."
+They have never been closer than a hundred steps before the prologue, and they have written to each other four times a year for fourteen years. Each knows the other's mother better than the other does. They are not siblings, not a couple, and there is no word for it, so they say "the other one" (explained in the prologue).
 **The greeting:** on their second Showing Day he bowed very correctly, and she stuck out her tongue. The next year she bowed, to be nice, and he stuck out his tongue, to be nice. It has been that way round ever since: *she bows, he sticks out his tongue.* It has never been mentioned in any letter, so nobody who only reads their letters can know it (13).
 
 ---
@@ -63,17 +63,17 @@ They have never been closer than a hundred steps before the prologue, and they h
 
 ### Gunnar Krag, 61
 - **Before:** Vardal's marshal in the Ice War. He gave the order to turn the Light. Afterwards he became Lawspeaker, the man who remembers every word that is given in the country, and never told anybody what he had done. He says so when he is asked. Nobody has ever asked. His wife Ingrid died when Ragna was four.
-- **In 1** he has to kill the boy he has raised. He sits down on the edge of the bed with the sword over his knees, and can't. He takes his own stone off the cairn. In living memory nobody has done that. Six weeks later he walks to the Stone Field and says himself what he did, and becomes Unheard.
+- **In 1** he has to kill the boy he has raised. He sits down on the edge of the bed with the sword over his knees, and can't. He takes his own stone off the cairn. In living memory nobody has done that. (His promise began with "if Estmark breaks the Peace," so it had never even come due. He is Unheard for taking the stone off, and for nothing else.) Six weeks later he walks to the Stone Field and says himself what he did, and becomes Unheard.
 - **After that** he lives in a boathouse. Since nobody hears him, he has begun to say what he thinks, aloud, in the middle of other people's conversations. It is often true and sometimes very funny. Only Estmarkers answer.
 - **Who hears him in the company** (from 9 to 20). The Estmarkers do, all the time. The people from Vardal may not, and each of them gets around it in a different way: Tilda says aloud what she would answer if anybody had spoken; Siv nods, at the wall; Egil does what Gunnar has suggested, a little later, as his own idea; Isak hums; Ylva, who repeats everything exactly, breaks off in the middle of the sentence. Bodil puts his bowl down harder than the others. **Arlo** decides in 14, after a night of thinking about it: "It turns out that I'm from Estmark, sir. Good morning."
 - **He wants** to be asked. That is his whole tragedy: he will never tell what nobody asks.
 - **Voice:** slow, exact, answers precisely the question and nothing else. "You asked whether I was cold. I was. You did not ask whether I had a coat." As Unheard he comments: "He is wrong about the wind, but nobody will tell him, since only I noticed."
-- **In play:** Vardish foes act as if he weren't there until he has struck somebody, because they are not allowed to see him. (An idea for the level plan. It needs a sign that is used up.)
-- **After the end:** he is asked. School children come to the hall on Thursdays and ask him questions, and he answers all of them, exactly.
+- **In play:** Up to 20, Vardish foes act as if he weren't there until he has struck somebody, because they are not allowed to see him. (An idea for the level plan. It needs a sign that is used up.)
+- **After the end:** he is asked. Every spring he sits on a bench on the White Bridges of Calloway, and the people whose husbands and children he drowned ask him anything they like, for as long as they like. He answers every question exactly. It isn't comfortable, and it was his own wish. Some have come back every year. In the winters he is at Krag Hall and fetches water.
 
 ### Stellan Krag, 24
 - **Before:** Ten years old when his small sister was taken away and a strange boy sat in her chair. He was ordered to be kind to him, and was, and then he was fond of him, and then he noticed that his father talked to the guest more than to him. The guest was never scolded. He was, daily.
-- **In the prologue** he jumps into the water for Arlo and loses two fingers to the cold. That same night his father breaks the word of the house for him. Stellan is to be the next Lawspeaker (he is from 5 on), with a broken word on his doorstep, and he lays the stone back: he will do it himself.
+- **In the prologue** he jumps into the water for Arlo and loses two fingers to the cold. That same night his father breaks the word of the house for him. Stellan is to be the next Lawspeaker (he is from 5 on), with a broken word on his doorstep, and he lays the stone back, as his own promise: he will do it himself. He is angry and freezing and says it shorter than his father. He leaves out the "if." So the promise that nearly kills Arlo is Stellan's own, and nobody made him give it.
 - **He wants** his father to have broken his word for *him* once.
 - **From 1 to 20 he never says Arlo's name.** He says "the guest." In 20 he says "Arlo," and that is the end of it.
 - He comes close three times: 5 (stopped), 11 (sits beside Arlo's bed at night in a foreign house, can't do it, and calls it a matter of wording), 20.
@@ -93,14 +93,15 @@ They have never been closer than a hundred steps before the prologue, and they h
 - **Before:** a sheep farmer's daughter who married a marshal. When the Peacemaker came, she gave up a six-year-old, and noticed two weeks later that she was expecting another child. She signed the Peace with its third sentence. "I told myself that it was only paper." She has raised Ragna as her own, because the little girl stood in the door with a bag and didn't cry.
 - She has kept Arlo's hook by the door. A coat for a boy of six hangs on it.
 - She has slept for ten years beside a man who got up at night in July and looked whether there was ice. She never asked why. She learns it in 15.
+- **With Ragna:** "I'm a hostage with a *bedroom*" (4) stands between them. In 13 neither finds a word. In 18 Harriet rides out to make Ragna's first promise true: "I signed a paper once and didn't mean it. I mean this one." From 14 on the two have evenings in camp.
 - **Voice:** practical, dry, always has something in her hands. When something matters, she talks about something else. "You've got his ears. Hold this fence post."
 - **After the end:** she runs the grain trade between the two countries, and is feared for her prices, which are fair.
 
 ### Winnie Hale, 13 (never fights)
-Arlo's sister, born eight months after he left. He doesn't know that she exists: it was taken out of the letters. She has written to him for years, and got polite answers that never mentioned her questions. She has a list with a hundred and four questions. She comes along in secret in 14, is sent home, and arrives with the flour in 21.
+Arlo's sister, born eight months after he left. He doesn't know that she exists: it was taken out of the letters. Only the two guests were allowed to write, so she put her questions at the bottom of Ragna's letters for years, and got no answers. The first news of her was cut out of a letter with scissors. She has a list with a hundred and four questions. She comes along in secret in 14, is sent home, and arrives with the flour in 21.
 Voice: questions, one after the other, and she writes the answers down.
 
-### Edmund Hale, died four years ago at 52
+### Leonard Hale, died four years ago at 52
 Estmark's marshal, who gave the other order. Funny and kind by day. He couldn't sleep. Before he died he wrote everything down in a letter to his son and gave it to the Peacemaker to deliver. It lies on top in Casper's box (15).
 
 ### Morris, 52
@@ -180,18 +181,23 @@ Estmark's marshal, who gave the other order. Funny and kind by day. He couldn't 
 ### Josephine Lamb, 58, the Peacemaker
 - **What everybody sees:** a small, warm woman in a good coat who knows every birthday, asks first whether you have eaten, and ended the war. She is the only person who goes in and out in both countries. She brought both children across the ice, one in each hand, and has brought them presents twice a year since then.
 - **What is true:** all of that. She loves them. She has loved nobody else since her sons drowned.
-- **What she wants:** both armies on the ice, and the Light. "They took everything I had, on both sides, in one night, and then they talked about the weather."
-- One sentence would have been enough for her: "We did it." She gave them fourteen years to say it, "until the children are grown." After ten years Edmund Hale wrote it down, and it wasn't meant for her. He told a boy of sixteen. That was when she sent for the muster rolls.
+- **What she wants:** to hear one sentence from two men, and because she hasn't heard it: both armies on the ice, and the Light. "They took everything I had, on both sides, in one night, and then they talked about the weather." She isn't trying to improve the world, and she has no theory about war. "Nobody did it, dear. So I thought, then nobody will have done it this time, either. It'll be the weather."
+- **She has moved the mark.** After ten years Leonard Hale wrote it down, and she didn't deliver the letter ("it wasn't addressed to me"). This October Gunnar said it on the Stone Field, and nobody was allowed to hear it, and she didn't count that, either. She would like to believe that she would have stopped. When Arlo asks her (24), she says: "I used to know."
+- **What she has really done** for fourteen years: she has spoken for her two sons, and known what they would want. That is the thing which this game says nobody can do.
 - **She never lies in her own words.** What she says is always true, and always arranged. The changed letters are lies, but "those weren't *my* words, dear." So she never says "a letter from Arlo" but "Here is a letter, dear." The player can check every line of hers afterwards. This is a rule for writing her.
 - **Voice:** "dear," "quite," questions about food. Never angry. When she tells the truth in 24, her voice doesn't change at all, and that is the terrible part.
   - 2: "Nobody will lay a hand on Ragna while I can help it. Have you eaten?"
   - 5 (reported): "I have brought you her ribbon. I took it from the ice myself. I am so sorry."
+  - 16, when she is asked in front of the whole Assembly: "Yes, dear. It's quite real."
   - 24: "An army that has drowned takes fourteen years to grow again, dear. I never said which children."
-- **How it ends:** she reads her sons' letters, or rather she can't, and asks Arlo to read them to her, because he used to read to the cat (that was in one of his letters). Then she pulls the lever herself. She is not killed and not forgiven. Both countries want her. Arlo asks for something else: she stays on Halfway, lights an ordinary lamp with oil every evening, and everybody who lost somebody in the Night of the Thaw may come and tell her about them. She has to listen.
+- **Her people never strike the two leads down.** They stop, or carry them off. (A foe's rule in the first game's code, `mild`.) That keeps "Nobody will lay a hand on Ragna while I can help it" true.
+- **There has always been a Lamb who kept a light at night.** It is the family's trade.
+- **How it ends:** Arlo reads her sons' letters to her, because he used to read to the cat (that was in one of his letters). She says: "I thought I knew what they would want. I never asked them." Then she pulls the lever herself. She is not killed and not forgiven.
+- **After the end:** a hearing of both countries in her own kitchen. She denies nothing, and names this year's dead one by one, beginning with Einar. She loses the Light (its shutters are riveted shut), the Guard and the mail, and may never leave the island. Every evening she lights an ordinary lamp, and those who lost somebody may come and tell her about them. She has to listen. That was Arlo's idea, but it wasn't his to decide: they were asked, one by one, and some said no.
 
 ### Casper Lind, 45, copyist
 - **Before:** a forger who was caught and whom Josephine took out of prison thirteen years ago. He can write in every hand but his own, because he doesn't know any more what that looks like. He has written nearly all of Ragna's letters to Arlo, and nearly all of Arlo's to Ragna (the first four on each side are real), and knows the two better than anybody. He has never been introduced.
-- He has kept every real letter, in order, in a box, against her orders.
+- He has kept every letter that was changed, as it was written, in order, in a box, against her orders, and the small rectangle that she had cut out before his time.
 - He has opened the two letters that she never opened. He knows what her sons wrote. If he had told her thirteen years ago, none of this would have happened, but then he would have had to admit that he had opened them.
 - **His cry for help:** the two letters that lure them to Sandwick (13) have exactly the same words. He could have written two different ones. If they ever laid them side by side, they would know.
 - **Voice:** corrects himself aloud, like a text. "I was happy. Strike that. I was relieved." Shy, very funny without knowing it.
@@ -199,20 +205,24 @@ Estmark's marshal, who gave the other order. Funny and kind by day. He couldn't 
 
 ### Karin, 25, lieutenant of the Strait Guard
 - **Before:** found on the shore of Halfway on the morning after the Night of the Thaw, eleven years old, the daughter of a cook in the southern camp. Josephine took her in. She has lived fourteen years in the small room beside the stairs. She has seen the two big rooms being furnished, with presents for two children who only existed on paper.
-- She does everything right, always, and has never been told so. She knows nothing of the plan. She believes that Josephine will make both sides sign at midwinter.
-- **Her turn:** 24, when the fourth shutter opens. She asks Josephine: "Was there a room for me?" Josephine doesn't understand the question. "But you *live* here, dear." In 25 Karin opens the gate of Halfway for everybody, against orders.
+- **She is seen from the prologue on,** silent, one step behind Josephine, with a tray or a cake (P, 2, 4, 12). Nobody says her name before 14.
+- She does everything right, always, and has never been told so. She knows nothing of the plan. Josephine has told her: "They'll all come at midwinter, and it will be ended for good." She takes that for a signing.
+- **Her turn:** 24, when the fourth shutter opens. She stands on duty before the iron door and asks through it: "Was there a room for me?" Josephine doesn't understand the question. "But you *live* here, dear." In 25 Karin opens the gate of Halfway for everybody, against orders.
 - **Voice:** clipped, correct, official. "I'm not upset. I'm reporting."
 - **After the end:** she commands what is left of the Guard, which now pulls people out of the water, whoever they are. She has moved into the big room with the window.
 
 ### The captains, Ames and Falk
-**Winslow Ames** of Estmark lost his husband on the Night of the Thaw, **Jorund Falk** of Vardal his daughter. They know the whole plan. Ames has bad dreams about it and goes on. Falk has none. In 24, when both armies hear "we did it," Ames lays down his weapon. Falk doesn't.
+**Winslow Ames** of Estmark lost his husband on the Night of the Thaw, **Jorund Falk** of Vardal his daughter. They know the whole plan. Ames has bad dreams about it and goes on. Falk has none. In 24, when both armies hear "we did it," Ames takes the arrow off his man's string, says aloud whose coats they were, and lays down his sword. Falk doesn't. He has a scene of his own in 18, across a burning barn: his daughter was seventeen and carried water. "I'm told that it'll be quick this time, too."
+
+### Einar, 19
+He looked after the horses at Krag Hall, and lent Arlo his gloves on the morning of March 1. He is killed on the ice by Josephine's people. Arlo wears the gloves all through the game and gives them to his mother at the end. He is the reason why Josephine isn't forgiven, and the narrator says his name more than once.
 
 ---
 ## Both countries
 
 - **Queen Dagmar of Vardal, 66.** She led the army over the ice fourteen years ago because her people were starving, and was told that the weather had taken half of it. Hard, fair, tired, not stupid. She can't take back a word, and hates that no less than Ragna does. Voice: few words, all of them final. "I am glad that you are alive. It changes nothing."
-- **Barnard Pike, 55,** one of the Three, chosen by the city. A friendly man who always agrees with whoever spoke last. In March he said "War!" in front of nine thousand people, because they were so sad, and since then he has been unable to find the moment to take it back. His son **Rupert**, 18, has tied his ribbon to the Volunteers. Pike hasn't slept since. Estmarkers can't take back a word, either, if enough people have clapped.
-- The other two of the Three: **Lady Cressida Ferrers, 44,** always worried, votes for whatever sounds safest, and **Abbess Sparrow, 81,** of Saint Avis, who voted no, and votes no on principle.
+- **Barnard Pike, 55,** one of the Three, chosen by the city. A friendly man who always agrees with whoever spoke last. In March he said "War!" in front of the whole city, because they were so sad, and since then he has been unable to find the moment to take it back. His son **Rupert**, 18, has tied his ribbon to the Volunteers. Pike hasn't slept since. Estmarkers can't take back a word, either, if enough people have clapped.
+- The other two of the Three: **Lady Cressida Ferrers, 44,** always worried, votes for whatever sounds safest, and says, "I sign, but never for anybody else. It's a rule in my family." **Abbess Sparrow, 81,** of Saint Avis, who voted no, and votes no on principle. She hears what Josephine says to Arlo in 16. Nobody believes her, because she is old, so she gets on a sledge and says it to eleven thousand people on the ice (21, 22). They believe her because nobody has ever caught her wanting anything.
 - **Thane Orm Haug, 50.** His land in the north has had no harvest worth the name for three years. He eats last, and one can see it. He is the reason that this war isn't only a misunderstanding. When the flour comes (21), he goes home. Voice: polite, proud, never mentions hunger; others do it for him.
 - **Torsten, 45,** huntsman of Krag Hall. He believes in the word and in nothing else. He would do it for Stellan, and thinks that this would be a kindness. The chief enemy in the field in 2, 10 and 20.
 - **Captain Rufus Bolt, 30,** of the Volunteers. Splendid uniform, has never seen a battle. In 22 he has, and does something brave, badly.
@@ -225,20 +235,28 @@ Estmark's marshal, who gave the other order. Funny and kind by day. He couldn't 
 
 ---
 ## If somebody has fallen
-The eleven who can be lost are never needed for a fact, a goal or a turn of the plot. What is theirs is a second version of something that also happens without them:
-| Who | Theirs | Without them |
+The eleven who can be lost are never needed for a fact, a goal or a turn of the plot. **A fact is an event of its own, and not somebody's line:** the outline says what is said, and the table says who says it, in this order, whoever is there first. The last one in each row can't be lost. A check goes through every chapter with all eleven gone, with each one gone, and with everybody who can't be lost too badly hurt to fight.
+| Chapter | What | Who says or does it, in this order |
 |---|---|---|
-| Siv | lookout, clue in 2; the speech at the end | Bodil, or nobody makes a speech |
-| Tilda | gossip in 7 | Isak or Bodil |
-| Egil | the soup on the ice (24) | Bodil goes with the pot. She has made the soup in any case |
-| Morris | recognizes Egil (18), takes the bread along (24) | Harriet brings the bread. If only one of the two is left, he tells of the other one at the fire in 24, and it was his soup or his spoon |
-| Isak | the song | sung by others in the epilogue |
-| Kestrel | tends Stellan's hand (20) | Tilda, or Bodil |
-| Fern | Linus unties his ribbon for her (22) | Ragna gives him Fern's ribbon, and he unties his own |
-| Zeb | seals (4, 10) | in 4 he can't have fallen yet; in 10 Ragna finds the word "quite" without him |
-| Octavia | gets them the floor in 16 | Abbess Sparrow does |
-| Nasrin | opens the door in 11, before she joins | nothing later |
-| Ylva | flies Ragna's message in 18 | one of the Queen's other messengers |
+| 2, 6 | "Small feet. Spiked soles." / singing and boat | Siv, Bodil / Egil's boat is there in any case; if he is gone, his cousin sails it |
+| 4 | the letter has been opened / the captain has no right to do this | Zeb and Octavia join here and are there. |
+| 7 | first look at Estmark | Tilda, Isak, Bodil / under the table: Siv, or nobody |
+| 9 | the fishermen step around the old man | Octavia, Morris, Ragna herself |
+| 10 | "I said so in the pantry" | Zeb, or left out: Ragna finds "quite" by herself |
+| 11 | the contract; the door | Nasrin (joins afterwards) |
+| 12 | argues before the Queen | Octavia, Kestrel, Ragna |
+| 13 | the smoke lifts, first jokes | anybody |
+| 16 | gets them the floor / a letter from Linus | Octavia, Abbess Sparrow / only if Fern is there |
+| 18 | flies ahead with Harriet / the spoon | Ylva, or nobody / Egil and Morris, or the one who is left and an old man of Orm's, or nobody |
+| 19 | Arlo's letter | nobody who can be lost is named in a fixed text |
+| 21 | "They're children" | Harriet |
+| 22 | Linus | for Fern; or Ragna gives him Fern's ribbon |
+| 23 | Gunnar gets to the tent | he can't be lost; too badly hurt, he is somebody to be protected |
+| 24 | the pot / the bread | Egil, Bodil / Morris, Harriet |
+| 24, epilogue | speaks for both sides at the hearing | Octavia, Abbess Sparrow |
+| Epilogue | the speech / the wedding / the song | Siv, or Bodil says Siv's five words / only if Fern is there / Isak, or everybody |
+
+Side battles and evenings have a condition each (`SPOILERS-5`): both people there, alive and in this company, from which chapter on and until when.
 
 ---
 ## Who is who: what the entries say, and when
@@ -247,14 +265,15 @@ Daniel wants an entry for every named person and important thing that never says
 |---|---|---|
 | Arlo Hale | P: A Hale of Estmark, guest at Krag Hall in Vardal since he was six. | 1: By the terms of the Peace he has to die. 7: In Estmark everybody thinks that he is dead. 20: He has a hook by the door of Krag Hall. |
 | Ragna Krag | P: Gunnar's daughter, guest of the Hales in Estmark. Arlo has only ever seen her from a hundred steps away. | 3: Your lead in Estmark. 5: The Queen believes that she is dead. 12: She has proved that she isn't. |
-| Gunnar | P: Lawspeaker of Vardal. Arlo grew up in his house. | 1: He broke his word so that Arlo could get away. 5: He is Unheard. 15: He was marshal in the Ice War and had the Light turned on the camp of Estmark. 20: He may be heard again. |
-| Stellan | P: Gunnar's son. Pulled Arlo out of the water. | 1: He has given his word to kill the guest of his house. 20: He has kept it. There is no guest any more. |
-| Josephine | P: The Peacemaker. She ended the Ice War and brought both children across the ice. | 2: She has offered Arlo a hiding place. 15: She has had the letters changed for thirteen years, and she broke the Peace herself. 21: She wants to drown both armies. 24: Her sons Nils and Toby drowned on the Night of the Thaw. |
+| Einar | P: Looks after the horses at Krag Hall. Has lent Arlo his gloves. | P, afterwards: Killed on the ice on March 1. 15: By Josephine's people. |
+| Gunnar | P: Lawspeaker of Vardal. Arlo grew up in his house. | 1: He took his stone off the cairn so that Arlo could get away. 5: He is Unheard. 15: He was marshal in the Ice War and had the Light turned on the camp of Estmark. 20: He may be heard again. |
+| Stellan | P: Gunnar's son. Pulled Arlo out of the water. | 1: He has given his word to kill the guest of his house. 17: His promise has no "if" in it. 20: It is whole. There is no guest in his house any more. |
+| Josephine | P: The Peacemaker. She ended the Ice War and brought both children across the ice. | 2: She has offered Arlo a hiding place. 15: She has had the letters changed for thirteen years, and she broke the Peace herself. 15: She means to turn the Light on both armies when they sleep at Halfway. 21: She has planned it since the Peace was signed. 24: Her sons Nils and Toby drowned on the Night of the Thaw. |
 | Casper | 15: Copyist on Halfway. He wrote the changed letters. | |
-| Karin | 14: Lieutenant of the Strait Guard. | 15: Josephine raised her. 25: She opened the gate. |
+| Karin | P: A lieutenant who carries Josephine's cups. (No name.) | 14: Lieutenant Karin of the Strait Guard. 15: Josephine raised her. 25: She opened the gate. |
 | Harriet | 3: Arlo's mother. She raised Ragna. | 4: She signed the Peace, with its third sentence. |
-| Edmund Hale | 3: Arlo's father. Died four years ago. *(Arlo's own page says "Arlo's father, in Larkmoor" until 8.)* | 15: Gave the order to turn the Light on the camp of Vardal. |
-| The Peace of Halfway | P: Ended the Ice War. Each country gave the other a child as a guest. | 1: If it is broken, the guest dies. 21: "Until the children are grown" meant the armies. |
+| Leonard Hale | 3: Arlo's father. Died four years ago. *(Arlo's own page says "Arlo's father, in Larkmoor" until 8.)* | 15: Gave the order to turn the Light on the camp of Vardal. |
+| The Peace of Halfway | P: Ended the Ice War. Each country gave the other a child as a guest. | 1: If a country breaks it, the guest whom it gave dies. 21: "Until the children are grown" seems to mean the armies. 24: It does. |
 | The Night of the Thaw | P: Fourteen years ago the ice broke, and nine thousand soldiers drowned. | 15: It wasn't the weather. Both marshals had the Light turned on the other camp. |
 | The Light | P: Burns in the lighthouse of Halfway. | 15: It can melt ice. 24: With all eight shutters open it melts everything it shines on. |
 | Unheard | 5: Whoever breaks their word in Vardal. Nobody may hear them. | |
@@ -263,4 +282,4 @@ Daniel wants an entry for every named person and important thing that never says
 Before 13 the two companies know different things. An entry says what the company that is being played knows; the player's own knowledge isn't touched. (In 4, when the player sees the changed letter, no entry changes.)
 
 ## Names
-None of the names is used in the first game, except for the families Hale, Sool and Ferrers and for old places in Estmark, on purpose (checked against its story files; one "Edmund" is mentioned there in passing). Names that begin alike belong to people who are never together in a scene, or look different: Harriet / Haug (he is always "Orm" or "Thane Orm"), Karin / Kestrel, Tilda / Toby / Torsten, Nasrin / Nils, Winnie / Winslow (he is always "Ames"). Two that come close on purpose: **Halfway** (a place) and **Hale** (a family); they never stand in the same line without "the island" or a first name. Before a new name is added: look through this file and through `cast.ts`, `people.ts` and the battles of the first game.
+None of the names is used in the first game, except for the families Hale, Sool and Ferrers and for old places in Estmark, on purpose (checked against its story files; Arlo's father was called Edmund in the first version, like somebody in the first game, and was renamed). Names that begin alike belong to people who are never together in a scene, or look different: Harriet / Haug (he is always "Orm" or "Thane Orm"), Karin / Kestrel, Tilda / Toby / Torsten, Nasrin / Nils, Winnie / Winslow (he is always "Ames"). Two that come close on purpose: **Halfway** (a place) and **Hale** (a family); they never stand in the same line without "the island" or a first name. Before a new name is added: look through this file and through `cast.ts`, `people.ts` and the battles of the first game.

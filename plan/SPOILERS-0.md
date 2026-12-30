@@ -13,7 +13,7 @@ This is the plan for the story of a tactics game for the phone, in the spirit of
 | `SPOILERS-4` | texts that are quoted, letters, ten scenes written out | dialogue |
 | `SPOILERS-5` | evenings in camp, side battles, last pages | whether anything in there contradicts the rest |
 
-About 30,000 words, two hours of reading. With only half an hour: file 1 up to "Who knows what," then the beginnings and "Changed" lines of file 3.
+About 36,000 words, two to three hours of reading. With only half an hour: file 1 up to "Who knows what," then the beginnings and "Changed" lines of file 3.
 
 ## What is settled (Daniel's picks; please don't reopen them)
 - 16 to 18 people in the company. Evenings in camp, where the player picks two people after a battle. Entries for "who is who" that only tell what the story has told. Special and plain battles take turns.
@@ -26,8 +26,20 @@ About 30,000 words, two hours of reading. With only half an hour: file 1 up to "
 ## What isn't decided here
 Maps, numbers, foes and turns. Under "Battle" stands only what the story needs, and under "Idea" a suggestion. The level plan may throw out every idea, but not the need.
 
-## Where I'm unsure myself
-Numbered, so that a comment can name them.
+## What the first round has changed
+Two reviewers, 31 numbered findings and many smaller ones. The answers stand under each of them. In short:
+- **The law of 20 is written out:** Stellan's promise has no "if," three rules of Vardish law are said early, he asks Arlo whether he still wants the hook, and says his ruling aloud.
+- **5:** Arlo could have repeated Gunnar's question. **12:** the Queen's riddle is posed there. **23:** it is answered.
+- **15:** the company understands what Josephine means to do, and from then on knows place and date. 21 reveals only since when.
+- **16:** Arlo asks her, and she says yes, and it makes everything worse.
+- **24:** 21 to 23 take away the reasons and not the grief. Gunnar is asked, and answers for himself. Leonard speaks in his own letter. The kitchen comes after the battle, through a hatch.
+- **Josephine** has one motive and has moved the mark. **26:** why she pulls the lever is said in a full sentence. Her end is decided by those who lost somebody, and Gunnar's isn't lighter any more.
+- **19** is short, has no battle, and is a mistake in reading. **20** can't be lost in a way that shows Arlo's death.
+- **25 and 26** have a clock: eight thousand people walk home in two narrow shadows.
+- **14** has lost its battle, **7** has kept its battle and got a turn. Unsent letters carry the change of sides. A table says where every letter is. Fallbacks for everybody who can be lost. Arlo's father has a new name.
+
+## Where I was unsure myself
+Numbered, so that a comment can name them. (As they stood before the first round.)
 1. **Two companies.** Until chapter 13 the player leads two groups by turns, eight people each. That is the heart of the story (each lead travels to the country that the other lead has just left), and also its greatest risk: does it get tiring to change? Are the blocks short enough? Would you lose track?
 2. **How soon is it clear that it is Josephine?** An attentive player suspects her from chapter 4 on, since they have seen the changed letter. That is meant: from then on the tension is "when will they notice?" and not "who was it?" Does that carry as far as 15, or do the two look stupid in 12 and 13?
 3. **The three solutions by wording** (20, 21, 23). Are they fair, surprising and understandable at first reading? Is one of them too many? The one in 20 is the most important scene of the game.
@@ -51,6 +63,6 @@ Numbered, so that a comment can name them.
 ## Status
 | | |
 |---|---|
-| Story, people, chapters, texts, side things | first complete version, 2026-12-29 |
+| Story, people, chapters, texts, side things | second version, 2026-12-29, after the first round |
 | Checked by the author | who knows what, numbers, names against the first game, quoted texts, voice patterns in the sample scenes |
-| Not yet | read by anybody else (review begins 2026-12-29); level plan; personal rules |
+| Not yet | second round; level plan; personal rules |
