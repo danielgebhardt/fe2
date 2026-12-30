@@ -253,11 +253,11 @@ describe('smoke', () => {
     expect(T.look(b)!.why).toBe('far');
     expect(verdict(b)).toBeUndefined();
   });
-  it('the third who is down loses it, and so does either lead, and the end of the last turn', () => {
+  it('the fourth who is down loses it, and so does either lead, and the end of the last turn', () => {
     const b = fresh('x1');
-    u(b, 'x1b').hp = u(b, 'x1c').hp = 0;
+    u(b, 'x1b').hp = u(b, 'x1c').hp = u(b, 'x1d').hp = 0;
     expect(verdict(b)).toBeUndefined();
-    u(b, 'x1d').hp = 0;
+    u(b, 'x1f').hp = 0;
     expect(verdict(b)).toBe('lost');
     const c = fresh('x1');
     u(c, 'x1e').hp = 0;
@@ -407,6 +407,24 @@ describe('somebody they carry off', () => {
     expect(all(0)).toBe(all(1));
     expect(all(2)).toBe(all(0));
   });
+  it('can’t be rung any more once nobody is left to come, so ringing never wins by itself', () => {
+    for (let turn = 1; turn <= 6; turn++) {
+      const b = fresh('x2'),
+        p = T.prey(b)!;
+      put(p, ...BATTLES.x2!.prey!.bell);
+      b.turn = turn;
+      while (T.canRing(b, p) === true) {
+        const n = T.waiting(b).length;
+        T.ring(b);
+        expect(T.waiting(b).length).toBe(n - 1);
+      }
+      expect(b.rung ?? 0).toBe(Math.min(2, BATTLES.x2!.waves!.filter((w) => w.turn > turn).length));
+      if (turn > 3) expect(T.canRing(b, p)).toMatch(/already/);
+      // (the turn in which it was rung is always played to its end)
+      expect(T.limit(b)).toBeGreaterThanOrEqual(turn);
+      expect(verdict(b)).toBeUndefined();
+    }
+  });
   it('only the one who knows how can ring, and only on the bell’s tile', () => {
     const b = fresh('x2');
     expect(T.canRing(b, u(b, 'x2p'))).toBeUndefined();
@@ -415,7 +433,41 @@ describe('somebody they carry off', () => {
   });
 });
 
+describe('how many may be out', () => {
+  it('a third of the company, rounded up, and the page, the line under the goal and the verdict agree', () => {
+    expect([3, 5, 6, 7, 8, 10, 12].map(T.mostDown)).toEqual([1, 2, 2, 3, 3, 4, 4]);
+    const word = ['no', 'one', 'two', 'three', 'four', 'five'];
+    for (const id of ['x5', 'x4', 'x2', 'x3']) {
+      const b = fresh(id),
+        l = b.units.filter((v) => v.side === 'player' && !v.lead),
+        most = T.mostDown(b.units.filter((v) => v.side === 'player').length);
+      expect(BATTLES[id]!.lose).toMatch(new RegExp(`${word[most + 1]} (of your )?people|if ${word[most + 1]} `));
+      for (let n = 0; n < most; n++) {
+        expect(T.spareDown(b)).toBe(most - n);
+        l[n]!.hp = 0;
+        expect(verdict(b)).toBeUndefined();
+      }
+      l[most]!.hp = 0;
+      expect([T.spareDown(b), verdict(b)]).toEqual([-1, 'lost']);
+    }
+  });
+});
 describe('ground that goes under', () => {
+  it('can go on any turn, also after the ninth', () => {
+    expect(['1', '9', 'a', 'b', 'e', ' '].map(T.turnOf)).toEqual([1, 9, 10, 11, 14, Infinity]);
+    const b = fresh('x3'),
+      d = BATTLES.x3!,
+      was = d.sinks!;
+    try {
+      d.sinks = was.map((r) => r.replace(/[4-9]/g, 'c'));
+      for (b.turn = 1; b.turn < 14; b.turn++) {
+        T.sink(b);
+        expect(b.rows[0]!.includes('~')).toBe(b.turn >= 12);
+      }
+    } finally {
+      d.sinks = was;
+    }
+  });
   it('what has blue corners in one turn is water in the next, and nothing else', () => {
     for (const id of ['x1', 'x3']) {
       const b = fresh(id);

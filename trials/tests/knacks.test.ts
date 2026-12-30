@@ -1,6 +1,7 @@
 /** Personal rules (`rules/knacks.ts`): each does what `plan/rule-pages.md` says, the forecast says the same, and whoever has none notices nothing. */
 import { describe, expect, it } from 'vitest';
-import { begin, byId, fight, forecast, heals, key, movement, reach, rescue, verdict, weapons } from '../src/rules/battle.ts';
+import { begin, byId, canPlay, fight, forecast, heals, key, movement, pipe, reach, rescue, verdict, weapons } from '../src/rules/battle.ts';
+import { peril } from '../src/rules/ai.ts';
 import { cost, helped, KNACKS, mayRide, partners, swapPlaces, unswapped, worn, type Knack } from '../src/rules/knacks.ts';
 import { start } from '../src/rules/setup.ts';
 import type { Battle, Unit } from '../src/rules/types.ts';
@@ -41,6 +42,12 @@ describe('1: forests and hills', () => {
     expect(cost(b, c, 2, 6)).toBeGreaterThan(90);
     b.rows[9] = '^' + b.rows[9]!.slice(1);
     expect(cost(b, c, 0, 9)).toBeGreaterThan(90);
+    // (mountains aren't on the card: an archer on foot pays for them as always)
+    const p = u(b, PETRA),
+      full = cost(b, p, 0, 9);
+    p.knack = 1;
+    expect([full > 1 && full < 90, cost(b, p, 0, 9)]).toEqual([true, full]);
+    expect(cost(b, p, 0, 4)).toBe(1);
     b.units = [c];
     const far = reach(b, c).stop.size;
     c.knack = undefined;
@@ -114,6 +121,25 @@ describe('5: swapping places', () => {
     expect(partners(b, c)).toEqual([]);
   });
 });
+describe('5: once a turn', () => {
+  it('taking it back gives it back, and somebody who lets them act again doesn’t', () => {
+    const b = fresh(),
+      i = put(u(b, INES), 5, 9),
+      r = put(u(b, ROLF), 5, 8);
+    swapPlaces(b, i, r);
+    expect(partners(b, i)).toEqual([]);
+    swapPlaces(b, i, r);
+    expect(partners(b, i)).toEqual([r]);
+    swapPlaces(b, i, r);
+    i.done = true;
+    const a = Object.assign(put(u(b, ALMA), 4, 8), { cls: 'piper' });
+    expect(canPlay(a, i)).toBe(true);
+    pipe(b, a, i);
+    expect([i.done, partners(b, i)]).toEqual([false, []]);
+    b.turn++;
+    expect(partners(b, i).map((v) => v.id)).toContain(ROLF);
+  });
+});
 describe('17: a third more', () => {
   it('against somebody unhurt only, for whoever begins the fight, and rounded down', () => {
     const b = fresh(),
@@ -142,9 +168,10 @@ describe('18: the first attack does half', () => {
   it('in the foes’ turn, once, even if it misses, and again a turn later', () => {
     const { b, r, f, g } = field(),
       hit = (v: Unit) => forecast(b, v, weapons(v)[0]!, r).a;
-    const whole = hit(f).dmg;
+    const whole = forecast(b, f, weapons(f)[0]!, { ...r, knack: undefined }).a.dmg;
     expect(whole).toBeGreaterThan(1);
-    expect(hit(f).why).toBeUndefined(); // the company's own turn
+    // (asked in the company's own turn, it says what the next foes' turn will bring)
+    expect(hit(f)).toMatchObject({ why: 'half', dmg: Math.ceil(whole / 2) });
     b.phase = 'enemy';
     expect(hit(f)).toMatchObject({ why: 'half', dmg: Math.ceil(whole / 2) });
     expect(worn(b, r)).toBe(false);
@@ -159,6 +186,44 @@ describe('18: the first attack does half', () => {
     expect(worn(b, r)).toBe(false);
     if (g.hp > 0) expect(hit(g).why).toBe('half');
   });
+  it('holds for a foe who has it in the same way: once in each turn of the company, whoever comes first', () => {
+    const { b, r, f, g } = field();
+    put(g, 1, 13);
+    for (const v of [r, f]) v.stats.hp = v.hp = 99;
+    r.knack = undefined;
+    f.knack = 18;
+    const i = put(u(b, INES), 5, 6),
+      hit = (v: Unit) => forecast(b, v, weapons(v)[0]!, f).a,
+      plain = forecast(b, r, weapons(r)[0]!, { ...f, knack: undefined }).a.dmg;
+    expect(hit(r)).toMatchObject({ why: 'half', dmg: Math.ceil(plain / 2) });
+    expect(fight(b, r, weapons(r)[0]!, f).halved).toBe(true);
+    expect([worn(b, f), hit(i).why]).toEqual([true, undefined]);
+    // (when f attacks in between, nothing of it is used or given back)
+    b.phase = 'enemy';
+    fight(b, f, weapons(f)[0]!, r);
+    expect(worn(b, f)).toBe(true);
+    b.turn++;
+    begin(b, 'player');
+    expect([worn(b, f), hit(i).why]).toEqual([false, 'half']);
+  });
+  it('the most that can hit somebody takes off one half only, from the attack that loses the least by it, and never leaves out a foe because a tile is taken', () => {
+    const { b, r, f, g } = field(),
+      h = put(foe(b, 2), 4, 8),
+      all = [f, g, h].map((v) => ({ u: v, t: new Set([key(b, r.x, r.y)]) })),
+      bare = (v: Unit) => {
+        const o = forecast(b, v, weapons(v)[0]!, { ...r, knack: undefined }).a;
+        return { full: o.dmg * o.times, less: (o.dmg - Math.ceil(o.dmg / 2)) * o.times };
+      };
+    r.stats.def = 0;
+    const l = [f, g, h].map(bare),
+      sum = l.reduce((n, q) => n + q.full, 0);
+    expect(peril(b, all, r)).toEqual({ n: sum - Math.min(...l.map((q) => q.less)), by: 3 });
+    // two walls leave two free tiles beside them, and three foes can still strike there, one after the other
+    b.rows[8] = b.rows[8]!.slice(0, 4) + '#.#' + b.rows[8]!.slice(7);
+    expect(peril(b, all, r).by).toBe(3);
+    r.knack = undefined;
+    expect(peril(b, all, r).n).toBe(sum);
+  });
   it('isn’t used up by somebody who can do nothing to them', () => {
     const { b, r, f } = field();
     b.phase = 'enemy';
@@ -169,7 +234,7 @@ describe('18: the first attack does half', () => {
   });
 });
 describe('the battle', () => {
-  it('is won when nobody is left and nobody is to come, and lost with two down or after turn 10', () => {
+  it('is won when nobody is left and nobody is to come, and lost with three down or after turn 10', () => {
     const b = fresh();
     for (const v of b.units) if (v.side === 'enemy') v.hp = 0;
     expect(verdict(b)).toBeUndefined();
@@ -179,6 +244,8 @@ describe('the battle', () => {
     u(c, ALMA).hp = 0;
     expect(verdict(c)).toBeUndefined();
     u(c, PETRA).hp = 0;
+    expect(verdict(c)).toBeUndefined();
+    u(c, COLIN).hp = 0;
     expect(verdict(c)).toBe('lost');
     const d = fresh();
     d.turn = 10;

@@ -40,9 +40,11 @@ const up = (u?: Unit): u is Unit => !!u && u.hp > 0 && !u.carriedBy;
 const ours = (b: Battle) => b.units.filter((u) => u.side === 'player');
 
 // ------------------------------------------------------------------ how many may be out
-/** more than a third of the company may not go down: with eight people the third one ends it */
-export const mostDown = (n: number) => Math.floor(n / 3);
+/** A third of the company may go down, rounded up, and one more ends it: 1 of 3, 2 of 5 or 6, 3 of 8, 4 of 12 (`plan/SPOILERS-6.md`, part 3). */
+export const mostDown = (n: number) => Math.ceil(n / 3);
 export const isDown = (b: Battle) => ours(b).filter((u) => u.hp <= 0).length;
+/** how many more may go down before the next one ends it; below 0 it is lost. The verdict, the line under the goal and the text of a defeat all read this one. (Everybody of the company is there from the first turn on in these battles; where somebody joins later or stays at home, the number has to be fixed when the battle begins.) */
+export const spareDown = (b: Battle) => mostDown(ours(b).length) - isDown(b);
 
 // ------------------------------------------------------------------ smoke
 /** how far the smoke of a burning stack reaches to every side */
@@ -179,16 +181,14 @@ export function swing(b: Battle): [number, number][] {
 }
 
 // ------------------------------------------------------------------ ground that goes under
-/** the tiles that are under water from that turn on, or will be */
-const digit = (b: Battle, x: number, y: number) => {
-  const c = def(b)?.sinks?.[y]?.[x] ?? ' ';
-  return c === ' ' ? Infinity : Number(c);
-};
+/** the turn from which on a tile is under water: `1` to `9`, then `a` for 10, `b` for 11 and so on, since one letter has to be enough for a tile */
+export const turnOf = (c: string) => (c === ' ' ? Infinity : parseInt(c, 36));
+const goes = (b: Battle, x: number, y: number) => turnOf(def(b)?.sinks?.[y]?.[x] ?? ' ');
 /** the tiles that go under when this turn ends */
 export const next = (b: Battle): [number, number][] =>
-  !def(b)?.sinks ? [] : b.rows.flatMap((r, y) => [...r].flatMap((c, x): [number, number][] => (c !== '~' && digit(b, x, y) <= b.turn + 1 ? [[x, y]] : [])));
+  !def(b)?.sinks ? [] : b.rows.flatMap((r, y) => [...r].flatMap((c, x): [number, number][] => (c !== '~' && goes(b, x, y) <= b.turn + 1 ? [[x, y]] : [])));
 /** how many more turns a tile will be there, this one included; Infinity = it stays */
-export const stays = (b: Battle, x: number, y: number) => digit(b, x, y) - b.turn;
+export const stays = (b: Battle, x: number, y: number) => goes(b, x, y) - b.turn;
 export const BOAT = '*boat';
 /** whoever the water has caught: hurt by a quarter of their health, and wet through, so they can do nothing in their next turn; or pulled into a boat */
 export type Sunk = { tiles: [number, number][]; wet: { id: string; hurt: number }[]; boat: string[] };
@@ -198,7 +198,7 @@ export function sink(b: Battle): Sunk {
   if (!def(b)?.sinks) return out;
   b.rows.forEach((r, y) =>
     [...r].forEach((c, x) => {
-      const n = digit(b, x, y) - b.turn,
+      const n = goes(b, x, y) - b.turn,
         to = n <= 0 ? '~' : n === 1 && '.,:sz'.includes(c) ? 'z' : c;
       if (to === c) return;
       setLetter(b, x, y, to);
@@ -244,7 +244,7 @@ function dry(b: Battle, u: Unit): [number, number] | null {
 /** one of those out there */
 export const isFetched = (b: Battle, u: Unit) => b.goal.kind === 'ferry' && u.side === 'ally';
 /** ground that stays for good */
-export const isRock = (b: Battle, x: number, y: number) => digit(b, x, y) === Infinity && terrain(b, x, y).cost.foot < 90;
+export const isRock = (b: Battle, x: number, y: number) => goes(b, x, y) === Infinity && terrain(b, x, y).cost.foot < 90;
 /** how it stands with them: on the rock (also on somebody's back), in the boats, and still out there */
 export function ferry(b: Battle): { safe: number; boat: number; out: number } {
   const all = b.units.filter((u) => isFetched(b, u)),
@@ -421,6 +421,8 @@ export function canRing(b: Battle, u: Unit): true | string | undefined {
     p = def(b)?.prey;
   if (g.kind !== 'keep' || !p || u.x !== p.bell[0] || u.y !== p.bell[1]) return;
   if (u.id !== p.id) return `Only ${byId(b, p.id)!.name} knows how the bell has to be rung.`;
+  // (help may not come before those it is meant against, or the bell would be a way to win without them)
+  if (!waiting(b).length) return 'All of their groups are here or on their way already, so the bell can bring nothing sooner.';
   if ((b.rung ?? 0) >= g.rings) return `The bell has been rung ${g.rings === 2 ? 'twice' : `${g.rings} times`}. More won't bring help any sooner.`;
   return true;
 }
@@ -439,28 +441,28 @@ export function ring(b: Battle) {
 export function judge(b: Battle): 'won' | 'lost' | undefined {
   const g = b.goal;
   if (g.kind === 'sight') {
-    if (leads(b).some((u) => u.hp <= 0) || isDown(b) > mostDown(ours(b).length)) return 'lost';
+    if (leads(b).some((u) => u.hp <= 0) || spareDown(b) < 0) return 'lost';
     const l = look(b);
     if (l && !l.why) return 'won';
     return b.turn > g.turns ? 'lost' : undefined;
   }
   if (g.kind === 'join') {
     const [a, c] = leads(b);
-    if (!a || !c || a.hp <= 0 || c.hp <= 0 || isDown(b) > mostDown(ours(b).length)) return 'lost';
+    if (!a || !c || a.hp <= 0 || c.hp <= 0 || spareDown(b) < 0) return 'lost';
     if (dist(a, c) === 1 && !a.carriedBy && !c.carriedBy) return 'won';
     return b.turn > g.turns ? 'lost' : undefined;
   }
   if (g.kind === 'clear') {
-    if (isDown(b) > mostDown(ours(b).length)) return 'lost';
+    if (spareDown(b) < 0) return 'lost';
     if (!b.flags.more && !b.units.some((u) => u.side === 'enemy' && u.hp > 0)) return 'won';
     return b.turn > g.turns ? 'lost' : undefined;
   }
   if (g.kind === 'keep') {
-    if (b.flags.taken || isDown(b) > mostDown(ours(b).length)) return 'lost';
+    if (b.flags.taken || spareDown(b) < 0) return 'lost';
     return b.turn > limit(b) ? 'won' : undefined;
   }
   if (g.kind === 'ferry') {
-    if (leads(b).some((u) => u.hp <= 0) || isDown(b) > mostDown(ours(b).length)) return 'lost';
+    if (leads(b).some((u) => u.hp <= 0) || spareDown(b) < 0) return 'lost';
     const f = ferry(b);
     if (f.safe >= g.need) return 'won';
     return f.boat > g.boats ? 'lost' : undefined;
@@ -500,7 +502,7 @@ export function lostBy(b: Battle): string {
     down = leads(b).find((u) => u.hp <= 0);
   if (g.kind === 'keep') return b.flags.taken ? `They got away with ${prey(b)!.name}.` : 'Too many of your people are out of the fight.';
   if (down) return `${down.name} is down.`;
-  if (isDown(b) > mostDown(ours(b).length)) return 'Too many of your people are down.';
+  if (spareDown(b) < 0) return 'Too many of your people are down.';
   if (g.kind === 'ferry') return `The boats are full, and one more person has fallen in. ${ferry(b).safe} of ${g.need} had made it to the rock.`;
   if (g.kind === 'clear') return 'Time is up, and not all of them are beaten.';
   if (g.kind === 'join') return 'Time is up, and the two of them have not met.';

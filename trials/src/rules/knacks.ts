@@ -51,9 +51,13 @@ export function unswapped(b: Battle, u: Unit, v: Unit): string | null {
 }
 /** everybody this one could swap places with from where they stand */
 export const partners = (b: Battle, u: Unit): Unit[] =>
-  has(u, 5) ? b.units.filter((v) => v.hp > 0 && !v.carriedBy && dist(u, v) === 1 && !unswapped(b, u, v)) : [];
-/** Both at the same moment, with whoever they carry. Doing it again takes it back. Neither loses a step or a turn by it. */
+  has(u, 5) && u.swapped !== b.turn ? b.units.filter((v) => v.hp > 0 && !v.carriedBy && dist(u, v) === 1 && !unswapped(b, u, v)) : [];
+/**
+ * Both at the same moment, with whoever they carry. Doing it again takes it back. Neither loses a step or a turn by it.
+ * The turn on which it was used stands beside the one who has the rule and not with what they may still do (`past`), or whoever lets them act again would give it back.
+ */
 export function swapPlaces(b: Battle, u: Unit, v: Unit) {
+  u.swapped = u.swapped === b.turn ? undefined : b.turn;
   const [ux, uy, vx, vy] = [u.x, u.y, v.x, v.y];
   for (const [w, x, y] of [
     [u, vx, vy],
@@ -68,7 +72,10 @@ export function swapPlaces(b: Battle, u: Unit, v: Unit) {
 /** 17: whoever attacks somebody unhurt. Full health when the fight begins decides, for all of their blows */
 export const fresh = (a: Unit, d: Unit) => has(a, 17) && d.hp >= d.stats.hp;
 export const THIRD = (n: number) => Math.floor((n * 4) / 3);
-/** 18: the first attack of this foes' turn hasn't come yet */
-export const braced = (b: Battle, d: Unit) => has(d, 18) && b.phase === 'enemy' && d.braced !== b.turn;
-/** 18 has been used up in the foes' turn that is going on: the sign on the screen is hollow */
-export const worn = (b: Battle, u: Unit) => u.knack === 18 && b.phase === 'enemy' && u.braced === b.turn;
+/**
+ * 18: no foe has attacked them yet in this turn of the other side. A foe only ever begins a fight in a turn of their own side, so nothing here asks whose turn it is:
+ * it holds for whoever has the rule, on either side, and for whoever looks beforehand at what the next foes' turn will bring.
+ */
+export const braced = (b: Battle, d: Unit) => has(d, 18) && d.braced !== b.turn;
+/** 18 has been used up: the sign on the screen is hollow until the other side's next turn */
+export const worn = (b: Battle, u: Unit) => u.knack === 18 && u.braced === b.turn;

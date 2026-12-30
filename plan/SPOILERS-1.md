@@ -90,7 +90,7 @@ Her own words (24): "I never said which children."
 
 ## What the plan needs, and how it is stopped
 She needs both armies at Halfway in the same night, and all eight shutters open.
-0. From 15 on the company knows **what** she means to do: she has the Light, and any army that crosses has to sleep at Halfway. Eighteen people can't take a house held by six hundred who believe in her, so they have to keep the armies off the ice. From then on they have a place and a date: Halfway, at midwinter. What they don't know until 21 is **since when**: that it was written into the Peace.
+0. From 15 on the company knows **what** she means to do: she has the Light, and any army that crosses has to sleep at Halfway. Eighteen people can't take a house held by six hundred who believe in her, so they have to keep the armies off the ice. From then on they have a place and a date: Halfway, at midwinter. What they don't suspect until 21, and don't know until 24, is **since when**: that it was written into the Peace.
 1. The two leads find the orders and tell both countries the truth. **It makes everything worse** (16, 17). Estmark believes both orders and says, "We only did it because they were about to." Vardal refuses to have heard it. She had counted on that. She has held this truth back for fourteen years, for the moment when it would do the most harm. They also say what she is going to do. She confirms it herself ("All eight, dear"), and it is taken for a kindness, since everybody has learned that she lit the way for the drowning. And as soon as both countries know what the Light can do, neither of them can stay away from it: the other one would have it. That is what brings both armies to Halfway in the same night.
 2. The hunger in Vardal is a real reason for the war, and no paper changes it. Forty sledges of flour do (21).
 3. In Estmark people may leave, if somebody reminds them of it (22).
@@ -164,7 +164,7 @@ Every clue is said once in plain words, and it is only a clue: nobody stops to w
 | Gloves in Arlo's size | 2 (from Josephine), 8 (the men in dark coats have a second pair) | 15 |
 | A broken bowl: "It doesn't matter, dear" | P | the last scene |
 | Arlo's coat lies folded on a chair, because he has no hook by the door | P, 1 | 8 (the small coat on his hook in Larkmoor), 20 |
-| Soup was traded on the ice; Egil and Morris each tell of a man from the other side | 5 (Egil), 9 (Morris) | 18, 24 |
+| Soup was traded on the ice; Egil and Morris each tell of a man from the other side (if one is gone, Bodil in 5 and Gunnar in 9 tell of the soup alone) | 5 (Egil), 9 (Morris) | 18, 24 |
 | **The muster rolls.** Both countries take only people who were too young the last time, "so that nobody has to go twice." It was the Peacemaker's suggestion, and everybody found it kind | 4 (Bolt reads from his list), 7, 12 (the Queen's hall) | 21, 24 |
 | "I took you across myself, dear. You had no gloves." | 4 (to Ragna), 12 | 23 |
 | Winnie: a neat rectangle has been cut out of Ragna's fourth letter | 10 | 15: the scrap ("We have a baby. She is very loud.") |
@@ -193,7 +193,7 @@ Until 12 each lead has a company of their own, with their own things and their o
 - The blocks are short on purpose (P 1 2 | 3 4 | 5 | 6 both | 7 8 | 9 10 | 11 | 12 | 13 both), so that nobody has to do without half of their people for hours.
 - No chapter has two possible orders, and there is no choice of route.
 - In 6 and 13 the player has both companies on one map, but only a few people of each (four to six), and changes between them with one tap.
-- Before each change of sides the page says what stays behind: things, crests, experience. When the two companies meet in 13, the one that has less is brought up to the other one (as `catchUp` in the first game does it).
+- Before each change of sides the page says what stays behind: things, crests, experience. When the two companies meet in 13, the one that has less experience is brought up to the other one, once, by a rule of its own (`SPOILERS-6`, part 9).
 - Whether the first six people of each side are enough is a question for the level plan. If two companies turn out to be too much, 11 and 12 can be told with one battle each less; the story survives that.
 
 ## How it is told

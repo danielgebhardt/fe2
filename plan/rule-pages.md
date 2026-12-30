@@ -2,7 +2,7 @@
 
 This is step 3 of [the plan for personal rules](personal-rules-and-crests.md): what each rule means in every situation, before anybody writes code. "I" is Opus, who wrote this. No plot and no names.
 
-The cards are what a player reads. Everything else here is for whoever builds and tests the rules. Numbers for walking and ground are Banneret's.
+The cards are what a player reads, **and the words on them stand here and nowhere else.** Every other plan only says in short what a rule is about. Everything else here is for whoever builds and tests the rules. Numbers for walking and ground are Banneret's.
 
 ## What holds for all of them
 
@@ -13,8 +13,9 @@ The cards are what a player reads. Everything else here is for whoever builds an
 - **A friend** is everybody who isn't a foe: the company, guests, and people of nobody's side. A rule only reaches friends who stand on the field and can be seen, not somebody who is carried, has left or has fallen. Somebody asleep can be helped, but helps nobody.
 - **To attack** is to begin a fight with a foe. Breaking a door or a barricade isn't an attack, and neither is stealing.
 - **To help** is to give health back or cure somebody with a staff, to pick somebody up or to put somebody down. Other staves, talking, trading things and opening something aren't helping, or somebody could do it every turn for the extra steps.
-- **A deed** is anything somebody can do once a turn: attack, help, open, visit, talk, drink and so on. Where a card says "and then still attack or help" (5 and 8), any deed is allowed. Only a second trade, or picking up and putting down in the same turn, isn't.
+- **A deed** is anything somebody can do once a turn: attack, help, open, visit, talk, drink and so on. Where a card says "and then still attack or help" (5 and 8), any deed is allowed. Only a second swap, or picking up and putting down in the same turn, isn't.
 - **The holder** is the person who has the rule.
+- **Friend, foe and turn go by the holder's side.** "The foes' turn" is the turn of the other side, "a foe" somebody of the other side. In nearly every battle only the company has rules, so the pages below are written from its side. No code may ask "is this the player's side?" or "is it the enemy phase?" to decide whether a rule counts.
 
 **When a rule counts**
 
@@ -44,10 +45,10 @@ Every blow is worked out by itself. So two blows of 9 that are halved do 5 and 5
 
 - They come after a deed that was really done, once a turn, and they are up to two, no matter how far the holder has walked.
 - Whoever rides uses the longer of the two: these two steps, or what is left of their own.
-- With them the holder can only walk. No second deed, no trade, no leaving through an exit. The one exception is the crest of rule 4.
+- With them the holder can only walk. No second deed, no swap, no leaving through an exit. The one exception is the crest of rule 4.
 - "Extra steps" need somebody who still stands. Whoever falls in the fight they began doesn't walk.
 
-**If anybody ever lets others act again,** what a personal rule gives on top (extra steps, a trade, picking up or putting down) doesn't come back in that turn. "Nobody gets a second turn" is about personal rules only and doesn't forbid such a class.
+**If anybody ever lets others act again,** what a personal rule gives on top (extra steps, a swap, picking up or putting down) doesn't come back in that turn. "Nobody gets a second turn" is about personal rules only and doesn't forbid such a class.
 
 **On the screen**
 
@@ -58,12 +59,13 @@ Every blow is worked out by itself. So two blows of 9 that are halved do 5 and 5
 
 ## Words that changed
 
-Eight cards say it more exactly now. The rules behind them are the ones that were agreed.
+Nine cards say it more exactly now. The rules behind them are the ones that were agreed.
 
 | # | Before | Now | Why |
 | --- | --- | --- | --- |
 | 1, crest | Fords and marshes, too | So does all other ground they can walk on | Sand, fields and deep snow slow people down as well. A list would never be complete |
 | 2, 3, 4 | Two tiles | Two steps | A forest should cost here what it always costs |
+| 5 | May trade places | May swap places | "Trade" is already the button for handing things over. The test battle said "swap" |
 | 9 | A foe they hit … | When they attack and hit a foe, … | If they hit it while striking back, "its next turn" would be a long way off |
 | 10 | Foes who fight hand to hand | Foes with a sword, a lance or an axe | Some axes and lances can be thrown |
 | 14, crest | Whichever of their weapons is best | A weapon that beats the attacker's, if they carry one | "Best" could mean anything |
@@ -81,7 +83,8 @@ Eight cards say it more exactly now. The rules behind them are the ones that wer
 - **From the test battle (December 30, 2026):** it was hardly used, because the forest stood only along the edges. It needs levels where forest or hills lie on a way worth taking.
 - **Example 1:** a rider with 7 steps crosses two forest tiles. That takes 6, and 1 is left. With the rule it takes 2, and 5 are left.
 - **Example 2:** somebody on foot with 5 steps crosses two tiles of a ford. That takes 4, and 1 is left. With the crest 3 are left.
-- **Test first:** somebody on foot who gets onto mountains for one step, with a bow. If that is too good, mountains keep their price.
+- **Mountains keep their price** without the crest, on the screen as in the words: the card says forests and hills. (The test battles counted them as hills until December 30, 2026.) With the crest they cost one step like all other ground the holder can walk on.
+- **Test first:** with the crest, somebody on foot who gets onto mountains for one step, with a bow.
 
 ### 2. Walks past foes as if they weren't there
 
@@ -117,21 +120,21 @@ Eight cards say it more exactly now. The rules behind them are the ones that wer
 - **Example 1:** beat the guard, walk one step, stand on the chest. The key turns next turn.
 - **Example 2:** with the crest, the chest is open in the same turn.
 
-### 5. May trade places with a friend next to them, and then still attack or help
+### 5. May swap places with a friend next to them, and then still attack or help
 
 **Crest:** With a friend up to two tiles away.
 
 - **When:** once a turn, after the holder's walk and before their deed. It costs no steps. After it the holder can't walk any more, except by riding on after a deed.
-- **It can be taken back,** together with the walk, until the holder has done their deed or waits. As always, that ends when the walk or the trade has shown somebody new. The friend's turn comes after the holder's is over.
+- **It can be taken back,** together with the walk, until the holder has done their deed or waits. As always, that ends when the walk or the swap has shown somebody new. The friend's turn comes after the holder's is over.
 - **With whom:** friends who stand on the field, finished or not, also the lead and guests. Whoever is being carried comes along with the person who carries them.
 - **Not with:** foes, people who have to stay where they are, and anybody who couldn't end a walk on the holder's tile, or on whose tile the holder couldn't end one.
-- **The crest** needs an open way of two tiles between them that both could walk, whatever it costs. A friend may stand on it, a foe may not. So nobody is traded through a wall, a door or a line of foes.
+- **The crest** needs an open way of two tiles between them that both could walk, whatever it costs. A friend may stand on it, a foe may not. So nobody is swapped through a wall, a door or a line of foes.
 - **Both move at the same moment.** Who is seen and who helps whom follows at once. Whatever can't be undone, such as reaching a goal or a scene, happens only when the holder has done their deed or waits. That is the same for rule 8.
 - **The friend** keeps what they had: whoever hasn't acted still can, with all steps, from the new tile. Whoever has finished stays finished.
-- **Goals:** a trade is like a walk. Whoever is brought onto a tile that counts by standing there counts. Whoever has to do something there needs a deed of their own.
-- **Example 1:** the holder walks up to a hurt friend in the front row, trades places and attacks the foe in front of them.
-- **Example 2:** a friend with 5 steps is traded forward first and then walks. On a road they get 6 tiles far, with the crest 7.
-- **Test first:** what a friend gains is never more than two tiles a turn, since there is one holder and one trade. On slow ground two tiles can be worth up to 6 steps on foot or on a horse, so the tool for the earliest turn needs such a map.
+- **Goals:** a swap is like a walk. Whoever is brought onto a tile that counts by standing there counts. Whoever has to do something there needs a deed of their own.
+- **Example 1:** the holder walks up to a hurt friend in the front row, swaps places and attacks the foe in front of them.
+- **Example 2:** a friend with 5 steps is swapped forward first and then walks. On a road they get 6 tiles far, with the crest 7.
+- **Test first:** what a friend gains is never more than two tiles a turn, since there is one holder and one swap. On slow ground two tiles can be worth up to 6 steps on foot or on a horse, so the tool for the earliest turn needs such a map.
 
 ### 6. Foes who walk or ride must stop when they come next to them
 
@@ -168,8 +171,8 @@ Eight cards say it more exactly now. The rules behind them are the ones that wer
 **Crest:** They keep their full skill and speed while carrying.
 
 - **When:** once a turn, after the walk and before the deed. Up or down, not both. After it the holder can't walk any more, except by riding on after a deed.
-- **It can be taken back** like a trade (rule 5), until the holder has done their deed or waits. Whatever putting somebody down brings about happens only then: they have finished, and on an exit they leave.
-- **Who can be carried** is decided as always: on foot only people who are lighter than the holder, on a horse or in the air nearly everybody, and the lead never. So the rule belongs to a rider or to somebody heavy. The matching has to check that the holder can carry at least half of the company.
+- **It can be taken back** like a swap (rule 5), until the holder has done their deed or waits. Whatever putting somebody down brings about happens only then: they have finished, and on an exit they leave.
+- **Who can be carried** is decided as always: on foot only people who are lighter than the holder, on a horse or in the air nearly everybody, and the lead never. So the rule belongs to a rider or to somebody heavy. The matching has to check that the holder can carry at least half of the company: a table of everybody's build and weight, in both classes, is made before the first class gets its numbers, and a test reads it.
 - **Whoever is put down** has finished their turn.
 - **Without the crest** skill and speed are halved while carrying, as for everybody. That already counts in the fight that follows picking somebody up. After putting somebody down they are whole again.
 - **Example 1:** the holder has 14 skill and 12 speed. They pick up somebody hurt and attack with 7 and 6.
@@ -221,7 +224,7 @@ Eight cards say it more exactly now. The rules behind them are the ones that wer
 - **Counts:** every blow in a fight, no matter who began it and whose turn it is.
 - **Doesn't count:** the holder, and damage outside a fight.
 - **You see:** "A quarter less" in the forecast.
-- **"What can hit me here?"** takes the quarter off only if the holder would survive everything that can hit them where they stand. Otherwise the holder could fall first, and the later attacks would come in full. Then the full number is shown.
+- **"What can hit me here?"** takes the quarter off only if the holder would survive everything that can hit them where they stand: every foe who could reach the holder, each with its strongest attack, by the same careful count. Otherwise the holder could fall first, and the later attacks would come in full. Then the full number is shown.
 - **Example 1:** 13 becomes 10. Two blows of 13 become 20 instead of 26.
 - **Example 2:** a friend attacks from a tile next to the holder. What strikes back at them does a quarter less. From one tile farther it doesn't.
 - **Test first:** the crest reaches 12 tiles, so it could cover nearly everybody.
@@ -291,7 +294,8 @@ Eight cards say it more exactly now. The rules behind them are the ones that wer
 - **"What can hit me here?"** counts the worst case, in which the attack is halved that loses the least by it, blow by blow. An attack that would do 1 loses nothing. With the crest, the second blow that this foe loses counts as well. Each foe is asked twice for its worst: as the first attacker, with this rule, and as a later one, without it. The best tile and weapon can differ between the two. The number is the worst of all choices of who comes first.
 - **Example 1:** a foe strikes twice for 9. That makes 5 and 5.
 - **Example 2:** three foes would do 14, 10 and 8. The number on the screen is 14 + 10 + 4 = 28.
-- **What the number means:** every blow lands and none is critical. The screen has to say that, for everybody and not only here.
+- **What the number means:** every foe who could come does come, every blow lands and none is critical. It never leaves out a foe because there seem to be too few tiles to strike from: whoever falls to a blow back frees the tile for the next one. The screen has to say that, for everybody and not only here.
+- **For a holder on the foes' side** it is the first attack of ours in our turn. The sign stands beside them, and the forecast says "Halved: first attack."
 
 ### 19. Once in each foes' turn they strike first when attacked
 
@@ -314,20 +318,20 @@ Eight cards say it more exactly now. The rules behind them are the ones that wer
 - **The blow itself is an ordinary one.** It counts with the health it really took: with 7 health that is 6, also for a weapon that heals the one who strikes. The weapon wears, and nobody has fallen.
 - **The crest** ends the fight for both sides after this blow, also for the holder's own next one. If the blow misses, the fight goes on and nothing is used up.
 - **You see:** the forecast says "Would leave 1 health", and the sign is hollow for the rest of the battle once it is used.
-- **"What can hit me here?"** shows the full sum and doesn't take the rule off, since a second attack would come through.
+- **"What can hit me here?"** shows the full sum and doesn't take the rule off (nor does it leave out whoever would come after the crest has ended a fight), since a second attack would come through.
 - **Example 1:** the holder has 7 health and is struck for 12. They have 1.
 - **Example 2:** the same foe strikes twice. Without the crest the second blow strikes them down.
 
 ### Spares
 
-- **S1. When they attack without having walked, their bow reaches one tile farther. Crest:** also after up to two steps. Being carried, traded or put down counts as having walked. Striking back has the usual reach. The danger they are in doesn't change, so a spare for the back row only.
+- **S1. When they attack without having walked, their bow reaches one tile farther. Crest:** also after up to two steps. Being carried, swapped or put down counts as having walked. Striking back has the usual reach. The danger they are in doesn't change, so a spare for the back row only.
 - **S2. Once in each foes' turn they can strike back at a foe one tile beyond the far end of their weapon's reach. Crest:** every time. Used up like rule 19. If the weapon reaches anyway, it isn't used up.
 
 The plan had no crest for the spares. These two are my suggestion.
 
 ## Where they meet
 
-Nobody has two rules and foes have none. So two rules meet only if one holder stands near another, or if both had something to do with the same foe.
+Nobody has two rules, and in nearly every battle foes have none. So two rules meet only if one holder stands near another, or if both had something to do with the same foe. The exceptions stand under "When both sides have rules."
 
 ### Help from somebody nearby, for somebody with a rule of their own
 
@@ -340,9 +344,9 @@ Nobody has two rules and foes have none. So two rules meet only if one holder st
 | 16, crest (no ground) | 17 | First the ground goes, then a third more: 9, then 11, then 14 |
 | 16, crest | 14 | Both count. They have nothing to do with each other |
 | 11 (a tenth) | 20 | Somebody left with 1 health gets a tenth like everybody |
-| 5 (trading) | 6 | A trade isn't a foe's walk. Foes who are next to the holder of 6 afterwards may leave |
-| 5 | S1 | Whoever was traded has walked |
-| 5 | 11, 12, 13, 16 | What counts is where everybody stands afterwards, so trading first and attacking then can pay |
+| 5 (swapping) | 6 | A swap isn't a foe's walk. Foes who are next to the holder of 6 afterwards may leave |
+| 5 | S1 | Whoever was swapped has walked |
+| 5 | 11, 12, 13, 16 | What counts is where everybody stands afterwards, so swapping first and attacking then can pay |
 | 8 (carrying) | any helper | Whoever is carried helps nobody. Once put down they help again at once |
 | 9, crest | 15, 17, 18 | All say that a foe can't strike twice. It counts once |
 | 11, 12 | 10 | Whoever draws the foes also gets help. This is the strongest pair I found, so it is tested together, on a fort |
@@ -350,6 +354,29 @@ Nobody has two rules and foes have none. So two rules meet only if one holder st
 | 6 | 10 | A foe who goes for the holder of 10 and passes the holder of 6 stops there. If it can't reach the one it wanted, it chooses again among those it can reach |
 
 I found no other pair that touches the same thing.
+
+### When both sides have rules
+
+Only on one late floor of the tower and in the extra battles from the other side. Every rule works for its holder's side, exactly as on its page. These are the pairs in which that isn't clear by itself:
+
+| One side | The other side | What happens |
+| --- | --- | --- |
+| 10 (go for them first) | people led by the player | Nothing. The rule tells the game's own people whom to go for, and never the player. The card is gray there and says so |
+| 10 | 10 | Each side's own people follow it, in their own turn. With two holders on one side, the nearer one |
+| 6 (must stop) | people led by the player | The walk ends on the first of the four tiles, as for a foe. The blue tiles show it before the first step, and "stopped once in a row" counts for them, too |
+| 6 | 2 (walks past foes) | 2 wins: whoever isn't there can't be stopped by anybody |
+| 6 | 5 (swapping) | A swap isn't a walk, on either side |
+| 18 (first attack halved) | 17 (a third more) | First the third, then the half, in the order of the seven steps |
+| 18 | 12, on the attacked side | Only the half, as always |
+| 19 (strikes first) | 19 | It only counts for whoever is attacked. So the attacked one strikes first, and the attacker's own 19 has nothing to do |
+| 19 | 14, crest (answers with a better weapon) | The weapon is chosen first, then who begins |
+| 14, crest | 14 | The better weapon is looked for as on its page, before either 14 takes anything away. The attacker's 14 then cancels the advantage, so the other weapon is taken only if it does no worse than the one in hand |
+| 13 (always lands), 16, 17 | 20 (left with 1 health) | 20 is asked last, whatever the blow was |
+| 15 (never struck twice) | 15, crest | Nobody strikes the holder twice for being faster, with whatever lead |
+| 9 (half the steps) | 1, 2, 3, 4 | Half of the steps on the card. What a rule gives on top comes afterwards, in full |
+| 11 (a tenth back) | 11 | Each side at the start of its own turn |
+
+"What can hit me here?" asks the rules of both sides. *Test:* each of the 20 rules is given to a foe once, and the same fight is played with the sides exchanged. It has to come out the same, down to the dice.
 
 ### What is there already
 
@@ -392,7 +419,7 @@ Only the floors that are known by now. For every later one the same question get
 | Fetch something | 2, 4, 8 | The earliest turn |
 | Don't let them get away | 6, 9 | Whether one holder alone stops everybody |
 | Win people over | 2, 5 | Talking is a deed, not help, so 3 gives nothing |
-| Two people reach each other | 2, 5, 6 | A trade counts |
+| Two people reach each other | 2, 5, 6 | A swap counts |
 | Carry people to safety | 3, 8 | How many can be fetched in a turn |
 
 ### The bar for leaders
@@ -407,9 +434,9 @@ The level plan has the answer already: a leader's health bar has notches, and a 
 
 ### How far somebody can come in one turn
 
-- **On their own feet:** at most four tiles farther than without the rules. Two come from one trade (5 with a crest) and two from their own extra steps (2 with a crest).
-- **Carried:** at most six. In Banneret a rider can already fetch somebody who has finished their turn and ride on with them, so that alone is a long way. New are the two extra steps of the one who is carried, before that, two for whoever carries them on foot (3), and two if the carrier is traded forward (5).
-- **On top of both:** rule 1 where the ground is slow, rule 2 where foes close the way, and a trade that crosses slow ground.
+- **On their own feet:** at most four tiles farther than without the rules. Two come from one swap (5 with a crest) and two from their own extra steps (2 with a crest).
+- **Carried:** at most six. In Banneret a rider can already fetch somebody who has finished their turn and ride on with them, so that alone is a long way. New are the two extra steps of the one who is carried, before that, two for whoever carries them on foot (3), and two if the carrier is swapped forward (5).
+- **On top of both:** rule 1 where the ground is slow, rule 2 where foes close the way, and a swap that crosses slow ground.
 
 Whether somebody who is carried has arrived is up to the battle, and its page says so. Where it says nothing, they haven't, except through an exit: a carrier who leaves takes them along, as in Banneret. Whoever is put down has finished.
 
@@ -424,6 +451,8 @@ These get a test of their own, since they are the likeliest to go wrong:
 - 14, 15 and 19: another weapon, another speed, another order.
 - 5 and 8 with somebody who rides on.
 - 13 and 16 with a crest, when the attacker could choose between several tiles.
+
+- Both sides with rules: 6 against 2, 18 against 17, 19 against 19.
 
 In each one a forecast is asked twice before the fight, and nothing may have changed by asking: no charge, no tile, no dice.
 

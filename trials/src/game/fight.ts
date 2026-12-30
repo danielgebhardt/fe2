@@ -49,7 +49,7 @@ import {
   leads,
   limit,
   lunge,
-  mostDown,
+  spareDown,
   prey,
   relight,
   ring,
@@ -476,20 +476,21 @@ export class Fight implements Scene {
       c.textBaseline = 'middle';
       c.fillText(String(i + 1), x, y + z * 0.5);
     });
-    // the number of every plate, and the same on its gate
+    // the number of every plate, and the same on its gate: 12 points high at least, however far away the map is
+    const q = Math.max(z, devicePixelRatio);
     for (const p of plates(this.b))
       for (const [i, [x, y]] of [p.at, p.gate].entries()) {
         const [X, Y] = on(x, y),
           Q = Y + (i ? -15 : 8) * z;
         c.fillStyle = 'rgba(20,8,14,.8)';
-        c.fillRect(X - 8 * z, Q - 7 * z, 16 * z, 14 * z);
+        c.fillRect(X - 8 * q, Q - 7 * q, 16 * q, 14 * q);
         c.fillStyle = p.open ? '#2f8d4a' : '#8a5a10';
-        c.fillRect(X - 7 * z, Q - 6 * z, 14 * z, 12 * z);
+        c.fillRect(X - 7 * q, Q - 6 * q, 14 * q, 12 * q);
         c.fillStyle = '#fff6e0';
-        c.font = `700 ${12 * z}px "Alegreya Sans", sans-serif`;
+        c.font = `700 ${12 * q}px "Alegreya Sans", sans-serif`;
         c.textAlign = 'center';
         c.textBaseline = 'middle';
-        c.fillText(p.n, X, Q + z * 0.5);
+        c.fillText(p.n, X, Q + q * 0.5);
       }
     if (this.chosen?.v && !this.chosen.no) {
       const v = this.chosen.v,
@@ -551,7 +552,9 @@ export class Fight implements Scene {
           ? el(
               'em',
               'flow soon',
-              mostDown(b.units.filter((u) => u.side === 'player').length) > isDown(b) ? 'You can lose one more of your people' : "You can't lose anybody else",
+              spareDown(b) > 0
+                ? `You can lose ${['', 'one', 'two', 'three'][spareDown(b)] ?? spareDown(b)} more of your people`
+                : "You can't lose anybody else",
             )
           : null,
         this.def.flow ? this.flowing() : null,
@@ -2370,7 +2373,7 @@ export class Fight implements Scene {
     if ((d as { ropes?: boolean }).ropes && u.side === 'player' && !u.carries)
       push('support', 'Rope', () => void this.lesson('rope').then(() => this.pullIn(ropes.map((r) => r.v))), ropes.length ? 'gold' : 'off');
     // (offered where nobody can swap, too: that is where somebody asks why)
-    if (u.knack === 5 && !P.swap && !this.left) {
+    if (u.knack === 5 && u.swapped !== b.turn && !this.left) {
       const l = partners(b, u);
       push('swap', 'Swap places', () => void this.lesson('swap').then(() => this.swap(l)), l.length ? 'gold' : 'off');
     }

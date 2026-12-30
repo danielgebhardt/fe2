@@ -58,8 +58,9 @@ export type Unit = {
   fights?: number;
   mov?: number;
   bonus?: { stat: string; n: number }[];
-  /** a personal rule (`rules/knacks.ts`), and the turn on which rule 18 was used up */ knack?: Knack;
+  /** a personal rule (`rules/knacks.ts`), and the turn on which rule 18 or rule 5 was used up */ knack?: Knack;
   braced?: number;
+  swapped?: number;
   /** which of two groups that can't tell who is who (`Def.smoke`) */ group?: number;
   /** has somebody beside them who shows them the way, and walks by themselves (goal `ferry`) */ roused?: boolean;
   /** has just been in the water, and does nothing in their next turn */ soaked?: boolean;

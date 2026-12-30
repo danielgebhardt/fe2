@@ -46,8 +46,8 @@ export const isWeapon = (i: Item) => i.kind !== 'use' && i.kind !== 'key' && i.k
 export const has = (u: Unit, t: string) => !!cls(u).traits?.includes(t as never) || (t === 'sworn' && !!u.sworn);
 export const letter = (b: Battle, x: number, y: number) => b.rows[y]?.[x] ?? '#';
 export const terrain = (b: Battle, x: number, y: number): Terrain => TERRAIN[letter(b, x, y)] ?? TERRAIN['.']!;
-/** woods and hills (rule 1 of `knacks.ts`) */
-export const TERRAIN_SLOW = new Set(['f', 'h', '^']);
+/** forests and hills (rule 1 of `knacks.ts`): what the card names and nothing else, so no mountains */
+export const TERRAIN_SLOW = new Set(['f', 'h']);
 export const setLetter = (b: Battle, x: number, y: number, c: string) => {
   b.rows[y] = b.rows[y]!.slice(0, x) + c + b.rows[y]!.slice(x + 1);
 };
@@ -256,7 +256,7 @@ function odds(
     full = third ? THIRD(Math.max(0, atk - def)) : Math.max(0, atk - def),
     chance = asleep || b.rule === 'sure' ? 100 : Math.min(100, Math.max(0, hit - avo)),
     // (only an attack that could do something uses it up)
-    brace = first && !half && full > 0 && chance > 0 && !v.iron && u.side === 'enemy' && braced(b, v);
+    brace = first && !half && full > 0 && chance > 0 && !v.iron && foes(u, v) && braced(b, v);
   return {
     dmg: v.iron || (i.kind === 'bow' && v.items.some((c) => item(c).id === 'thedoor')) ? 0 : half || brace ? Math.ceil(full / 2) : full,
     hit: chance,

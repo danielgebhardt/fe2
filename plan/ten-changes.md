@@ -68,7 +68,9 @@ Banneret has 123 friends' talks, and an ordinary game shows only about 41 of the
 
 **You notice:** before you confirm a step, you see which foes can reach that tile and the most damage they could do together. Today you see that a tile is dangerous, but not how dangerous.
 
-**Cost:** small to medium, low risk. The game already works out something like it when it places your people, but too carefully: it adds up everybody who could come. The number on the screen counts only as many hand-to-hand fighters as there are free tiles around the spot, plus everybody who strikes from farther away. It counts normal hits, and a sign says when somebody could land a critical one.
+**Cost:** small to medium, low risk. The game already works out something like it when it places your people. It adds up **everybody who could come,** and that is what the number on the screen does as well: every foe who can reach any tile to strike from, each with its strongest attack, as if every blow lands. So it is the most that ordinary hits can do, and never too little. A sign says when somebody could land a critical one, which comes on top. (The first plan counted only as many hand-to-hand fighters as there are free tiles around you. An outside reviewer saw on December 30, 2026 that this can call a deadly tile safe: a foe who falls to your blow back frees the tile, and the next one strikes from there.) If that number is far too high in crowded places, the page names the foes, so you can see who would have to stand where. The number itself never goes down for it.
+
+**It is tested with one tile to strike from, two foes and somebody who beats the first one while striking back,** and it is built together with the personal rules that change it (12, 14, 18 and 20).
 
 ### 9. A battle diary
 

@@ -21,6 +21,7 @@ import {
   letter,
   type Reach,
 } from './battle.ts';
+import { braced } from './knacks.ts';
 import { ebb, floods, lasts, marked } from './ground.ts';
 import { asleep } from './column.ts';
 import { aloof, payday, prey } from './feats.ts';
@@ -438,23 +439,31 @@ export function threat(b: Battle, u: Unit): Set<number> {
   }
   return out;
 }
-/** What somebody could lose at most before they have moved at all, if they stood on this tile: everybody who can get there strikes with the worst they have, and every blow lands. Says how many could, too. */
+/**
+ * What somebody could lose at most before they have moved at all, if they stood on this tile: everybody who can get there strikes with the worst they have, and every blow lands (none of them critical). Says how many could, too.
+ * Never fewer than all of them, however few tiles there are around the spot: whoever falls to the answer leaves a free tile for the next one.
+ * Whoever has rule 18 takes one of these attacks at half, and nobody knows which: the one that loses the least by it.
+ */
 export function peril(b: Battle, foes: { u: Unit; t: Set<number> }[], u: Unit, x = u.x, y = u.y): { n: number; by: number } {
-  const at = { ...u, x, y };
+  const later: Unit = { ...u, x, y, braced: b.turn },
+    first: Unit = { ...u, x, y },
+    worst = (f: Unit, at: Unit) =>
+      Math.max(
+        ...weapons(f).map((w) => {
+          const o = forecast(b, f, w, at, x, y + item(w).range![1]).a;
+          return o.hit > 0 ? o.dmg * o.times : 0;
+        }),
+      );
   let n = 0,
-    by = 0;
+    by = 0,
+    least = Infinity;
   for (const f of foes) {
     // (whoever waits strikes at everybody within reach as well, however far they look: `sight` only says when they set out, see `think`)
-    if (!f.t.has(key(b, x, y))) continue;
-    const ws = weapons(f.u);
-    if (!ws.length) continue;
+    if (!f.t.has(key(b, x, y)) || !weapons(f.u).length) continue;
     by++;
-    n += Math.max(
-      ...ws.map((w) => {
-        const o = forecast(b, f.u, w, at, x, y + item(w).range![1]).a;
-        return o.hit > 0 ? o.dmg * o.times : 0;
-      }),
-    );
+    const most = worst(f.u, later);
+    n += most;
+    if (most > 0 && braced(b, first)) least = Math.min(least, most - worst(f.u, first));
   }
-  return { n, by };
+  return { n: least < Infinity ? n - least : n, by };
 }

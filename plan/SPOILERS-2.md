@@ -235,6 +235,9 @@ The eleven who can be lost are never needed for a fact, a goal or a turn of the 
 |---|---|---|
 | 2, 6 | "Small feet. Spiked soles." / singing and boat | Siv, Bodil / Egil's boat is there in any case; if he is gone, his cousin sails it |
 | 4 | the letter has been opened / the captain has no right to do this | Zeb and Octavia join here and are there. |
+| 4 | tells Ragna what the third sentence of the Peace says (she reads the two names under it herself) | Morris; Kestrel (at Saint Avis every child had to copy the Peace out by hand); Winnie, who has found it among her father's papers and asks at supper what the third sentence means |
+| 4 | stands in the yard at night with the horses | Morris; Kestrel; Winnie, who isn't allowed to come and has saddled them all the same |
+| 5, 9 | the soup that was traded on the ice, the first time one hears of it | Egil, Bodil (she has it from the fishermen) / Morris, Gunnar |
 | 7 | first look at Estmark | Tilda, Isak, Bodil / under the table: Siv, or nobody |
 | 9 | the fishermen step around the old man | Octavia, Morris, Ragna herself |
 | 10 | "I said so in the pantry" | Zeb, or left out: Ragna finds "quite" by herself |
@@ -257,7 +260,7 @@ Side battles and evenings have a condition each (`SPOILERS-5`): both people ther
 
 ---
 ## Personal rules
-Daniel has agreed to the twenty rules in `personal-rules-and-crests.md` (2026-12-29). All of them are built and tested, and the tests decide which ones go. Here is who gets which. The exact words, the crest's addition and the numbers stand only there and in `rule-pages.md`.
+Daniel has agreed to the twenty rules in `personal-rules-and-crests.md` (2026-12-29). All of them are built and tested, and the tests decide which ones go. Here is who gets which. **The words on the card come from `rule-pages.md` and from nowhere else;** the column here only says in short what the rule is about. What a crest adds and all numbers stand there, too.
 
 | | Who | Class | Joins | Rule | On the card | Why this one | If it is dropped |
 |---|---|---|---|---|---|---|---|
@@ -271,10 +274,10 @@ Daniel has agreed to the twenty rules in `personal-rules-and-crests.md` (2026-12
 | | Nasrin | sword, on foot | 11 | 4 | May walk on after beating a foe in her own turn. | Done, paid, next. | 1 (Siv takes S1) |
 | Ragna's | Ragna | axe, on foot | 3 | 17 | A third more damage against a foe who isn't hurt yet. | She goes first. | 1 (Siv takes S1) |
 | | Kestrel | surgeon, on foot | 3 | 11 | Friends who begin the turn beside her get back a tenth of their health. | "Hold still, or I'll hold you still." | 12 (Harriet takes S2) |
-| | Morris | armor and lance, on foot | 3 | 16 | When he attacks, a forest or fort doesn't protect the foe. | A gardener. He has been pulling things out of hedges for fourteen years. | S2 |
+| | Morris | armor and lance, on foot | 3 | 16 | When he attacks, the ground doesn't protect the foe. | A gardener. He has been pulling things out of hedges for fourteen years. | S2 |
 | | Zeb | thief, on foot | 4 | 2 | Walks past foes as if they weren't there. | Nobody has ever noticed him at the post station, either. | 1 (Siv takes S1) |
 | | Fern | rider, sword | 4 | 19 | Once in each foes' turn she strikes first when attacked. | Fast, reckless, and never lets anybody finish. | S2 |
-| | Octavia | magic, on foot | 4 | 5 | May trade places with a friend beside her, and then still act. | "On the other hand." She has to have stood on both sides of everything. | S2 |
+| | Octavia | magic, on foot | 4 | 5 | May swap places with a friend beside her, and then still act. | "On the other hand." She has to have stood on both sides of everything. | S2 |
 | | Gunnar | sword, on foot | 9 | 18 | The first foe who attacks him in each foes' turn does half the damage. | He needs eleven breaths for everything, also for being hit. | S2 |
 | | Ylva | gryphon, lance | 12 | 7 | May give a friend beside her a healing drink from her own bag. | She has always delivered things for others. | S2 |
 | Both | Casper | light magic, on foot | 15 | 13 | His blows always land on a foe with less than half its health. | He has copied every line exactly for thirteen years. | S2 |
@@ -288,7 +291,7 @@ Daniel has agreed to the twenty rules in `personal-rules-and-crests.md` (2026-12
 - **The first ones are the simplest:** 14 in the prologue, where it goes along with the lesson about the triangle, then 1, 15 and 17.
 - **After the test battle (Daniel, 2026-12-30):** 1, 3, 5, 17 and 18 are in. Rule 1 "didn't get used much, but could be useful on the right unit in game." It stays with Siv as long as her levels have the ground for it (`SPOILERS-6`, part 11, test battle 4). On foot she gains only one step for each forest tile, a rider two. If the paper trials of chapters 1 to 7 show that she hardly uses it, she takes S1, and 1 goes to Fern, whose 19 is then free. 18 fits Gunnar, who wears no heavy armor: on a knight it did nothing.
 - **How many can fail:** 6, 9 and 10 and one of the others, without anybody being left without a rule or two people having the same one. The chain is short: S2 goes to whoever needs it first. For the next one, Siv takes S1 and hands on her 1, to anybody who doesn't fly (a rider gets the most out of it). If more than that fails, 6 and 9 come in, provided that they have passed. If they haven't, new ones are needed, and that is a question for Daniel.
-- **The two leads have rules that can't win a "Get there" by themselves:** nothing that moves them. Zeb (2), Octavia (5) and Egil (8) can move themselves or a lead, and a trade counts like a walk on every map (`rule-pages.md`). So no battle needs a sentence about trading, but each "Get there" has to stand up to four tiles more in one turn. Whether the lead may be carried is still said in each of them.
+- **The two leads have rules that can't win a "Get there" by themselves:** nothing that moves them. Zeb (2), Octavia (5) and Egil (8) can move themselves or a lead, and a swap counts like a walk on every map (`rule-pages.md`). So no battle needs a sentence about trading, but each "Get there" has to stand up to four tiles more in one turn. Whether the lead may be carried is still said in each of them.
 - **Karin** is only led for two battles and has none, and neither has anybody else before they join for good. Stellan and Gunnar in the prologue and Harriet in 3 have none yet, either: nobody learns a rule that is gone again after the battle.
 - **Gunnar's sign up to 20** (people from Vardal don't see him) isn't his personal rule. While it is up, nobody from there attacks him, so 18 has nothing to do. The two never have to be explained at the same time.
 - **Isak's playing** (whoever hears him can act again) is what his class can do, as in the first game. The limit "nobody ever gets a second turn" is about the personal rules. `rule-pages.md` says so.
@@ -306,7 +309,7 @@ Daniel wants an entry for every named person and important thing that never says
 | Einar | P: Looks after the horses at Krag Hall. Has lent Arlo his gloves. | P, afterwards: Killed on the ice on March 1. 15: By Josephine's people. |
 | Gunnar | P: Lawspeaker of Vardal. Arlo grew up in his house. | 1: He took his stone off the cairn so that Arlo could get away. 5: He is Unheard. 15: He was marshal in the Ice War and had the Light turned on the camp of Estmark. 20: He may be heard again. |
 | Stellan | P: Gunnar's son. Pulled Arlo out of the water. | 1: He has given his word to kill the guest of his house. 17: His promise has no "if" in it. 20: It is whole. There is no guest in his house any more. |
-| Josephine | P: The Peacemaker. She ended the Ice War and brought both children across the ice. | 2: She has offered Arlo a hiding place. 15: She has had the letters changed for thirteen years, and she broke the Peace herself. 15: She means to turn the Light on both armies when they sleep at Halfway. 21: She has planned it since the Peace was signed. 24: Her sons Nils and Toby drowned on the Night of the Thaw. |
+| Josephine | P: The Peacemaker. She ended the Ice War and brought both children across the ice. | 2: She has offered Arlo a hiding place. 15: She has had the letters changed for thirteen years, and she broke the Peace herself. 15: She means to turn the Light on both armies when they sleep at Halfway. 21: She may have planned it since the Peace was signed. 24: She has. Her sons Nils and Toby drowned on the Night of the Thaw. |
 | Casper | 15: Copyist on Halfway. He wrote the changed letters. | |
 | Karin | P: A lieutenant who carries Josephine's cups. (No name.) | 14: Lieutenant Karin of the Strait Guard. 15: Josephine raised her. 25: She opened the gate. |
 | Harriet | 3: Arlo's mother. She raised Ragna. | 4: She signed the Peace, with its third sentence. |

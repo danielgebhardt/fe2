@@ -1,6 +1,6 @@
 # The second game's battles
 
-Written on December 29, 2026 for Daniel. "You" is always Daniel, and "I" is Opus, who wrote this. No names, places or plot on this page, and nothing from Banneret beyond chapter 12. Some things are left out on purpose, and it says so where that is the case. The full plan is in a file with `SPOILERS` in its name.
+Written on December 29, 2026 for Daniel. "You" is always Daniel, and "I" is Opus, who wrote this. Changed on December 30, 2026, after two outside reviews. No names, places or plot on this page, and nothing from Banneret beyond chapter 12. Some things are left out on purpose, and it says so where that is the case. The full plan is in a file with `SPOILERS` in its name.
 
 ## In short
 
@@ -69,7 +69,7 @@ I keep the last one to myself.
 - **No empty last turns.** Every battle has something that arrives, opens or runs out in its last third.
 - **Where you can sneak past, being seen costs something.** The guards who come then are the strongest of that part of the game. You found the ones in chapter 11 too easy.
 - **Four peaks,** one at the end of each quarter, and three easier ones and two chapters without a battle in between to catch your breath.
-- **Ten battles have blunted weapons, as in Banneret's tower.** Nobody can be lost for good there, in Classic either. Most of them are harder than the others, because they can afford to be, and they are lost when more than a third of you are out. The page before the battle tells you.
+- **Ten battles have blunted weapons, as in Banneret's tower.** Nobody can be lost for good there, in Classic either. Most of them are harder than the others, because they can afford to be, and only about a third of you may be out: 1 of 3, 2 of 5 or 6, 3 of 7 to 9, 4 of 10 to 12. The page before the battle tells you the exact number, and so does the screen during it.
 - **Clocks leave room.** Where turns are limited, there are at least two more than a good player needs.
 - **Foes keep up with a strong company** from the first side battle on.
 
@@ -100,25 +100,28 @@ This is your idea. A battle hands you certain people with fixed stats and weapon
 - The set battles are hard because there are many foes, not because the foes are stronger than your people. They are measured so that good decisions win them, and not lucky rolls.
 - Each battle has three marks: win it, win it within a number of turns, and win it without losing anybody.
 - Rewards are only for show, such as colors for your banner or a new look for a weapon.
+- They are built last, once the story, the side battles and the tower are finished. Whatever would have opened by then is open at once.
 - Losing costs nothing, and you can go back to the start of a turn, as in the story. The turn limit is the hard mark.
 - "The other side" is the riskiest of the three. It can be built, but nobody knows yet whether beating your own company is fun. I would try one before planning the other five further.
 - For later: an endless fight with a team from a fixed budget, and set battles in which you pick six of ten people.
 
 ## Crests
 
-There are 18, two more than you need, so one that you miss doesn't shut anybody out.
+There are 18, two more than you need, so one that you miss doesn't shut anybody out. The two leads need none: the story promotes both of them after chapter 13.
 
 | After chapter | Crests so far, if you do everything |
 | --- | --- |
 | 8 | 2 |
 | 12 | 6 |
-| 16 | 12 |
-| 20 | 16 |
-| 24 | 18 |
+| 16 | 13 |
+| 20 | 17 |
+| 21 | 18 |
 
-Eight come from the story, six from side battles and the tower, and four are for sale. So whoever wants everybody promoted has to save up for two of them.
+Eight come from the story, six from side battles and the tower, and four are for sale. So whoever wants everybody promoted has to save up for two of them. Those from the story come with the victory, so you can't overlook one.
 
-At some point late in the story the shops and everything on the side close. The game tells you in time.
+The last town sells a few rare things for late gold, more than anybody can afford.
+
+At some point late in the story the shops and everything on the side close. The game tells you in time. Plain weapons, staves and drinks can still be bought in camp until the end, so nobody gets stuck because everything has worn out.
 
 ## Three risky things
 
@@ -135,5 +138,6 @@ On December 29, 2026:
 - **Length:** longer, by optional battles that don't touch the balance (see "Extra battles with a fixed team").
 - **Blunted weapons:** all ten battles stay. The page before each one says that nobody can be lost for good and how many of you may be knocked out.
 - **Bosses:** each has an answer of their own at a notch, and it stays a surprise. How Banneret's chapters 13 and up feel to you decides whether something changes.
+- **After two outside reviews** (December 30, 2026): the leads are promoted after chapter 13 instead of after chapters 20 and 21, there are plain supplies in camp for the last six chapters, and the extra battles are built last.
 - **Difficulty:** like Banneret's chapters 5, 9 and 12, and only the peaks go beyond that. The really hard things are in the set battles. A Hard setting comes at the earliest once the story is complete.
 - **Goals:** the story stays as planned. Most of the extra battles are real fights with a twist, and only two or three are about sneaking or running.

@@ -30,7 +30,7 @@ Maps, numbers, foes and turns. Under "Battle" stands only what the story needs, 
 Two reviewers, 31 numbered findings and many smaller ones. The answers stand under each of them. In short:
 - **The law of 20 is written out:** Stellan's promise has no "if," three rules of Vardish law are said early, he asks Arlo whether he still wants the hook, and says his ruling aloud.
 - **5:** Arlo could have repeated Gunnar's question. **12:** the Queen's riddle is posed there. **23:** it is answered.
-- **15:** the company understands what Josephine means to do, and from then on knows place and date. 21 reveals only since when.
+- **15:** the company understands what Josephine means to do, and from then on knows place and date. 21 lets them guess since when, and 24 confirms it.
 - **16:** Arlo asks her, and she says yes, and it makes everything worse.
 - **24:** 21 to 23 take away the reasons and not the grief. Gunnar is asked, and answers for himself. Leonard speaks in his own letter. The kitchen comes after the battle, through a hatch.
 - **Josephine** has one motive and has moved the mark. **26:** why she pulls the lever is said in a full sentence. Her end is decided by those who lost somebody, and Gunnar's isn't lighter any more.
@@ -42,7 +42,7 @@ Two reviewers, 31 numbered findings and many smaller ones. The answers stand und
 Thirteen numbered points and some small facts, all of them taken. The review is closed.
 - **They warn everybody** (F-19, J-18). In 15 they tell Karin, who needs a sheet signed by both countries. In 16 Arlo asks Josephine, and she says, "All eight, dear," and the hall claps. In 17 Ragna doesn't lay a stone on it. In 22 many believe it and stay, since the others would have the Light. In 23 the Queen believes it and walks to the island at once, and that brings both armies to the closed gate.
 - **24 and 25:** why nobody shoots, why the company goes down to the water first, and why the outer doors can be passed in 26 (F-20). **The roads of shadow** were there fourteen years ago, too (F-21), reach from shore to shore (J-16), get narrower because of the water beside them, and are one number that changes with the turns (J-17).
-- **20:** Arlo hears the sentence for the first time instead of reading it (F-22); Gunnar's promise and Stellan's are told apart (J-14); the ruling says that Gunnar has a voice again (J-15). Nobody dies in this battle.
+- **20:** Arlo hears the sentence instead of reading it, for the first time since that one night in 1 (F-22); Gunnar's promise and Stellan's are told apart (J-14); the ruling says that Gunnar has a voice again (J-15). Nobody dies in this battle.
 - **26:** Toby's letter is read second, and "They've told me now" (F-24).
 - **One table** at the beginning of file 3 says who can be lost in which battle (F-23). No prize can be lost or given twice (J-20).
 
