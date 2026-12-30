@@ -156,12 +156,14 @@ Seven new rules in the whole story. Each is one or two sentences on the page bef
 Daniel's two strongest take a leader of the first game from full health to nothing in one turn, and often one of them does it alone. More health isn't the answer (a big pool makes long turns that are all alike), and neither is more defense, which only shuts out the weaker half of the company. So:
 
 **A leader's health bar has notches. A blow stops at a notch, and there something happens at once.**
-- **What "stops" means:** whatever the blow would have done beyond the notch is lost, also with a critical hit or a personal rule. A second blow of the same person comes after what happens.
-- **What happens** is different for each leader (table). Mostly they get away from where they stand, so the one who has just struck can't go on. *They aren't invulnerable.* Whoever has kept somebody with free hands on the right side can go on in the same turn. So a leader costs a plan and several people, and not a certain number of turns.
+- **What "stops" means: the fight is over at the notch.** The blow that reaches it counts up to the notch and no farther, also with a critical hit or a personal rule. What it costs and brings (wear, healing, experience) is settled once, for this blow. Then nobody strikes any more in this fight, neither the second blow nor the one back, and nothing is worn out by blows that never came. Whoever struck has acted. So **one attack never takes more than one part,** and a forecast that somebody has accepted is never worked out again in the middle.
+- **It holds for all damage,** also from the Light, the ice, or a blow that one of ours gives back in the others' turn. Healing never brings a notch back. Which part a leader is in, and that it has happened, is kept with the battle, so closing the game and going back a turn give the same.
+- **What happens** is different for each leader (table). Mostly they get away from where they stand, so the one who has just struck can't go on. *They aren't invulnerable.* Whoever has kept somebody with free hands on the right side can go on in the same turn. So a leader costs a plan and several people, and not a certain number of turns. Two or three who have prepared it well may still finish in one turn: they have earned it. It must not be the usual way.
 - **Less health and not more:** each part is what two good blows take. One notch in the first half, two from 24 on, and never more than two.
-- **It is seen and not explained.** The notches are on the bar from the beginning, and the card says "Something happens here." What it is stays unknown until then; the clue before the battle may hint at it. It is told once in the whole game, when somebody first aims at Torsten in 2, and it doesn't count toward the budget of what has to be read.
+- **It is seen and not explained.** The notches are on the bar from the beginning, and the card says "Something happens here." What it is stays unknown until then; the clue before the battle may hint at it. **The forecast says what is certain:** "The fight ends at the notch: 14 damage." It is told once in the whole game, when somebody first aims at Torsten in 2, and it doesn't count toward the budget of what has to be read.
 - After it has happened, what is different can be seen (another weapon in the hand, no shield, another place), and the forecast is right again.
-- A clock isn't lengthened by it: the leaders are in "paper".
+- **What happens may surprise, but it never takes back what was safe.** (a) Where it moves ours or changes the ground (7, 12, 21, 24, 26), the tiles in question are marked in the forecast, without a word about why. (b) The ground changes only where it always does, in step 4 of the order at the end of a turn (part 2, number 16), and is pale until then. So nobody who has finished their turn is burned or gets wet because of a notch. (c) Whoever moves or is moved goes to a free tile, the nearest one if the right one is taken, and stays where they are if there is none. Nobody of ours is ever put into the Light, onto cracked ice or off the map, and who has acted and who hasn't stays as it was.
+- A clock isn't lengthened by it, so the leaders have to be in "paper". **The clocks of 24 and 26 were worked out before there were notches** and are measured again with them, for a full company and for the smallest.
 
 | Leader | Parts | What happens at the notch | So he isn't gone in one turn, because |
 |---|---|---|---|
@@ -169,9 +171,9 @@ Daniel's two strongest take a leader of the first game from full health to nothi
 | 7 Dunn | 2 | hooks whoever is beside him, throws them two tiles back, and backs off to his boat | up close was the right idea, and has to be done twice |
 | 8 the captain | 2 | steps out through the gate and holds it shut from outside for a turn | nobody is on the other side of the gate yet |
 | 9 Aud | 2 | takes a sack from the next one herself and walks | she is a carrier now, and can be told, "Let them have it" |
-| **10 Torsten** | 2 | throws the shield away and takes the axe in both hands: easier to hurt, and hits half as hard again. He doesn't leave the gate for anybody any more | the gate tile is reached from three sides only |
+| 10 Torsten | 2 | throws the shield away and takes the axe in both hands: easier to hurt, and hits half as hard again. Two of the household step in beside him, on free tiles. *How he moves stays the same,* so he can still be drawn off the gate | two of the three sides of the gate tile are taken. He needn't be beaten: Ragna can go through while he is away |
 | 11 the sergeant | 2 | whistles; the guards who are still on their rounds come | it isn't the point to beat him at all |
-| **12 the champions** | 2 each | the master of the ring strikes a gong: everybody in this ring goes back to their edge | one break in each ring, and it is funny. There are three of ours at most |
+| **12 the champions** | 2 each | the master of the ring strikes a gong: everybody in this ring goes back to the tile at the edge on which they began. Health stays, and whoever has acted has acted; nobody leaves their ring | one break in each ring, and it is funny. There are three of ours at most |
 | 15 Karin | 1 | nothing. She sits down and says that this was in order | she needn't be beaten |
 | 16 the lieutenant | 2 | is gone in the crowd and comes out again on a marked tile next turn | shown a turn before, so one can wait there |
 | **17 Ivar** | 2 | drops the torch and runs to the next knot | whoever has found the others first has left him nowhere to run to |
@@ -179,14 +181,18 @@ Daniel's two strongest take a leader of the first game from full health to nothi
 | 20 Torsten | 1 | he gets up again after two turns anyway | |
 | 21 the foreman | 2 | strikes the ice around himself: all tiles beside him crack, and he goes over to the other side of the channel | whoever stands beside him has to get away |
 | 22 the crossbow | 2 | falls back to the next fire | |
-| **24 Ulf** | 3 | 1: the shield breaks, and with it the dark place behind him. 2: he sets his back against the iron door and calls the last four | one has to stand in the light beside him, or bring a shield |
-| **26 Falk** | 3 | 1: goes over to the other place at the chair, to the other lead's side. 2: throws a chain over the wheel, and **the Light goes round the other way** from then on (the pale marking shows it at once) | he has to be beaten from both sides, once each |
+| **24 Ulf** | 3 | 1: the shield breaks. The dark place behind him is still there for this turn, pale, and gone after it. 2: he sets his back against the iron door and calls the last four. *They are the four who would come up the servants' stairs on turn 8 anyway;* if they are there already, nobody comes | one has to stand in the light beside him, or bring a shield |
+| **26 Falk** | 3 | 1: goes over to the other place at the chair, to the other lead's side. If somebody stands there, he takes the nearest free one of the nine dark tiles on that side, and if there is none, he stays and turns around. 2: throws a chain over the wheel, and **the Light goes round the other way.** What is pale already still comes; the other way begins with the turn after that | he has to be beaten from both sides, once each |
 | F, the thief | 2 | runs up to the next floor of the tower house | |
 | Tower 4, 8, 12, the hosts | 2 | 4: takes the best weapon that still lies about. 8: cuts the rope. 12: turns the sign over to the next one | |
 
-Bold = the battle can't be won without beating them. The others can be left standing, so their notch only keeps them from being a gift.
+Bold = the battle can't be won without beating them. The others can be left standing, so their notch only keeps them from being a gift, and it never stands in the way of the goal.
 
-**How it is measured,** with a company like Daniel's (its two strongest side by side): never beaten by one person in one turn; two to four turns from the first blow to the last in nine of ten games; and what the leader does at the notch has to change where at least one of ours goes next. **If it can be tried in the first game, that is the best test of all:** its bosses are being looked at right now for the same reason.
+**How it is measured,** with a company like Daniel's (its two strongest side by side): never beaten by one person in one turn; two to four turns from the first blow to the last in nine of ten games; and what the leader does at the notch has to change where at least one of ours goes next.
+
+**How it is built:** once, for all leaders, with a line of data for each. Three different ones first (Torsten in 2, who gets away; Torsten in 10, who stays; Ulf in 24, who changes the ground), and the others when these three are right. **What has to be tried with each of them:** a blow that ends just before the notch, on it and beyond it, with a second blow and a critical hit; a weak blow and then a strong one; a miss; the last use of a weapon; a blow back in the others' turn; the Light or the ice as the one that reaches the notch; no free tile to go to; closing the game and going back a turn right there; twelve of us, three of us, and all of them with short weapons.
+
+**If it can be tried in the first game, that is the best test of all:** its bosses are being looked at right now for the same reason.
 
 ---
 # 5. Three risky things, tried on paper
@@ -530,7 +536,7 @@ For each battle: **Goal** and what loses it. **Ground** and the **decision** tha
 - **Karin's scene** plays when the fourth opens, after turn 7, or when the first of us reaches the gallery, if that is earlier. She goes down the stairs past everybody.
 - **Needs:** the man at the iron door is beaten, by anybody. **Before:** the scene on the ice.
 - **Leader:** Ulf, the brother of Sergeant Ivar from 17, and he says so. He carries the biggest shield in the house and stands at the lit end of the gallery. *The only dark tiles there are the ones right behind him.* So one has to get past him, or bring a shield of one's own. Clue: "There's one dark place up here, and it's mine."
-- **Late:** the gallery, with ten of Falk's, and half of it lit. **Few:** the Queen's guard comes along, two of them, with shields.
+- **Late:** the gallery, with ten of Falk's, and half of it lit; on turn 8 the last four come up the servants' stairs, or earlier if Ulf calls them. **Few:** the Queen's guard comes along, two of them, with shields.
 - **Gives:** **crest 8**, in the keeper's kitchen cupboard. No use any more for whoever has one already: then it is a famous weapon. **Aim:** 0.8 fall.
 
 ## 25. All the Shutters: *Pull them out*. One line
@@ -553,7 +559,7 @@ For each battle: **Goal** and what loses it. **Ground** and the **decision** tha
 - **The number to watch: how many of ours are burned in a turn, for the planner.** By hand three to five on the one turn in four when a group's whole end is lit, and hardly anybody on the others. If it is four or more in *most* turns, it has turned from a choice into a tax, and then the lit part becomes a quarter of the room, with everything else as it is.
 - **Shields make shadows for others.** That is what those are for who strike least, and theirs do it, too: whoever carries a big shield is worth striking down first, because the two behind him then stand in the light.
 - **Begins:** Arlo with five in the north, Ragna with five in the south; the player deals them. Everybody else comes on turn 3, half of them at each door, wherever the player wants them. So the whole company is there, and Karin.
-- **Won** when Arlo and Ragna stand on the two places at the chair. "Arlo 11, Ragna 11" stands under the goal and counts down. **Worse:** the two roads (part 5): ten turns, shown in the window and on the button that ends the turn, not as another line at the top.
+- **Won** when Falk is beaten and Arlo and Ragna stand on the two places at the chair. (Both, also if he has gone to another tile and the two places are free: the goal's line says it.) "Arlo 11, Ragna 11" stands under the goal and counts down. **Worse:** the two roads (part 5): ten turns, shown in the window and on the button that ends the turn, not as another line at the top.
 - **Needs:** Arlo and Ragna, and both are there in any case. **Before:** 24, 25, the two letters.
 - **Leader: Falk** stands on one of the two places at the chair, on the side of whichever lead is nearer. *He strikes back only at the side he is facing,* and one can see where he looks. He has to be beaten, because the goal needs both places. Clue, from Casper: "He has only ever had to look one way at a time."
 - If both leads are equally near, he stays as he stands. If one of ours stands on a place at the chair when a lead wants it, they change places. **Late:** on turns 4 and 6 his last men come up the stairs behind each of the two groups, ten and then ten of them, on free tiles only, which is why the others are needed. **Few:** Karin and two of the Guard, with shields, on the side that has fewer.
