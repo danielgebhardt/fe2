@@ -1,0 +1,40 @@
+name: Check
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx prettier --check .
+      - run: npm test
+      - run: npx tsx tools/levels.ts
+      - run: npx tsx tools/classic.ts
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npx tsx e2e/phone.ts
+  # everything that is checked by tapping, side by side
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        checks: [turns turns-small turns-wide, round, books pace top, between, between-small, bags, supplies battery speech, told, marks, through late, tomb column, apart pages, supper, moot tower, river, finale top12, closing1, closing2, closing3, closing4, closing5, closing6, closing7, closing8, closing9]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e -- ${{ matrix.checks }}

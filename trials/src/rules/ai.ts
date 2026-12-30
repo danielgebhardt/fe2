@@ -1,0 +1,420 @@
+/** What the other side does: one unit at a time, one order at a time. */
+import {
+  byId,
+  canHelp,
+  cls,
+  dist,
+  foes,
+  forecast,
+  inRange,
+  item,
+  key,
+  movement,
+  path,
+  reach,
+  staves,
+  stat,
+  terrain,
+  unitAt,
+  unkey,
+  weapons,
+  letter,
+  type Reach,
+} from './battle.ts';
+import { ebb, floods, lasts, marked } from './ground.ts';
+import { asleep } from './column.ts';
+import { aloof, payday, prey } from './feats.ts';
+import { floorOf } from './notches.ts';
+import { vacant } from './corners.ts';
+import { missed, sought } from './names.ts';
+import { BATTLES } from '../story/battles.ts';
+import type { Battle, Carried, Unit } from './types.ts';
+
+export type Order = {
+  id: string;
+  path: [number, number][];
+  act:
+    | { kind: 'attack'; target: string; weapon: Carried }
+    | { kind: 'staff'; target: string; staff: Carried }
+    | { kind: 'raze'; x: number; y: number }
+    | { kind: 'loot'; x: number; y: number }
+    | { kind: 'smash'; x: number; y: number }
+    | { kind: 'leave' }
+    | /** has found the one they came for */ { kind: 'meet'; target: string }
+    | { kind: 'wait' };
+};
+
+/** how much a unit likes to hit somebody: kills first, then harm done, then not being hit back */
+function worth(b: Battle, u: Unit, w: Carried, v: Unit, x: number, y: number): number {
+  const f = forecast(b, u, w, v, x, y),
+    hits = f.a.times,
+    p = f.a.hit / 100,
+    whole = !floorOf(v), // (nobody falls at a notch)
+    kill = whole && f.a.dmg * hits >= v.hp;
+  if (f.a.dmg <= 0) return f.a.hit > 0 && u.boss !== true ? -5 : -99;
+  let s = Math.min(v.hp - floorOf(v), f.a.dmg * hits) * p * 1.6 + (whole && f.a.dmg >= v.hp ? 28 * p : kill ? 18 * p * p : 0) + (f.a.crit / 100) * 8;
+  s += v.lead ? 6 : 0;
+  s += u.side === 'enemy' && marked(b) === v.id ? 60 : 0;
+  s += u.hunts && prey(b, v) ? 50 : 0;
+  s += cls(v).magic || !weapons(v).length ? 3 : 0;
+  s -= f.d.can ? Math.min(u.hp, f.d.dmg * f.d.times) * (f.d.hit / 100) * 0.35 : -4;
+  const t = terrain(b, x, y);
+  return s + t.avo * 0.06 + t.def * 0.8;
+}
+/** nobody but those who are sent for this one knows yet where they are (`Def.hidden`) */
+const hidden = (b: Battle, v: Unit) => BATTLES[b.id]?.hidden?.id === v.id && b.turn < BATTLES[b.id]!.hidden!.until;
+/** whom somebody would go for at all: lords who haven't made up their mind are left alone, except by those who came for them */
+export const after = (b: Battle, u: Unit, v: Unit) => {
+  if (v.iron || v.held || v.seeks === u.id) return false; // (nobody strikes somebody who only stands there, or their own mother)
+  if (hidden(b, v) && u.ai !== 'seek') return false;
+  if (u.ai === 'halt') return v.side === 'ally';
+  if (aloof(v) || (v.id === BATTLES[b.id]?.life && Object.values(BATTLES[b.id]!.foes).some((f) => f.hunts))) return !!u.hunts;
+  return u.hunts && u.boss ? prey(b, v) : u.side === 'enemy' || (!v.home && !missed(b, v));
+};
+function bestHit(b: Battle, u: Unit, stop: Reach): { s: number; o: Order } | null {
+  let best: { s: number; o: Order } | null = null;
+  const ws = weapons(u);
+  for (const v of b.units) {
+    if (v.hp <= 0 || v.carriedBy || !foes(u, v) || !after(b, u, v)) continue;
+    for (const k of stop.keys()) {
+      const [x, y] = unkey(b, k),
+        d = dist({ x, y }, v);
+      if (d > 3) continue;
+      for (const w of ws) {
+        if (!inRange(item(w), d)) continue;
+        // (those who have only come to look for somebody are struck when nobody of the company is near)
+        const s = worth(b, u, w, v, x, y) - stop.get(k)!.cost * 0.02 - (v.seeks ? 80 : 0);
+        if (!best || s > best.s) best = { s, o: { id: u.id, path: path(b, stop, x, y), act: { kind: 'attack', target: v.id, weapon: w } } };
+      }
+    }
+  }
+  return best && best.s > -50 ? best : null;
+}
+/** a step towards the nearest of some places, by the way that is really shortest */
+function toward(b: Battle, u: Unit, stop: Reach, goals: [number, number][], near = 1): [number, number][] | null {
+  if (!goals.length) return null;
+  const far = reach(b, u, { steps: 98, ignore: false }).all,
+    wide = reach(b, u, { steps: 98, ignore: true }).all;
+  const cost = (m: Reach, g: [number, number]) => {
+    let c = Infinity;
+    for (const [dx, dy] of near
+      ? ([
+          [0, 0],
+          [1, 0],
+          [-1, 0],
+          [0, 1],
+          [0, -1],
+        ] as const)
+      : ([[0, 0]] as const))
+      c = Math.min(c, m.get(key(b, g[0] + dx, g[1] + dy))?.cost ?? Infinity);
+    return c;
+  };
+  let m = far,
+    goal = goals.map((g) => [cost(far, g), g] as const).sort((a, c) => a[0] - c[0])[0]!;
+  if (goal[0] === Infinity) {
+    m = wide;
+    goal = goals.map((g) => [cost(wide, g), g] as const).sort((a, c) => a[0] - c[0])[0]!;
+  }
+  if (goal[0] === Infinity) return null;
+  let end: [number, number] | null = null,
+    c = Infinity;
+  for (const [dx, dy] of near
+    ? ([
+        [0, 0],
+        [1, 0],
+        [-1, 0],
+        [0, 1],
+        [0, -1],
+      ] as const)
+    : ([[0, 0]] as const)) {
+    const q = m.get(key(b, goal[1][0] + dx, goal[1][1] + dy));
+    if (q && q.cost < c) {
+      c = q.cost;
+      end = [goal[1][0] + dx, goal[1][1] + dy];
+    }
+  }
+  const way = path(b, m, ...end!);
+  for (let i = way.length - 1; i >= 0; i--) if (stop.has(key(b, ...way[i]!))) return path(b, stop, ...way[i]!);
+  return null;
+}
+
+/** somebody who only wants to get somewhere: goes on as long as no foe is close by, and never starts across the sands without being sure to reach the other side dry */
+function stroll(b: Battle, u: Unit, wait: Order): Order {
+  if (!u.to) return wait;
+  // (the way is planned over the sands even while they are under water, and keeps to dry ground where it can)
+  const stop = reach(b, u).stop,
+    low = ebb(b),
+    sands = floods({ ...b, rows: low }),
+    // (a foe who stands still is a wall, as long as there is another way: else somebody waits before a bridge for ever)
+    walls = new Set(b.units.filter((v) => v.hp > 0 && !v.carriedBy && foes(u, v) && (v.ai === 'halt' || v.ai === 'hold')).map((v) => `${v.x},${v.y}`)),
+    land = (shut: Set<string>) => ({
+      ...b,
+      rows: low.map((r, y) => [...r].map((c, x) => (shut.has(`${x},${y}`) || c === 'P' ? '#' : sands.has(`${x},${y}`) ? 'w' : c)).join('')),
+    }),
+    all = (m: Battle) => reach(m, u, { steps: 98, ignore: true }).all,
+    round = land(walls),
+    bare = walls.size && all(round).has(key(b, ...u.to)) ? round : land(new Set()),
+    far = all(bare);
+  if (!far.has(key(b, ...u.to))) return wait;
+  const way = path(bare, far, ...u.to),
+    wet = (x: number, y: number) => b.rows[y]![x] !== '~' && sands.has(`${x},${y}`),
+    steps = movement(u) * Math.max(0, lasts(b) - 1),
+    feared = b.units.filter((v) => v.hp > 0 && !v.carriedBy && foes(u, v) && weapons(v).length);
+  const near = (x: number, y: number) => feared.reduce((n, v) => Math.min(n, dist(v, { x, y })), 99),
+    now = near(u.x, u.y),
+    cost = (i: number, k: number) => way.slice(i + 1, k + 1).reduce((n, [x, y]) => n + terrain({ ...b, rows: low }, x, y).cost[cls(u).type], 0);
+  // from here to the next dry tile, before the sea is back
+  const dry = (i: number) => {
+    let k = i;
+    while (k < way.length - 1 && wet(...way[k]!)) k++;
+    return k === i || cost(i, k) <= steps;
+  };
+  const out = [u.to, ...(b.goal.kind === 'bring' ? b.goal.tiles : [])].find(([x, y]) => stop.has(key(b, x, y)));
+  if (out) return { id: u.id, path: path(b, stop, ...out), act: { kind: 'leave' } };
+  for (let i = way.length - 1; i > 0; i--) {
+    const [x, y] = way[i]!;
+    if (stop.has(key(b, x, y)) && dry(i) && (near(x, y) > 3 || near(x, y) > now)) return { id: u.id, path: path(b, stop, x, y), act: { kind: 'wait' } };
+  }
+  // somebody stands on the road itself: around them, as long as that is a step forward
+  if (!sands.size) {
+    const home = reach(bare, { ...u, x: u.to[0], y: u.to[1] }, { steps: 98, ignore: true }).all,
+      left = (k: number) => home.get(k)?.cost ?? 99,
+      best = [...stop.keys()]
+        .map((k) => [left(k), k] as const)
+        .filter(([, k]) => near(...unkey(b, k)) > 3 || near(...unkey(b, k)) > now)
+        .sort((p, q) => p[0] - q[0])[0];
+    if (best && best[0] < left(key(b, u.x, u.y))) return { id: u.id, path: path(b, stop, ...unkey(b, best[1])), act: { kind: 'wait' } };
+  }
+  return wait;
+}
+/** makes for a tile: walks on if there is a way, breaks a barricade that is in it, and hits whoever is beside the road */
+function seek(b: Battle, u: Unit, stop: Reach, hit: Order | null, wait: Order): Order {
+  const to = vacant(b, u) ?? u.to!,
+    goal = key(b, ...to);
+  if (stop.has(goal)) {
+    // whoever comes along to help holds the place and fights from there
+    const held = u.side === 'ally' ? bestHit(b, u, new Map([[goal, { cost: 0, from: null }]])) : null;
+    return { ...(held?.o ?? { id: u.id, act: { kind: 'wait' as const } }), path: path(b, stop, ...to) };
+  }
+  const free = reach(b, u, { steps: 98, smash: true }).all,
+    wide = free.has(goal) ? free : reach(b, u, { steps: 98, smash: true, ignore: true }).all;
+  if (!wide.has(goal)) return hit ?? wait;
+  const way = path(b, wide, ...to);
+  let i = way.length - 1;
+  while (i > 0 && !stop.has(key(b, ...way[i]!))) i--;
+  // a barricade can only be passed once it is broken
+  const wall = way.findIndex(([x, y]) => 'Bb'.includes(letter(b, x, y)));
+  if (wall > 0 && i >= wall) i = wall - 1;
+  while (i > 0 && !stop.has(key(b, ...way[i]!))) i--;
+  const end = way[i]!,
+    walk = path(b, stop, ...end),
+    next = way[i + 1];
+  if (next && 'Bb'.includes(letter(b, ...next))) return { id: u.id, path: walk, act: { kind: 'smash', x: next[0], y: next[1] } };
+  const there = bestHit(b, u, new Map([[key(b, ...end), { cost: 0, from: null }]]));
+  if (there) return { ...there.o, path: walk };
+  return i > 0 ? { id: u.id, path: walk, act: { kind: 'wait' } } : (hit ?? wait);
+}
+
+/** runs for `to`, or for whichever way out of a wide gap is free: around everybody as far as there is a way that isn't beside one of them, else as close as it gets */
+function flee(b: Battle, u: Unit, wait: Order): Order {
+  if (!u.to) return wait;
+  const stop = reach(b, u).stop,
+    outs = b.goal.kind === 'herd' ? b.goal.tiles : [u.to],
+    nearest = (m: Reach) =>
+      outs
+        .map((t) => ({ t, n: m.get(key(b, ...t))?.cost ?? Infinity }))
+        .filter((q) => q.n < Infinity)
+        .sort((p, q) => p.n - q.n)[0]?.t,
+    out = nearest(stop);
+  if (out) return { id: u.id, path: path(b, stop, ...out), act: { kind: 'leave' } };
+  const near = (x: number, y: number) => b.units.some((v) => v.hp > 0 && !v.carriedBy && foes(u, v) && dist(v, { x, y }) <= 1),
+    shy = { ...b, rows: b.rows.map((r, y) => [...r].map((c, x) => (near(x, y) && !(x === u.x && y === u.y) ? '#' : c)).join('')) };
+  for (const [q, o] of [
+    [shy, {}],
+    [b, {}],
+    [b, { ignore: true }],
+  ] as const) {
+    const far = reach(q, u, { steps: 98, ...o }).all,
+      end = nearest(far);
+    if (!end) continue;
+    const way = path(q, far, ...end);
+    for (let i = way.length - 1; i > 0; i--) if (stop.has(key(b, ...way[i]!))) return { id: u.id, path: path(b, stop, ...way[i]!), act: { kind: 'wait' } };
+  }
+  return wait;
+}
+
+/** goes straight to the one they have come for, whoever is on the way */
+function search(b: Battle, u: Unit, wait: Order): Order {
+  const v = sought(b, u);
+  if (!v) return wait;
+  const stop = reach(b, u).stop,
+    near = [...stop.keys()].filter((k) => dist(v, { x: unkey(b, k)[0], y: unkey(b, k)[1] }) === 1).sort((p, q) => stop.get(p)!.cost - stop.get(q)!.cost)[0];
+  if (near !== undefined) return { id: u.id, path: path(b, stop, ...unkey(b, near)), act: { kind: 'meet', target: v.id } };
+  const p = toward(b, u, stop, [[v.x, v.y]]);
+  return p ? { id: u.id, path: p, act: { kind: 'wait' } } : wait;
+}
+
+/** this near somebody of the company makes her stand still */
+export const HALT = 2;
+/** somebody of the company stands in front of one who won't touch them */
+export const halted = (b: Battle, u: Unit) => b.units.some((v) => v.side === 'player' && v.hp > 0 && !v.carriedBy && dist(u, v) <= HALT);
+export function think(b: Battle, u: Unit): Order {
+  const ai = u.ai ?? 'charge',
+    here: [number, number][] = [[u.x, u.y]],
+    wait: Order = { id: u.id, path: here, act: { kind: 'wait' } };
+  if (ai === 'none' || asleep(u) || aloof(u)) return wait;
+  if (ai === 'walk') return stroll(b, u, wait);
+  if (ai === 'flee') return flee(b, u, wait);
+  if (ai === 'watch' && !b.flags.alarm) return wait;
+  if (ai === 'halt' && halted(b, u)) return wait;
+  if (u.seeks) return search(b, u, wait);
+  const full = reach(b, u).stop,
+    stop: Reach = ai === 'hold' ? new Map([[key(b, u.x, u.y), { cost: 0, from: null }]]) : full;
+  // healers look after their own first
+  const st = staves(u);
+  if (st.length) {
+    let best: { s: number; o: Order } | null = null;
+    for (const c of st)
+      for (const v of b.units)
+        if (v !== u && !foes(u, v) && v.hp > 0 && !v.carriedBy && canHelp(c, v) && v.hp < v.stats.hp * 0.75)
+          for (const k of stop.keys()) {
+            const [x, y] = unkey(b, k);
+            if (!inRange(item(c), dist({ x, y }, v))) continue;
+            const s = v.stats.hp - v.hp - stop.get(k)!.cost * 0.1;
+            if (!best || s > best.s) best = { s, o: { id: u.id, path: path(b, stop, x, y), act: { kind: 'staff', target: v.id, staff: c } } };
+          }
+    if (best) return best.o;
+  }
+  const hit = bestHit(b, u, stop);
+  if (ai === 'seek' && u.to) return seek(b, u, stop, hit?.o ?? null, wait);
+  if (ai === 'loot' || ai === 'raze') {
+    const want = ai === 'loot' ? 'X' : 'VQ',
+      spots: [number, number][] = [];
+    b.rows.forEach((r, y) =>
+      [...r].forEach((c, x) => {
+        if (want.includes(c) && !b.flags[`seen:${x},${y}`]) spots.push([x, y]);
+      }),
+    );
+    const on = spots.find(([x, y]) => stop.has(key(b, x, y)));
+    if (on) return { id: u.id, path: path(b, stop, ...on), act: { kind: ai === 'loot' ? 'loot' : 'raze', x: on[0], y: on[1] } };
+    if (spots.length && !(hit && hit.s > 20)) {
+      const p = toward(b, u, stop, spots, 0);
+      if (p) {
+        const [x, y] = p[p.length - 1]!,
+          h = bestHit(b, u, new Map([[key(b, x, y), { cost: 0, from: null }]]));
+        return h ? { ...h.o, path: p } : { id: u.id, path: p, act: { kind: 'wait' } };
+      }
+    }
+    if (!spots.length && ai === 'loot') {
+      const edge: [number, number][] = [];
+      b.rows.forEach((r, y) =>
+        [...r].forEach((c, x) => {
+          if ((x === 0 || y === 0 || x === r.length - 1 || y === b.rows.length - 1) && terrain(b, x, y).cost.foot < 9) edge.push([x, y]);
+          void c;
+        }),
+      );
+      const e = edge.find(([x, y]) => stop.has(key(b, x, y)));
+      if (e) return { id: u.id, path: path(b, stop, ...e), act: { kind: 'leave' } };
+      const p = toward(b, u, stop, edge, 0);
+      if (p) return { id: u.id, path: p, act: { kind: 'wait' } };
+    }
+  }
+  if (hit) return hit.o;
+  if (ai === 'hold') return wait;
+  const all = b.units.filter((v) => v.hp > 0 && !v.carriedBy && foes(u, v) && after(b, u, v)),
+    lords = u.hunts ? all.filter((v) => prey(b, v)) : [],
+    targets = lords.length ? lords : all;
+  if (ai === 'wait') {
+    const s = u.sight ?? 0;
+    if (!targets.some((v) => dist(u, v) <= s)) return wait;
+  }
+  if (ai === 'heal') {
+    const p = toward(
+      b,
+      u,
+      stop,
+      b.units.filter((v) => v !== u && !foes(u, v) && v.hp > 0 && v.hp < v.stats.hp).map((v) => [v.x, v.y]),
+    );
+    return p ? { id: u.id, path: p, act: { kind: 'wait' } } : wait;
+  }
+  const named = u.side === 'enemy' ? targets.filter((v) => v.id === marked(b)) : [],
+    p = toward(
+      b,
+      u,
+      stop,
+      (named.length ? named : targets).map((v) => [v.x, v.y]),
+    );
+  if (!p) return wait;
+  // a caster or an archer doesn't walk right up to a sword it can't hurt first
+  const [x, y] = p[p.length - 1]!;
+  void unitAt;
+  void byId;
+  void letter;
+  void stat;
+  void x;
+  void y;
+  return { id: u.id, path: p, act: { kind: 'wait' } };
+}
+/** the tiles a unit could get to in its next turn: twice as far for somebody who has been paid, and also where one of its own stands who moves before it and may make room */
+export function ground(b: Battle, u: Unit): Reach {
+  if (u.ai === 'hold' || u.ai === 'none') return new Map([[key(b, u.x, u.y), { cost: 0, from: null }]]);
+  const leaves = b.units
+      .slice(
+        0,
+        Math.max(
+          0,
+          b.units.findIndex((v) => v.id === u.id),
+        ),
+      )
+      .filter((v) => v.hp > 0 && !v.carriedBy && v.side === u.side && v.ai !== 'hold' && v.ai !== 'none' && !asleep(v)),
+    room = new Set(leaves.map((v) => key(b, v.x, v.y))),
+    walk = (from?: Iterable<number>): Reach => {
+      const { stop, all } = reach(b, { ...u, spent: 0 }, { from });
+      for (const [k, v] of all) if (room.has(k)) stop.set(k, v);
+      return stop;
+    },
+    once = walk();
+  return u.paid || payday(b).has(u.id) ? walk(once.keys()) : once;
+}
+/** somebody who never strikes first, whoever is near: they only run, walk or stand there */
+export const meek = (u: Unit) => u.ai === 'none' || u.ai === 'flee' || u.ai === 'walk' || !!u.seeks;
+/** the tiles a unit could hit next turn */
+export function threat(b: Battle, u: Unit): Set<number> {
+  if (u.carriedBy || meek(u) || asleep(u) || aloof(u) || (u.hunts && u.boss && !BATTLES[b.id]?.quarry) || (u.ai === 'halt' && halted(b, u))) return new Set(); // (one who only strikes at the lords is no danger to the company)
+  const out = new Set<number>(),
+    r = [...ground(b, u).keys()],
+    W = b.rows[0]!.length;
+  for (const w of weapons(u)) {
+    const [lo, hi] = item(w).range!;
+    for (const k of r) {
+      const x = k % W,
+        y = Math.floor(k / W);
+      for (let dx = -hi; dx <= hi; dx++)
+        for (let dy = -(hi - Math.abs(dx)); dy <= hi - Math.abs(dx); dy++) {
+          const d = Math.abs(dx) + Math.abs(dy);
+          if (d >= lo && x + dx >= 0 && y + dy >= 0 && x + dx < W && y + dy < b.rows.length) out.add((y + dy) * W + x + dx);
+        }
+    }
+  }
+  return out;
+}
+/** What somebody could lose at most before they have moved at all, if they stood on this tile: everybody who can get there strikes with the worst they have, and every blow lands. Says how many could, too. */
+export function peril(b: Battle, foes: { u: Unit; t: Set<number> }[], u: Unit, x = u.x, y = u.y): { n: number; by: number } {
+  const at = { ...u, x, y };
+  let n = 0,
+    by = 0;
+  for (const f of foes) {
+    // (whoever waits strikes at everybody within reach as well, however far they look: `sight` only says when they set out, see `think`)
+    if (!f.t.has(key(b, x, y))) continue;
+    const ws = weapons(f.u);
+    if (!ws.length) continue;
+    by++;
+    n += Math.max(
+      ...ws.map((w) => {
+        const o = forecast(b, f.u, w, at, x, y + item(w).range![1]).a;
+        return o.hit > 0 ? o.dmg * o.times : 0;
+      }),
+    );
+  }
+  return { n, by };
+}
