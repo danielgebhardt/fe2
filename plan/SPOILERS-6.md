@@ -114,7 +114,7 @@ Each goal is built as one piece: when it is won, the counter, what is marked on 
 | 8 | **Fetch it and get out** | the thing (or the person) has been reached, and those named are out | "Find ..." then "Get out" | | B | 15: a person, and there are two ways |
 | 9 | **Don't let them get away** | nobody of them carries anything any more | what has left the map | too much is gone | 9 | H: it is a cart, and it is fast |
 | 10 | **Win them over** | so many have been talked to | won, needed | too many have gone | A | 22: whole companies, and somebody strikes at those who listen |
-| 11 | **The two find each other** | both named people are where they can see (or reach) each other | steps between them | one of them falls | 13 | I: two people only, in the snow. 26: at one chair, from two sides |
+| 11 | **The two find each other** | both named people are where they have to be: in sight of each other, side by side, or in the same place, as the battle says | steps between them, or who is there already | one of them falls | 13 | I: two people only, in the snow. 26: at one chair, from two sides |
 | 12 | **Pull them out** | so many have been brought to safety | on the rock: 4 of 9 | somebody falls in and the boats are full | J | 25: the ground goes |
 
 *7, 8, 10 and 12 have their first use in a side battle. Whoever skips it meets the goal in the story for the first time; so its lesson comes there, too, and in the story none of these four stands beside a rule that is new.*
@@ -133,7 +133,7 @@ Seven new rules in the whole story. Each is one or two sentences on the page bef
 | **Two companies** | "You lead both. They can't help each other." | shields in blue and green beside the health bar. A button with both faces changes over | | **6** each has its own way. **12** three small groups. **13** each opens the other's way. **26** both groups need each other |
 | **People who carry off** | "They haven't come to hurt him. Whoever carries a blanket picks him up." | the blanket on the arm; the way that the carrier will take | the carrier is struck down: whoever was carried stands there and can go on | **8** Arlo. **9** sacks. **15** either lead. **20** out of a house, and one can go after them |
 | **Guards who look around** | "They walk first and look then. Whoever stands on a marked tile is seen." | **one** marking: the tiles that will be seen after they have walked | | **11** seen = the guardroom wakes up. **15** seen = this one guard comes |
-| **Plates and gates** | "Each plate holds up the gate with the same number, but only while somebody stands on it." | the number on the plate and on its gate; the gate goes up and comes down | a foe stands on the plate, or it goes under water | **13** each company has the plates of the other. On the side in **G**: a harbor chain with two winches |
+| **Plates and gates** | "Each plate holds up the gate with the same number, but only while somebody stands on it." | the number on the plate and on its gate; the gate goes up and comes down | a foe stands on the plate, it goes under water, or two gates have to be held at once | **13** each company has the plates of the other. On the side in **G**: a harbor chain with two winches |
 | **The Light** | "Whoever ends a turn in the light is burned, theirs too. It is dark behind a pillar and behind a shield." | the floor is white; shadows are drawn, and what will be lit next is pale | | **24** one part of the house more with each shutter. **26** it goes around |
 
 **Rings and marks.** A ring means one thing in the whole game:
@@ -266,7 +266,7 @@ The worry: without anything to lose there is no tension, and somebody throws peo
 | 10 | nothing else |
 | 11 | nothing else |
 | 12 | a ring in which nobody of ours stands any more |
-| 13 | the sandbank is under water |
+| 13 | the last sand outside the yard goes under (turn 12) with somebody of Ames's still in the yard, or Arlo or Ragna isn't there |
 | 16 | the last bridge is full |
 
 **The Classic battles of the first half carry their own weight.** 2, 6, 7 and 9 are at the measure (0.4 to 0.7 each, 6 for each of the two companies), so both companies can really lose somebody before 13. 7 is a full fight and not a breather.
@@ -459,48 +459,64 @@ For each battle: **Goal** and what loses it. **Ground** and the **decision** tha
 - **Gives:** an iron-banded shield. **Aim:** 0.5 to 0.8 sit down. A breather between two nights: short, and funny.
 
 ## 13. A Hundred Steps: *The two find each other*. New: plates and gates
-*(Planned again on 2026-12-30, after Daniel had played both versions in the test battles: the smoke is out, "Open the way worked well.")*
+*(Planned again on 2026-12-30, after Daniel had played both versions in the test battles: the smoke is out, "Open the way worked well." Planned a third time on the same day, after Fable had let the paper players of `trials/` play the second version: gates one tile wide lost them 85 to 97 games of 100 to the water. The map below was played the same way.)*
 - **What it is about:** the player leads both companies, and *neither gets one step farther unless the other one lets it.* They don't know it. Each thinks that the prisoner in there is opening the gates, and that is even true, only the other way round. It is what the two have done for thirteen chapters.
-- **Ground:** a sandbank at low water, 14 wide and 22 rows long. Ragna at the north end, Arlo at the south end. An old fish weir runs across it: four fences of posts and nets, with one gate in each. In the middle on the west side the ferry house, five wide, and beside it the yard. Whoever steps onto one of the four planks in the sand hangs their weight on a rope, and somewhere a gate goes up.
+- **Ground:** a sandbank at low water, 14 wide and 22 rows long. Ragna at the north end, Arlo at the south end. An old fish weir runs across it: four fences of posts and nets, each with a gate **three tiles wide.** In the middle on the west side the ferry house, five wide, and beside it the yard. Whoever steps onto one of the planks in the sand hangs their weight on a rope, and somewhere a gate goes up.
 ```
 . . . . . R . R . . . . . .    R     Ragna and five, coming from the north
 . . . . . R R R R . . . . .    A     Arlo and five, coming from the south
-. . . . . . . . . . 1 . . .    1-4   the plates
-. . . . . . . . . . . . . .    a-d   the gates: 1 holds up a, 2 b, 3 c, 4 d
-# # # # # # # # b # # # # #    #     fence, or the wall of the ferry house
+. . . . . . . . . . 1 . . .    1-4   the plates; there are two with 3 and
+. . . . . . . . . . . . . .          two with 4
+# # # # # # # b b b # # # #    a-d   the gates: 1 holds up a, 2 b, 3 c, 4 d
+. . . . . . . . . . . . . .    #     fence, or the wall of the ferry house
 . . . . . . . . . . . . . .    W     window with an archer
-. . . . . . . . . . . . . .    D     the two doors of the ferry house
-. . . . 3 . . . . . . . . .
-# W # W # # # # # # # # d #
+. . . . 3 . . . . . . . . .    D     the doors of the ferry house: one to the
+# W D W # # # # # # # d d d          north, one to the south, two to the yard
 # # # # # . . . . . . . . .
-# # # # D . . . . . . . . .    (rows 10 to 13: the yard)
-# # # # D . . . . . 4 . . .
+# # # # D . . . . . 3 . . .    (rows 10 to 13: the yard)
+# # # # D . . 4 . . . . . .
 # # # # # . . . . . . . . .
-# W # W # # c # # # # # # #
+# W D W # c c c # # # # # #
 . . . . . . . . . . . . . .
-. . . 2 . . . . . . . . . .
+. . . 2 . . . . . . . 4 . .
 . . . . . . . . . . . . . .
-# # # # # # # # # a # # # #
+# # # # # a a a # # # # # #
 . . . . . . . . . . . . . .
 . . . . . . . . . . . . . .
 . . . . . . A A A A . . . .
 . . . . . . A . A . . . . .
 ```
-- **Decision:** how long does one company hold a gate for the other, while the water comes up behind it and the archers have it in their sights?
-- **To read:** **"Each plate holds up the gate with the same number, but only while somebody stands on it. The plates of one company open the gates of the other. Whoever stands on sand that goes under is out."** (190 letters.)
-- **How it works:** as in the test battle (`plates`, `swing` in the trial's rules). Only ours hold a plate down; a foe on it is simply in the way. A gate never comes down on anybody: it stays up as long as somebody stands under it. Nobody gets over or through a fence, no riders and nobody who flies, and it can't be broken. Nobody is carried, shoved or pulled through a closed gate either. *Changing places with a friend* works through a fence, since one of the two has gone through the gate before.
-- **The order is a ladder:** 1 (Ragna's people) lets Arlo's in, 2 (Arlo's) lets Ragna's in, 3 (Ragna's) lets Arlo's into the yard, and 4 lies in the yard and lets Ragna's in. So each of them opens the way twice, nobody has to be left behind for good, and it can't be done by one company alone or without the plates.
-- **Won** when Arlo and Ragna, both on their feet, **both stand in the yard.** Under the goal: "In the yard: Arlo. Not yet: Ragna." From gate c to gate d it is **eleven steps**, so that is about how far apart they are when they see each other.
-- **Worse: the tide,** one row at each end after each turn from turn 3 on, shown a turn before as always. The first part of each side is gone after turn 6, the second after turn 10. Whoever is caught is picked up by the boats and takes a stool; a lead who is caught loses the battle. The last turn is 11.
-- **Begins:** six of each. Four archers at the windows: two of them reach plates 2 and 3, so whoever holds one of those is shot at. Three foes in the second part on each side, six in the yard. **Turn 3:** two come out of the house on each side, and they make for the plates and stand on them. **Turn 5:** four more into the yard, for the last fight. 24 in all, none of them stronger than one of ours (Daniel on the second test battle: "way stronger enemies than allies").
-- **Needs:** the two leads. Lost when one of them sits down, when more than four of the twelve do (the stools), or when the yard goes under. **Before:** the two letters.
-- **Leader:** Ames himself on the roof, who can't be reached, and says whom the archers aim at next (`Def.names` in the first game). He names whoever stands on a plate, if somebody does, but never Arlo or Ragna (part 2, number 8). So a lead on a plate is safe from the archers and is the last to leave, with the water behind them. That is a choice worth having, and it is one more thing that nobody explains. When the two have each other in sight, he leaves.
-- **What is seen:** the number stands on the plate and on its gate, and a gate that is up has another color. Tapping either draws a line to the other. When a gate moves that isn't on the screen, the camera goes there for a moment, the first time each one opens. *The smoke is a picture only:* it hangs over the house in the scene before and lifts in the scene after. In the battle the player sees everything.
-- **Late:** the last gate, with the water one row behind whoever still stands at plate 3. **Few:** for every two who are missing in a company one of the boat's crew or of Larkmoor's people steps in; with eight or fewer in all, only the two archers who reach the plates are there, and the tide begins two turns later. *It can't get stuck:* one person on each side is enough.
-- **Gives:** **crest 4** (when the stores of both companies are put together); whoever is behind is brought up. **Aim:** 1.5 to 2 sit down. *The peak of the first half.*
-- *(Paper, tile by tile, without foes, so these are the fewest turns there can be:)* five turns with two or six on each side, also when they walk four tiles instead of five, and six or seven until everybody is in the yard; seven with one on each side. Nobody has to get wet in any of them. With foes in the way that should be six for the planner and eight or nine for a person. **That has to be measured before the clock of 11 is final.** A first version, with the gates farther from the plates, needed seven and was too long.
-- *(Paper, by the map:)* whoever holds plate 3 has nine steps to gate d, so two turns, and the sand under plate 3 goes after turn 10: they have to let go by turn 8 to be sure, and by turn 9 at the latest. Whoever holds plate 2 has five steps to gate c, and that sand goes after turn 9. For plate 1 it is four steps to gate b and turn 5.
-- **How it differs from the test battle,** which Daniel knows: there both groups walk side by side in the same direction with a stream between them. Here they come from opposite ends toward each other, the water drives them, and the plates lie under the windows.
+- **Decision:** who stays outside on the planks while everybody else goes into the yard and needs them there?
+- **To read:** **"Each plate holds up the gate with the same number, but only while somebody stands on it. Outside the yard, each company's plates open only the other company's gates."** (165 letters.) The tide is known by then and has its own marks. Under the goal it says how long each company's sand lasts ("Ragna's sand: 3 turns").
+- **How it works** (the trial has most of it: `plates`, `swing`):
+  - Plates and gates stand in the battle's data, never read off the ground, since the water changes the ground. A plate under water holds nothing.
+  - Only ours hold a plate down; a foe on it is simply in the way. With two plates for one gate, one is enough.
+  - A gate never comes down on anybody, ours or theirs: it stays up as long as somebody stands under any of its three tiles. Whoever is being carried counts for nothing.
+  - **A closed gate and a fence are walls for everything:** walking, trading places, carrying, putting down, shoving. Rule 5 is as its page says ("nobody is traded through a wall, a door"). Until the battle is won, the two companies aren't friends for each other's rules (part 5): no trades, no healing, no gifts across.
+  - After every walk, trade, picking up, putting down, fall and after the water, all gates are worked out again, by one function that screen, preview and foes all ask.
+- **The order is a ladder with a wide last rung:** 1 (Ragna's people) lets Arlo's in, 2 (Arlo's) lets Ragna's in. Then **3 and 4 are held at the same time:** each company leaves one person outside on a plank, and both go into the yard from two sides. Whoever is in the yard can step on the plank of the same number there and let the one outside follow; or somebody stays under the gate. So nobody is left behind for good. That also makes one plank outside enough if a company is short: the first ones in open the other gate from inside, only later.
+- **Won** when Arlo and Ragna, both on their feet, **stand in the yard and none of Ames's men is left there.** Under the goal: "In the yard: Arlo. Not yet: Ragna. Foes there: 4." The count has those in it who are still behind the two doors, so nobody wins by walking in before the last fight. It is judged after every deed, and at the end of a turn after the water. The boats take everybody off the sand who is still outside, so whoever stays on a plank to the end loses nothing.
+- From the middle of gate c to the middle of gate d it is **eleven steps.**
+- **Worse: the tide,** one row at each end after each turn, **from turn 5 on,** shown a turn before as always. The first parts are gone after turn 8 (plate 1 stands on a heap of stones and goes with the last row), the second ones after turn 12. Whoever is caught is picked up by the boats and takes a stool, with whomever they carry; a lead who is caught loses the battle. **The last turn is 12,** the turn in which the last sand goes, so there is one deadline to know and not two. The yard stays dry. A sign stands over anybody who has to set out this turn to get to an open gate in time (from the planks outside that is two turns before their row goes).
+- **Begins:** six of each. Four archers at the windows, who reach plates 2 and 3. **Two foes at each first gate,** so that both companies strike on turn 1. Three in the second part on each side, four in the yard. **Turn 3:** one comes out of the house on each side and makes for the plank there. **Turn 5:** four more into the yard, for the last fight. 24 in all.
+- **How strong:** *four levels below ours* on paper, and that is what decides this battle. With foes of the same level the paper players lose nearly always, with three levels less the good one wins two of three. (Daniel on the second test battle: "way stronger enemies than allies".)
+- **Needs:** the two leads. Lost when one of them sits down, when more than a third do (four of twelve; the stools, part 5), or after turn 12. **Before:** the two letters.
+- **Leader:** Ames himself on the roof, who can't be reached, and says whom the archers aim at next (`Def.names` in the first game). He names whoever stands on a plank in their reach, if somebody does, but never Arlo or Ragna (part 2, number 8). So a lead on a plank is safe from the archers and is the last to leave, with the water behind them. That is a choice worth having, and it is one more thing that nobody explains. When the two have each other in sight, he leaves.
+- **What is seen:** the number stands on the plate and on its gate, and a gate that is up has another color. Tapping either draws a line to the other. When a gate moves that isn't on the screen, the camera goes there for a moment, the first time each one opens. *The smoke is a picture only:* the player sees everything, and the people on the sand don't. The scene before says so in a line ("The smoke lies so low that one sees legs and gates, and no faces").
+- **Late:** the last of the ones from the house, with the water one row behind whoever still stands outside. **Few:** never fewer than three on each side, the lead among them: the boat's crew and Larkmoor's people fill up to that (`Def.aid`), and they count for the stools. For every two others who are missing three foes less, first from the second parts, then from the yard. *(Played with five, four and three on each side: the good one wins 80 to 90 games of 100, the plain one 60 to 87.)*
+- **It can't get stuck:** a search over all places shows that even one person on each side can always still win, with one exception: both have walked out of the yard on the same side and the gate is down behind them.
+- **Gives:** **crest 4** (when the stores of both companies are put together); whoever is behind is brought up. **Aim:** 1.5 to 2.5 sit down. *The peak of the first half.*
+- **Played on paper** (a copy of `trials/` with Fable's patch, 40 games each; the people of "Open the Way" at level 10, foes at 6):
+
+| | sharp | fair | plain | sat down | won on turn |
+|---|---|---|---|---|---|
+| the second version of this plan (Fable; foes at 5) | 15% | 3% | 5% | | |
+| the same with wide gates | 63% | 63% | 43% | | |
+| **this map** | **83%** | **80%** | **83%** | 2.0 / 2.7 / 2.9 | 8.5 / 8.6 / 9.1 |
+| "Open the Way" itself (Fable, 20 games) | 95% | 65% | 70% | | |
+
+  Hardly anybody is caught by the water any more (0.03 a game). Both companies reach the yard on nearly the same turn (4.3 and 5.4; 4.2 and 5.1; 6.1 and 6.5). A company has no foe in its own part on 3 to 4 turns in the north and 1 to 3½ in the south, of about nine. That is less than before (3.3 to 5.4), and still more than it should be: **to try when the map is built:** the one who comes out in the north on turn 3 brings a second one. *Not shown by this:* good and plain players win equally often here, so on paper the clock and the numbers carry more of it than the plates do; and the fewest turns without foes are six with one person on each side (seven when they walk four tiles).
+- **How it differs from the test battle,** which Daniel knows: there both groups walk side by side in the same direction with a stream between them. Here they come from opposite ends toward each other, the water drives them, and the last rung is held for both at once.
 
 ## 15. A Room Each: *Fetch it and get out*. One line
 - **Ground:** the house on Halfway, ground floor and cellar on one map: the two rooms and the writing room in the north, a corridor with a gallery, the big stairs in the middle, the kitchen, and in the south the boat landing. Down in the west a second way through the cellars. **Decision:** the stairs (short, watched) or the cellars (long, two locked doors that give way to three blows).
@@ -688,11 +704,13 @@ Twelve floors, six of us, ten foes, five turns, about ten minutes. Blunted weapo
 **What holds for all of it**
 1. **Nothing goes in and nothing comes out.** Level, class, weapons, personal rule and crest of everybody are written down with the battle. No experience, no gold, no crest, no weapon, no growing together, no wear. It doesn't matter for anything in the story, and no scene asks for it.
 2. **What one wins is for show:** colors and borders for the banner, looks for weapons, another box for the figures. Never a number.
-3. **Only people the player has met** are named, in the order of the story. Everybody else is "a spearman." No figure stands for somebody whose side isn't known yet, and the box never shows an empty place where somebody is still to come.
+3. **Only people the player has met** are named, in the order of the story, with classes and rules that have been seen, and until 13 never people from both companies in one team. Everybody else is "a spearman." No figure stands for somebody whose side isn't known yet, and the box never shows an empty place where somebody is still to come.
 4. **Three marks for each battle:** won; won within so many turns; won with nobody lost. They are kept one by one and needn't be won in the same try.
-5. **It opens a few at a time,** the last ones after 18 and after the end, since between 20 and the end there is no time for it (the four days of part four, when shops and tower are closed as well). It stands on the world map's page and in camp, for both companies alike.
-6. Losing costs nothing. "Again" is one tap.
-7. It is the right place to try out a class or a crest that one doesn't have yet. The page says so.
+5. **It opens a few at a time,** by which battles of the story have been won and by nothing else (kept once and for good, so it doesn't matter who has fallen since); the last ones after 18 and after the end, since between 20 and the end there is no time for it (the four days of part four, when shops and tower are closed as well). It stands on the world map's page and in camp, for both companies alike.
+6. Losing costs nothing. "Again" is one tap. **The way back to the start of the turn is there,** as in the story, or a slip of the finger on turn 6 costs ten minutes. So the first mark is for everybody who keeps at it, and the second one ("within so many turns") is the hard one.
+7. It is the right place to try out a class or a crest that one doesn't have yet. The page says so. It also says once that the levels here have nothing to do with those of the next chapter.
+8. **A place of its own in the save.** A board battle is made fresh from its data every time and knows nothing of the company, its bags, its flags or its dice. Only which battles are open, which marks are won and which looks are chosen are kept. *The check:* the story's part of the save is the same, letter by letter, before and after any board battle, won, lost, given up or closed in the middle.
+9. **Its own way of saying won or lost:** lost when all are down or somebody whom the goal names is; "Hold out" is won when the turns are over, or earlier when nobody can come any more. The marks are only looked at after a win. Being left with 1 health by Isak's rule isn't a fall.
 
 ## Twelve set battles (about 25 minutes each)
 Harder than the story, since the team is known to the unit: the planner wins about half of the first tries (never less than a quarter), and nobody has to win one to open the next. New maps of about 12x13, with goals and rules that are there already. Whoever loses all their people loses the battle, and whoever the goal names must not fall; otherwise one can lose whomever one likes, and the third mark asks for more. The page before each says so, as with the blunted weapons.
@@ -702,24 +720,39 @@ Harder than the story, since the team is known to the unit: the planner wins abo
 | 1 | 2 | Arlo, Bodil, Siv, Tilda, level 8 | 4 Hold out, a jetty | 14, 6 | one lance, one bow, no second line. The jetty is two wide, and boats land beside it from turn 3 on |
 | 2 | 4 | Ragna, Morris, Kestrel, Octavia, level 9 | 3 Get there, over a bridge | 12, 7 | the bridge is one tile wide, and on the other side stands one with an axe who beats every lance |
 | 3 | 4 | Zeb alone, level 12 | 8 Fetch it and get out, five locked rooms | 9, 10 | nobody has to be beaten, and he hits like a wet towel. The only one about sneaking |
-| 4 | 7 | Egil, Isak and four fishermen, level 13 | 1 Beat everyone | 16, 7 | everybody of ours has an axe. A third of the foes have swords, and Isak decides who strikes those twice |
-| 5 | 9 | Tilda, Kestrel, two healers and one knight, level 14 | 4 Hold out | 12, 7 | who heals whom, and who has to strike with a staff. The knight alone can't do it |
+| 4 | 7 | Egil and four fishermen with axes, and Isak, who plays, level 13 | 1 Beat everyone | 16, 7 | five axes and nothing else. A third of the foes have swords, and Isak decides who may strike twice |
+| 5 | 9 | Octavia, Zeb, Kestrel and two hunters with bows, level 14 | 1 Beat everyone | 12, 7 | **nobody of ours survives two blows.** All twelve walk, half of them slowly. The whole battle is about never being reached: a wood, a brook, and two gaps in a hedge |
 | 6 | 9 | Fern and three riders, level 15 | 2 Bring down the leader, open field | 24, 7 | foes on foot who close in from all sides. Whoever stands still is surrounded, so it is strike and ride on |
-| 7 | 11 | six, promoted, with the crest of their rule, level 24 | 1 Beat everyone | 18, 6 | the first look at the second classes: what the crests are for |
-| 8 | 13 | three pairs who have rules that help each other, level 20 | 11 The two find each other, all three pairs | 20, 8 | each pair has its own corner, and in the middle stands what they need each other for |
-| 9 | 16 | eight, everybody has one weapon with five uses, level 22 | 1 Beat everyone | 24, 8 | whoever falls drops what they had. One arms oneself as one goes, and the triangle goes by what lies nearest |
-| 10 | 18 | eight riders and fliers, level 26 | 7 Protect it, four villages | 26, 8 | the foes all walk, and half of them carry lances. One chooses where to stand first |
-| 11 | the end | Arlo and Ragna, level 40 | 4 Hold out | 40, 8 | two against forty, back to back. Easier than it looks as long as they stay together |
-| 12 | the end | twelve, all promoted, the best weapons, level 38 | 2 Bring down the leader, three of them | 30, 9 | three leaders with notches at once, each with an answer known from the story, and they help each other |
+| 7 | 11 | Arlo, Bodil, Siv, Egil, Harriet, Nasrin, promoted, with the crest of their rule, level 24 | 1 Beat everyone | 18, 6 | **six locks and six keys:** six groups of three, and each is easy for one crest and hard for the other five (the fast ones for Arlo, the ones on the hill for Siv, three kinds of weapon at once for Bodil ...). It shows what a crest does before one has to give one away |
+| 8 | 13 | three pairs who have rules that help each other, level 20 | 11 The two find each other, three times | 20, 8 | each pair begins far apart, and the way of one is held by the foes of the next. A pair counts once the two have stood side by side, and stays counted; nobody of the six may fall |
+| 9 | 16 | eight, everybody has one weapon with five uses, level 22 | 1 Beat everyone | 24, 8 | the fourth floor of the tower, bigger and the other way round: the good weapons are in the foes' hands and lie where they fall. Fists for whoever has nothing |
+| 10 | 18 | eight riders and fliers, level 26 | 7 Protect it, four villages | 26, 8 | the ground is against them: a wood along one side and a marsh in the middle, and half of the foes carry lances. One chooses where to stand first |
+| 11 | the end | Arlo and Ragna, level 40 | 4 Hold out | 20 strong ones, 8 | two against twenty. The place where they can stand back to back changes every second turn, and it is shown beforehand. The one that is meant to be a feast and not a wall |
+| 12 | the end | twelve, all promoted, the best weapons, level 38 | 2 Bring down the leader, all three | 30, 9 | three leaders with notches at once, each with an answer known from the story (4, 17 and 20), and they help each other |
+
+**How they are measured,** before one of them is tuned:
+1. **Decisions and not dice.** If the planner wins half and the plain player a third, it is dice; if the plain one wins a tenth, it is a battle. And of the planner's lost tries, how many turned on one miss or one critical hit? Where the two are close in a battle with five people or fewer (1, 2, 3, 5, 11), it gets the puzzles' rule that every blow lands.
+2. The foes needn't be stronger than ours. There are more of them for each of ours and each turn than in the story (0.3 to 0.6 in most, 0.9 in 3 and 6), and that is what makes these hard.
+3. "Beat everyone" comes four times (4, 5, 7, 9), "Hold out" and "Bring down the leader" twice. That is more plain fighting than in the story, and on purpose; so in these the team, the ground and the foes have to make the difference, and each has to pass the question of part 11: can it be won as if its line in the last column weren't there? *Not taken:* six against their own doubles, since that is the ninth floor of the tower.
 
 ## Twelve puzzles (5 to 15 minutes each)
 - **Seven to nine tiles square, the whole board on one screen, three to five of ours.** "Beat the one in the middle in one turn." The first six take one turn, the others two.
 - **No luck:** on this page every blow lands and none is critical, for them as well. It is said once and stands on every puzzle.
 - Undo of each step, as often as one likes, and no counter for it.
-- **Each is about one thing the game can do:** the steps after helping somebody (Tilda), trading places (Octavia), picking up and putting down (Egil), the third more against somebody unhurt (Ragna first), the triangle turned by a change of weapon, a shove from a door, striking last with the right person. So each personal rule has one place where it shines, and whoever has done the puzzle uses it in the story.
+- **Each is about one thing the game can do,** and most of them about one personal rule: the steps after helping somebody (Tilda), picking up and putting down (Egil), trading places (Octavia), the third more against somebody unhurt (Ragna first), the triangle turned by a change of weapon, a shove from a door. *A puzzle is the example from the rule's page made playable,* so it is the test of the rule as well, and a rule that is dropped takes its puzzle with it. Rules that only do something in the foes' turn (12, 18, 19) or with luck (13) get none, or a puzzle with two turns; twelve puzzles needn't cover eighteen rules.
+- **Not always "beat the one in the middle":** also "get him out", "nobody may be hurt in their turn", "stand here with both".
 - Opened two at a time: after 2, 4, 7, 11, 16 and 18. **The first two are worked out to the last tile and checked before the other ten are planned.**
-- **Checked by a program** that tries all orders: there is an answer; the obvious order (strongest first, nearest first) isn't one; and if there are more than three answers that are really different, it isn't a puzzle.
-- A hint when asked for, in two steps: who moves first, then where to.
+- **The first two are for 3 (Tilda) and 8 (Egil),** who both come with battle 2. In Tilda's somebody really has to be hurt, or nobody is helped and nobody walks on.
+- **What a program checks,** with the game's own rules and only what the buttons allow:
+  1. There is an answer.
+  2. **The rule is needed:** without it there is none.
+  3. Everybody is needed: without any one person there is none.
+  4. The obvious ways fail (strongest first, nearest first).
+  5. Of all the first deeds that are possible, at most one in five still leaves an answer.
+  6. At most three answers that are really different. *Two are the same when the same people do the same deeds to the same targets;* where they stand and the order of things that don't depend on each other don't count.
+- **How much a program can try:** one turn with five people is about 10^12 ways, and a few minutes once tiles that make no difference are taken together. Two turns are that number squared. So **the ones with two turns have three people at most,** and the foes' turn in between has to be certain (no dice, a fixed order). Where it can't count to the end, it only has to show 1, 2 and 4.
+- **Hard and not just long:** one deed for each person, five at most. The rule is used the second way, the one its card doesn't show at once: a trade that brings a friend forward and not oneself, two steps after helping that open a tile for the next one.
+- A hint when asked for, in two steps: who moves first, then where to. It is the beginning of an answer that can still be reached from how the board stands; if there is none any more, it says "Go back one step first."
 
 ## Six battles from the other side (about 30 minutes each)
 The map and the people of a battle that has been won, and the player leads the others. Each opens as soon as its battle is won.
@@ -733,12 +766,15 @@ The map and the people of a battle that has been won, and the player leads the o
 | 5 | 11 | the guards: before each turn one sets which way they walk, and six people one can't see try to get past |
 | 6 | 17 | the ones who hide: stand among neighbors, and be found last |
 
-- **Our company is played by the machine** then, and that is what is new to build here: it needs to play for a goal and not only strike (`tools/person.ts` has a player like that already, but a slow one). If it isn't good enough, more people help it and not cheating.
+- **How it is done: the data is turned over and not the game** (Fable's idea). The people whom the player leads are guests with a battle of their own (`Def.guests`), and our company stands on the foes' side, with the brains that foes already have. Then every page, forecast and danger mark works as it is. 1 is `life` and `hunts` from the first game with the sides exchanged, 3 is foes who go for whoever carries, 4 is somebody who walks to a tile with people around them, 6 is a patrol; 2 needs people who hold doorways, which is a matter of where they are put. **Only 5 needs something new** (people who sneak past rounds that the player has just changed) and is planned last. What our company then can't do is play like a person: its personal rules work, but nobody uses them on purpose.
+- **So the risk isn't whether it can be built, but whether it is fun** to beat one's own company, played plainly and helped by numbers. *The smallest thing that would tell,* and only when Daniel says that something may be built: one battle of the first game with `life` and `hunts` in `trials/`, the sides exchanged in its data, 40 games each on paper. Three numbers: how often the planner and the plain player win (they should be clearly apart, and the planner well above half), on which turn the first of the company reaches the one man, and how many have fallen by then. If they come one by one and fall one by one, the order in which they arrive is fixed in the data before anybody writes a better brain.
+- What a page says about one of these is what that side knew then, and nothing of why.
 - 13, 15, 20 and everything after 20 are left out: from the other side they would say what the story says at another place. In 2 and 10 nobody is told that they are the ones who want to kill somebody; on the board one catches a figure.
-- **The riskiest third.** It is tried with number 1 before the other five are planned further.
+- **Still the riskiest third.** Number 1 is tried before the other five are planned further.
 
 ## How it is built
-- A battle with people of its own is there (`Def.guests` of the first game: nothing but a prize comes home, and here not even that). New are the page with three marks for each, the undo of single steps, the program that checks the puzzles, and a machine that plays for a goal.
+- A battle with people of its own is there (`Def.guests` of the first game: nothing but a prize comes home, and here not even that). New are the page with three marks for each, the undo of single steps and the program that checks the puzzles.
+- **Hours,** by the formula in part 13: the twelve set battles 203 minutes if each is won at once, about 4 hours with the pauses, 6 to 7½ if half of the first tries are lost. The six from the other side 3. The puzzles 2, and nobody can know that yet. So ten hours is about right, and a player who wants all marks needs more.
 - **When:** after everything of the story's part it belongs to. The story never waits for the board. The first six puzzles are cheap and come with part 2.
 - **Later, if Daniel likes it:** an endless fight with a team from a fixed budget, on fixed maps; and set battles in which one picks six of ten.
 
@@ -958,7 +994,7 @@ Nothing here changes the plot. Each is a line or a row in a table. **All 16 are 
 3. **6** needs one sentence that says why they are on foot: at low water no boat gets over the reef with people in it.
 4. **8:** a farm bell on a post in the yard, so that Arlo has a reason to go outside. One line from Harriet: "Ring it. Somebody will complain, and then they're awake."
 5. **9: all sacks can be saved.** Then nobody "got to keep a sack." The witness in 12 needs a second version: he got nothing, and says so, and speaks for her all the same.
-6. **13:** the ferry house stands on a sandbank, and the tide comes from both ends. *Changed on 2026-12-30:* an old fish weir runs across the bank, with four gates that are worked by planks in the sand, and each side needs one line when its first gate goes up: "Somebody in there is opening the gates for us." The smoke is only seen in the scenes.
+6. **13:** the ferry house stands on a sandbank, and the tide comes from both ends. *Changed on 2026-12-30:* an old fish weir runs across the bank, with four gates that are worked by planks in the sand, and each side needs one line when its first gate goes up: "Somebody in there is opening the gates for us." The smoke is only seen in the scenes, and one line before the battle says that nobody down there can see faces. The scene after it begins with the two walking out from among their people, wherever they stood in the battle.
 7. **15 and 16:** Ames's men carry the leads back (to their rooms; up the steps to her). One line of Josephine's for it: "Back to bed, dear."
 8. **17:** Falk's people stand among the neighbors and look like them until one is near. "Some who came with Falk" says it already; the battle begins outside the wall and not at the hall.
 9. **18:** "They have saved half of it" depends on the battle: three to six bays are standing. Two versions, or "enough of it."

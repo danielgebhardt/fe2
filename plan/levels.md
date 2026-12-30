@@ -99,7 +99,8 @@ This is your idea. A battle hands you certain people with fixed stats and weapon
 - Teams only have people you have already met. Some are at a level or in a class that you haven't reached yet.
 - Each battle has three marks: win it, win it within a number of turns, and win it without losing anybody.
 - Rewards are only for show, such as colors for your banner or a new look for a weapon.
-- "The other side" is the riskiest of the three, because the computer has to lead your company well. I would try one before planning the other five further.
+- Losing costs nothing, and you can go back to the start of a turn, as in the story. The turn limit is the hard mark.
+- "The other side" is the riskiest of the three. It can be built, but nobody knows yet whether beating your own company is fun. I would try one before planning the other five further.
 - For later: an endless fight with a team from a fixed budget, and set battles in which you pick six of ten people.
 
 ## Crests
