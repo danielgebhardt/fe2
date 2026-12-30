@@ -499,6 +499,7 @@ For each battle: **Goal** and what loses it. **Ground** and the **decision** tha
 - **Late:** the last gate, with the water one row behind whoever still stands at plate 3. **Few:** for every two who are missing in a company one of the boat's crew or of Larkmoor's people steps in; with eight or fewer in all, only the two archers who reach the plates are there, and the tide begins two turns later. *It can't get stuck:* one person on each side is enough.
 - **Gives:** **crest 4** (when the stores of both companies are put together); whoever is behind is brought up. **Aim:** 1.5 to 2 sit down. *The peak of the first half.*
 - *(Paper, tile by tile, without foes, so these are the fewest turns there can be:)* five turns with two or six on each side, also when they walk four tiles instead of five, and six or seven until everybody is in the yard; seven with one on each side. Nobody has to get wet in any of them. With foes in the way that should be six for the planner and eight or nine for a person. **That has to be measured before the clock of 11 is final.** A first version, with the gates farther from the plates, needed seven and was too long.
+- *(Paper, by the map:)* whoever holds plate 3 has nine steps to gate d, so two turns, and the sand under plate 3 goes after turn 10: they have to let go by turn 8 to be sure, and by turn 9 at the latest. Whoever holds plate 2 has five steps to gate c, and that sand goes after turn 9. For plate 1 it is four steps to gate b and turn 5.
 - **How it differs from the test battle,** which Daniel knows: there both groups walk side by side in the same direction with a stream between them. Here they come from opposite ends toward each other, the water drives them, and the plates lie under the windows.
 
 ## 15. A Room Each: *Fetch it and get out*. One line
@@ -689,34 +690,34 @@ Twelve floors, six of us, ten foes, five turns, about ten minutes. Blunted weapo
 2. **What one wins is for show:** colors and borders for the banner, looks for weapons, another box for the figures. Never a number.
 3. **Only people the player has met** are named, in the order of the story. Everybody else is "a spearman." No figure stands for somebody whose side isn't known yet, and the box never shows an empty place where somebody is still to come.
 4. **Three marks for each battle:** won; won within so many turns; won with nobody lost. They are kept one by one and needn't be won in the same try.
-5. **It opens a few at a time** and never closes, except during the four days of part four. It stands on the world map's page and in camp, for both companies alike.
+5. **It opens a few at a time,** the last ones after 18 and after the end, since between 20 and the end there is no time for it (the four days of part four, when shops and tower are closed as well). It stands on the world map's page and in camp, for both companies alike.
 6. Losing costs nothing. "Again" is one tap.
 7. It is the right place to try out a class or a crest that one doesn't have yet. The page says so.
 
 ## Twelve set battles (about 25 minutes each)
-Harder than the story, since the team is known to the unit: the planner wins about half of the first tries, and each has to be won by the planner in at least one of four. New maps of about 12x13, blunted weapons in name only (one can lose whomever one likes; the third mark asks for more).
+Harder than the story, since the team is known to the unit: the planner wins about half of the first tries (never less than a quarter), and nobody has to win one to open the next. New maps of about 12x13, with goals and rules that are there already. Whoever loses all their people loses the battle, and whoever the goal names must not fall; otherwise one can lose whomever one likes, and the third mark asks for more. The page before each says so, as with the blunted weapons.
 
-| | After | Team | What makes it its own |
-|---|---|---|---|
-| 1 | 2 | Arlo, Bodil, Siv, Tilda, level 8 | hold a jetty six turns. One lance, one bow, no second line |
-| 2 | 4 | Ragna, Morris, Kestrel, Octavia, level 9 | the bridge is one tile wide, and there is one sword on the other side that Morris can't stand up to |
-| 3 | 4 | Zeb alone, level 12, and five locked rooms | nobody has to be beaten, and he hits like a wet towel |
-| 4 | 7 | Egil and Isak, four fishermen | everybody has an axe. So do they, but they also have swords |
-| 5 | 9 | four healers and one knight | who heals whom, and who has to strike with a staff |
-| 6 | 9 | Fern and three riders | open field against thirty who walk. Never stand still |
-| 7 | 11 | six, promoted, with the crest of their rule | the first look at the second classes: what the crests are for |
-| 8 | 13 | three pairs who have rules that help each other | each pair has its own corner, and they are too far apart |
-| 9 | 16 | everybody has one weapon with five uses | thirty foes have thirty weapons, and whoever falls drops theirs |
-| 10 | 18 | nobody on foot against nobody on a horse | the ground decides, and one may choose where to stand first |
-| 11 | 20 | Arlo and Ragna, level 40 | two against forty. Short, loud, and easier than it looks if they stay together |
-| 12 | 20 | twelve, all promoted, the best weapons | three leaders with notches at once, each with a different second half |
+| | After | Team | Goal | Foes, turns | What makes it its own |
+|---|---|---|---|---|---|
+| 1 | 2 | Arlo, Bodil, Siv, Tilda, level 8 | 4 Hold out, a jetty | 14, 6 | one lance, one bow, no second line. The jetty is two wide, and boats land beside it from turn 3 on |
+| 2 | 4 | Ragna, Morris, Kestrel, Octavia, level 9 | 3 Get there, over a bridge | 12, 7 | the bridge is one tile wide, and on the other side stands one with an axe who beats every lance |
+| 3 | 4 | Zeb alone, level 12 | 8 Fetch it and get out, five locked rooms | 9, 10 | nobody has to be beaten, and he hits like a wet towel. The only one about sneaking |
+| 4 | 7 | Egil, Isak and four fishermen, level 13 | 1 Beat everyone | 16, 7 | everybody of ours has an axe. A third of the foes have swords, and Isak decides who strikes those twice |
+| 5 | 9 | Tilda, Kestrel, two healers and one knight, level 14 | 4 Hold out | 12, 7 | who heals whom, and who has to strike with a staff. The knight alone can't do it |
+| 6 | 9 | Fern and three riders, level 15 | 2 Bring down the leader, open field | 24, 7 | foes on foot who close in from all sides. Whoever stands still is surrounded, so it is strike and ride on |
+| 7 | 11 | six, promoted, with the crest of their rule, level 24 | 1 Beat everyone | 18, 6 | the first look at the second classes: what the crests are for |
+| 8 | 13 | three pairs who have rules that help each other, level 20 | 11 The two find each other, all three pairs | 20, 8 | each pair has its own corner, and in the middle stands what they need each other for |
+| 9 | 16 | eight, everybody has one weapon with five uses, level 22 | 1 Beat everyone | 24, 8 | whoever falls drops what they had. One arms oneself as one goes, and the triangle goes by what lies nearest |
+| 10 | 18 | eight riders and fliers, level 26 | 7 Protect it, four villages | 26, 8 | the foes all walk, and half of them carry lances. One chooses where to stand first |
+| 11 | the end | Arlo and Ragna, level 40 | 4 Hold out | 40, 8 | two against forty, back to back. Easier than it looks as long as they stay together |
+| 12 | the end | twelve, all promoted, the best weapons, level 38 | 2 Bring down the leader, three of them | 30, 9 | three leaders with notches at once, each with an answer known from the story, and they help each other |
 
 ## Twelve puzzles (5 to 15 minutes each)
 - **Seven to nine tiles square, the whole board on one screen, three to five of ours.** "Beat the one in the middle in one turn." The first six take one turn, the others two.
 - **No luck:** on this page every blow lands and none is critical, for them as well. It is said once and stands on every puzzle.
 - Undo of each step, as often as one likes, and no counter for it.
 - **Each is about one thing the game can do:** the steps after helping somebody (Tilda), trading places (Octavia), picking up and putting down (Egil), the third more against somebody unhurt (Ragna first), the triangle turned by a change of weapon, a shove from a door, striking last with the right person. So each personal rule has one place where it shines, and whoever has done the puzzle uses it in the story.
-- Opened two at a time: after 2, 4, 7, 11, 16 and 20.
+- Opened two at a time: after 2, 4, 7, 11, 16 and 18. **The first two are worked out to the last tile and checked before the other ten are planned.**
 - **Checked by a program** that tries all orders: there is an answer; the obvious order (strongest first, nearest first) isn't one; and if there are more than three answers that are really different, it isn't a puzzle.
 - A hint when asked for, in two steps: who moves first, then where to.
 
