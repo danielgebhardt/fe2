@@ -4,7 +4,7 @@ This belongs to changes 1 and 2 of [the ten changes](ten-changes.md). "You" is a
 
 Everybody in the company gets one rule of their own, chosen from the 20 candidates below. Crests come one at a time, and a crest also adds something new to the person's rule. So the question with every crest is who gets it first. Whoever plays everything can promote everybody by the end. No plot here, and no names: who gets which rule follows once the people are known.
 
-Fable and Astra (Jarvis) have reviewed the first version. Both say to keep the idea. What became of the first 24 candidates is [at the end of the list](#what-became-of-the-first-24).
+**Daniel agreed to all of this on December 29, 2026:** all 20 rules stay until the tests decide, and so do the crest plan and the experience rule. Fable and Astra (Jarvis) had reviewed it twice before. What became of the first 24 candidates is [at the end of the list](#what-became-of-the-first-24).
 
 ## What every personal rule has to fulfill
 
@@ -37,7 +37,7 @@ There are 20 for 16 to 18 people, and two spares. Thirteen of them are about whe
 
 | # | On the card | A crest adds | Watch |
 | --- | --- | --- | --- |
-| 1 | Forests and hills cost only one step. | Fords and marshes, too. | No use to riders who can't enter a forest, or to anybody who flies |
+| 1 | Forests and hills cost only one step. | Fords and marshes, too. | Worth the most to riders, and nothing to anybody who flies |
 | 2 | Walks past foes as if they weren't there. | May walk up to two tiles after attacking. | Goals that are won by reaching a tile |
 | 3 | May walk up to two tiles after helping somebody. | Their staves reach one tile farther. | Helping means healing, giving a drink, picking up or putting down, and nothing else. The crest is for somebody with staves |
 | 4 | May walk up to two tiles after beating a foe in their own turn. | May then still open a chest or a door, or visit a house. | Riders can do part of it already |
@@ -105,14 +105,14 @@ Foes have no personal rules, so most rules never meet each other. These are left
 
 - **Help from a person nearby** (5, 11 and 12, and with a crest 13 and 16) together with each of the other rules.
 - **Every rule with what is there already:** riders who ride on, thieves, weapons that strike twice or heal, critical hits, weapons on their last use, and rescuing.
-- **Every rule with every tower quirk** and every kind of goal. If the company meets its own doubles in the tower again, the doubles have the rules as well.
+- **Every rule with every tower quirk** and every kind of goal.
 - **All rules that move people, together:** how far three or four of them can bring one person in a single turn. No goal may be reached earlier than its battle allows for.
 
 **An example, for number 18.** Three foes can reach somebody and would do 14, 10 and 8 damage. Nobody knows who comes first, so the worst case is that the weakest attack is halved: 14 + 10 + 4 = 28. That is the number on the screen. 32 would be too much, and 25 would be a promise the game can't keep.
 
 ## Seven steps, and a way out at each
 
-1. **You pick from the list above.** Say which rules you like and which you don't.
+1. **You pick from the list above.** Done: all 20 stay for now.
 2. **People and rules are matched** in the story plan. The first people you get have the simplest rules, and new ones arrive one at a time.
 3. **Each rule gets a page of its own:** the exact words, when it is decided, what the screen shows, all the meetings from above, and two examples worked out in numbers. The other reviewers try to break it on paper.
 4. **All rules are asked in one place.** The forecast, the fight, the danger tiles, "What can hit me here?" and the foes' own planning get their answer from the same function. Looking at a forecast never uses anything up. With every rule switched off, whole battles have to come out exactly as before, down to the dice.
