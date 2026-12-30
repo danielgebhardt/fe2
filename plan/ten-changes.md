@@ -20,7 +20,7 @@ Daniel said yes to all ten on December 29. The first two are planned in detail i
 
 ### 1. Everybody has one rule of their own
 
-**You notice:** each person's card has one line that makes them different. For example, "May still walk two tiles after helping somebody" or "Takes only half of the first blow in a battle." You liked that every tower floor has a quirk, and this does the same for people. They are rules, not small bonuses.
+**You notice:** each person's card has one line that makes them different. For example, "May walk up to two tiles after helping somebody" or "The first foe who attacks them in each foes' turn does half the damage." You liked that every tower floor has a quirk, and this does the same for people. They are rules, not small bonuses.
 
 **Cost:** large, and the riskiest item here, because every rule has to be right in the forecast and in the danger tiles too. So they are planned and tested before the first map, with spares for the ones that fail, and the game also works without them.
 
@@ -68,7 +68,7 @@ Banneret has 123 friends' talks, and an ordinary game shows only about 41 of the
 
 **You notice:** before you confirm a step, you see which foes can reach that tile and the most damage they could do together. Today you see that a tile is dangerous, but not how dangerous.
 
-**Cost:** small to medium, low risk. The game already works this out for itself when it places your people.
+**Cost:** small to medium, low risk. The game already works out something like it when it places your people, but too carefully: it adds up everybody who could come. The number on the screen counts only as many hand-to-hand fighters as there are free tiles around the spot, plus everybody who strikes from farther away. It counts normal hits, and a sign says when somebody could land a critical one.
 
 ### 9. A battle diary
 
