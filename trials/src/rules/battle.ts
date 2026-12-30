@@ -13,6 +13,7 @@ import { ROOM } from './supplies.ts';
 import { spares } from './ready.ts';
 import { joins } from './setup.ts';
 import { promised } from '../story/route.ts';
+import { braced, cost, fresh, THIRD } from './knacks.ts';
 import { apart, count, freed, isTrial, judge, keepsOff, limit, lostBy, rouseThem } from './trials.ts';
 import {
   aloof,
@@ -45,6 +46,8 @@ export const isWeapon = (i: Item) => i.kind !== 'use' && i.kind !== 'key' && i.k
 export const has = (u: Unit, t: string) => !!cls(u).traits?.includes(t as never) || (t === 'sworn' && !!u.sworn);
 export const letter = (b: Battle, x: number, y: number) => b.rows[y]?.[x] ?? '#';
 export const terrain = (b: Battle, x: number, y: number): Terrain => TERRAIN[letter(b, x, y)] ?? TERRAIN['.']!;
+/** woods and hills (rule 1 of `knacks.ts`) */
+export const TERRAIN_SLOW = new Set(['f', 'h', '^']);
 export const setLetter = (b: Battle, x: number, y: number, c: string) => {
   b.rows[y] = b.rows[y]!.slice(0, x) + c + b.rows[y]!.slice(x + 1);
 };
@@ -91,8 +94,7 @@ export function reach(
     /** may set out from any of these tiles as well: the second walk of somebody who acts twice */ from?: Iterable<number>;
   } = {},
 ): { stop: Reach; all: Reach } {
-  const type = cls(u).type,
-    max = o.steps ?? movement(u) - u.spent,
+  const max = o.steps ?? movement(u) - u.spent,
     all: Reach = new Map([[key(b, u.x, u.y), { cost: 0, from: null }]]),
     open: [number, number, number][] = [[0, u.x, u.y]];
   for (const k of o.from ?? [])
@@ -122,7 +124,7 @@ export function reach(
         v = who.get(k);
       if (v && foes(u, v) && !o.ignore) continue;
       const L = o.smash ? letter(b, nx, ny) : '',
-        n = c + (L === 'B' ? 6 : L === 'b' ? 3 : terrain(b, nx, ny).cost[type]),
+        n = c + (L === 'B' ? 6 : L === 'b' ? 3 : cost(b, u, nx, ny)),
         nc = brake?.has(k) && !brake.has(key(b, x, y)) ? Math.max(n, max - 1) : n;
       if (nc > max || (all.get(k)?.cost ?? Infinity) <= nc) continue;
       all.set(k, { cost: nc, from: key(b, x, y) });
@@ -207,11 +209,22 @@ export type Odds = {
   as: number;
   weapon?: Carried;
   /** the one who strikes gets back what the blow takes */ drain?: boolean;
+  /** a personal rule has changed the damage: a third more, or half of it */ why?: 'third' | 'half';
 };
 export type Forecast = { a: Odds; d: Odds; dist: number };
 /** what each half of a pair gains beside the other */
 export const PAIR = { dmg: 4, hit: 10 };
-function odds(b: Battle, u: Unit, w: Carried | undefined, v: Unit, vw: Carried | undefined, d: number, ux: number, uy: number): Odds {
+function odds(
+  b: Battle,
+  u: Unit,
+  w: Carried | undefined,
+  v: Unit,
+  vw: Carried | undefined,
+  d: number,
+  ux: number,
+  uy: number,
+  /** began the fight */ first = false,
+): Odds {
   const i = w && item(w),
     vi = vw && item(vw),
     can = !!i && inRange(i, d),
@@ -239,10 +252,14 @@ function odds(b: Battle, u: Unit, w: Carried | undefined, v: Unit, vw: Carried |
     // they have raised their guard, somebody big stands in front of them, or this floor of the tower wants everybody to fight by themselves
     half =
       !!v.guarded || shielded(b, v) || (b.rule === 'apart' && b.units.some((q) => q !== u && q.hp > 0 && !q.carriedBy && !foes(u, q) && dist(q, at) === 1)),
-    full = Math.max(0, atk - def);
+    third = first && fresh(u, v),
+    full = third ? THIRD(Math.max(0, atk - def)) : Math.max(0, atk - def),
+    chance = asleep || b.rule === 'sure' ? 100 : Math.min(100, Math.max(0, hit - avo)),
+    // (only an attack that could do something uses it up)
+    brace = first && !half && full > 0 && chance > 0 && !v.iron && u.side === 'enemy' && braced(b, v);
   return {
-    dmg: v.iron || (i.kind === 'bow' && v.items.some((c) => item(c).id === 'thedoor')) ? 0 : half ? Math.ceil(full / 2) : full,
-    hit: asleep || b.rule === 'sure' ? 100 : Math.min(100, Math.max(0, hit - avo)),
+    dmg: v.iron || (i.kind === 'bow' && v.items.some((c) => item(c).id === 'thedoor')) ? 0 : half || brace ? Math.ceil(full / 2) : full,
+    hit: chance,
     crit: Math.min(100, Math.max(0, crit)),
     times: (as - vas >= 4 ? 2 : 1) * (i.brave ? 2 : 1),
     can,
@@ -252,6 +269,7 @@ function odds(b: Battle, u: Unit, w: Carried | undefined, v: Unit, vw: Carried |
     weapon: w,
     // (where nobody may heal, a weapon doesn't either)
     ...(i.drain && b.rule !== 'bare' && { drain: true }),
+    ...((third || brace) && { why: brace ? ('half' as const) : ('third' as const) }),
   };
 }
 /** somebody stands right beside the one who takes half of every blow for them */
@@ -273,7 +291,7 @@ export function forecast(b: Battle, a: Unit, w: Carried, d: Unit, x = a.x, y = a
           : weapons(d).find((c) => inRange(item(c), n)) && d.side === 'enemy'
             ? weapons(d).find((c) => inRange(item(c), n))
             : armed(d);
-  const A = odds(b, a, w, d, dw, n, x, y);
+  const A = odds(b, a, w, d, dw, n, x, y, true);
   // the defender's own ground counts for them, the attacker's for the attacker
   const px = a.x,
     py = a.y;
@@ -345,6 +363,7 @@ export type Fight = {
   ranks: { id: string; kind: Kind; rank: string }[];
   /** the Sworn who woke up because their captain fell */ woke?: string[];
   /** who was woken by the noise */ roused?: string[];
+  /** the first attack of their turn on somebody who takes only half of that one */ halved?: true;
   /** has had enough, and rides off */ left?: string;
   /** a leader was brought down to a notch, and this is what they did about it */ stirred?: Stirred;
   /** a lord who was struck by the other side: that is a good word, too. `won`: it was enough */ stung?: { id: string; won: boolean };
@@ -457,6 +476,10 @@ export function fight(b: Battle, a: Unit, w: Carried, d: Unit): Fight {
       ranks: [],
     };
   const slept = asleep(d);
+  if (f.a.why === 'half') {
+    d.braced = b.turn;
+    out.halved = true;
+  }
   const dw = f.d.can ? f.d.weapon : undefined;
   if (dw && d.items[0] !== dw) {
     d.items.splice(d.items.indexOf(dw), 1);

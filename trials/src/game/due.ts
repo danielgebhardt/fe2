@@ -26,7 +26,7 @@ export const notices = (b: Battle): string[] | undefined => {
   const l = b.turn === 1 ? Object.keys(NOTICES).flatMap((k) => NOTICES[k]!(b).map((_, i) => `${k}:${i}`)) : [];
   return l.length ? l : undefined;
 };
-const GOALS = ['meet', 'wake', 'corners', 'paper', 'leave', 'bells', 'boats', 'moot', 'winch', 'herd', 'save', 'sight', 'join', 'keep', 'ferry'];
+const GOALS = ['meet', 'wake', 'corners', 'paper', 'leave', 'bells', 'boats', 'moot', 'winch', 'herd', 'save', 'sight', 'join', 'keep', 'ferry', 'clear'];
 export function due(b: Battle): string[] {
   const d = BATTLES[b.id]!,
     out: string[] = [],

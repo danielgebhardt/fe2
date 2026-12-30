@@ -29,12 +29,17 @@ import {
 } from '../src/rules/battle.ts';
 import { again } from '../src/rules/feats.ts';
 import { arrivals, start, type Company } from '../src/rules/setup.ts';
+import { helped, mayRide, partners, swapPlaces } from '../src/rules/knacks.ts';
 import * as T from '../src/rules/trials.ts';
 import type { Battle, Carried, Unit } from '../src/rules/types.ts';
 import { BATTLES } from '../src/story/battles.ts';
 
 export const NOBODY: Company = { units: [], bonds: {}, ranks: {}, gold: 0, convoy: [], casual: true, even: true };
-export type Watch = { blind?: (b: Battle, plan: T.Blind[], done: { id: string; target: string }[]) => void; event?: (what: string, b: Battle) => void };
+export type Watch = {
+  /** plays without these personal rules */ without?: number[];
+  blind?: (b: Battle, plan: T.Blind[], done: { id: string; target: string }[]) => void;
+  event?: (what: string, b: Battle) => void;
+};
 /** one order of somebody who isn't led by the player, exactly as `Fight.carry` does it */
 function carry(b: Battle, u: Unit, o: Order, w: Watch) {
   [u.x, u.y] = o.path[o.path.length - 1]!;
@@ -120,7 +125,14 @@ type Act =
   | { k: 'pick'; v: Unit; at?: [number, number] }
   | { k: 'down'; at: [number, number] }
   | { k: 'rope'; v: Unit };
-type Pl = { s: number; x: number; y: number; act: Act };
+type Pl = {
+  s: number;
+  x: number;
+  y: number;
+  act: Act;
+  /** trades places with this one before the deed */ swap?: Unit;
+  /** and walks there after it */ then?: [number, number];
+};
 
 const D4 = [
   [0, 1],
@@ -135,8 +147,9 @@ export function moveTo(b: Battle, u: Unit, x: number, y: number) {
   [u.x, u.y] = [x, y];
   if (u.carries) Object.assign(byId(b, u.carries)!, { x, y });
 }
-export function perform(b: Battle, u: Unit, p: { x: number; y: number; act: Act }) {
+export function perform(b: Battle, u: Unit, p: Omit<Pl, 's'>) {
   if (p.x !== u.x || p.y !== u.y) moveTo(b, u, p.x, p.y);
+  if (p.swap) swapPlaces(b, u, p.swap);
   const A = p.act;
   if (A.k === 'attack') fight(b, u, A.w, A.v);
   if (A.k === 'heal') heals(b, u, A.c, A.v);
@@ -148,6 +161,8 @@ export function perform(b: Battle, u: Unit, p: { x: number; y: number; act: Act 
   }
   if (A.k === 'down') drop(b, u, ...A.at);
   if (A.k === 'rope') T.haul(b, u, A.v);
+  if (A.k === 'heal') helped(u);
+  if (p.then && mayRide(u)) moveTo(b, u, ...p.then);
   u.done = true;
   T.swing(b);
 }
@@ -256,10 +271,12 @@ function mind(b: Battle, u: Unit, kind: Kind, danger: { u: Unit; t: Set<number> 
     ox = u.x,
     oy = u.y;
   let best: Pl = { s: -Infinity, x: u.x, y: u.y, act: { k: 'wait' } };
-  const put = (s: number, x: number, y: number, act: Act) => {
-      if (s > best.s) best = { s, x, y, act };
+  const put = (s: number, x: number, y: number, act: Act, more: Pick<Pl, 'swap' | 'then'> = {}) => {
+      if (s > best.s) best = { s, x, y, act, ...more };
     },
-    fear = (x: number, y: number) => {
+    fear = (x: number, y: number, u: Unit) => {
+      const [ox, oy] = [u.x, u.y];
+      let most = 0;
       const k = key(b, x, y);
       let q = 0;
       for (const { u: f, t } of danger) {
@@ -269,14 +286,20 @@ function mind(b: Battle, u: Unit, kind: Kind, danger: { u: Unit; t: Set<number> 
         const o = forecast(b, f, w, u, x, y + item(w).range![0]).a;
         [u.x, u.y] = [ox, oy];
         q += (o.dmg * o.times * o.hit) / 100;
+        most = Math.max(most, (o.dmg * o.times * o.hit) / 100);
       }
+      if (u.knack === 18) q -= most / 2;
       const m = (u.lead ? 2 : 1) * kind.fear;
       return q >= u.hp * 0.85 ? (55 + (q - u.hp * 0.85) * 2) * m : q * 0.9 * m;
     },
     // where they want to be
     place = (x: number, y: number): number => {
       const t = terrain(b, x, y);
-      let s = t.avo * 0.05 + t.def * 0.5 - fear(x, y);
+      let s = t.avo * 0.05 + t.def * 0.5 - fear(x, y, u);
+      if (g.kind === 'clear') {
+        const near = Math.min(...b.units.filter((f) => f.side === 'enemy' && f.hp > 0).map((f) => dist(f, { x, y })), 99);
+        if (near < 99) s -= near * (b.turn > 4 ? 2.5 : 1);
+      }
       if (d.sinks && T.stays(b, x, y) <= 1) s -= 45;
       if (g.kind === 'sight') {
         const want = RIGHT[u.group! - 1]!,
@@ -344,11 +367,9 @@ function mind(b: Battle, u: Unit, kind: Kind, danger: { u: Unit; t: Set<number> 
     for (const [v, x, y, by, c, r, dn] of was) Object.assign(v, { x, y, carriedBy: by, carries: c, roused: r, done: dn });
     return s;
   };
-  for (const k of stop.keys()) {
-    const [x, y] = unkey(b, k),
-      at = { x, y },
-      p = place(x, y) + (g.kind === 'ferry' ? people(() => (Object.assign(u, { x, y }), u.carries && Object.assign(byId(b, u.carries)!, { x, y }))) : 0);
-    put(p, x, y, { k: 'wait' });
+  /** attacks and staves from (x, y), for somebody who has walked to (fx, fy) */
+  const deeds = (p: number, x: number, y: number, fx: number, fy: number, swap?: Unit) => {
+    const at = { x, y };
     for (const w of weapons(u))
       for (const v of b.units) {
         if (v.hp <= 0 || v.carriedBy || !foes(u, v) || !inRange(item(w), dist(at, v))) continue;
@@ -360,17 +381,52 @@ function mind(b: Battle, u: Unit, kind: Kind, danger: { u: Unit; t: Set<number> 
           m = v.ai === 'grab' ? (v.carries ? 3 : 1.6) : 1;
         put(
           p + (12 + (dmg / v.stats.hp) * 40 + kill * 45) * m - back * 0.8 * (u.lead ? 1.5 : 1) * Math.max(0.3, kind.fear) - (back >= u.hp * 0.8 ? 40 : 0),
-          x,
-          y,
+          fx,
+          fy,
           { k: 'attack', w, v },
+          { swap },
         );
       }
     for (const c of staves(u))
       for (const v of b.units)
         if (v.side === 'player' && v !== u && v.hp > 0 && !v.carriedBy && !T.apart(u, v) && canHelp(c, v) && inRange(item(c), dist(at, v))) {
           const lack = 1 - v.hp / v.stats.hp;
-          put(p + (lack > 0.25 ? lack * 55 : 0), x, y, { k: 'heal', c, v });
+          // (back out of reach with the steps that are left after it)
+          let end = p,
+            then: [number, number] | undefined;
+          if (u.knack === 3 && lack > 0.25) {
+            const c = structuredClone(b),
+              me = byId(c, u.id)!;
+            Object.assign(me, { x, y });
+            helped(me);
+            for (const k of reach(c, me).stop.keys()) {
+              const n = place(...unkey(b, k));
+              if (n > end) [end, then] = [n, unkey(b, k)];
+            }
+          }
+          put(end + (lack > 0.25 ? lack * 55 : 0), fx, fy, { k: 'heal', c, v }, { swap, then });
         }
+  };
+  for (const k of stop.keys()) {
+    const [x, y] = unkey(b, k),
+      at = { x, y },
+      p = place(x, y) + (g.kind === 'ferry' ? people(() => (Object.assign(u, { x, y }), u.carries && Object.assign(byId(b, u.carries)!, { x, y }))) : 0);
+    put(p, x, y, { k: 'wait' });
+    deeds(p, x, y, x, y);
+    // (the same from the place of a friend who is beside them there)
+    if (u.knack === 5 && kind.reads) {
+      Object.assign(u, { x, y });
+      for (const v of partners(b, u)) {
+        const [X, Y] = [v.x, v.y],
+          was = fear(X, Y, v);
+        swapPlaces(b, u, v);
+        const q = place(X, Y) + was - fear(x, y, v);
+        put(q - 1, x, y, { k: 'wait' }, { swap: v });
+        deeds(q, X, Y, x, y, v);
+        swapPlaces(b, u, v);
+      }
+      Object.assign(u, { x: ox, y: oy });
+    }
     if (!kind.dry && u.hp / u.stats.hp < 0.5) for (const c of u.items) if (canDrink(u, item(c))) put(p + (1 - u.hp / u.stats.hp) * 35, x, y, { k: 'drink', c });
     if (g.kind === 'keep' && kind.bell !== 'never') {
       const [bx, by] = d.prey!.bell;
@@ -478,6 +534,7 @@ export type Score = {
 };
 export function game(id: string, kind: Kind, seed: number, w: Watch = {}): Score {
   const b = start(id, NOBODY, null, seed);
+  for (const u of b.units) if (u.knack && w.without?.includes(u.knack)) delete u.knack;
   begin(b, 'player');
   const s: Score = { won: false, turn: 1, down: 0, b, grabs: 0, back: 0, ours: 0, blind: 0, shoves: 0, quiet: 0 };
   for (;;) {

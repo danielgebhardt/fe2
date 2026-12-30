@@ -1,4 +1,5 @@
 /** The panels that say something about a person, a weapon, a tile or a fight to come. */
+import { KNACKS } from '../rules/knacks.ts';
 import { BATTLES } from '../story/battles.ts';
 import { LAMP } from '../rules/dark.ts';
 import { WARM } from '../rules/names.ts';
@@ -128,6 +129,7 @@ export function unitCard(u: Unit, o: { note?: Kid; /** the battle they are in */
             u.iron && el('em', 'st', "Can't be hurt"),
             o.b?.rule === 'once' && o.b.flags[`met:${u.id}`] && el('em', 'st', 'Has attacked the host'),
           ),
+      u.knack && !o.note && el('div', 'line knack', KNACKS[u.knack]),
     ),
   );
 }
@@ -297,6 +299,8 @@ export function forecastCard(b: Battle, a: Unit, d: Unit, f: Forecast) {
           )
         : null,
       lossD > 0 && floorOf(d) && d.hp - lossD <= floorOf(d) ? el('p', 'warn', 'The fight ends at the notch.') : null,
+      f.a.why === 'third' ? el('p', 'warn good', "A third more damage: this foe isn't hurt yet.") : null,
+      f.a.why === 'half' ? el('p', 'warn good', `Halved: the first attack on ${d.name} this turn.`) : null,
       d.guarded ? el('p', 'warn', `${d.name} is on guard: blows do half.`) : null,
       ...again.map(([k, u, o]) => el('p', 'warn', `${u.name} can strike up to ${tries[k]} times: a miss doesn't wear the ${item(o.weapon!).name} out.`)),
     ),
@@ -421,6 +425,7 @@ export function unitPage(b: Battle | null, u: Unit, extra?: Kid) {
         .filter(([k]) => c.kinds[k] !== undefined)
         .map(([k, v]) => el('span', { class: 'rank', title: KIND_NAME[k] }, kindIcon(k), KIND_NAME[k], ' ', el('b', {}, rankOf(v) ?? '–'))),
     ),
+    u.knack && [el('h3', {}, 'Personal rule'), el('p', 'knack', KNACKS[u.knack])],
     el('h3', {}, 'Carries'),
     ((rows) =>
       asks(

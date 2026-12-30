@@ -5,6 +5,7 @@ import type { Ai, Answer, Battle, Unit } from '../rules/types.ts';
 import { CLASSES } from '../rules/data.ts';
 import type { Flow, Works } from '../rules/ground.ts';
 import type { Rule } from '../rules/tower.ts';
+import type { Knack } from '../rules/knacks.ts';
 import { paceOf, type Boats } from '../rules/feats.ts';
 import type { Corner } from '../rules/corners.ts';
 import { COUNT } from '../rules/words.ts';
@@ -50,6 +51,7 @@ export type Foe = {
   firm?: boolean;
   /** the id of the one this person has come for */ seeks?: string;
   /** the one of the company who knows this person's name */ heeds?: string;
+  knack?: Knack;
 };
 /** somebody out of a tale: their look and face stand under their id with everybody else's */
 export type Guest = {
@@ -61,6 +63,7 @@ export type Guest = {
   lead?: boolean;
   look?: string;
   /** which of two groups */ group?: number;
+  /** their personal rule (`rules/knacks.ts`) */ knack?: Knack;
   plus?: Foe['plus'];
 };
 export type Wave = {

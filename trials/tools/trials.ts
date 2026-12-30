@@ -1,9 +1,9 @@
-/** How hard the test battles are: `npx tsx tools/trials.ts [games] [x4,x2,x3]`. Each is played on paper by somebody who reads what the screen shows and by somebody who doesn't. */
+/** How hard the test battles are: `npx tsx tools/trials.ts [games] [x5,x4,x2,x3] [all]` (`all`: also somebody who tries out several turns first; `WITHOUT=5,18` takes personal rules away). Each is played on paper by somebody who reads what the screen shows and by somebody who doesn't. */
 import { game, KINDS, type Kind } from '../tests/trialplay.ts';
 const N = Number(process.argv[2] ?? 20),
-  ids = (process.argv[3] ?? 'x4,x2,x3').split(',');
+  ids = (process.argv[3] ?? 'x5,x4,x2,x3').split(',');
 const row = (id: string, name: string, k: Kind) => {
-  const g = Array.from({ length: N }, (_, i) => game(id, k, i * 7919 + 11)),
+  const g = Array.from({ length: N }, (_, i) => game(id, k, i * 7919 + 11, { without: process.env.WITHOUT?.split(',').map(Number) })),
     won = g.filter((q) => q.won),
     mean = (f: (q: (typeof g)[number]) => number, l = g) => (l.reduce((s, q) => s + f(q), 0) / (l.length || 1)).toFixed(2);
   console.log(

@@ -1,5 +1,5 @@
 /**
- * The three test battles played by taps, from the list to the questions at the end: `npx tsx e2e/trials.ts [x4,x2,x3] [--size=412x892] [--close] [--shots=<dir>] [--seed=5]` (needs `npm run dev`).
+ * The test battles played by taps, from the list to the questions at the end: `npx tsx e2e/trials.ts [x5,x4,x2,x3] [--size=412x892] [--close] [--shots=<dir>] [--seed=5]` (needs `npm run dev`).
  * A player on paper (`tests/trialplay.ts`) says what to do. After every deed and after every turn the screen's battle has to stand exactly as the one on paper. `--close` closes the page after every third deed and goes on.
  */
 import type { Page } from 'playwright';
@@ -8,7 +8,7 @@ import type { Battle } from '../src/rules/types.ts';
 import { choose, KINDS, perform, rest } from '../tests/trialplay.ts';
 import { HOME, launch } from './browser.ts';
 const arg = (k: string, d = '') => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3) ?? d,
-  ids = (process.argv[2]?.startsWith('x') ? process.argv[2] : 'x4,x2,x3').split(','),
+  ids = (process.argv[2]?.startsWith('x') ? process.argv[2] : 'x5,x4,x2,x3').split(','),
   [w, h] = arg('size', '412x892').split('x').map(Number) as [number, number],
   shots = arg('shots'),
   close = process.argv.includes('--close');
@@ -125,7 +125,7 @@ const gist = (b: Battle) =>
     b.out ?? {},
     b.units
       .filter((u) => u.hp > 0)
-      .map((u) => [u.id, u.x, u.y, u.hp, !!u.done, u.carries ?? '', u.carriedBy ?? '', !!u.roused, u.exp, u.items.map((i) => i.uses)]),
+      .map((u) => [u.id, u.x, u.y, u.hp, !!u.done, u.carries ?? '', u.carriedBy ?? '', !!u.roused, u.exp, u.braced ?? 0, u.items.map((i) => i.uses)]),
   ]);
 /** every button at the foot of the screen can be seen whole */
 const whole = async (what: string, page = false) => {
@@ -199,7 +199,7 @@ for (const id of ids) {
       await whole(`${id}, menu of ${u.name}`);
       if (deeds % 9 === 4) await shot(`${id}-deed${deeds}`);
       // who is meant is shown on the map: whoever is chosen first may be somebody else
-      const which = async (button: string) => {
+      const which = async (button: string, v?: { id: string; x: number; y: number; name: string }) => {
         if ((await state()) !== 'point') return;
         const chosen = () =>
           p.evaluate(() => (window as never as { __bn: { game: { fight: { chosen: { v: { id: string } } | null } } } }).__bn.game.fight.chosen?.v.id);
@@ -222,6 +222,13 @@ for (const id of ids) {
         await p.locator('#do').tap({ force: true });
         await adv(0.3);
       };
+      if (pl.swap) {
+        await press('Swap places');
+        for (let i = 0; i < 5 && (await told()); i++);
+        await which('Swap', { ...pl.swap });
+        await until(['menu']);
+        await whole(`${id}, after a swap`);
+      }
       if (A.k === 'wait') await press('Wait');
       else if (A.k === 'attack' || A.k === 'heal') {
         await tapTile(v!.x, v!.y);
@@ -238,11 +245,11 @@ for (const id of ids) {
       } else if (A.k === 'rope') {
         await press('Rope');
         for (let i = 0; i < 5 && (await told()); i++);
-        await which('Pull');
+        await which('Pull', v);
       } else {
         if (A.k === 'pick') {
           await press('Pick up');
-          await which('Pick up');
+          await which('Pick up', v);
           await until(['menu', 'idle']);
         }
         // (picked up on the rock: that may have been the last one)
@@ -251,6 +258,22 @@ for (const id of ids) {
           await press('Set down');
           await tapTile(...(A.k === 'down' ? A.at : A.at!));
         } else await press('Wait');
+      }
+      // (a rider, or somebody who may walk on after helping)
+      if ((await until(['idle', 'picked', 'menu'])) === 'picked') {
+        await whole(`${id}, ${u.name} may walk on`);
+        if (u.knack === 3) await shot(`${id}-steps${deeds}`);
+        if (close && deeds % 2) {
+          await open();
+          await p.locator('#continue').tap({ force: true });
+          await adv(1);
+          await until(['idle']);
+          const me = (await battle()).units.find((q) => q.id === u.id)!;
+          await tapTile(me.x, me.y);
+          await until(['picked']);
+        }
+        if (pl.then) await tapTile(...pl.then);
+        else await p.locator('#back').tap({ force: true });
       }
       perform(paper, u, pl);
       deeds++;

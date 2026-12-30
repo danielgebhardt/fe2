@@ -1,6 +1,7 @@
 /** What a battle remembers: plain data, so that it can be written down and picked up again. */
 import type { Kind, Stats } from './data.ts';
 import type { Rule } from './tower.ts';
+import type { Knack } from './knacks.ts';
 export type Side = 'player' | 'enemy' | 'ally';
 export type Carried = {
   id: string;
@@ -57,6 +58,8 @@ export type Unit = {
   fights?: number;
   mov?: number;
   bonus?: { stat: string; n: number }[];
+  /** a personal rule (`rules/knacks.ts`), and the turn on which rule 18 was used up */ knack?: Knack;
+  braced?: number;
   /** which of two groups that can't tell who is who (`Def.smoke`) */ group?: number;
   /** has somebody beside them who shows them the way, and walks by themselves (goal `ferry`) */ roused?: boolean;
   /** has just been in the water, and does nothing in their next turn */ soaked?: boolean;
@@ -129,6 +132,8 @@ export type Goal =
   | { kind: 'corners'; x: number; y: number }
   /** the two leads, each with a group of their own, can see each other over at most so many steps (`rules/trials.ts`) */
   | { kind: 'sight'; turns: number; far: number }
+  /** nobody of theirs is left before the turns are over */
+  | { kind: 'clear'; turns: number }
   /** the two leads stand side by side */
   | { kind: 'join'; turns: number }
   /** somebody isn't carried off before the turns are over; a bell makes it a turn shorter each time, `rings` times at most */
