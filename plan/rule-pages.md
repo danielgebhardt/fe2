@@ -125,7 +125,7 @@ Six cards say it more exactly now. The rules behind them are the ones that were 
 - **With whom:** friends who stand on the field, finished or not, also the lead and guests. Whoever is being carried comes along with the person who carries them.
 - **Not with:** foes, people who have to stay where they are, and anybody who couldn't end a walk on the holder's tile, or on whose tile the holder couldn't end one.
 - **The crest** needs an open way of two tiles between them that both could walk, whatever it costs. A friend may stand on it, a foe may not. So nobody is traded through a wall, a door or a line of foes.
-- **Both move at the same moment.** Then the battle looks once at what has changed: who is seen, who helps whom, and whether a goal is reached.
+- **Both move at the same moment.** Who is seen and who helps whom follows at once. Whatever can't be undone, such as reaching a goal or a scene, happens only when the holder has done their deed or waits. That is the same for rule 8.
 - **The friend** keeps what they had: whoever hasn't acted still can, with all steps, from the new tile. Whoever has finished stays finished.
 - **Goals:** a trade is like a walk. Whoever is brought onto a tile that counts by standing there counts. Whoever has to do something there needs a deed of their own.
 - **Example 1:** the holder walks up to a hurt friend in the front row, trades places and attacks the foe in front of them.
@@ -138,8 +138,8 @@ Six cards say it more exactly now. The rules behind them are the ones that were 
 
 - **Counts:** a foe's walk ends on the first of the four tiles it enters. It may still attack from there. What is left of its steps is gone for this turn, also for riding on after an attack. So entering one of the four tiles costs all steps that are left.
 - **If one of its own stands there,** it can't enter that tile, because it couldn't end its walk on it.
-- **Only once in a row:** a foe that was stopped by the holder walks past them freely in its next turn. A sign beside the foe shows it. So nobody who runs can be held forever.
-- **Doesn't count:** a foe who begins its turn on one of the four tiles may leave. If its way leads onto another of the four, it stops there.
+- **Only once in a row:** a foe that was stopped by the holder walks past them freely in the whole of its next turn, also from one of the four tiles to another. A sign beside the foe shows it. After that turn it can be stopped again. So nobody who runs can be held forever.
+- **Doesn't count:** a foe who begins its turn on one of the four tiles may leave. If its way leads onto another of the four, it stops there, unless it was stopped the turn before.
 - **Foes plan with it.** They look for a way around, and their danger tiles are the ones they can really reach.
 - **People of nobody's side** walk past.
 - **You see:** the four tiles are marked while the holder is chosen, and the foes' pink tiles shrink at once.
@@ -159,7 +159,7 @@ Six cards say it more exactly now. The rules behind them are the ones that were 
 - **For whom:** friends who are hurt. They keep their own deed.
 - **Example 1:** a friend has 9 of 30 health. A Tonic gives 10, so 19.
 - **Example 2:** with the crest, the friend stands three tiles away behind a wall. It works, like a staff.
-- **Experience:** as much as for the smallest staff, and it brings the two closer like a staff does. Drinking something oneself still gives nothing. It takes the whole deed and costs a drink, so nobody can get rich in experience from it.
+- **Experience:** as much as for the smallest staff, and it brings the two closer like a staff does. Drinking something oneself still gives nothing. It takes the whole deed and costs a drink. In the tower drinks come back afterwards, so giving drinks on the same floor again and again is measured together with healing by staff.
 - **If it wouldn't do anything,** it can't be chosen, and nothing is used up. That is so for somebody unhurt and wherever nobody can be healed.
 
 ### 8. May pick somebody up or put somebody down, and then still attack or help
@@ -242,7 +242,7 @@ Six cards say it more exactly now. The rules behind them are the ones that were 
 **Crest:** When attacked, they answer with a weapon that beats the attacker's, if they carry one.
 
 - **Counts:** the foe loses its advantage, and the holder loses their disadvantage. If the triangle is in the holder's favor, it stays.
-- **The crest:** if the weapon in hand reaches the foe and already beats its weapon, it stays. Otherwise the first weapon in the bag that reaches and beats it is taken. It has to be one they can use right now, and it must not be worse: they do at least as much damage in the fight, and the foe doesn't strike more often than against the weapon in hand. What beats what is asked as it is in this battle, before the first half of the rule takes anything away. If there is no such weapon, everything is as without the crest. After the fight the bag is in its old order, without what has broken.
+- **The crest:** if the weapon in hand reaches the foe and already beats its weapon, it stays. Otherwise the first weapon in the bag that reaches and beats it is taken. It has to be one they can use right now, and it must not be worse than the weapon in hand: on average they do at least as much damage in the fight and take no more. Damage, chance to hit and number of blows all count, exactly as the forecast shows them. What beats what is asked as it is in this battle, before the first half of the rule takes anything away. If there is no such weapon, everything is as without the crest. After the fight the bag is in its old order, without what has broken.
 - **For whom:** bows have no part in the triangle, so the rule does nothing for an archer. The crest needs somebody who can use two kinds of weapon.
 - **You decide with the order in the bag** which weapon is worn down first.
 - **You see:** the weapon they would answer with, in the forecast and in "What can hit me here?".
@@ -285,9 +285,9 @@ Six cards say it more exactly now. The rules behind them are the ones that were 
 **Crest:** That foe can't strike twice for being faster in this fight.
 
 - **Counts:** all blows of that foe in that fight, each rounded up.
-- **Used up** by the first attack that could do damage, also if it misses. An attack that can't do any damage doesn't use it up. It is back when the next foes' turn begins.
+- **Used up** by the first attack that could do damage before it is halved and has any chance to hit, also if it misses. Any other attack doesn't use it up. It is back when the next foes' turn begins.
 - **You see:** the sign beside the holder, hollow after the first attack.
-- **"What can hit me here?"** counts the worst case, in which the attack is halved that loses the least by it, blow by blow. An attack that would do 1 loses nothing. With the crest, the second blow that this foe loses counts as well.
+- **"What can hit me here?"** counts the worst case, in which the attack is halved that loses the least by it, blow by blow. An attack that would do 1 loses nothing. With the crest, the second blow that this foe loses counts as well. Each foe is asked twice for its worst: as the first attacker, with this rule, and as a later one, without it. The best tile and weapon can differ between the two. The number is the worst of all choices of who comes first.
 - **Example 1:** a foe strikes twice for 9. That makes 5 and 5.
 - **Example 2:** three foes would do 14, 10 and 8. The number on the screen is 14 + 10 + 4 = 28.
 - **What the number means:** every blow lands and none is critical. The screen has to say that, for everybody and not only here.
@@ -398,7 +398,11 @@ Only the floors that are known by now. For every later one the same question get
 
 13, 16 and 17 all push the same way. A leader on a throne who takes 8 at 50% takes 14 at 80% from the holder of 17 beside the holder of 16 with a crest. That is nearly three times as much on average, and below half health every blow of 13 lands.
 
-So before any leader is planned: **with the holders of 13, 16 and 17 and their crests in the company, a leader who can be reached still stands after one full turn of the best player on paper.** Health alone shouldn't do it. A leader who needs more gets something of their own, such as helpers who have to fall first.
+The level plan has the answer already: a leader's health bar has notches, and a fight ends at a notch, however hard the blow is. So the three rules together are worth one part of the bar in each fight and not more. **The bar for every leader who has to be beaten,** with the holders of 13, 16 and 17 and their crests in the company:
+
+1. One fight never beats them.
+2. The two strongest people alone don't usually beat them in one turn from full health.
+3. A company that has prepared it well may. It mustn't be the usual way.
 
 ### How far somebody can come in one turn
 
@@ -406,7 +410,7 @@ So before any leader is planned: **with the holders of 13, 16 and 17 and their c
 - **Carried:** at most six. In Banneret a rider can already fetch somebody who has finished their turn and ride on with them, so that alone is a long way. New are the two extra steps of the one who is carried, before that, two for whoever carries them on foot (3), and two if the carrier is traded forward (5).
 - **On top of both:** rule 1 where the ground is slow, rule 2 where foes close the way, and a trade that crosses slow ground.
 
-Whoever is carried hasn't arrived anywhere. The only exception is the one from Banneret: a carrier who leaves through an exit takes them along. Whoever is put down has finished.
+Whether somebody who is carried has arrived is up to the battle, and its page says so. Where it says nothing, they haven't, except through an exit: a carrier who leaves takes them along, as in Banneret. Whoever is put down has finished.
 
 These numbers are for planning a map and no proof. For every battle that is won by reaching a tile, the earliest turn is worked out by a tool that really walks, carries and trades with the holders of 1, 2, 3, 5 and 8.
 

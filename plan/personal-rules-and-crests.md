@@ -114,7 +114,7 @@ Foes have no personal rules, so most rules never meet each other. These are left
 
 1. **You pick from the list above.** Done: all 20 stay for now.
 2. **People and rules are matched** in the story plan. Done. The first people you get have the simplest rules, and new ones arrive one at a time.
-3. **Each rule gets a page of its own:** the exact words, when it is decided, what the screen shows, all the meetings from above, and two examples worked out in numbers. The other reviewers try to break it on paper.
+3. **Each rule gets a page of its own:** the exact words, when it is decided, what the screen shows, all the meetings from above, and two examples worked out in numbers. The other reviewers try to break it on paper. Done, in two rounds: [the rule pages](rule-pages.md).
 4. **All rules are asked in one place.** The forecast, the fight, the danger tiles, "What can hit me here?" and the foes' own planning get their answer from the same function. Looking at a forecast never uses anything up. With every rule switched off, whole battles have to come out exactly as before, down to the dice.
 5. **Three very different rules come first:** 1, 18 and 5. If they pass everything below, the rest follow, each as a small piece that can be switched off.
    - Thousands of random fights compare the forecast with what happens, and the dangerous meetings get a test of their own. Then the rule is taken out once, to see that a test notices.
