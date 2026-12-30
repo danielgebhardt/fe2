@@ -61,7 +61,7 @@ try {
   await p.context().setOffline(true);
   await p.reload();
   await ready();
-  await p.waitForSelector('#play-x1');
+  await p.waitForSelector('#play-x4');
   must(await p.evaluate(() => document.fonts.check('600 20px "Grenze Gotisch"')), 'and opens without a connection, letters and all');
   const tap = async (s: string) => {
       await go(0.4);
@@ -102,7 +102,7 @@ try {
   await p.goBack().catch(() => {});
   await p.waitForTimeout(400);
   must((await gone('.page')) && p.url().startsWith(url), 'Back closes it and stays in the game');
-  await tap('#play-x1');
+  await tap('#play-x4');
   await tap('.veil #yes');
   await go(3);
   for (let i = 0; i < 12 && !(await there('#menu')); i++) {

@@ -288,6 +288,7 @@ export class Groundwork {
             P.door(m, ...put(0.5, 0.5), '#D'.includes(g.at(x, y - 1)) && '#D'.includes(g.at(x, y + 1)) && !'#D'.includes(g.at(x - 1, y)), S);
           else if ((c === 'G' || c === 'O') && g.at(x, y - 1) === '#' && g.at(x, y + 1) === '#') P.sidegate(m, ...put(0.5, 0.5), c === 'O', S);
           else if (c === 'G' || c === 'O') P.portcullis(m, ...put(0.5, 0.5), c === 'O', S, [!'GO'.includes(g.at(x - 1, y)), !'GO'.includes(g.at(x + 1, y))]);
+          else if ('1234'.includes(c)) P.plate(m, ...put(0.5, 0.5));
           else if (c === 'B' || c === 'b') P.barricade(m, rnd, ...put(0.5, 0.5), c === 'b');
           else if (c === 'X' || c === 'x') P.chest(m, ...put(0.5, 0.5), c === 'x');
           else if (c === 'S') P.throne(m, ...put(0.5, 0.42), S);

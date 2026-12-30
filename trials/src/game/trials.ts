@@ -18,7 +18,7 @@ import { settingsList } from '../ui/settings.ts';
 type Result = { won: number; lost: number; turn?: number; down?: number };
 type Kept = { v: 1; battle?: Battle; round?: Battle; before?: Battle; defeat?: string; done: Record<string, Result> };
 const PLACE = `${KEY}.trials.v1`,
-  /** a battle kept by an older version of a map can't go on: this number goes up when a map or a rule changes */ MAPS = 1;
+  /** a battle kept by an older version of a map can't go on: this number goes up when a map or a rule changes */ MAPS = 2;
 export const nobody = (): Company => ({ units: [], bonds: {}, ranks: {}, gold: 0, convoy: [], casual: true, even: true });
 
 const fresh = (): Kept => ({ v: 1, done: {} });
@@ -96,7 +96,7 @@ export class Trials {
                 id: 'continue',
               })
             : null,
-          ...TRIALS.map((d, i) => {
+          ...TRIALS.filter((d) => !d.shelved).map((d, i) => {
             const r = this.kept.done[d.id];
             return el(
               'button',

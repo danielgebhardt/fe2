@@ -157,6 +157,27 @@ export function look(b: Battle): Look | null {
   return { a, c, steps, ...(why && { why }) };
 }
 
+// ------------------------------------------------------------------ gates that somebody has to hold open
+export type Plate = { n: string; at: [number, number]; gate: [number, number]; held: boolean; open: boolean };
+/** every plate with its gate */
+export const plates = (b: Battle): Plate[] =>
+  Object.entries(def(b)?.plates ?? {}).map(([n, gate]) => {
+    const y = b.rows.findIndex((r) => r.includes(n)),
+      at: [number, number] = [b.rows[y]!.indexOf(n), y];
+    return { n, at, gate, held: unitAt(b, ...at)?.side === 'player', open: letter(b, ...gate) === 'O' };
+  });
+/** Every gate as it has to be now: up while one of the company stands on its plate, else down, unless somebody stands under it. Answers with those that have changed. */
+export function swing(b: Battle): [number, number][] {
+  const out: [number, number][] = [];
+  for (const p of plates(b)) {
+    const open = p.held || (p.open && !!unitAt(b, ...p.gate));
+    if (open === p.open) continue;
+    setLetter(b, ...p.gate, open ? 'O' : 'G');
+    out.push(p.gate);
+  }
+  return out;
+}
+
 // ------------------------------------------------------------------ ground that goes under
 /** the tiles that are under water from that turn on, or will be */
 const digit = (b: Battle, x: number, y: number) => {
@@ -404,6 +425,12 @@ export function judge(b: Battle): 'won' | 'lost' | undefined {
     if (l && !l.why) return 'won';
     return b.turn > g.turns ? 'lost' : undefined;
   }
+  if (g.kind === 'join') {
+    const [a, c] = leads(b);
+    if (!a || !c || a.hp <= 0 || c.hp <= 0 || isDown(b) > mostDown(ours(b).length)) return 'lost';
+    if (dist(a, c) === 1 && !a.carriedBy && !c.carriedBy) return 'won';
+    return b.turn > g.turns ? 'lost' : undefined;
+  }
   if (g.kind === 'keep') {
     if (b.flags.taken || isDown(b) > mostDown(ours(b).length)) return 'lost';
     return b.turn > limit(b) ? 'won' : undefined;
@@ -416,13 +443,17 @@ export function judge(b: Battle): 'won' | 'lost' | undefined {
   }
   return;
 }
-export const isTrial = (b: Battle) => b.goal.kind === 'sight' || b.goal.kind === 'keep' || b.goal.kind === 'ferry';
+export const isTrial = (b: Battle) => b.goal.kind === 'sight' || b.goal.kind === 'join' || b.goal.kind === 'keep' || b.goal.kind === 'ferry';
 /** what the line under the goal says */
 export function count(b: Battle): string {
   const g = b.goal;
   if (g.kind === 'sight') {
     const l = look(b)!;
     return `${l.a.name} and ${l.c.name}: ${l.steps} step${l.steps === 1 ? '' : 's'}, ${{ smoke: 'smoke between them', wall: 'a wall between them', far: `too far (${g.far} at most)` }[l.why!] ?? 'they see each other'}`;
+  }
+  if (g.kind === 'join') {
+    const [a, c] = leads(b) as [Unit, Unit];
+    return `${a.name} and ${c.name} are ${dist(a, c)} steps apart`;
   }
   if (g.kind === 'keep') {
     const n = limit(b) - b.turn + 1,
@@ -443,5 +474,6 @@ export function lostBy(b: Battle): string {
   if (down) return `${down.name} is down.`;
   if (isDown(b) > mostDown(ours(b).length)) return 'Too many of your people are down.';
   if (g.kind === 'ferry') return `The boats are full, and one more person has fallen in. ${ferry(b).safe} of ${g.need} had made it to the rock.`;
+  if (g.kind === 'join') return 'Time is up, and the two of them have not met.';
   return 'The water has taken the rest of the street before the two of them could see each other.';
 }

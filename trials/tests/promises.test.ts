@@ -50,6 +50,7 @@ describe('a goal says everything it asks for', () => {
     wake: (g) => [n(g.turns)],
     corners: () => ['four'],
     sight: (g) => [n(g.turns), n(g.far)],
+    join: (g) => [n(g.turns)],
     keep: () => ['lost if'],
     ferry: (g) => [n(g.need), n(g.boats)],
   };

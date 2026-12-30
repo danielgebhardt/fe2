@@ -52,6 +52,7 @@ function side(b: Battle, s: 'enemy' | 'ally', w: Watch) {
     if (u.side !== s || u.hp <= 0 || u.done || u.carriedBy) continue;
     do {
       carry(b, u, think(b, u), w);
+      T.swing(b);
       if (verdict(b)) return;
     } while (again(u));
     u.done = true;
@@ -148,6 +149,7 @@ export function perform(b: Battle, u: Unit, p: { x: number; y: number; act: Act 
   if (A.k === 'down') drop(b, u, ...A.at);
   if (A.k === 'rope') T.haul(b, u, A.v);
   u.done = true;
+  T.swing(b);
 }
 /** how far it is to the rock from every tile, on foot over what is there; a gap that a rope can bridge counts as four steps */
 function toRock(b: Battle, ropes: boolean) {
@@ -220,6 +222,33 @@ const RIGHT: [number, number][] = [
   [9, 6],
   [9, 9],
 ];
+/** how far it is to the hall where the two meet; a closed gate counts as three steps more */
+function toHall(b: Battle) {
+  const d = new Map<number, number>([[key(b, 5, 1), 0]]),
+    q: [number, number][] = [[5, 1]];
+  while (q.length) {
+    const [x, y] = q.shift()!;
+    for (const [i, j] of D4) {
+      const c = b.rows[y + j]?.[x + i],
+        k = key(b, x + i, y + j);
+      if (!c || '~#'.includes(c)) continue;
+      const n = d.get(key(b, x, y))! + (c === 'G' ? 4 : 1);
+      if ((d.get(k) ?? 99) <= n) continue;
+      d.set(k, n);
+      q.push([x + i, y + j]);
+    }
+  }
+  return d;
+}
+/** a plate whose gate somebody still has to go through, and nobody else holds it */
+const needed = (b: Battle, u: Unit, x: number, y: number) =>
+  T.plates(b).some(
+    (p) =>
+      p.at[0] === x &&
+      p.at[1] === y &&
+      (unitAt(b, x, y) ?? u) === u &&
+      b.units.some((v) => v.side === 'player' && v.hp > 0 && v.x > 5 === p.gate[0] > 5 && v.y > p.gate[1] && v !== u),
+  );
 function mind(b: Battle, u: Unit, kind: Kind, danger: { u: Unit; t: Set<number> }[]): Pl {
   const d = BATTLES[b.id]!,
     g = d.goal,
@@ -275,6 +304,16 @@ function mind(b: Battle, u: Unit, kind: Kind, danger: { u: Unit; t: Set<number> 
           if (fires.some((q) => dist(at, q) === 1)) s += 25;
           s -= Math.abs(y - 7.5) * 1.5;
         }
+      }
+      if (g.kind === 'join') {
+        s -= (toHall(b).get(key(b, x, y)) ?? 40) * (kind.reads ? 3.5 : 3);
+        if (needed(b, u, x, y)) s += kind.reads ? (u.lead ? 15 : 60) : 35;
+        if (u.lead) {
+          const o = T.leads(b).find((v) => v !== u);
+          if (o && o.y < 3) s += Math.max(0, 8 - dist(o, { x, y })) * 4 + (dist(o, { x, y }) === 1 ? 500 : 0);
+        }
+        // (nobody goes ahead alone, and the leads last)
+        if (u.lead && y < 9) s -= 3 * b.units.filter((f) => f.side === 'enemy' && f.hp > 0 && dist(f, { x, y }) <= 3).length;
       }
       if (g.kind === 'keep') {
         const p = T.prey(b)!,
@@ -379,7 +418,7 @@ export function choose(b: Battle, kind: Kind): { u: Unit; p: Pl } | null {
   let best: { u: Unit; p: Pl; gain: number } | null = null;
   for (const u of open) {
     const p = mind(b, u, kind, danger),
-      gain = p.act.k === 'wait' ? -1000 + p.s : p.s;
+      gain = (p.act.k === 'wait' ? -1000 + p.s : p.s) + (b.goal.kind === 'join' && !(u.lead && kind.reads) && needed(b, u, p.x, p.y) ? 3000 : 0);
     if (!best || gain > best.gain) best = { u, p, gain };
     if (!kind.plans) break; // (one after the other, as they stand in the list)
   }
@@ -401,6 +440,7 @@ function worth(b: Battle): number {
     l = T.look(b);
   if (g.kind === 'ferry') s += ferried(b, KINDS.sharp!) * 0.7;
   if (g.kind === 'keep' && T.carrier(b)) s -= 60 + 40 * Math.max(0, 6 - T.abduct(b, T.carrier(b)!).length);
+  if (g.kind === 'join') for (const u of b.units) if (u.side === 'player' && u.hp > 0) s -= (toHall(b).get(key(b, u.x, u.y)) ?? 40) * 2;
   if (l) {
     s -= l.steps * 4;
     const out = (x: number) => T.stacks(b).filter((q) => q.x === x && !q.lit).length;

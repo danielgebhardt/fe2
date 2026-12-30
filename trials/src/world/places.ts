@@ -935,6 +935,12 @@ export function door(m: Mesh, x: number, y: number, z: number, side: boolean, s:
     for (const q of [-0.09, 0.09]) m.ball(x + q, y + 0.36, z + 0.14, 0.03, 0.03, 0.02, { ramp: 'gold', tone: 0.6, id }, 6, 4);
   }
 }
+/** a plate in the ground that gives way under a foot */
+export function plate(m: Mesh, x: number, y: number, z: number) {
+  const id = newId();
+  m.box(x, y - 0.02, z, 0.86, 0.05, D * 0.86, { ramp: 'steel', tone: -0.6, id }, { top: { ramp: 'steel', tone: -0.2, id } });
+  m.box(x, y + 0.03, z, 0.66, 0.05, D * 0.66, { ramp: 'gold', tone: -0.2, id: id + 1 }, { top: { ramp: 'gold', tone: 0.3, id: id + 1 } });
+}
 /** a portcullis between the walls: down it is a grid of iron, raised only its spikes show under the arch */
 export function portcullis(m: Mesh, x: number, y: number, z: number, open: boolean, s: Style, ends: [boolean, boolean]) {
   const id = newId(),

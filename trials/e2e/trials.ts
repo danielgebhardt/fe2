@@ -1,5 +1,5 @@
 /**
- * The three test battles played by taps, from the list to the questions at the end: `npx tsx e2e/trials.ts [x1,x2,x3] [--size=412x892] [--close] [--shots=<dir>] [--seed=5]` (needs `npm run dev`).
+ * The three test battles played by taps, from the list to the questions at the end: `npx tsx e2e/trials.ts [x4,x2,x3] [--size=412x892] [--close] [--shots=<dir>] [--seed=5]` (needs `npm run dev`).
  * A player on paper (`tests/trialplay.ts`) says what to do. After every deed and after every turn the screen's battle has to stand exactly as the one on paper. `--close` closes the page after every third deed and goes on.
  */
 import type { Page } from 'playwright';
@@ -8,7 +8,7 @@ import type { Battle } from '../src/rules/types.ts';
 import { choose, KINDS, perform, rest } from '../tests/trialplay.ts';
 import { HOME, launch } from './browser.ts';
 const arg = (k: string, d = '') => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3) ?? d,
-  ids = (process.argv[2]?.startsWith('x') ? process.argv[2] : 'x1,x2,x3').split(','),
+  ids = (process.argv[2]?.startsWith('x') ? process.argv[2] : 'x4,x2,x3').split(','),
   [w, h] = arg('size', '412x892').split('x').map(Number) as [number, number],
   shots = arg('shots'),
   close = process.argv.includes('--close');
@@ -198,26 +198,16 @@ for (const id of ids) {
       await until(['menu']);
       await whole(`${id}, menu of ${u.name}`);
       if (deeds % 9 === 4) await shot(`${id}-deed${deeds}`);
-      const which = async () => {
-        // several to choose from: the one that is meant, by where it stands
-        const cards = p.locator('.veil:not(.out) .list .card');
-        if (!(await cards.count())) return;
-        await whole(`${id}, the list of ${u.name}`, true);
-        const n = await cards.evaluateAll(
-          (es, [ux, uy, vx, vy, name]) =>
-            es.findIndex((e) => {
-              const t = e.textContent ?? '',
-                where =
-                  (vy as number) < (uy as number) ? 'above' : (vy as number) > (uy as number) ? 'below' : (vx as number) < (ux as number) ? 'left' : 'right';
-              return (
-                t.includes(`The one ${where === 'left' || where === 'right' ? `on the ${where}` : where}`) ||
-                (!t.includes('The one') && t.includes(name as string))
-              );
-            }),
-          [pl.x, pl.y, v!.x, v!.y, v!.name] as const,
-        );
-        if (n < 0) throw new Error(`nobody in the list is ${v!.name}`);
-        await cards.nth(n).tap({ force: true });
+      // who is meant is shown on the map: whoever is chosen first may be somebody else
+      const which = async (button: string) => {
+        if ((await state()) !== 'point') return;
+        const chosen = () =>
+          p.evaluate(() => (window as never as { __bn: { game: { fight: { chosen: { v: { id: string } } | null } } } }).__bn.game.fight.chosen?.v.id);
+        if ((await chosen()) !== v!.id) await tapTile(v!.x, v!.y);
+        if ((await chosen()) !== v!.id) fail(`${v!.name} at ${v!.x},${v!.y} can't be chosen`);
+        await whole(`${id}, ${button}`);
+        await shot(`${id}-point${deeds}`);
+        await p.locator('#do').tap({ force: true });
         await adv(0.3);
       };
       if (A.k === 'wait') await press('Wait');
@@ -236,12 +226,11 @@ for (const id of ids) {
       } else if (A.k === 'rope') {
         await press('Rope');
         for (let i = 0; i < 5 && (await told()); i++);
-        if (await p.locator('.veil:not(.out) .list').count()) await which();
-        else await p.locator('#yes').last().tap({ force: true });
+        await which('Pull');
       } else {
         if (A.k === 'pick') {
           await press('Pick up');
-          await which();
+          await which('Pick up');
           await until(['menu', 'idle']);
         }
         // (picked up on the rock: that may have been the last one)
