@@ -58,7 +58,7 @@ Every blow is worked out by itself. So two blows of 9 that are halved do 5 and 5
 
 ## Words that changed
 
-Six cards say it more exactly now. The rules behind them are the ones that were agreed.
+Eight cards say it more exactly now. The rules behind them are the ones that were agreed.
 
 | # | Before | Now | Why |
 | --- | --- | --- | --- |
