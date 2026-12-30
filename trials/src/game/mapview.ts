@@ -698,7 +698,7 @@ export class MapView {
     this.unseen = unseen;
     for (const p of this.pieces.values()) p.hidden = !!p.u.carriedBy || unseen.has(p.u.id);
     const fog = this.def.dark?.fog;
-    this.stage.murk = seen ? { color: fog ? '#c9d2d8' : '#1d2038', thick: fog ? 0.86 : 0.84 } : null;
+    this.stage.murk = this.def.smoke ? { color: '#c4bfc0', thick: 0.66 } : seen ? { color: fog ? '#c9d2d8' : '#1d2038', thick: fog ? 0.86 : 0.84 } : null;
     for (let k = 0; k < this.w * this.h; k++) this.md[(this.w * this.h + k) * 4 + 2] = !seen || seen.has(k) ? 0 : 255;
     this.marks.needsUpdate = true;
   }
@@ -715,6 +715,10 @@ export class MapView {
   }
 
   // ---- camera, in tiles
+  /** the tile in the middle of the picture */
+  middle(): [number, number] {
+    return [Math.floor(this.stage.cx), Math.floor(this.stage.cy)];
+  }
   private half(): [number, number] {
     const s = this.stage,
       k = s.ppt * s.zoom;

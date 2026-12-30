@@ -2,7 +2,9 @@ import './style.css';
 import { App } from './game/app.ts';
 import { Fight } from './game/fight.ts';
 import { Campaign } from './game/campaign.ts';
+import { nobody, Trials } from './game/trials.ts';
 import { hero, start } from './rules/setup.ts';
+import { BATTLES } from './story/battles.ts';
 import { CAST } from './story/cast.ts';
 import { ask } from './ui/ask.ts';
 import { phone } from './ui/phone.ts';
@@ -104,20 +106,25 @@ await Promise.all([document.fonts.load('600 20px "Grenze Gotisch"'), document.fo
 if ((window as unknown as { __manual?: boolean }).__manual) app.manual = true;
 if (q.has('map')) await bench();
 else {
-  const c = new Campaign(app);
-  (window as unknown as { __bn: Record<string, unknown> }).__bn.game = c;
-  const at = q.get('done');
-  if (at !== null) {
-    const { trial } = await import('./game/trial.ts');
-    void c.from(trial(at.split(',').filter(Boolean), q.get('next') ?? undefined));
-  } else void c.run();
+  // (`?old` is the first game's own first page, for its checks only: it isn't in the page that people get)
+  const old = import.meta.env.DEV && q.has('old'),
+    t = new Trials(app);
+  (window as unknown as { __bn: Record<string, unknown> }).__bn.game = t;
+  if (q.has('done') || old) {
+    // (the first game's own pages are still there for its checks)
+    const { trial } = await import('./game/trial.ts'),
+      c = new Campaign(app);
+    (window as unknown as { __bn: Record<string, unknown> }).__bn.game = c;
+    if (old) void c.run();
+    else void c.from(trial(q.get('done')!.split(',').filter(Boolean), q.get('next') ?? undefined));
+  } else void t.run();
 }
 (window as unknown as { __bn: Record<string, unknown> }).__bn.ready = true;
 
 /** one battle, fight or scene by itself, for looking at it: `?map=c3`, `&duel`, `&scene=p0a`, `&mid` */
 async function bench() {
-  const co = { units: Object.keys(CAST).map(hero), bonds: {}, ranks: {}, gold: 0, convoy: [], casual: false };
   const id = q.get('map') ?? 'p0',
+    co = BATTLES[id]?.ask ? nobody() : { units: Object.keys(CAST).map(hero), bonds: {}, ranks: {}, gold: 0, convoy: [], casual: false },
     b = start(id, co, null, 5);
   const f = new Fight(
     app,

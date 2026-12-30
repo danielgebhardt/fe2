@@ -22,7 +22,8 @@ export type Ai =
   | /** makes for a tile (`to`) and only fights what is in the way */ 'seek'
   | /** stands guard and sees `sight` tiles far; once anybody was seen, all of these come */ 'watch'
   | /** runs for its place (`to`), around everybody, and never fights */ 'flee'
-  | /** comes on after those who walk by themselves, and stands still as long as somebody of the company is within `HALT` tiles */ 'halt';
+  | /** comes on after those who walk by themselves, and stands still as long as somebody of the company is within `HALT` tiles */ 'halt'
+  | /** has come to carry somebody off (`Def.prey`) */ 'grab';
 export type Unit = {
   id: string;
   name: string;
@@ -56,7 +57,9 @@ export type Unit = {
   fights?: number;
   mov?: number;
   bonus?: { stat: string; n: number }[];
-  group?: number;
+  /** which of two groups that can't tell who is who (`Def.smoke`) */ group?: number;
+  /** has somebody beside them who shows them the way, and walks by themselves (goal `ferry`) */ roused?: boolean;
+  /** has just been in the water, and does nothing in their next turn */ soaked?: boolean;
   /** where somebody who walks by themselves is going */ to?: [number, number];
   /** no weapon does anything to this one */ iron?: boolean;
   /** came back in the middle of this battle, or got up again */ back?: boolean;
@@ -123,7 +126,13 @@ export type Goal =
   /** everybody who stands still is called back before the turns are over */
   | { kind: 'wake'; turns: number }
   /** all corners (`Def.corners`) are held at the same time, and then the lead pulls on this tile */
-  | { kind: 'corners'; x: number; y: number };
+  | { kind: 'corners'; x: number; y: number }
+  /** the two leads, each with a group of their own, can see each other over at most so many steps (`rules/trials.ts`) */
+  | { kind: 'sight'; turns: number; far: number }
+  /** somebody isn't carried off before the turns are over; a bell makes it a turn shorter each time, `rings` times at most */
+  | { kind: 'keep'; turns: number; rings: number }
+  /** so many people get to solid ground; there are only so many places in the boats for those who fall in */
+  | { kind: 'ferry'; need: number; boats: number };
 /** `y`: the northern row of it; not there yet without one. `off`: it got away */
 export type Boat = { y?: number; still?: boolean; off?: boolean };
 export type Battle = {
@@ -158,6 +167,9 @@ export type Battle = {
   /** who has been told to act twice when the others' turn comes (`Def.orders`) */ told?: string[];
   /** on which turn each of those was brought down who get up again (`Def.corners`) */ down?: Record<string, number>;
   /** where somebody who dives comes up next (`Def.dives`) */ dive?: [number, number];
+  /** on which turn a burning stack was put out, by its tile */ out?: Record<string, number>;
+  /** how often the bell was rung, and which of their groups come sooner for it: number of the wave > turn */ rung?: number;
+  early?: Record<number, number>;
   /** the others are finished, and the player's next turn has yet to begin (their report may still be on the screen) */ dawn?: boolean;
   /** notices of this turn that haven't been read to the end yet (`game/due.ts`) */ untold?: string[];
   /** what the others' turn brought, told in one go before the company's next one */ report?: News[];

@@ -31,7 +31,7 @@ function give(app: App, text: string, how: string) {
     }
   };
   const save = () => {
-    const a = el('a', { download: 'banneret-save.txt' });
+    const a = el('a', { download: 'test-battles.txt' });
     a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 10_000);

@@ -5,6 +5,7 @@ import { boatsNext, drift } from './feats.ts';
 import { snuffed } from './names.ts';
 import { aboard } from './setup.ts';
 import { scratch } from './notches.ts';
+import { next } from './trials.ts';
 import type { Battle, Unit } from './types.ts';
 
 /** `rows` is the map in its other state, which begins on turn `first`, lasts `stay[1]` turns, and then the first state comes back for `stay[0]` */
@@ -78,6 +79,7 @@ export const coming = (b: Battle): [number, number][] => {
   const d = BATTLES[b.id];
   const lamp = snuffed(b);
   if (lamp) return [lamp];
+  if (d?.sinks) return next(b);
   return d?.flow || d?.works || d?.falls || d?.boats
     ? [...[...changes(b, d, b.turn + 1), ...worked(b, d, b.turn + 1), ...fallen(b, d, b.turn + 1)].map(([x, y]): [number, number] => [x, y]), ...boatsNext(b)]
     : [];

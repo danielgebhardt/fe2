@@ -3729,3 +3729,118 @@ button.goal {
   font-size: 12px;
   line-height: 16px;
 }
+
+/* the test battles */
+.trials {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  background: linear-gradient(#1b1a38, #0d0c1e);
+  padding: calc(20px + var(--st)) 18px calc(20px + var(--sb));
+  pointer-events: auto;
+}
+.trials .inner {
+  max-width: 460px;
+  min-height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+.trials h1 {
+  font: 600 46px/1 var(--big);
+  color: #fff3cf;
+  text-align: center;
+}
+.trials p {
+  color: #d6d0ea;
+  font-size: 16px;
+  text-align: center;
+}
+.trial {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  min-height: 64px;
+  text-align: left;
+  color: #fff6e2;
+  background: linear-gradient(#34326a, #24224c);
+  border: 1px solid #0c0a1c;
+  border-radius: 6px;
+}
+.trial .no {
+  font: 600 32px/1 var(--big);
+  color: #ffd864;
+}
+.trial .label {
+  display: flex;
+  flex-direction: column;
+}
+.trial .label b {
+  font-size: 19px;
+}
+.trial small {
+  font-size: 15px;
+  color: #cfc8e8;
+}
+.trial .been {
+  color: #a8e0a0;
+}
+.ask.brief {
+  max-height: 100%;
+  overflow-y: auto;
+}
+.ask.brief .name {
+  display: block;
+  font: 600 27px/1.1 var(--big);
+  color: #ffd864;
+  margin-bottom: 8px;
+}
+.ask.brief p {
+  margin-bottom: 10px;
+}
+.ask.brief .small {
+  font-size: 16px;
+  text-align: left;
+}
+.group.g1 {
+  box-shadow: inset 0 -4px 0 #5a9cff;
+}
+.group.g2 {
+  box-shadow: inset 0 -4px 0 #5cc86a;
+}
+/* two or three buttons in a row, one of them for the other group: the words have to fit on the narrowest phone */
+.keys:has(#group) .btn svg,
+.keys:has(#group) .btn .sign {
+  display: none;
+}
+/* a phone held sideways is low: wider pages, less air */
+@media (max-height: 430px) {
+  .ask {
+    width: min(600px, 100%);
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 10px 14px;
+    font-size: 17px;
+  }
+  .ask p {
+    margin-bottom: 8px;
+  }
+  .ask .list {
+    margin-bottom: 8px;
+  }
+  /* the list scrolls and the way out stays */
+  .ask:has(> .list) {
+    display: flex;
+    flex-direction: column;
+  }
+  .ask > .list {
+    overflow-y: auto;
+    min-height: 0;
+  }
+  .ask:has(> .list) > .btn {
+    flex: none;
+  }
+}

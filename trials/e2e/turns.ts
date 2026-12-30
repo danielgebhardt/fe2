@@ -76,9 +76,9 @@ const keep = async (q: Game) => {
     },
     [`${KEY}.save1.v1`, JSON.stringify(q)],
   );
-  await p.goto(`${HOME}/`);
+  await p.goto(`${HOME}/?old`);
 };
-await p.goto(`${HOME}/`);
+await p.goto(`${HOME}/?old`);
 await keep({ ...g, next: { id: 'c2', part: 'before', picked: null } });
 await p.reload();
 await p.waitForFunction('window.__bn?.ready');

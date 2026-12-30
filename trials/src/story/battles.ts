@@ -15,6 +15,7 @@ import { PART_C } from './battles3.ts';
 import { PART_D } from './battles4.ts';
 import { PART_E } from './battles5.ts';
 import { FLOORS } from './tower.ts';
+import { TRIALS } from './trials.ts';
 import { LEADERS } from './leaders.ts';
 
 /** a foe: class, level, what it carries (`!` in front = falls to whoever beats it) */
@@ -58,6 +59,8 @@ export type Guest = {
   items: string[];
   /** somebody without a face of their own */ face?: string;
   lead?: boolean;
+  look?: string;
+  /** which of two groups */ group?: number;
   plus?: Foe['plus'];
 };
 export type Wave = {
@@ -238,6 +241,13 @@ export type Def = {
   /** four corners, each with somebody who gets up again and a word that is a danger around it (`rules/corners.ts`) */ corners?: Corner[];
   /** everybody else of the company comes on this turn */ rest?: { turn: number; at: [number, number][]; note: string };
   /** one foe that comes on and can't be stopped: the tiles it reaches next turn always show */ hunter?: string;
+  // ---- the test battles (`rules/trials.ts`)
+  /** burning stacks (`U`, dead ones `R`) lay smoke over everything within two tiles, and the company is in two groups */ smoke?: boolean;
+  /** the size of the map, a digit where the ground is under water from the start of that turn on */ sinks?: string[];
+  /** everybody of the company has a rope */ ropes?: boolean;
+  /** the one they want to carry off, where to, and where the bell stands */ prey?: { id: string; to: [number, number][]; bell: [number, number] };
+  /** nobody is lost for good here: whoever is struck down sits it out */ blunt?: boolean;
+  /** what the player is asked when it is over */ ask?: string[];
 };
 const brig = (lv: number, o: Partial<Foe> = {}): Foe => ({ cls: 'brigand', lv, items: ['ironaxe'], ...o });
 export const BATTLES: Record<string, Def> = {};
@@ -1962,6 +1972,7 @@ add({
 });
 for (const d of [...LATER, ...PART_C, ...PART_D, ...PART_E]) add(d);
 for (const d of FLOORS) add(d);
+for (const d of TRIALS) Object.defineProperty(BATTLES, d.id, { value: d, enumerable: false });
 for (const [id, who] of Object.entries(LEADERS)) for (const f of Object.values(BATTLES[id]!.foes)) if (f.id && who[f.id]?.length) f.notches = who[f.id];
 export const ORDER = [
   'p0',

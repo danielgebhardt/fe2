@@ -20,7 +20,7 @@ await Promise.all(
   (['320x484', '360x640', '390x844', '412x892', '484x320', '568x320', '740x360'] as const).map(async (size) => {
     const [width, height] = size.split('x').map(Number) as [number, number],
       p = await b.newPage({ viewport: { width, height } });
-    await p.goto(`${HOME}/`);
+    await p.goto(`${HOME}/?old`);
     await p.waitForFunction('window.__bn?.ready');
     await p.evaluate('document.fonts.ready');
     const over =

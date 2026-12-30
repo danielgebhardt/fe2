@@ -50,7 +50,7 @@ const begin = async (g: Game) => {
     },
     [`${KEY}.save1.v1`, JSON.stringify(g)],
   );
-  await p.goto(`${HOME}/`);
+  await p.goto(`${HOME}/?old`);
   await p.waitForFunction('window.__bn?.ready');
   await go(1);
   await tap('#continue');

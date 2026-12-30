@@ -1,0 +1,423 @@
+/** The three test battles: that their rules do what the screen says. */
+import { describe, expect, it } from 'vitest';
+import { think, threat } from '../src/rules/ai.ts';
+import { begin, byId, canRescue, dist, drop, endTurn, fight, key, movement, reach, rescue, terrain, turnLine, unitAt, verdict } from '../src/rules/battle.ts';
+import { coming } from '../src/rules/ground.ts';
+import { expected, start } from '../src/rules/setup.ts';
+import * as T from '../src/rules/trials.ts';
+import type { Battle, Unit } from '../src/rules/types.ts';
+import { BATTLES } from '../src/story/battles.ts';
+import { CAST } from '../src/story/cast.ts';
+import { TRIALS } from '../src/story/trials.ts';
+import { game, KINDS, NOBODY, rest } from './trialplay.ts';
+
+const fresh = (id: string, seed = 1): Battle => {
+    const b = start(id, NOBODY, null, seed);
+    begin(b, 'player');
+    return b;
+  },
+  u = (b: Battle, id: string): Unit => byId(b, id)!,
+  put = (v: Unit, x: number, y: number) => Object.assign(v, { x, y }),
+  /** nobody else is on the field */
+  only = (b: Battle, ...ids: string[]) => {
+    b.units = b.units.filter((v) => ids.includes(v.id));
+    return b;
+  };
+
+describe('the maps', () => {
+  it.each(TRIALS.map((d) => [d.id, d] as const))('%s: everybody stands on ground of their own', (id, d) => {
+    const b = fresh(id),
+      at = b.units.map((v) => `${v.x},${v.y}`);
+    expect(new Set(at).size).toBe(at.length);
+    for (const v of b.units) expect(terrain(b, v.x, v.y).cost.foot, `${v.id} ${v.x},${v.y}`).toBeLessThan(90);
+    for (const m of [d.marks, d.sinks ?? d.rows]) {
+      expect(m.length).toBe(d.rows.length);
+      for (const r of m) expect(r.length).toBe(d.rows[0]!.length);
+    }
+    for (const w of d.waves!) for (const [, x, y] of w.who) expect(terrain(b, x, y).cost.foot).toBeLessThan(90);
+    expect(d.ask!.length).toBeGreaterThan(0);
+    expect(verdict(b)).toBeUndefined();
+  });
+  it('none of them is among the battles of the first game, and nobody has a name from it', () => {
+    for (const d of TRIALS) {
+      expect(Object.keys(BATTLES)).not.toContain(d.id);
+      expect(BATTLES[d.id]).toBe(d);
+      for (const [id, g] of Object.entries(d.guests!)) {
+        expect(CAST[id]).toBeUndefined();
+        expect(Object.values(CAST).map((c) => c.name)).not.toContain(g.name);
+      }
+    }
+  });
+});
+
+describe('smoke', () => {
+  it('covers five by five tiles, and is gone when the turn after the one in which it was put out is over', () => {
+    const b = only(fresh('x1'), 'x1a', 'x1e');
+    put(u(b, 'x1a'), 8, 6);
+    expect(T.smoky(b).has(key(b, 11, 4))).toBe(true);
+    expect(T.smoky(b).has(key(b, 11, 3))).toBe(false);
+    expect(T.stamp(b)).toEqual([[9, 6]]);
+    const edge = key(b, 11, 5);
+    expect([1, 2, 3].map((t) => T.smoky(b, t).has(edge))).toEqual([true, true, false]);
+  });
+  it('one of the two sides is clear when both of its stacks are out, and no column is when one on each side is', () => {
+    const columns = (out: [number, number][]) => {
+      const b = fresh('x1');
+      for (const [x, y] of out) b.rows[y] = b.rows[y]!.slice(0, x) + 'R' + b.rows[y]!.slice(x + 1);
+      const s = T.smoky(b, 9);
+      return Array.from({ length: 9 }, (_, i) => i + 3).filter((x) => !b.rows.some((_, y) => s.has(key(b, x, y)))).length;
+    };
+    expect(
+      columns([
+        [9, 6],
+        [9, 9],
+      ]),
+    ).toBe(4);
+    expect(
+      columns([
+        [5, 6],
+        [5, 9],
+      ]),
+    ).toBeGreaterThanOrEqual(3);
+    expect(columns([[9, 6]])).toBe(0);
+    expect(
+      columns([
+        [5, 6],
+        [9, 9],
+      ]),
+    ).toBe(0);
+  });
+  it('whoever stands in it goes for the nearest outline that isn’t of their own group, friend or foe', () => {
+    const b = only(fresh('x1'), 'x1a', 'x1b', 'x1e', 'x1h');
+    put(u(b, 'x1a'), 9, 7);
+    put(u(b, 'x1b'), 9, 8); // of the same group, and right beside
+    put(u(b, 'x1e'), 11, 8);
+    put(u(b, 'x1h'), 4, 13); // a healer outside of it
+    expect(T.blows(b).map((q) => [q.id, q.target])).toEqual([
+      ['x1a', 'x1e'],
+      ['x1b', 'x1e'],
+      ['x1e', 'x1b'],
+    ]);
+    put(u(b, 'x1h'), 10, 7);
+    expect(T.blows(b).find((q) => q.id === 'x1h')).toMatchObject({ target: 'x1a', shove: true });
+  });
+  it('a push never sends anybody into the water, into a wall or onto somebody else', () => {
+    const b = only(fresh('x1'), 'x1a', 'x1b', 'x1h'),
+      a = put(u(b, 'x1a'), 3, 8),
+      h = put(u(b, 'x1h'), 4, 8);
+    expect(T.shove(b, h, a)).toBe(false);
+    put(a, 5, 8);
+    expect(T.shove(b, h, a)).toBe(true);
+    expect([a.x, a.y]).toEqual([6, 8]);
+    put(u(b, 'x1b'), 7, 8);
+    put(h, 5, 8);
+    expect(T.shove(b, h, a)).toBe(false);
+  });
+  it('the two leads see each other only without smoke, without a wall and near enough', () => {
+    const b = only(fresh('x1'), 'x1a', 'x1e');
+    put(u(b, 'x1a'), 11, 2);
+    put(u(b, 'x1e'), 11, 13);
+    expect(T.look(b)!.why).toBe('smoke');
+    b.rows = b.rows.map((r) => r.replaceAll('U', 'R'));
+    b.turn = 5;
+    expect(T.look(b)!.why).toBeUndefined();
+    expect(verdict(b)).toBe('won');
+    put(u(b, 'x1e'), 10, 13);
+    expect(T.look(b)!.why).toBe('far');
+    expect(verdict(b)).toBeUndefined();
+  });
+  it('the third who is down loses it, and so does either lead, and the end of the last turn', () => {
+    const b = fresh('x1');
+    u(b, 'x1b').hp = u(b, 'x1c').hp = 0;
+    expect(verdict(b)).toBeUndefined();
+    u(b, 'x1d').hp = 0;
+    expect(verdict(b)).toBe('lost');
+    const c = fresh('x1');
+    u(c, 'x1e').hp = 0;
+    expect(verdict(c)).toBe('lost');
+    const d = fresh('x1');
+    d.turn = 8;
+    expect(verdict(d)).toBeUndefined();
+    d.turn = 9;
+    expect(verdict(d)).toBe('lost');
+  });
+  it('the two groups can’t carry each other', () => {
+    const b = fresh('x1');
+    expect(canRescue(u(b, 'x1c'), u(b, 'x1d'))).toBe(true);
+    expect(canRescue(u(b, 'x1c'), u(b, 'x1f'))).toBe(false);
+  });
+  it('what the lines show is what happens, in sixty games', () => {
+    let lines = 0,
+      games = 0,
+      gone = 0;
+    for (let seed = 1; seed <= 60; seed++) {
+      let any = false;
+      game('x1', seed % 2 ? KINDS.fair! : KINDS.plain!, seed * 97, {
+        blind: (b, plan, done) => {
+          lines += plan.length;
+          any ||= plan.length > 0;
+          // nobody strikes who had no line, nobody strikes somebody else than shown, and the order is the one of the numbers
+          expect(done.length).toBeLessThanOrEqual(plan.length);
+          let i = -1;
+          for (const q of done) {
+            const n = plan.findIndex((p) => p.id === q.id);
+            expect(plan[n]!.target).toBe(q.target);
+            expect(n).toBeGreaterThan(i);
+            i = n;
+          }
+          // whoever had a line and did nothing: it was over, they were down, the outline was, or there was no way left
+          for (const p of plan) if (!done.some((q) => q.id === p.id) && !verdict(b) && byId(b, p.id)!.hp > 0 && byId(b, p.target)!.hp > 0) gone++;
+        },
+      });
+      if (any) games++;
+    }
+    expect(games).toBeGreaterThan(57);
+    expect(lines).toBeGreaterThan(200);
+    expect(gone).toBeLessThan(lines / 10);
+  }, 120_000);
+});
+
+describe('somebody they carry off', () => {
+  const near = (b: Battle) => {
+    const k = b.units.find((v) => v.ai === 'grab')!;
+    return { k, p: T.prey(b)! };
+  };
+  it('a carrier picks them up from beside, walks three tiles a turn, and it is lost at the edge', () => {
+    const b = fresh('x2'),
+      { k, p } = near(b);
+    only(b, k.id, p.id);
+    put(k, 6, 2);
+    b.phase = 'enemy';
+    const o = think(b, k);
+    expect(o.act.kind).toBe('grab');
+    [k.x, k.y] = o.path.at(-1)!;
+    expect(dist(k, p)).toBe(1);
+    rescue(k, p);
+    let turns = 0;
+    for (; turns < 9; turns++) {
+      const q = think(b, k);
+      expect(q.path.length).toBeLessThanOrEqual(T.LOADED + 1);
+      [k.x, k.y] = q.path.at(-1)!;
+      if (q.act.kind === 'gone') break;
+    }
+    expect(turns).toBeGreaterThanOrEqual(2);
+    b.flags.taken = true;
+    expect(verdict(b)).toBe('lost');
+  });
+  it('the pink tiles are exactly those where somebody can be picked up in the next turn', () => {
+    const b = fresh('x2'),
+      p = T.prey(b)!;
+    only(b, p.id, ...b.units.filter((v) => v.ai === 'grab').map((v) => v.id));
+    const pink = T.clutches(b);
+    let yes = 0;
+    for (const k of reach(b, p).stop.keys()) {
+      const c = structuredClone(b),
+        q = T.prey(c)!;
+      put(q, k % 13, Math.floor(k / 13));
+      const grabbed = c.units.some((v) => v.ai === 'grab' && think(c, v).act.kind === 'grab');
+      expect(grabbed, `${q.x},${q.y}`).toBe(pink.has(k));
+      if (grabbed) yes++;
+    }
+    expect(yes).toBeGreaterThan(0);
+  });
+  it('nobody hurts the one they have come for', () => {
+    let grabs = 0;
+    for (let seed = 1; seed <= 12; seed++) {
+      const s = game('x2', KINDS.fair!, seed * 31);
+      const p = T.prey(s.b)!;
+      expect(p.hp).toBe(p.stats.hp);
+      grabs += s.grabs;
+    }
+    expect(grabs).toBeGreaterThan(3);
+  }, 60_000);
+  it('the company can’t pick them up, and whoever strikes the carrier down sets them free', () => {
+    const b = fresh('x2'),
+      { k, p } = near(b),
+      c = u(b, 'x2c');
+    expect(canRescue(c, p)).toBe(false);
+    rescue(k, p);
+    k.hp = 1;
+    const a = u(b, 'x2a');
+    put(k, 6, 9);
+    put(p, 6, 9);
+    put(a, 6, 10);
+    b.units = [a, k, p];
+    for (let i = 0; i < 20 && k.hp > 0; i++) {
+      const c2 = structuredClone(b);
+      c2.seed = i * 7919;
+      fight(c2, u(c2, 'x2a'), u(c2, 'x2a').items[0]!, byId(c2, k.id)!);
+      if (byId(c2, k.id)!.hp > 0) continue;
+      const q = T.prey(c2)!;
+      expect(q.carriedBy).toBeUndefined();
+      expect(q.done).toBe(true);
+      expect(unitAt(c2, 6, 9)).toBe(q);
+      return;
+    }
+    throw new Error('the carrier never fell');
+  });
+  it('a ring makes it a turn shorter and brings the next group at once, twice at most, and never more foes in all', () => {
+    const all = (rings: number) => {
+      const b = fresh('x2'),
+        p = T.prey(b)!;
+      put(p, ...BATTLES.x2!.prey!.bell);
+      expect(turnLine(b)).toBe('Turn 1 of 6');
+      for (let i = 0; i < rings; i++) {
+        expect(T.canRing(b, p)).toBe(true);
+        T.ring(b);
+      }
+      expect(turnLine(b)).toBe(`Turn 1 of ${6 - rings}`);
+      if (rings) expect(expected(b).length).toBeGreaterThan(0);
+      if (rings === 2) expect(T.canRing(b, p)).toMatch(/twice/);
+      // (nobody fights: only who comes counts)
+      const c = new Set(b.units.filter((v) => v.side === 'enemy').map((v) => v.id));
+      for (const v of b.units) v.iron = true;
+      while (b.turn < 6 && !b.flags.taken) {
+        rest(b);
+        for (const v of b.units) if (v.side === 'enemy') c.add(v.id);
+      }
+      return c.size;
+    };
+    expect(all(0)).toBe(all(1));
+    expect(all(2)).toBe(all(0));
+  });
+  it('only the one who knows how can ring, and only on the bell’s tile', () => {
+    const b = fresh('x2');
+    expect(T.canRing(b, u(b, 'x2p'))).toBeUndefined();
+    put(u(b, 'x2a'), 8, 10);
+    expect(T.canRing(b, u(b, 'x2a'))).toMatch(/Only Milo/);
+  });
+});
+
+describe('ground that goes under', () => {
+  it('what has blue corners in one turn is water in the next, and nothing else', () => {
+    for (const id of ['x1', 'x3']) {
+      const b = fresh(id);
+      b.units = [];
+      for (let t = 1; t < 9; t++) {
+        const soon = coming(b).map(String).sort(),
+          was = b.rows.slice();
+        b.turn++;
+        const got = T.sink(b).tiles.map(String).sort();
+        expect(got).toEqual(soon);
+        b.rows.forEach((r, y) => [...r].forEach((c, x) => c === '~' && was[y]![x] !== '~' && expect(soon).toContain(`${x},${y}`)));
+      }
+    }
+  });
+  it('one of the company who is caught loses a quarter of their health but never the last of it, and a turn', () => {
+    const b = only(fresh('x3'), 'x3a', 'x3b'),
+      a = put(u(b, 'x3a'), 0, 0),
+      c = put(u(b, 'x3b'), 0, 2);
+    c.hp = 2;
+    b.turn = 4;
+    b.turn++;
+    T.sink(b);
+    expect(a.hp).toBe(a.stats.hp - Math.ceil(a.stats.hp / 4));
+    expect(c.hp).toBe(1);
+    for (const v of [a, c]) expect(terrain(b, v.x, v.y).cost.foot).toBeLessThan(90);
+    begin(b, 'player');
+    expect([a.done, c.done]).toEqual([true, true]);
+    endTurn(b);
+    for (const v of b.units) v.done = false;
+    begin(b, 'player');
+    expect(a.done).toBeFalsy();
+  });
+  it('nobody is saved by waiting for the water with them on somebody’s back', () => {
+    const b = fresh('x3'),
+      p = b.units.find((v) => T.isFetched(b, v))!,
+      a = u(b, 'x3a');
+    put(a, 0, 0);
+    rescue(a, p);
+    b.turn = 5;
+    T.sink(b);
+    expect(p.carriedBy).toBe(T.BOAT);
+    expect(a.carries).toBeUndefined();
+  });
+  it('is won as soon as enough are on the rock, also on somebody’s back, and lost by the first who finds the boats full', () => {
+    const b = fresh('x3'),
+      all = b.units.filter((v) => T.isFetched(b, v)),
+      g = b.goal as { need: number; boats: number };
+    expect(all.length).toBe(12);
+    all.slice(0, g.boats).forEach((v) => (v.carriedBy = T.BOAT));
+    expect(verdict(b)).toBeUndefined();
+    all[g.boats]!.carriedBy = T.BOAT;
+    expect(verdict(b)).toBe('lost');
+    delete all[g.boats]!.carriedBy;
+    all.slice(g.boats).forEach((v, i) => put(v, i, 12));
+    expect(verdict(b)).toBe('won');
+  });
+  it('people wait until somebody has been beside them, and then walk two tiles a turn', () => {
+    const b = only(
+        fresh('x3'),
+        'x3a',
+        ...fresh('x3')
+          .units.filter((v) => v.side === 'ally')
+          .slice(0, 1)
+          .map((v) => v.id),
+      ),
+      p = b.units.find((v) => v.side === 'ally')!;
+    expect(movement(p)).toBe(2);
+    put(p, 5, 5);
+    endTurn(b);
+    expect(think(b, p).path).toHaveLength(1);
+    put(u(b, 'x3a'), 5, 4);
+    endTurn(b);
+    expect(think(b, p).path.at(-1)).toEqual([5, 7]);
+  });
+  it('a rope reaches three tiles in a line, over water, never through somebody, and needs a place to land', () => {
+    const b = only(fresh('x3'), 'x3a', 'x3b', 'x3c'),
+      a = put(u(b, 'x3a'), 5, 11),
+      c = put(u(b, 'x3b'), 5, 8),
+      d = put(u(b, 'x3c'), 0, 12);
+    b.rows = b.rows.map((r, y) => (y === 9 || y === 10 ? '~'.repeat(13) : r));
+    expect(T.roped(b, a).map((q) => q.v.id)).toEqual(['x3b']);
+    T.haul(b, a, c);
+    expect(dist(a, c)).toBe(1);
+    expect(terrain(b, c.x, c.y).cost.foot).toBeLessThan(90);
+    put(c, 5, 8);
+    put(d, 5, 9);
+    expect(T.roped(b, a).map((q) => q.v.id)).toEqual(['x3c']);
+    put(d, 5, 10);
+    expect(T.roped(b, a)).toEqual([]);
+  });
+  it('foes don’t strike people who only want to get to the rock', () => {
+    const b = fresh('x3'),
+      p = b.units.find((v) => T.isFetched(b, v))!;
+    for (let i = 0; i < 2; i++) rest(b);
+    const f = b.units.find((v) => v.side === 'enemy')!;
+    expect(f).toBeDefined();
+    only(b, f.id, p.id);
+    put(p, f.x, f.y - 1);
+    expect(think(b, f).act.kind).toBe('wait');
+    expect(threat(b, f).size).toBeGreaterThan(0);
+  });
+  it('whoever is set down may be handed on, and nothing is left on a back that isn’t there', () => {
+    const b = fresh('x3'),
+      p = b.units.find((v) => T.isFetched(b, v))!,
+      a = u(b, 'x3a');
+    put(a, p.x, p.y - 1);
+    rescue(a, p);
+    drop(b, a, p.x + 1, p.y);
+    expect([a.carries, p.carriedBy]).toEqual([undefined, undefined]);
+    expect(canRescue(u(b, 'x3b'), p)).toBe(true);
+  });
+});
+
+describe('how hard they are', () => {
+  const share = (id: string, k: keyof typeof KINDS, bell?: 'never' | 'once') => {
+    const n = 16,
+      g = Array.from({ length: n }, (_, i) => game(id, { ...KINDS[k]!, ...(bell && { bell }) }, i * 7919 + 11));
+    return g.filter((q) => q.won).length / n;
+  };
+  it('somebody who looks at the lines wins in the smoke, and somebody who doesn’t loses', () => {
+    expect(share('x1', 'fair')).toBeGreaterThan(0.7);
+    expect(share('x1', 'plain')).toBeLessThan(0.3);
+  }, 90_000);
+  it('with the bell and without it both ways can be won', () => {
+    expect(share('x2', 'sharp', 'never')).toBeGreaterThan(0.4);
+    expect(share('x2', 'sharp', 'once')).toBeGreaterThan(0.5);
+  }, 90_000);
+  it('with ropes and hands enough people are fetched, and without them they aren’t', () => {
+    expect(share('x3', 'fair')).toBeGreaterThan(0.7);
+    expect(share('x3', 'plain')).toBeLessThan(0.3);
+  }, 90_000);
+});

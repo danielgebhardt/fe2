@@ -21,7 +21,7 @@ await p.evaluate(
   ([k, t]) => localStorage.setItem(k!, t!),
   [`${KEY}.save1.v1`, JSON.stringify({ ...trial(WHOLE.slice(0, WHOLE.indexOf('c17'))), slot: 1, saved: Date.now(), news: undefined })],
 );
-await p.goto(`${HOME}/`);
+await p.goto(`${HOME}/?old`);
 await p.waitForFunction('window.__bn?.ready');
 // this machine has no graphics card: only the pictures are counted, not drawn
 await js('(window.N = 0, __bn.app.stage.render = () => { N++; })');

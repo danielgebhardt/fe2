@@ -28,6 +28,7 @@ import { floorOf } from './notches.ts';
 import { vacant } from './corners.ts';
 import { missed, sought } from './names.ts';
 import { BATTLES } from '../story/battles.ts';
+import { isFetched, prey as wanted, snatchOrder, stacks, trudge, within } from './trials.ts';
 import type { Battle, Carried, Unit } from './types.ts';
 
 export type Order = {
@@ -40,6 +41,8 @@ export type Order = {
     | { kind: 'loot'; x: number; y: number }
     | { kind: 'smash'; x: number; y: number }
     | { kind: 'leave' }
+    | /** picks up the one they came for */ { kind: 'grab'; target: string }
+    | /** is at the way out with them */ { kind: 'gone' }
     | /** has found the one they came for */ { kind: 'meet'; target: string }
     | { kind: 'wait' };
 };
@@ -66,6 +69,7 @@ const hidden = (b: Battle, v: Unit) => BATTLES[b.id]?.hidden?.id === v.id && b.t
 /** whom somebody would go for at all: lords who haven't made up their mind are left alone, except by those who came for them */
 export const after = (b: Battle, u: Unit, v: Unit) => {
   if (v.iron || v.held || v.seeks === u.id) return false; // (nobody strikes somebody who only stands there, or their own mother)
+  if (isFetched(b, v) || v === wanted(b)) return false; // (nobody hurts the one they have come to carry off, nor people who only want to get to the rock)
   if (hidden(b, v) && u.ai !== 'seek') return false;
   if (u.ai === 'halt') return v.side === 'ally';
   if (aloof(v) || (v.id === BATTLES[b.id]?.life && Object.values(BATTLES[b.id]!.foes).some((f) => f.hunts))) return !!u.hunts;
@@ -254,6 +258,30 @@ function search(b: Battle, u: Unit, wait: Order): Order {
   return p ? { id: u.id, path: p, act: { kind: 'wait' } } : wait;
 }
 
+/** A dead stack comes before everything else: the nearest of them goes there, and fights from where they stand beside it. One is enough for each. */
+function tend(b: Battle, u: Unit, stop: Reach): Order | null {
+  for (const s of stacks(b)) {
+    if (s.lit) continue;
+    const others = b.units.filter((v) => v !== u && v.side === u.side && v.hp > 0 && v.ai !== 'hold');
+    if (others.some((v) => dist(v, s) === 1) && dist(u, s) !== 1) continue;
+    if (dist(u, s) !== 1 && others.some((v) => !v.done && dist(v, s) < dist(u, s))) continue;
+    const near = [...stop].filter(([k]) => dist(s, { x: unkey(b, k)[0], y: unkey(b, k)[1] }) === 1).sort((p, q) => p[1].cost - q[1].cost);
+    if (near.length) {
+      const hit = bestHit(b, u, new Map(near));
+      return hit
+        ? { ...hit.o, path: path(b, stop, ...hit.o.path[hit.o.path.length - 1]!) }
+        : { id: u.id, path: path(b, stop, ...unkey(b, near[0]![0])), act: { kind: 'wait' } };
+    }
+    const p = toward(b, u, stop, [[s.x, s.y]]);
+    if (!p) continue;
+    const hit = bestHit(b, u, new Map([[key(b, ...p[p.length - 1]!), { cost: 0, from: null }]]));
+    return hit ? { ...hit.o, path: p } : { id: u.id, path: p, act: { kind: 'wait' } };
+  }
+  return null;
+}
+/** in which order they act: whoever has come to carry somebody off goes first, before the others stand in the way */
+export const inOrder = (b: Battle): Unit[] => [...b.units].sort((p, q) => Number(q.ai === 'grab') - Number(p.ai === 'grab'));
+
 /** this near somebody of the company makes her stand still */
 export const HALT = 2;
 /** somebody of the company stands in front of one who won't touch them */
@@ -263,6 +291,16 @@ export function think(b: Battle, u: Unit): Order {
     here: [number, number][] = [[u.x, u.y]],
     wait: Order = { id: u.id, path: here, act: { kind: 'wait' } };
   if (ai === 'none' || asleep(u) || aloof(u)) return wait;
+  if (isFetched(b, u)) return { ...wait, path: trudge(b, u) };
+  if (ai === 'grab') {
+    const { path: way, act } = snatchOrder(b, u);
+    // (whoever can't get at them strikes at those who stand in the way)
+    if (act === 'wait' && !u.carries && !within(b, u)) {
+      const hit = bestHit(b, u, reach(b, u).stop);
+      if (hit) return hit.o;
+    }
+    return { id: u.id, path: way, act: act === 'grab' ? { kind: 'grab', target: wanted(b)!.id } : { kind: act } };
+  }
   if (ai === 'walk') return stroll(b, u, wait);
   if (ai === 'flee') return flee(b, u, wait);
   if (ai === 'watch' && !b.flags.alarm) return wait;
@@ -285,6 +323,8 @@ export function think(b: Battle, u: Unit): Order {
           }
     if (best) return best.o;
   }
+  const fire = ai === 'hold' ? null : tend(b, u, stop);
+  if (fire) return fire;
   const hit = bestHit(b, u, stop);
   if (ai === 'seek' && u.to) return seek(b, u, stop, hit?.o ?? null, wait);
   if (ai === 'loot' || ai === 'raze') {

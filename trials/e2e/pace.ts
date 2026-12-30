@@ -98,7 +98,7 @@ const open2 = async (scenes: unknown) => {
     },
     [`${KEY}.save1.v1`, JSON.stringify({ ...g, battle: B }), `${KEY}.settings.v1`, scenes === undefined ? '' : JSON.stringify({ scenes })],
   );
-  await p.goto(`${HOME}/`);
+  await p.goto(`${HOME}/?old`);
   await p.waitForFunction('window.__bn?.ready');
   await go(0.8);
   await click('#continue');

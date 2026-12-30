@@ -325,7 +325,7 @@ export function shop(m: Mesh, x: number, y: number, z: number, kind: 'a' | 'o', 
     );
 }
 
-const WALL = '#cCDGO';
+const WALL = '#cCDGO_';
 export type Style = {
   wall: Ramp;
   top: Ramp;
@@ -353,6 +353,18 @@ function towerAt(g: Grid, tx: number, ty: number) {
   };
   const n = near(tx, ty);
   return n.length === 0 || corner(tx, ty) || (n.length === 1 && !corner(...n[0]!));
+}
+/** a low window in a wall: whoever takes the time can climb over it */
+export function sill(m: Mesh, g: Grid, tx: number, ty: number, y: number, s: Style) {
+  const along = WALL.includes(g.at(tx - 1, ty)) && WALL.includes(g.at(tx + 1, ty)),
+    z = (ty + 0.5) * D,
+    x = tx + 0.5,
+    id = 240,
+    pa: Paint = { ramp: s.wall, pat: 'masonry', id };
+  m.box(x, y, z, along ? 1 : 0.3, 0.24, along ? D * 0.3 : D, pa, { top: { ramp: 'wood', tone: 0.8, id } });
+  // the posts at both ends
+  for (const q of [-1, 1])
+    m.box(along ? x + q * 0.46 : x, y, along ? z : z + q * D * 0.46, along ? 0.1 : 0.32, 0.62, along ? D * 0.34 : D * 0.1, { ramp: 'wood', id });
 }
 /** a stretch of wall on one tile */
 export function wall(m: Mesh, g: Grid, tx: number, ty: number, y: number, s: Style, rnd: Rnd) {

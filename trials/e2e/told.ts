@@ -42,7 +42,7 @@ const put = async (g: Game, taught: string[]) => {
   );
 };
 const open = async () => {
-  await p.goto(`${HOME}/`);
+  await p.goto(`${HOME}/?old`);
   await p.waitForFunction('window.__bn?.ready');
   await go(1);
   await p.locator('#continue').tap({ force: true });

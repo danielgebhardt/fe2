@@ -83,7 +83,7 @@ const open = async () => {
 };
 await p.goto(`${HOME}/src/name.ts`);
 await p.evaluate(([k, t]) => localStorage.setItem(k!, t!), [`${KEY}.save1.v1`, JSON.stringify(g)]);
-await p.goto(`${HOME}/`);
+await p.goto(`${HOME}/?old`);
 await open();
 must(await until(`!!document.querySelector('.notice')`), 'what the last battle earned is told, though the game was closed');
 await shot('news');
@@ -300,7 +300,7 @@ must((await kept()).next?.id === 'c6', 'the company has set out, and that is kep
 const early: Game = { ...trial(['p0', 'c1', 'c2', 'c3', 'c4']), slot: 1, next: undefined, saved: Date.now() };
 await p.goto(`${HOME}/src/name.ts`);
 await p.evaluate(([k, t]) => localStorage.setItem(k!, t!), [`${KEY}.save1.v1`, JSON.stringify(early)]);
-await p.goto(`${HOME}/`);
+await p.goto(`${HOME}/?old`);
 await open();
 let marched = false; // (nobody may set out before the notice has come: the page before the battle would cover it)
 for (let i = 0; i < 40 && !(await p.locator('.lesson').count()); i++) {
@@ -336,7 +336,7 @@ const begin2 = async (g: Game) => {
     },
     [`${KEY}.save1.v1`, JSON.stringify(g)],
   );
-  await p.goto(`${HOME}/`);
+  await p.goto(`${HOME}/?old`);
   await open();
   for (let i = 0; i < 40 && !(await p.locator('#company').count()); i++) {
     if (await p.locator('#got').count()) await tap('#got');

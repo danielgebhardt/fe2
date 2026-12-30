@@ -28,7 +28,7 @@ const open = async (url: string) => {
   p.setDefaultTimeout(30000);
   await p.addInitScript(() => {
     (window as never as { __manual: boolean }).__manual = true;
-    localStorage.setItem('banneret.taught.v1', JSON.stringify(['wear', 'friends']));
+    localStorage.setItem('fe2-trials.taught.v1', JSON.stringify(['wear', 'friends']));
   });
   await p.goto(HOME + url);
   await p.waitForFunction('window.__bn?.ready');
@@ -156,7 +156,7 @@ const open = async (url: string) => {
   await tap('.buyer[data-who=edda]');
   const s4 = await state();
   ok('bought for the slot', s4.edda!.length === s3.edda!.length + 1);
-  await p.goto(`${HOME}/`);
+  await p.goto(`${HOME}/?old`);
   await p.waitForSelector('#continue');
   await adv(1.5);
   await tap('#continue');

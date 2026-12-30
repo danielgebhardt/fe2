@@ -4,7 +4,7 @@ export const BG = '#0b0a14';
 type C = [number, number, number];
 const N = 48,
   hex = (s: string): C => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16)) as C;
-const RED = ['#5a1230', '#7d1c38', '#a52a42', '#c23c4c', '#d8565a'].map(hex),
+const RED = ['#12305a', '#1c477d', '#2a66a5', '#3c86c2', '#58a6d8'].map(hex),
   GOLD = ['#7a4a1c', '#b07a2c', '#e0ae48', '#ffe08a'].map(hex),
   WHITE = ['#b9b4cf', '#e2dfe9', '#fffdf4'].map(hex),
   SKY = ['#1a1c48', '#26295e', '#363874', '#4c4a88', '#6a5c98', '#8f72a0', '#b98ba2', '#e0a99c'].map(hex);

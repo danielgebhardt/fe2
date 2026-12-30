@@ -18,6 +18,7 @@ import { recap } from '../src/story/recap.ts';
 import { WHOLE } from '../src/story/route.ts';
 import { SCENES } from '../src/story/scenes.ts';
 import { atHome, linesFor, onField } from '../src/story/script.ts';
+import { TRIALS } from '../src/story/trials.ts';
 import { LESSONS } from '../src/ui/teach.ts';
 import { party } from './parties.ts';
 
@@ -31,7 +32,7 @@ const ALL = Object.keys(CAST),
 describe('what is told before the company moves', () => {
   it('is worked out from the battle, so that whoever closes the game in the middle of it hears the rest', () => {
     const come = new Set<string>();
-    for (const id of Object.keys(BATTLES))
+    for (const id of [...Object.keys(BATTLES), ...TRIALS.map((d) => d.id)])
       for (const turn of [1, 2, 3]) {
         const b = field(id, BATTLES[id]!.guests ? [] : ALL);
         b.turn = turn;

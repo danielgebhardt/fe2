@@ -43,6 +43,7 @@ export const TERRAIN: Record<string, Terrain> = {
   a: T('Armory', 0, 10, 1, 1, 1, 1, 1),
   o: T('Shop', 0, 10, 1, 1, 1, 1, 1),
   '#': T('Wall', 0, 0, X, X, X, X, X),
+  _: T('Low window', 1, 20, 3, 3, 3, 3, 3),
   i: T('Floor', 0, 0, 1, 1, 1, 1, 1),
   p: T('Pillar', 1, 20, 2, 3, 3, 2, 2),
   D: T('Door', 0, 0, X, X, X, X, X),

@@ -247,7 +247,7 @@ export class App {
   }
   zoomBy(n: number, x: number, y: number) {
     const was = this.extra;
-    this.extra = Math.max(-Math.floor(this.base / 3), Math.min(Math.ceil(this.base * 0.7), this.extra + n));
+    this.extra = Math.max(-Math.max(2, Math.floor(this.base / 3)), Math.min(Math.ceil(this.base * 0.7), this.extra + n));
     if (this.extra !== was && this.scene?.pinch) {
       this.fit();
       this.scene.pinch(this.extra, x, y);

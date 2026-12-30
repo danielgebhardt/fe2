@@ -278,6 +278,7 @@ export class Groundwork {
           else if (c === 'V') P.village(m, rnd, x - 1, up(x, y), (y - 1) * DZ, this.smoke, false, map.seen?.has(`${x},${y}`));
           else if (c === 'r') P.village(m, rnd, x - 1, up(x, y), (y - 1) * DZ, this.smoke, true);
           else if (c === 'a' || c === 'o') P.shop(m, ...put(0.5, 0.5), c, this.smoke);
+          else if (c === '_') P.sill(m, g, x, y, up(x + 0.5, y + 0.5), S);
           else if (c === '#') P.wall(m, g, x, y, up(x + 0.5, y + 0.5), S, rnd);
           else if (c === 'c') P.castle(m, g, x, y, up(x + 0.5, y + 0.5), S, false);
           else if (c === 'C') {
@@ -338,7 +339,7 @@ export class Groundwork {
           if (k.paved && c === ':' && [-1, 0, 1].every((i) => [-1, 0, 1].every((j) => ':|=#jH'.includes(g.at(x + i, y + j)))))
             P.floor(m, x, y, up(x + 0.5, y + 0.5) + 0.012, S);
           // paved ground, and a carpet that runs from the throne to the door
-          if (('iXxDpuSL%!['.includes(c) || (inside && 'RUYyd'.includes(c))) && !S.cave) {
+          if (('_iXxDpuSL%!['.includes(c) || (inside && 'RUYyd'.includes(c))) && !S.cave) {
             P.floor(m, x, y, up(x + 0.5, y + 0.5) + 0.012, S);
             if (inside && 'iu'.includes(c)) {
               let q = y - 1;

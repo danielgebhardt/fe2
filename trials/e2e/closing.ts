@@ -47,7 +47,7 @@ async function open(seed: number): Promise<{ p: Page; errors: string[] }> {
     },
     [KEY, String(seed), arg('scenes'), arg('lessons')] as const,
   );
-  await p.goto(`${HOME}/`);
+  await p.goto(`${HOME}/?old`);
   await p.waitForFunction('window.__bn?.ready');
   return { p, errors };
 }

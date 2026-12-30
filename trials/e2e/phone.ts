@@ -6,9 +6,6 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';
 import { launch } from './browser.ts';
-import { KEY } from '../src/name.ts';
-import { trial } from '../src/game/trial.ts';
-import { start } from '../src/rules/setup.ts';
 const must = (ok: unknown, what: string) => {
   if (!ok) throw new Error(`NOT: ${what}`);
   console.log(`ok  ${what}`);
@@ -58,13 +55,13 @@ try {
     bad = installabilityErrors.filter((e) => e.errorId !== 'in-incognito');
   must(!bad.length, `it can be installed ${JSON.stringify(bad)}`);
   const kept = await p.evaluate(async () => (await caches.keys()).join());
-  must(/^banneret-\w+$/.test(kept), `one store of its own: ${kept}`);
+  must(/^fe2-trials-\w+$/.test(kept), `one store of its own: ${kept}`);
   site.close();
   site.closeAllConnections();
   await p.context().setOffline(true);
   await p.reload();
   await ready();
-  await p.waitForSelector('#new');
+  await p.waitForSelector('#play-x1');
   must(await p.evaluate(() => document.fonts.check('600 20px "Grenze Gotisch"')), 'and opens without a connection, letters and all');
   const tap = async (s: string) => {
       await go(0.4);
@@ -100,13 +97,13 @@ try {
     await go(0.4);
     return on;
   };
-  await tap('#new');
+  await tap('#settings');
   must(await there('.page'), 'a page is open');
   await p.goBack().catch(() => {});
   await p.waitForTimeout(400);
   must((await gone('.page')) && p.url().startsWith(url), 'Back closes it and stays in the game');
-  await tap('#new');
-  await tap('#classic');
+  await tap('#play-x1');
+  await tap('.veil #yes');
   await go(3);
   for (let i = 0; i < 12 && !(await there('#menu')); i++) {
     await maybe('#skip');
@@ -165,52 +162,15 @@ try {
     off / before.length < 0.01,
     `the picture is back after the graphics card was taken away (${((off / before.length) * 100).toFixed(2)}% differs, ${[...where].slice(0, 12).join(' ')})`,
   );
-  // the clock goes on by hand until something is there
-  const until = async (q: string) => {
-    for (let i = 0; i < 25 && !(await there(q)); i++) {
-      await go(0.5);
-      await p.waitForTimeout(60);
-    }
-    return !!(await there(q));
-  };
-  // closed on the map, a game opens on the map again; so does one that was once sent back into the prologue
-  const book = { ...trial(['p0', 'c1']), slot: 1, seconds: 1620, saved: Date.now() + 1e6 };
-  book.co.gold = 4321;
-  for (const [name, g] of [
-    ['closed on the map', book],
-    ['sent back to the prologue', { ...book, next: { id: 'p0', part: 'before', picked: null } }],
-    ['in the middle of a second prologue', { ...book, battle: start('p0', book.co, null) }],
-  ] as const) {
-    await p.evaluate(([k, t]) => localStorage.setItem(k!, t!), [`${KEY}.save1.v1`, JSON.stringify(g)]);
-    await p.reload();
-    await ready();
-    await p.waitForSelector('#continue');
-    must(!/Prologue/.test(await p.locator('#continue').innerText()), `a game ${name} doesn't say Prologue`);
-    await tap('#continue');
-    // (the ways to go come once the tips have been read)
-    for (let i = 0; i < 6 && !(await until('#company, #got')); i++);
-    for (let i = 0; i < 6 && (await there('#got')); i++) {
-      await maybe('#got');
-      await until('#company, #got');
-    }
-    must(await until('#company'), `a game ${name} goes on on the map`);
-    must(/4,321/.test(await p.locator('.goal').innerText()), 'with its gold');
-    if (g === book) {
-      for (let i = 0; i < 15 && !(await there('.page')); i++) {
-        if (!(await maybe('#got')) && !(await there('.veil'))) await maybe('#menu');
-        await p.waitForTimeout(250);
-      }
-      must(await there('.page'), 'its menu opens once the tips are read');
-      must(/saved/.test(await p.locator('.page').innerText()), 'the menu there says that it is saved');
-      for (let i = 0; i < 15 && (await there('#company')); i++) {
-        if (!(await maybe('#got'))) await maybe('#totitle');
-        await p.waitForTimeout(250);
-      }
-      must(await until('#continue'), 'and leads to the title');
-      const t = JSON.parse((await p.evaluate((k) => localStorage.getItem(k), `${KEY}.save1.v1`))!) as { done: string[]; next?: unknown; co: { gold: number } };
-      must(t.done.join() === 'p0,c1' && !t.next && t.co.gold === 4321, 'what is kept is still the same game');
-    }
+  // closed in the middle, a battle is offered again on the first page
+  await p.reload();
+  await ready();
+  await tap('#continue');
+  for (let i = 0; i < 20 && !(await there('#end')); i++) {
+    await maybe('#got');
+    await go(1);
   }
+  must(await there('#end'), 'a battle that was closed goes on');
   must(!wrong.length, `no errors ${wrong.join(' | ')}`);
 } finally {
   await b.close();

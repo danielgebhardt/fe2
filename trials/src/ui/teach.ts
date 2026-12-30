@@ -15,6 +15,49 @@ const swatch = (c: string, t: string) => el('span', 'swatch', el('i', c), t);
 export const wheel = (...k: [string, string, string][]) => k.map(([a, say, b]) => el('p', 'wheel', kindIcon(a), say, kindIcon(b)));
 /** `text` gets the battle it is told in, so that its numbers are the ones that count there; in Help there is none */
 export const LESSONS: Record<string, { sign: string; title: string; text: (b?: Battle) => Kid[] }> = {
+  sight: {
+    sign: 'danger',
+    title: 'In the smoke',
+    text: () => [
+      el(
+        'p',
+        {},
+        'In the smoke nobody can see who is who. Whoever of yours ends your turn in it goes for the nearest outline, and that may be somebody of your other group.',
+      ),
+      el(
+        'p',
+        {},
+        'The lines on the map show who will strike whom if the turn ended now. The numbers say in which order. A red line means that one of yours strikes one of yours.',
+      ),
+      el('p', {}, 'End your turn beside a burning stack to put it out. Its smoke is gone after the next turn.'),
+    ],
+  },
+  keep: {
+    sign: 'bell',
+    title: 'Carriers',
+    text: () => [
+      el('p', {}, 'Carriers pick Milo up as soon as they stand beside him. Tap Milo to see in pink where they can get at him in their next turn.'),
+      el('p', {}, 'With Milo over the shoulder a carrier walks only three tiles a turn. Strike the carrier down, and Milo is free.'),
+      el('p', {}, 'If Milo rings the bell, help comes a turn sooner, but so does the next group of foes.'),
+    ],
+  },
+  ferry: {
+    sign: 'rescue',
+    title: 'Fetching people',
+    text: () => [
+      el('p', {}, 'Tiles with blue corners go under when this turn ends. Only the rock at the bottom of the map stays.'),
+      el('p', {}, 'Whoever has had one of yours beside them when your turn ends walks to the rock by themselves, two tiles a turn.'),
+      el('p', {}, 'You are faster: pick somebody up and set them down again in the same turn, and the next of yours can take them from there.'),
+    ],
+  },
+  rope: {
+    sign: 'support',
+    title: 'The rope',
+    text: () => [
+      el('p', {}, 'The rope pulls somebody who is two or three tiles away in a straight line right beside you, over water too. Nobody may stand in between.'),
+      el('p', {}, 'Whoever is pulled can still act this turn. The one who pulls has had their turn.'),
+    ],
+  },
   move: {
     sign: 'visit',
     title: 'Moving',

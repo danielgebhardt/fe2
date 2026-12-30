@@ -37,7 +37,7 @@ const g: Game = { ...trial(['p0', 'c1']), slot: 1 };
 g.battle = start('c2', g.co, null, 5);
 g.battle.phase = 'player';
 g.picked = null; // a save from before there was a copy of the turn's start
-await p.goto(`${HOME}/`);
+await p.goto(`${HOME}/?old`);
 await p.evaluate(([k, t]) => localStorage.setItem(k!, t!), [`${KEY}.save1.v1`, JSON.stringify(g)]);
 await p.reload();
 const go = async (s: number) => {

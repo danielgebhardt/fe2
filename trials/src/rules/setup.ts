@@ -10,6 +10,7 @@ import { doze, inStep, march } from './column.ts';
 import { bars, shift } from './ground.ts';
 import { called, drift, relief } from './feats.ts';
 import { ahead, harden, lend, missed, unlend } from './pace.ts';
+import { sink } from './trials.ts';
 import { checkIn, useful } from './tower.ts';
 import type { Battle, Carried, Side, Unit } from './types.ts';
 
@@ -133,7 +134,7 @@ function guest(d: Def, id: string, /** steps the foes are better by: a strong co
   const { lead, ...f } = (d.guests ?? d.along)![id]!,
     u = harden({ ...foe({ ...f, id, face: f.face ?? id }, 0, 0, id), ...(d.along && { guest: true, ai: undefined }) }, up);
   if (d.along) mark(d, u);
-  return { ...u, side: 'player', lead, grow: { ...CLASSES[f.cls]!.grow } };
+  return { ...u, side: 'player', lead, ...(f.group && { group: f.group }), grow: { ...CLASSES[f.cls]!.grow } };
 }
 /** writes on everything a guest has brought that it is theirs. Not by its kind alone: somebody may hand them another one just like it. */
 export function mark(d: Def, u: Unit) {
@@ -429,6 +430,7 @@ export function start(
     const first = d.held.or.find(([id]) => units.some((u) => u.id === id))?.[0];
     for (const u of units) if (u.side === 'player' && !d.held.but.includes(u.id) && u.id !== first) u.held = CALLS;
   }
+  sink(b);
   shift(b); // the ground as it is on the first turn: nobody plans a way over what is gone when the battle begins
   const own = units.filter((u) => u.side === 'player' && placed.has(u.id));
   // (each bank for itself, or one of the two would be left with fewer people)
@@ -570,7 +572,8 @@ export function spareThem(b: Battle, who: Unit[], empty: [number, number][]) {
 const follows = (b: Battle, w: Wave) => `sprung:next${BATTLES[b.id]!.waves!.indexOf(w)}`;
 /** the turn on which a wave arrives; never, as long as what it waits for hasn't happened */
 const comes = (b: Battle, w: Wave): number =>
-  !w.who.length && !(w.keen && b.ahead)
+  b.early?.[BATTLES[b.id]!.waves!.indexOf(w)] ??
+  (!w.who.length && !(w.keen && b.ahead)
     ? Infinity // (only for a company that is ahead)
     : w.next
       ? b.flags[follows(b, w)]
@@ -588,7 +591,7 @@ const comes = (b: Battle, w: Wave): number =>
           ? b.read === undefined
             ? Infinity
             : b.read + w.turn
-          : w.turn;
+          : w.turn);
 /** where foes will arrive as soon as the player's turn is over: really played on a copy, so that somebody who stands on their place now sees them beside it */
 export function expected(b: Battle): [number, number][] {
   const soon = (BATTLES[b.id]!.waves ?? []).some((w) => (w.side ?? 'enemy') === 'enemy' && comes(b, w) === b.turn);

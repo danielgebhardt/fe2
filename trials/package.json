@@ -1,7 +1,7 @@
 {
-  "name": "banneret",
+  "name": "fe2-trials",
   "version": "0.1.0",
-  "description": "Banneret: a tactics RPG for the phone",
+  "description": "Three small battles to try new rules in",
   "type": "module",
   "private": true,
   "license": "UNLICENSED",

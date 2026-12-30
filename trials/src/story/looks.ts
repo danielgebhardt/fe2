@@ -1208,7 +1208,12 @@ export function lookOf(u: Pick<Unit, 'id' | 'cls' | 'side' | 'sworn'> & Partial<
   if (BOSSES[u.id]) return BOSSES[u.id]!;
   if (u.cls === 'townsfolk') return BOSSES[u.face ?? ''] ?? villager(`villager:${u.id}`).look;
   // (somebody out of the crowd looks the same on the field and in the speech box)
-  if (u.face?.startsWith('villager:')) return villager(u.face).look;
+  if (u.face?.startsWith('villager:')) {
+    const own = villager(u.face).look,
+      main = ({ blue: 'blue', green: 'green', red: 'crimson' } as Record<string, Ramp>)[u.look ?? ''];
+    // (one of two groups: dressed for what they do, in the color of their own)
+    return main ? { ...own, ...classLook(u.cls, { ...TEAM.player!, main, cape: main }, seedOf(u.id)), skin: own.skin, hair: own.hair, style: own.style } : own;
+  }
   const t = o.tourney
       ? 'tourney'
       : u.sworn
