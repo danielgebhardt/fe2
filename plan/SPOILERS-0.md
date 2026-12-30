@@ -17,7 +17,7 @@ About 39,000 words, two to three hours of reading. With only half an hour: file 
 
 ## What is settled (Daniel's picks; please don't reopen them)
 - 16 to 18 people in the company. Evenings in camp, where the player picks two people after a battle. Entries for "who is who" that only tell what the story has told. Special and plain battles take turns.
-- Every person gets one rule of their own in battle. Which one is planned elsewhere; here stands only what would suit them.
+- Every person gets one rule of their own in battle. The rules themselves stand in `personal-rules-and-crests.md`; who has which stands in `SPOILERS-2`.
 - Classic (whoever falls is gone) or Casual, chosen at the beginning.
 - Clear dialogue in plain American English. In the first game Daniel found the plot hard to follow because of pronouns and "that thing." So a fact the plot hangs on is said once in a full sentence, and every person and thing has one name.
 - No image or sound files: everything is drawn and played by code. So a scene can't depend on a very special picture.
@@ -73,4 +73,6 @@ Numbered, so that a comment can name them. (As they stood before the first round
 |---|---|
 | Story, people, chapters, texts, side things | final version for the level plan, 2026-12-29, after two rounds |
 | Checked by the author | who knows what, numbers, names against the first game, quoted texts, voice patterns in the sample scenes |
-| Not yet | level plan; personal rules; a reading without the outline, scene by scene, once they are written |
+| Personal rules | matched to the people, 2026-12-29 (`SPOILERS-2`, "Personal rules"); not tested yet |
+| Asks of the level plan | all 16 worked in, 2026-12-29 (`SPOILERS-6`, part 12) |
+| Not yet | a reading without the outline, scene by scene, once they are written |

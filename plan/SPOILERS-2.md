@@ -25,7 +25,7 @@ In the first half of the game each lead has a company of eight.
 | | **Stellan Krag** | 24 | Gunnar's son, sword and lance | 20 | no |
 | Led for two battles | **Karin** | 25 | lieutenant of the Strait Guard | 25 and 26, as a guest | no |
 
-"Rule that would suit": only an idea of what fits the person. Which rule each one gets is decided in the improvements plan.
+Which personal rule each of them has stands in one place only, the table "Personal rules" further down.
 
 ---
 ## The two leads
@@ -39,7 +39,6 @@ In the first half of the game each lead has a company of eight.
 - **Voice:** complete, polite sentences. Understatement. When he disagrees, he says, "I'm sure that's right," and does something else. Says "It's no trouble" often up to 19, and never after 20. His jokes are so quiet that people notice them a line later.
   - "Thank you, that's very kind. I'm being hunted, though, so perhaps only half a cup."
   - "I don't want to interrupt, but the boat is on fire."
-- **Rule that would suit:** foes don't take him seriously at first (they notice him late, or he can walk past them); or he can trade places with somebody.
 - **After the end:** winters at Krag Hall, summers in Larkmoor. He announced that himself, and nobody was asked. He complains about the soup. He has become a kind of advocate for people whom others have made promises about.
 
 ### Ragna Krag, 20. Born at Krag Hall, raised in Larkmoor
@@ -51,7 +50,6 @@ In the first half of the game each lead has a company of eight.
 - **Voice:** short, direct, sheep and weather, exclamation marks. "Fine" means that nothing is fine. She interrupts. She never says "I promise" before 18.
   - "I'm not lost! I just don't know where anything is!"
   - "You've got a rule for *that?* We've got a rule against rules!"
-- **Rule that would suit:** walks on after she has beaten somebody; or hits hardest whoever hasn't been hit yet.
 - **After the end:** on every boat that crosses the strait, because she promised to be back on Friday, and she always is. Her stone is in the wall of Thane Orm's storehouse.
 
 ### The two together
@@ -85,7 +83,6 @@ They have never been closer than a hundred steps before the prologue, and they h
 - **She was forbidden to scold the guest,** or to give him work, and has suffered from it for fourteen years. Her soup is far too salty. Everybody at Krag Hall says so, every day, except for one very polite boy.
 - **Voice:** gruff, commands instead of questions, scolds everybody but Arlo, whom she calls "dear." "Sit. Eat. Then you can be brave." To Stellan: "Feet!"
 - **After the end:** the last line of the game is hers.
-- **Rule that would suit:** foes have to stop beside her; or friends beside her take less damage.
 
 ## The Hales of Larkmoor
 
@@ -116,20 +113,17 @@ Estmark's marshal, who gave the other order. Funny and kind by day. He couldn't 
 - **Before:** her father gave his word to stay with a man who turned out to be a thief, kept it for thirty years, and died of it. In a country where every word counts she has decided to use as few as possible. She helps Arlo in 1 because he once carried a letter for her mother, who couldn't read.
 - **Voice: never more than five words at a time.** (A test can check that.) "Wind's wrong." "He's lying. Look, feet."
 - **Her way:** at the very end she makes a speech. It has eleven words.
-- **Rule that would suit:** strikes harder if she hasn't walked.
 
 ### Tilda, 24, healer
 - **Before:** the ninth of nine daughters, and the only person in Vardal who likes to talk. She was sent from village to village until she found out that sick people can't walk away. She is an excellent healer. She has never in her life been able to keep a secret, and says so beforehand.
 - In Estmark, where everybody talks, she is happier than ever before, until she finds out that nobody there listens, either.
 - **Voice:** long, runs on, a cousin in every story. "My cousin Lisbet had that, on the other leg, and she's fine, well, she's dead now, but that was a goat."
-- **Rule that would suit:** may walk on after helping somebody.
 
 ### Egil, 41, fisherman
 - **Before:** on the ice in the Ice War as a cook's boy of twenty-six who was much too big for the kitchen. He went to the middle for three evenings to trade soup for bread. On the Night of the Thaw he was in the water for an hour and held on to a door. Since then he fishes from boats and **has not set foot on the ice**. In the prologue he stands on the shore and shouts, and can't.
 - He knows what the soldiers knew: that nobody wanted to fight any more. Nobody has ever wanted to hear it.
 - **His way:** 24 he walks out on the ice with a pot of soup.
 - **Voice:** gentle, slow, laughs easily, stops in the middle when it comes to the ice.
-- **Rule that would suit:** picks people up without losing his turn.
 
 ### Isak, 28, skald
 - **Before:** in Vardal a song is counted as somebody's word, so everything in it has to be true. Isak therefore writes the most accurate and most boring songs in the world ("There were eleven of us, or twelve"). He dreams of lying.
@@ -149,7 +143,6 @@ Estmark's marshal, who gave the other order. Funny and kind by day. He couldn't 
 ### Kestrel, 31, field surgeon
 - **Before:** a foundling of Saint Avis, where everybody is named after a bird. She has patched up so many people who then went straight back to be hit again that she has begun to charge for it: one sensible decision each. She keeps a list of who still owes her.
 - **Voice:** sharp, quick, no patience with heroes. "Hold still, or I'll hold you still."
-- **Rule that would suit:** friends beside her get some health back.
 
 ### Fern, 22, rider
 - **Before:** has been engaged to **Linus** for six years, because the two of them can't agree on a date. In March they quarreled for the first time about something that mattered: he tied a ribbon to the Volunteers, for Arlo's sake, whom he had never met. She said that he shouldn't. In Estmark you can't stop anybody. She rides with Ragna because Ragna was the only one who was as angry as she was.
@@ -207,7 +200,7 @@ Estmark's marshal, who gave the other order. Funny and kind by day. He couldn't 
 - **Before:** found on the shore of Halfway on the morning after the Night of the Thaw, eleven years old, the daughter of a cook in the southern camp. Josephine took her in. She has lived fourteen years in the small room beside the stairs. She has seen the two big rooms being furnished, with presents for two children who only existed on paper.
 - **She is seen from the prologue on,** silent, one step behind Josephine, with a tray or a cake (P, 2, 4, 12). Nobody says her name before 14.
 - She does everything right, always, and has never been told so. She knows nothing of the plan. Josephine has told her: "They'll all come at midwinter, and it will be ended for good." She takes that for a signing. In 15 Arlo and Ragna tell her what it really means. She half believes them, and does what she has learned: she asks for a sheet with the signatures of both countries, since the keeper can't be relieved without one. In 24 there is only one name on it, and she goes without it.
-- **Her turn:** 24, when the fourth shutter opens. She stands on duty before the iron door and asks through it: "Was there a room for me?" Josephine doesn't understand the question. "But you *live* here, dear." In 25 Karin opens the gate of Halfway for everybody, against orders.
+- **Her turn:** 24, when the fourth shutter opens (or earlier, when the first of us reaches the gallery). She stands on duty before the iron door and asks through it: "Was there a room for me?" Josephine doesn't understand the question. "But you *live* here, dear." In 25 Karin opens the gate of Halfway for everybody, against orders.
 - **Voice:** clipped, correct, official. "I'm not upset. I'm reporting."
 - **After the end:** she commands what is left of the Guard, which now pulls people out of the water, whoever they are. She has moved into the big room with the window.
 
@@ -231,6 +224,8 @@ He looked after the horses at Krag Hall, and lent Arlo his gloves on the morning
 - **Vigdis, 74,** weather prophet. Rude and always right. She says in April on which day the strait will freeze. Everybody younger than she is is "child," also Gunnar.
 - **Pekka, 16,** drives a dog sledge. The lead dog is called **Pudding**. He brings half of the flour (21) and wants to be told that he is brave.
 - **Lavinia Crewe, 52,** professional mourner. She cried at Arlo's memorial for three days, and regards his being alive as a breach of contract (7 and a side battle).
+- **Four who only lead a battle,** with a line or two each. None of them knows anything about Josephine's plan. **Skipper Dunn** (7), a wrecker with a long boat hook. **Aud** (9), Orm's sister-in-law, as thin as a rake, with a big axe. **Ivar** (17), Falk's sergeant, who hides among the neighbors, and his brother **Ulf** (24), who has the biggest shield in the house and holds the gallery before the iron door. The two brothers think that they are guarding the Light from the other country.
+- **Una,** one of Orm's people. She speaks for Ragna in 12, because Ragna asked for her name in 9.
 - **Nils and Toby Lamb,** 19 and 18 when they died. They speak only once, in 26.
 
 ---
@@ -261,6 +256,46 @@ The eleven who can be lost are never needed for a fact, a goal or a turn of the 
 Side battles and evenings have a condition each (`SPOILERS-5`): both people there, alive and in this company, from which chapter on and until when.
 
 ---
+## Personal rules
+Daniel has agreed to the twenty rules in `personal-rules-and-crests.md` (2026-12-29). All of them are built and tested, and the tests decide which ones go. Here is who gets which. The exact words, the crest's addition and the numbers stand only there and in `rule-pages.md`.
+
+| | Who | Class | Joins | Rule | On the card | Why this one | If it is dropped |
+|---|---|---|---|---|---|---|---|
+| Arlo's | Bodil | shield and lance, on foot | P | 14 | The weapon triangle never counts against her. | She scolds everybody alike, whatever they have in their hands. | S2 |
+| | Siv | bow, on foot | 1 | 1 | Forests and hills cost only one step. | She has hunted alone in this country since she was twelve. | S1 |
+| | Arlo | sword, on foot | P | 15 | Nobody strikes him twice for being faster. | You don't have to tell him anything twice. He has listened since he was six. | 1 (Siv takes S1) |
+| | Tilda | healer, on foot | 2 | 3 | May walk on after helping somebody. | Sick people can't walk away. She can, and she is still talking. | 7 (Ylva takes S2) |
+| | Egil | axe, on foot | 2 | 8 | May pick somebody up or put somebody down, and then still act. | He was in the water for an hour and held on to a door. Now he is the door. | S2 |
+| | Isak | skald, on foot | 5 | 20 | Once in a battle he is left with 1 health instead of falling. | Somebody has to be left to say how many there were. Eleven, or twelve. | 7 (Ylva takes S2) |
+| | Harriet | rider, lance | 8 | 12 | Friends beside her take a quarter less damage. | She has let a child go once. Whoever is beside her now stays whole. | S2 |
+| | Nasrin | sword, on foot | 11 | 4 | May walk on after beating a foe in her own turn. | Done, paid, next. | 1 (Siv takes S1) |
+| Ragna's | Ragna | axe, on foot | 3 | 17 | A third more damage against a foe who isn't hurt yet. | She goes first. | 1 (Siv takes S1) |
+| | Kestrel | surgeon, on foot | 3 | 11 | Friends who begin the turn beside her get back a tenth of their health. | "Hold still, or I'll hold you still." | 12 (Harriet takes S2) |
+| | Morris | armor and lance, on foot | 3 | 16 | When he attacks, a forest or fort doesn't protect the foe. | A gardener. He has been pulling things out of hedges for fourteen years. | S2 |
+| | Zeb | thief, on foot | 4 | 2 | Walks past foes as if they weren't there. | Nobody has ever noticed him at the post station, either. | 1 (Siv takes S1) |
+| | Fern | rider, sword | 4 | 19 | Once in each foes' turn she strikes first when attacked. | Fast, reckless, and never lets anybody finish. | S2 |
+| | Octavia | magic, on foot | 4 | 5 | May trade places with a friend beside her, and then still act. | "On the other hand." She has to have stood on both sides of everything. | S2 |
+| | Gunnar | sword, on foot | 9 | 18 | The first foe who attacks him in each foes' turn does half the damage. | He needs eleven breaths for everything, also for being hit. | S2 |
+| | Ylva | gryphon, lance | 12 | 7 | May give a friend beside her a healing drink from her own bag. | She has always delivered things for others. | S2 |
+| Both | Casper | light magic, on foot | 15 | 13 | His blows always land on a foe with less than half its health. | He has copied every line exactly for thirteen years. | S2 |
+| | Stellan | sword and lance, on foot | 20 | 10 | Foes who fight hand to hand go for him first. | All his life everybody looked past him at the guest. Now they look at him, and he stands in front of Arlo on purpose. | S2 |
+
+**S1** and **S2** are the two spares: S1 "their bow reaches one tile farther if they haven't walked," S2 "once in each foes' turn they can strike back at a foe one tile beyond their weapon's reach." **In reserve** are 6 and 9.
+
+**What the table keeps to**
+- **One rule each, and never the same one twice.** Eighteen are given out, and two are left.
+- **Of the three that are hardest to build (6, 9, 10) only one is given out,** and to the one who joins last, so there is the most time for it. If it fails, Stellan has S2, and nothing in the story changes.
+- **The first ones are the simplest:** 14 in the prologue, where it goes along with the lesson about the triangle, then 1, 15 and 17.
+- **How many can fail:** 6, 9 and 10 and one of the others, without anybody being left without a rule or two people having the same one. The chain is short: S2 goes to whoever needs it first. For the next one, Siv takes S1 and hands on her 1, to anybody who doesn't fly (a rider gets the most out of it). If more than that fails, 6 and 9 come in, provided that they have passed. If they haven't, new ones are needed, and that is a question for Daniel.
+- **The two leads have rules that can't win a "Get there" by themselves:** nothing that moves them. Zeb (2), Octavia (5) and Egil (8) can move themselves or a lead, and a trade counts like a walk on every map (`rule-pages.md`). So no battle needs a sentence about trading, but each "Get there" has to stand up to four tiles more in one turn. Whether the lead may be carried is still said in each of them.
+- **Karin** is only led for two battles and has none, and neither has anybody else before they join for good. Stellan and Gunnar in the prologue and Harriet in 3 have none yet, either: nobody learns a rule that is gone again after the battle.
+- **Gunnar's sign up to 20** (people from Vardal don't see him) isn't his personal rule. While it is up, nobody from there attacks him, so 18 has nothing to do. The two never have to be explained at the same time.
+- **Isak's playing** (whoever hears him can act again) is what his class can do, as in the first game. The limit "nobody ever gets a second turn" is about the personal rules. `rule-pages.md` says so.
+- **No scene, no notice and no goal mentions a personal rule or counts on one,** since any of them can still be dropped or exchanged. "Why this one" is for us. It stands on no screen. On the card stands only the rule itself.
+- **In Classic a crest comes home when somebody falls for good.** So no scene says that a crest is lost, or what became of it.
+
+**When each one is explained.** The rule stands on the person's card from the moment they join. It gets a lesson the first time it matters, at most one of these in a battle, and none in a battle that brings a new rule of its own if it can wait. In this order: Bodil, Siv, Arlo, Tilda, Egil, Isak, Harriet, Nasrin | Ragna, Kestrel, Zeb, Morris, Fern, Octavia, Gunnar, Ylva | Casper, Stellan.
+
 ## Who is who: what the entries say, and when
 Daniel wants an entry for every named person and important thing that never says more than the story has told. Only those whose entry **changes** stand here; everybody else gets one entry at their first scene.
 | | First | Later |
