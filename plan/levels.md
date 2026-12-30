@@ -1,18 +1,19 @@
 # The second game's battles
 
-Written on December 29, 2026 for Daniel. "You" is always Daniel, and "I" is Opus, who wrote this. No names, places or plot on this page, and nothing from Banneret beyond chapter 11. Some things are left out on purpose, and it says so where that is the case. The full plan is in a file with `SPOILERS` in its name.
+Written on December 29, 2026 for Daniel. "You" is always Daniel, and "I" is Opus, who wrote this. No names, places or plot on this page, and nothing from Banneret beyond chapter 12. Some things are left out on purpose, and it says so where that is the case. The full plan is in a file with `SPOILERS` in its name.
 
 ## In short
 
 - **25 battles in the story,** ten on the side, and a tower with twelve floors. Two chapters have no battle.
 - **Twelve kinds of goals** instead of Banneret's 21. Each one comes at least twice, and the second time there is a twist.
-- **Little to read.** Before a battle there is nothing to read, one sentence, or at most two. Only seven battles of the story bring a new rule.
-- **The difficulty of Banneret's chapters 5 and 9 is the measure,** from about the fourth battle on.
+- **Little to read.** Before a battle there is nothing to read, one line, or three or four short sentences at most. Only seven battles of the story bring a new rule.
+- **The difficulty of Banneret's chapters 5, 9 and 12 is the measure,** from about the fourth battle on.
+- **Bosses who last,** without bigger health bars.
 - **About 14 to 15 hours for the story and about 20 for everything.** Banneret is planned at about 20 and 30. More on that at the end.
 
 ## The rhythm
 
-The battles of the story in order. **P** is plain: nothing to read, the ground decides. **1** has one sentence, mostly a rule you know with a twist. **N** has a new rule, two sentences at most.
+The battles of the story in order. **P** is plain: nothing to read, the ground decides. **1** has one thing to know, mostly a rule you know with a twist. **N** has a new rule.
 
 | Part | Battles |
 | --- | --- |
@@ -37,7 +38,7 @@ New rules never come twice in a row, also not if you play every side battle in b
 | Fetch something and get out with it | 1 |
 | Don't let them get away with it | 1 |
 | Win people over by talking to them | 1 |
-| Two named people reach each other | 2 |
+| Rendezvous | 2 |
 | Carry people to safety | 1 |
 
 Each of the ten side battles has a different goal. So the ones that come only once in the story come a second time there.
@@ -48,7 +49,7 @@ Each of the ten side battles has a different goal. So the ones that come only on
 
 - **Foes who hold back** until one of them is struck.
 - **Ground that gives way.** You see one turn ahead which tiles will be gone.
-- **Two groups on one map.** You lead both, and one button takes you from one to the other.
+- **Two groups on one map,** as in Banneret's chapter 12, and one button takes you from one to the other.
 - **Guards who walk rounds.** The tiles they will see after their next steps are marked. In Banneret the watchers stood still.
 - **Foes who grab something and run.** You can catch up with them and take it back.
 
@@ -62,7 +63,8 @@ I keep the other two to myself.
 
 ## How hard
 
-- **More foes for each turn.** You missed foes in chapter 10. It had two for each of you, just like chapter 5, but spread over twice as many turns. So I now count how many there are for each of you and each turn, and where fighting is the point it is as many as in chapter 9.
+- **More foes for each turn.** You missed foes in chapter 10. It had two for each of you, just like chapter 5, but spread over twice as many turns. So I now count how many there are for each of you and each turn, and where fighting is the point it is as many as in chapter 9. Chapter 12 lies between the two.
+- **Bosses who last.** You often beat Banneret's bosses in one turn, sometimes with one person. Here a boss's health bar has one or two notches. A blow stops at a notch, and there something happens at once: one jumps down from a roof, one throws the shield away and hits harder, one runs for it. It is something else for each boss, you see on the bar that something will happen, and nobody tells you what. The whole bar isn't longer than before. A boss should take two to four turns and several of you.
 - **No empty last turns.** Every battle has something that arrives, opens or runs out in its last third.
 - **Where you can sneak past, being seen costs something.** The guards who come then are the strongest of that part of the game. You found the ones in chapter 11 too easy.
 - **Four peaks,** one at the end of each quarter, and three easier ones and two chapters without a battle in between to catch your breath.
@@ -103,7 +105,7 @@ At some point late in the story the shops and everything on the side close. The 
 
 Nobody has played these yet. They would come as three small test battles without a story, before anything else is built, and you could try them on your phone:
 
-1. two groups on one map, in smoke,
+1. two groups on one map,
 2. foes who grab and run,
 3. carrying people off ground that gives way.
 
@@ -113,5 +115,6 @@ If one of them is no fun, it is replaced before the story depends on it.
 
 - **Length.** The battles are full but shorter than Banneret's, about half an hour each at first and 40 minutes later on. If you want more, I would add side battles, about half an hour each, and not make maps bigger.
 - **The ten battles with blunted weapons.** If that is too many for you in Classic, some of them can become ordinary ones. After the second test battle I would ask you whether it mattered to you when somebody was out.
-- **Difficulty.** The measure is chapters 5 and 9. Tell me if later battles should go beyond that.
+- **Bosses.** If you would rather have fewer of these notches, or more, tell me.
+- **Difficulty.** The measure is chapters 5, 9 and 12. Tell me if later battles should go beyond that.
 - **Goals.** Tell me which of the twelve you would like to see more or less of.
