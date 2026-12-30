@@ -138,7 +138,7 @@ Seven new rules in the whole story. Each is one or two sentences on the page bef
 | Mark | Means | Where |
 |---|---|---|
 | red ring | **this one counts for the goal,** and nothing else | 17, and wherever only some count |
-| a bared blade beside the health bar | strikes in earnest, though it looks as if it wouldn't | 4 (called up), 17 (beside Ketil) |
+| a bared blade beside the health bar | strikes in earnest, though it looks as if it wouldn't | 4 (called up), 17 (beside Ivar) |
 | a thin line to somebody | goes for this one first | 3, 8, 23, 25 |
 | dotted gray ring | can be struck, but doesn't fight in earnest; the game asks first | 1, 4, 17, side battles |
 | no ring, and can't be aimed at | isn't part of the fight | 16, 22, 23, 24, 26 |
@@ -174,12 +174,12 @@ Daniel's two strongest take a leader of the first game from full health to nothi
 | **12 the champions** | 2 each | the master of the ring strikes a gong: everybody in this ring goes back to their edge | one break in each ring, and it is funny. There are three of ours at most |
 | 15 Karin | 1 | nothing. She sits down and says that this was in order | she needn't be beaten |
 | 16 the lieutenant | 2 | is gone in the crowd and comes out again on a marked tile next turn | shown a turn before, so one can wait there |
-| **17 Ketil** | 2 | drops the torch and runs to the next knot | whoever has found the others first has left him nowhere to run to |
+| **17 Ivar** | 2 | drops the torch and runs to the next knot | whoever has found the others first has left him nowhere to run to |
 | 18 the woman with the horn | 2 | throws the horn to the next one, who blows it from then on | two people have to be found and not one |
 | 20 Torsten | 1 | he gets up again after two turns anyway | |
 | 21 the foreman | 2 | strikes the ice around himself: all tiles beside him crack, and he goes over to the other side of the channel | whoever stands beside him has to get away |
 | 22 the crossbow | 2 | falls back to the next fire | |
-| **24 Kol** | 3 | 1: the shield breaks, and with it the dark place behind him. 2: he sets his back against the iron door and calls the last four | one has to stand in the light beside him, or bring a shield |
+| **24 Ulf** | 3 | 1: the shield breaks, and with it the dark place behind him. 2: he sets his back against the iron door and calls the last four | one has to stand in the light beside him, or bring a shield |
 | **26 Falk** | 3 | 1: goes over to the other place at the chair, to the other lead's side. 2: throws a chain over the wheel, and **the Light goes round the other way** from then on (the pale marking shows it at once) | he has to be beaten from both sides, once each |
 | F, the thief | 2 | runs up to the next floor of the tower house | |
 | Tower 4, 8, 12, the hosts | 2 | 4: takes the best weapon that still lies about. 8: cuts the rope. 12: turns the sign over to the next one | |
@@ -416,7 +416,7 @@ For each battle: **Goal** and what loses it. **Ground** and the **decision** tha
 - **To read:** "Nobody can go into another ring before their own is won." It is 6 once more, with three small groups.
 - **Begins:** the player deals seven people into three rings, at least one and at most three in each. It is shown before who is waiting in which: axes, lances, swords. Nobody shoots across.
 - Whoever has won their ring may walk over into another. So the strongest ring helps the weakest.
-- **Worse:** each leader calls one more man on turns 2 and 4. **Needs:** nobody by name. Lost when a ring that isn't won has nobody of ours left in it. **Before:** three witnesses.
+- **Worse:** each leader calls one more man on turns 2 and 4. **Needs:** nobody by name. Lost when a ring that isn't won has nobody of ours left in it. **Before:** three witnesses. One of them is Una from 9, who has a line for each case, sacks given or none.
 - **Leaders:** three thanes' champions. One strikes hard and is slow. One always strikes first, also when he is the one who is attacked, unless the blow comes from two tiles away. One heals himself a little each turn as long as he hasn't been struck. Each is easy for one of ours and hard for two others.
 - Gunnar in a ring: nobody there may see him until he strikes. It is the funniest thing in this battle, and strong, and used up at the first blow.
 - **Late:** the last ring, where the last man is called on turn 4. **Few:** two rings with four or five people, one with three or fewer; the other witnesses are "not refused."
@@ -465,7 +465,7 @@ For each battle: **Goal** and what loses it. **Ground** and the **decision** tha
 - **To read:** **"Falk's people hide among the neighbors. Those you haven't found by turn 4 get the neighbors beside them to fight."** How one finds them is known from 16: somebody of ours within four tiles. So going out means fourteen men one at a time, and waiting at the wall means knots of four, twenty-eight people in all, and the sixteen who come openly on top. From then on Falk's have a red ring and count: **"Falk's people: 30."** Neighbors have a dotted gray one; they shove, they only sit down, and they go home the moment the last of Falk's has fallen.
 - **Gunnar** finds them faster than anybody: neighbors don't see him, so he can walk right through them. (Falk's do see him. That is how one tells.)
 - **Worse:** sixteen more of Falk's, openly: eight from the west on turn 4, along the wall, and eight over the garden on turn 6, at the hall door. Both hit whoever has stayed behind harder than whoever is out. On turn 4 the hidden ones who are left begin to strike, each with the neighbors beside him. **Needs:** Arlo and Ragna. **Before:** nothing.
-- **Leader:** Falk's sergeant Ketil, one of the hidden. He is the one whose knot is biggest: *neighbors within two tiles of him join in from the first turn on.* Neighbors who strike in earnest have a bared blade as long as they do, and no red ring, since they still don't count.
+- **Leader:** Falk's sergeant Ivar, one of the hidden. He is the one whose knot is biggest: *neighbors within two tiles of him join in from the first turn on.* Neighbors who strike in earnest have a bared blade as long as they do, and no red ring, since they still don't count.
 - **Late:** the garden on turn 6: Stellan needs somebody beside him by then. **Few:** the household of 1 and 10 comes out and stands at the wall. (They looked away then. Now they look.)
 - **Gives:** **crest 5** (the household gives it). **Aim:** 0.7 fall.
 
@@ -483,6 +483,10 @@ For each battle: **Goal** and what loses it. **Ground** and the **decision** tha
 - **It begins with a mistake that isn't ours** (one sentence in the story, part 12): on turn 2 Falk's first man with a blanket walks up to the door, and Torsten's people let him in. He has said that he has come to help. **On turn 3 he comes out with Arlo.** Torsten turns around. From then on he and his keep Falk's from the door as well as us, and strike at whoever is nearer. So the chase happens once for certain, everybody sees why Torsten changes sides, and nobody can leave the door to him from the beginning.
 - **To read:** "If a blanket gets in at the door, it comes out next turn with Arlo. All is lost only when they are off the map."
 - It takes them three turns to the road. A mistake at the door costs a chase and not the battle.
+- **Whoever gets him free doesn't have him yet.** He straightens his collar and *goes back to the door by himself,* three tiles a turn, moving with the others. Torsten's people let him through, and when he is in, he sits down again. A thin line shows the way that he will take. The next blanket can fetch him inside or meet him outside, so somebody should walk beside him.
+  - Nobody picks him up in the turn in which he was freed, and whoever picks him up goes no farther in that turn. So between "picked up" and "off the map" there is always a turn of ours, also at the edge of the road.
+  - *By hand:* out on turn 3, freed on turn 4 or 5, three to six tiles from the door, back inside on turn 5 to 7. The blanket of turn 4 can meet him on the way; the two of turn 6 mostly find him inside. If the sun comes while he is still outside, that is won too.
+  - **To count on paper:** how often the second blanket gets him outside (about one game in three is good; if it is nearly every game, it comes on turn 5), and how many turns he is outside in all.
 - **Worse:** the sky: eight turns, and it gets lighter with each one. More of Falk's on turns 2, 4 and 6, from the road, the wood and the shore, twenty of them and four with blankets. **Needs:** Ragna. **Before:** 19.
 - **Leader: Torsten** for the last time. *He gets up again two turns after he has sat down,* until the sun is there (how the first game's corners do it).
 - **Late:** the last three turns are the hardest: two blankets on 6, from two sides. **Few:** Gunnar, whom Torsten's people don't see until he strikes; and the household holds the back door.
@@ -522,10 +526,10 @@ For each battle: **Goal** and what loses it. **Ground** and the **decision** tha
 - **Ground:** the house of 15 from the other end: up out of the cellar, through the great hall, the big stairs, the first landing, and the long gallery in front of the iron door. 20 rows. **Decision:** the open stairs, which will be in the light, or the narrow servants' stairs, where only one can fight.
 - **To read:** **"Whoever ends a turn in the light is burned, theirs too. It is dark behind a pillar and behind a shield."** A quarter of the health.
 - **Begins:** twelve of us in the cellar. The Queen walks behind us; she can't be struck, doesn't fight and isn't in the way. Two shutters are open, and the light lies on the western half of the great hall.
-- **The shutters:** one more after turns 5, 7, 9 and 11. With each one **another part of the house is lit through its windows:** after 5 the big stairs, after 7 Kol's half of the gallery, after 9 everything that is left but the servants' stairs. What will be lit next is pale a turn before. In the light only shadows are safe: behind the pillars of the hall and the statues on the stairs (they never move, so they are drawn on the floor), and the tile behind anybody with a shield. Theirs want the same shadows. **Lost when the sixth one opens, after turn 11** (aim 9). Eight small shutters beside the goal show it.
+- **The shutters:** one more after turns 5, 7, 9 and 11. With each one **another part of the house is lit through its windows:** after 5 the big stairs, after 7 Ulf's half of the gallery, after 9 everything that is left but the servants' stairs. What will be lit next is pale a turn before. In the light only shadows are safe: behind the pillars of the hall and the statues on the stairs (they never move, so they are drawn on the floor), and the tile behind anybody with a shield. Theirs want the same shadows. **Lost when the sixth one opens, after turn 11** (aim 9). Eight small shutters beside the goal show it. **How many are open when it is won (two to five) is kept after the battle,** like the bays of 18 and the sacks of 9: the scene afterwards counts on from there.
 - **Karin's scene** plays when the fourth opens, after turn 7, or when the first of us reaches the gallery, if that is earlier. She goes down the stairs past everybody.
 - **Needs:** the man at the iron door is beaten, by anybody. **Before:** the scene on the ice.
-- **Leader:** Kol, the brother of Sergeant Ketil from 17, and he says so. He carries the biggest shield in the house and stands at the lit end of the gallery. *The only dark tiles there are the ones right behind him.* So one has to get past him, or bring a shield of one's own. Clue: "There's one dark place up here, and it's mine."
+- **Leader:** Ulf, the brother of Sergeant Ivar from 17, and he says so. He carries the biggest shield in the house and stands at the lit end of the gallery. *The only dark tiles there are the ones right behind him.* So one has to get past him, or bring a shield of one's own. Clue: "There's one dark place up here, and it's mine."
 - **Late:** the gallery, with ten of Falk's, and half of it lit. **Few:** the Queen's guard comes along, two of them, with shields.
 - **Gives:** **crest 8**, in the keeper's kitchen cupboard. No use any more for whoever has one already: then it is a famous weapon. **Aim:** 0.8 fall.
 
@@ -811,7 +815,7 @@ One of the three gets a leader with a notch, or the first game has shown by then
 
 # 12. What this asks of the story
 
-Nothing here changes the plot. Each is a line or a row in a table.
+Nothing here changes the plot. Each is a line or a row in a table. **All 16 are in the story files now** (215eb45), most of them under "Battle" in `SPOILERS-3`; where the wording differs, theirs counts.
 1. **P: ours only sit down.** Bodil may "fall" in the first battle, and then she could never fight again, because somebody didn't know yet how it works. A line in the table in `SPOILERS-3`: "In Classic battles, only sit down: P ours."
 2. **Side battles** have no row in the table that says who can be lost. Suggestion: nobody dies in A, C, G, H (and I is a tale); Classic in B, D, E, F, J.
 3. **6** needs one sentence that says why they are on foot: at low water no boat gets over the reef with people in it.
@@ -825,7 +829,7 @@ Nothing here changes the plot. Each is a line or a row in a table.
 11. **21:** Harriet, Winnie, the Abbess, Pekka and Ylva come onto the field at the beginning, not in the scene afterwards. "After: Harriet (and Ylva) are back" becomes "from the beginning of the battle on."
 12. **22:** where somebody comes from makes a difference to what they say at a fire, and to nothing else.
 13. **24:** Karin's scene comes at the fourth shutter or when the first of us reaches the gallery, whichever is earlier. And **the scene in the kitchen counts on from the number that the battle ended with:** "The fifth. The sixth." is only right if four were open. It names the next two.
-14. **24, 17:** Sergeant Ketil (17) and his brother Kol (24) are new and need a line each. So do Skipper Dunn (7) and Aud (9). None of them knows anything.
+14. **24, 17:** Sergeant Ivar (17) and his brother Ulf (24) are new and need a line each. So do Skipper Dunn (7) and Aud (9). None of them knows anything.
 15. **26:** the Queen, Pike and the others who speak in a scene and can't fight any more come along as people who don't take part, never as somebody who has to be led. Falk has to fall for the battle to be won. That fits the last pages ("Falk has fallen in the lamp room"). The Light fills half of the room; the pillars and shields are what is safe, as `SPOILERS-3` wants it.
 16. **The tower after 4:** only until 6, and nobody in Vardal can go there. The page says "in Estmark."
 

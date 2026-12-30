@@ -231,7 +231,7 @@ gunnar: You have your mother's hands. You hold the knot down with your thumb.
 
 ## Eleven steps, for the second time (13)
 ```
-> The smoke is gone. There are forty people on the beach who were just trying to capture one another. Nobody knows where to look.
+> The smoke is gone. There are forty people on the sand who were just trying to capture one another. Nobody knows where to look.
 > The two of them walk. Twenty steps. Fifteen. At eleven they both stop.
 ragna: You're shorter than I thought.
 arlo: You're louder. I mean that kindly.
@@ -388,7 +388,7 @@ soldier: We did it, then. Us, too.
 ```
 > The keeper's kitchen is right under the lamp room. The kettle is on. Somebody has put out cups, and one too many.
 > The iron door is bolted. There is a small hatch in it. Through that hatch the keepers have always asked for their tea.
-> Behind it Josephine sits in the chair with both hands on the crank. That was the fourth shutter.
+> Behind it Josephine sits in the chair with both hands on the crank. That was the {fourth} shutter.
 josephine: There you are, dears. Have you eaten?
 > She has stopped cranking in order to say it. Everybody notices that at the same time. Keep her talking.
 dagmar: You took the girl by the hand. I stand before you. My promise is kept.
@@ -419,7 +419,9 @@ arlo: Everybody who ever stood in this house with the Light was afraid, Your Maj
 > Josephine looks at her hands for a while, as if they were somebody else's.
 josephine: I wrote "guest," Arlo. In the third sentence. I could have written "child." I always left you a door. I was so glad when you found it.
 > The hatch closes. The crank begins to turn again.
+> The {fifth}. The {sixth}.
 ```
+*The numbers in braces come from the battle: the first is how many shutters were open when it was won (two to five), the others are the next two.*
 
 ## The two letters (26, the end of it)
 ```

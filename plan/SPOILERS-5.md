@@ -48,7 +48,7 @@ Goals and maps belong to the level plan. Here is only what they tell.
 | J | 18 | both | One Sensible Decision | Kestrel | the nurses ask Bodil or Harriet | In a field hospital between the countries lie people who have been patched up four times and want to go back. Marauders are coming, and nobody there can run. |
 
 # C. The tower
-Daniel likes that every floor has a quirk, and wants the tower back, and earlier. In Estmark the old tower behind Fairlawn is still standing, still open every day but Monday, still with pie. "There has always been a Dobbs here." Open for Ragna's company after 4, for Arlo's after 7, for all of them after 13. In part four it is closed (four days), and it opens again after the end.
+Daniel likes that every floor has a quirk, and wants the tower back, and earlier. In Estmark the old tower behind Fairlawn is still standing, still open every day but Monday, still with pie. "There has always been a Dobbs here." Open for Ragna's company after 4, until 6 begins, and for Arlo's after 7, until 13. After 13 it is open for all of them, until part four. The page says "in Estmark" while Ragna is in Vardal and can't go there. In part four it is closed (four days), and it opens again after the end.
 It has nothing to do with the plot. Its guests are people who have settled something by losing here.
 
 # D. What becomes of everybody
