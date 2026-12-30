@@ -168,7 +168,7 @@ for (const id of ids) {
   await open();
   await p.evaluate(() => {
     localStorage.clear();
-    localStorage.setItem('fe2-trials.settings.v1', JSON.stringify({ autoEnd: false }));
+    localStorage.setItem('fe2-trials.settings.v1', JSON.stringify({ autoEnd: false, danger: true }));
   });
   await open();
   await shot(`${id}-list`);
@@ -203,7 +203,19 @@ for (const id of ids) {
         if ((await state()) !== 'point') return;
         const chosen = () =>
           p.evaluate(() => (window as never as { __bn: { game: { fight: { chosen: { v: { id: string } } | null } } } }).__bn.game.fight.chosen?.v.id);
-        if ((await chosen()) !== v!.id) await tapTile(v!.x, v!.y);
+        // (somebody who can't be meant says why, and then there is nothing to press but Back)
+        // (the danger that is shown elsewhere lays no stripes over those who can be chosen)
+        const striped = await p.evaluate(() => {
+          const F = (window as never as { __bn: { game: { fight: { chosen: { list: { x: number; y: number }[] }; view: { md: Uint8Array; w: number } } } } })
+            .__bn.game.fight;
+          return F.chosen.list.filter((q) => F.view.md[(q.y * F.view.w + q.x) * 4 + 3] !== 255).length;
+        });
+        if (striped) fail(`${striped} who can be chosen stand on striped tiles`);
+        await tapTile(pl.x, pl.y);
+        if (await p.locator('#do').count()) fail(`${u.name} can be chosen by themselves`);
+        await whole(`${id}, a reason`);
+        if (deeds % 3 === 0) await shot(`${id}-no${deeds}`);
+        await tapTile(v!.x, v!.y);
         if ((await chosen()) !== v!.id) fail(`${v!.name} at ${v!.x},${v!.y} can't be chosen`);
         await whole(`${id}, ${button}`);
         await shot(`${id}-point${deeds}`);
