@@ -31,7 +31,7 @@ The cards are what a player reads. Everything else here is for whoever builds an
 3. A third more (rule 17), rounded down.
 4. Reductions, and only the strongest of them, rounded up once: half (rule 18), a quarter less (rule 12), or whatever the battle itself brings along.
 5. A critical hit makes three times of what is left.
-6. If the battle itself says that this blow can't strike the person down, that comes first.
+6. If the battle itself sets a limit, it counts now: a blow that can't strike the person down, or a leader who loses only a part of their health in one fight.
 7. Only if the blow would still strike them down, rule 20 is asked.
 
 Forecast, fight, danger numbers and the foes' choice go through the same seven steps.
@@ -167,7 +167,7 @@ Six cards say it more exactly now. The rules behind them are the ones that were 
 **Crest:** They keep their full skill and speed while carrying.
 
 - **When:** once a turn, after the walk and before the deed. Up or down, not both. After it the holder can't walk any more, except by riding on after a deed.
-- **"Help"** here is a staff. Picking up and putting down in the same turn is what the first point forbids.
+- **It can be taken back** like a trade (rule 5), until the holder has done their deed or waits. Whatever putting somebody down brings about happens only then: they have finished, and on an exit they leave.
 - **Who can be carried** is decided as always: on foot only people who are lighter than the holder, on a horse or in the air nearly everybody, and the lead never. So the rule belongs to a rider or to somebody heavy. The matching has to check that the holder can carry at least half of the company.
 - **Whoever is put down** has finished their turn.
 - **Without the crest** skill and speed are halved while carrying, as for everybody. That already counts in the fight that follows picking somebody up. After putting somebody down they are whole again.
