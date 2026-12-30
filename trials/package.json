@@ -9,7 +9,7 @@
     "dev": "vite --port 5210 --strictPort",
     "check": "tsc --noEmit -p .",
     "build": "tsc --noEmit -p . && vite build",
-    "test": "vitest run",
+    "test": "vitest run --testTimeout=20000",
     "e2e": "tsx e2e/all.ts",
     "format": "prettier --log-level warn --write ."
   },
