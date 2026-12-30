@@ -9,7 +9,7 @@ Written on December 29, 2026 for Daniel. "You" is always Daniel, and "I" is Opus
 - **Little to read.** Before a battle there is nothing to read, one line, or three or four short sentences at most. Only seven battles of the story bring a new rule.
 - **The difficulty of Banneret's chapters 5, 9 and 12 is the measure,** from about the fourth battle on.
 - **Bosses who last,** without bigger health bars.
-- **About 14 to 15 hours for the story and about 20 for everything.** Banneret is planned at about 20 and 30. More on that at the end.
+- **About 14 to 15 hours for the story and about 30 for everything,** ten of them in extra battles with a fixed team.
 
 ## The rhythm
 
@@ -85,6 +85,22 @@ It opens after about four chapters with the first two floors, and more follow in
 
 The rest is a surprise.
 
+## Extra battles with a fixed team
+
+This is your idea. A battle hands you certain people with fixed stats and weapons. Nobody gains experience and nothing comes home, so it can't upset the balance. A few open at a time, like the tower.
+
+| What | How many | Hours, roughly |
+| --- | --- | --- |
+| **Set battles,** much harder than the story | 12 | 5 |
+| **Puzzles:** win in one or two turns, with no luck involved | 12 | 2 |
+| **The other side:** a battle you have won, but now you lead the foes | 6 | 3 |
+
+- Teams only have people you have already met. Some are at a level or in a class that you haven't reached yet.
+- Each battle has three marks: win it, win it within a number of turns, and win it without losing anybody.
+- Rewards are only for show, such as colors for your banner or a new look for a weapon.
+- "The other side" is the riskiest of the three, because the computer has to lead your company well. I would try one before planning the other five further.
+- For later: an endless fight with a team from a fixed budget, and set battles in which you pick six of ten people.
+
 ## Crests
 
 There are 18, two more than you need, so one that you miss doesn't shut anybody out.
@@ -111,10 +127,12 @@ Nobody has played these yet. They would come as three small test battles without
 
 If one of them is no fun, it is replaced before the story depends on it.
 
-## What you can steer
+## What you have decided
 
-- **Length.** The battles are full but shorter than Banneret's, about half an hour each at first and 40 minutes later on. If you want more, I would add side battles, about half an hour each, and not make maps bigger.
-- **The ten battles with blunted weapons.** If that is too many for you in Classic, some of them can become ordinary ones. After the second test battle I would ask you whether it mattered to you when somebody was out.
-- **Bosses.** If you would rather have fewer of these notches, or more, tell me.
-- **Difficulty.** The measure is chapters 5, 9 and 12. Tell me if later battles should go beyond that.
-- **Goals.** Tell me which of the twelve you would like to see more or less of.
+On December 29, 2026:
+
+- **Length:** longer, by optional battles that don't touch the balance (see "Extra battles with a fixed team").
+- **Blunted weapons:** all ten battles stay. I ask you again after the second test battle whether it felt tense.
+- **Bosses:** each has an answer of their own at a notch, and it stays a surprise. How Banneret's chapters 13 and up feel to you decides whether something changes.
+- **Difficulty:** like Banneret's chapters 5, 9 and 12, and only the peaks go beyond that. The really hard things are in the set battles. A Hard setting comes at the earliest once the story is complete.
+- **Goals:** the story stays as planned. Most of the extra battles are real fights with a twist, and only two or three are about sneaking or running.

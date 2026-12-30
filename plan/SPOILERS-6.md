@@ -10,6 +10,8 @@ No finished maps and no exact numbers: what is written here is what a map and it
 
 **What is settled (Daniel's picks):** special and plain battles take turns; about twelve kinds of goals, and every new rule comes back with a twist; demanding from about chapter 3 on; a tower with a quirk on every floor from about chapter 5 on; 18 people; foes who keep up; crests one at a time. The personal rules aren't picked yet, so **no battle here counts on one of them**.
 
+**What Daniel has decided about this plan** (2026-12-29, point by point): more hours by optional battles that don't touch the balance (part 8b); all ten battles with blunted weapons stay; each leader has an answer of their own at the notch and it stays a surprise; the measure is the first game's 5, 9 and 12, only the peaks go beyond it, and no Hard setting before the story is complete; the goals of the story stay as they are.
+
 **What Daniel has said about the first game's battles**, and what follows from it:
 | Daniel | Here |
 |---|---|
@@ -643,6 +645,8 @@ Twelve floors, six of us, ten foes, five turns, about ten minutes. Blunted weapo
 **Daniel, 2026-12-29:** "Longer would be better, but maybe there are optional things that can be added that add to the fun and challenge factor, without affecting the balance of the game." The idea is Daniel's (certain people with fixed stats and weapons, opening bit by bit like the tower), and so is the yes to the three kinds below. About ten hours, so that everything together comes to about 30.
 
 **What it is in the world:** the board game that everybody in Vardal plays in winter. Isak carries one with him, and Octavia has the Estmark rules and thinks that they are better. The people on the board are wooden figures. So nobody can be hurt, nobody who has fallen has to be explained (their figure is still in the box and says nothing), and whoever leads the "foes" has done nothing wrong.
+
+**Real fights with a twist** (Daniel agreed on 2026-12-29): at most two or three of the twelve set battles are about sneaking or running. Now it is one (3).
 
 **What holds for all of it**
 1. **Nothing goes in and nothing comes out.** Level, class, weapons, personal rule and crest of everybody are written down with the battle. No experience, no gold, no crest, no weapon, no growing together, no wear. It doesn't matter for anything in the story, and no scene asks for it.
