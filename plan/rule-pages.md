@@ -10,7 +10,7 @@ The cards are what a player reads. Everything else here is for whoever builds an
 
 - **Next to** means the four tiles that share a side. **Two tiles away** is counted like the reach of a weapon, so it includes the tiles next to somebody. Walls don't matter for either, just as staves reach through walls today.
 - **A step** is what walking costs: a road takes one, a forest two on foot and three on a horse. Wherever a rule gives extra steps, the ground costs what it always costs.
-- **A friend** is everybody who isn't a foe: the company, guests, and people of nobody's side.
+- **A friend** is everybody who isn't a foe: the company, guests, and people of nobody's side. A rule only reaches friends who stand on the field and can be seen, not somebody who is carried, has left or has fallen. Somebody asleep can be helped, but helps nobody.
 - **To attack** is to begin a fight with a foe. Breaking a door or a barricade isn't an attack, and neither is stealing.
 - **To help** is to use a staff on somebody, to pick somebody up or to put somebody down. Talking, trading things and opening something isn't helping.
 - **The holder** is the person who has the rule.
@@ -25,17 +25,23 @@ The cards are what a player reads. Everything else here is for whoever builds an
 
 **Damage, always in this order**
 
-1. The weapon, the strength, the triangle (rule 14), the defense and the ground (rule 16). Never below 0.
-2. A third more (rule 17), rounded down.
-3. Reductions, and only the strongest of them: half (rule 18) or a quarter less (rule 12), rounded up.
-4. A critical hit makes three times of what is left.
-5. If the blow would strike somebody down, rule 20 is asked.
+1. Can this weapon hurt this person at all? If something in the battle says no, it stays 0 and nothing below is asked.
+2. The weapon, the strength, the triangle (rule 14), the defense and the ground (rule 16). Never below 0.
+3. A third more (rule 17), rounded down.
+4. Reductions, and only the strongest of them, rounded up once: half (rule 18), a quarter less (rule 12), or whatever the battle itself brings along.
+5. A critical hit makes three times of what is left.
+6. If the battle itself says that this blow can't strike the person down, that comes first.
+7. Only if the blow would still strike them down, rule 20 is asked.
+
+Forecast, fight, danger numbers and the foes' choice go through the same seven steps.
+
+**Speed** is always the speed that counts in a fight, after the weight of the weapon and with somebody on the shoulders.
 
 Every blow is worked out by itself. So two blows of 9 that are halved do 5 and 5.
 
 **Extra steps** (rules 2, 3 and 4)
 
-- They come after the deed, once a turn, and they are up to two, no matter how far the holder has walked.
+- They come after a deed that was really done, once a turn, and they are up to two, no matter how far the holder has walked.
 - Whoever rides uses the longer of the two: these two steps, or what is left of their own.
 - With them the holder can only walk. No second deed, no trade, no leaving through an exit. The one exception is the crest of rule 4.
 - "Extra steps" need somebody who still stands. Whoever falls in the fight they began doesn't walk.
@@ -81,7 +87,7 @@ Six cards say it more exactly now. The rules behind them are the ones that were 
 
 - **Counts:** walking and extra steps. The walk has to end on a free tile.
 - **Doesn't count:** guards who watch certain tiles still notice the holder if the walk ends on one. Doors, walls and barricades stay shut.
-- **In fog:** a foe nobody had seen doesn't stop the holder either. The foe is seen from then on, and the walk can't be taken back. If the unseen foe stands on the last tile, the walk ends one free tile before it.
+- **In fog:** a foe nobody had seen doesn't stop the holder either. The foe is seen from then on, and the walk can't be taken back. If the unseen foe stands on the last tile, the walk ends on the last free tile of the way that was walked, or where it began if there is none.
 - **You see:** blue tiles behind the foes.
 - **Example 1:** two foes close a bridge that is two tiles wide. The holder ends the walk behind them, if there are enough steps for it.
 - **Example 2:** with the crest, after attacking: two tiles of road, or one of forest.
@@ -93,7 +99,7 @@ Six cards say it more exactly now. The rules behind them are the ones that were 
 
 - **Counts:** a staff used on somebody else, picking up, putting down.
 - **Doesn't count:** drinking something oneself, trading things, talking.
-- **The crest** holds for every staff, whatever its reach.
+- **The crest** holds for every staff, whatever its reach. Only the far end moves, by one.
 - **You see:** after the deed the blue tiles again. "Wait" ends it.
 - **Example 1:** the holder walks 5, heals somebody and walks 2 back, out of reach.
 - **Example 2:** a holder on a horse who has 4 steps left after healing rides 4, not 6.
@@ -115,8 +121,9 @@ Six cards say it more exactly now. The rules behind them are the ones that were 
 
 - **When:** once a turn, after the holder's walk and before their deed. It costs no steps. After it the holder can't walk any more, except by riding on after a deed. It can't be taken back.
 - **With whom:** friends who stand on the field, finished or not, also the lead and guests. Whoever is being carried comes along with the person who carries them.
-- **Not with:** foes, people who have to stay where they are, and anybody who couldn't stand on the holder's tile, or whose tile the holder couldn't stand on.
+- **Not with:** foes, people who have to stay where they are, and anybody who couldn't end a walk on the holder's tile, or on whose tile the holder couldn't end one.
 - **The crest** needs an open way of two tiles between them that both could walk, whatever it costs and whoever stands on it. So nobody is traded through a wall or a door.
+- **Both move at the same moment.** Then the battle looks once at what has changed: who is seen, who helps whom, and whether a goal is reached.
 - **The friend** keeps what they had: whoever hasn't acted still can, with all steps, from the new tile. Whoever has finished stays finished.
 - **Goals:** a trade is like a walk. Whoever is brought onto a tile that counts by standing there counts. Whoever has to do something there needs a deed of their own.
 - **Example 1:** the holder walks up to a hurt friend in the front row, trades places and attacks the foe in front of them.
@@ -134,7 +141,7 @@ Six cards say it more exactly now. The rules behind them are the ones that were 
 - **You see:** the four tiles are marked while the holder is chosen, and the foes' pink tiles shrink at once.
 - **Example 1:** in a passage two tiles wide, the holder stands on one side. Whoever wants to pass on the other side stops beside them.
 - **Example 2:** somebody who runs away has to pass the holder. They stop, and next turn they run on.
-- **Test first:** a runner who can be stopped again every turn, and foes who all wait in a row because no way is left.
+- **Test first:** a runner who can be stopped again every turn, and foes who all wait in a row because no way is left. If one holder alone can stop a runner forever, then a foe that was stopped by them walks past them freely in its next turn.
 
 ## For the others
 
@@ -147,7 +154,8 @@ Six cards say it more exactly now. The rules behind them are the ones that were 
 - **For whom:** friends who are hurt. They keep their own deed.
 - **Example 1:** a friend has 9 of 30 health. A Tonic gives 10, so 19.
 - **Example 2:** with the crest, the friend stands three tiles away behind a wall. It works, like a staff.
-- **Experience:** as much as for drinking it oneself.
+- **Experience:** none, as for drinking it oneself.
+- **If it wouldn't do anything,** it can't be chosen, and nothing is used up. That is so for somebody unhurt and wherever nobody can be healed.
 
 ### 8. May pick somebody up or put somebody down, and then still attack or help
 
@@ -165,10 +173,10 @@ Six cards say it more exactly now. The rules behind them are the ones that were 
 **Crest:** Until then, that foe can't strike twice for being faster.
 
 - **Counts:** one blow that lands and does damage is enough.
-- **How far:** half of its steps, rounded down, at least 1. It holds until the end of the foe's next turn. Two hits don't add up, but a hit in the next turn begins it anew.
+- **How far:** half of the steps it has in full, rounded down, at least 1. Somebody who can't walk at all still can't. It holds until the next foes' turn is over. Two hits don't add up, but a hit in your next turn begins it anew.
 - **Doesn't count:** hits while striking back. Whoever never walks doesn't care.
 - **The crest** begins with the next fight, not in the one that is going on. It holds for everybody the foe fights with.
-- **You see:** a sign beside the foe, and its danger tiles shrink at once. The forecast says it beforehand.
+- **You see:** a sign beside the foe, and its danger tiles shrink as soon as the hit has landed. The forecast says it beforehand.
 - **Example 1:** a foe on foot with 5 steps walks 2. A rider with 7 rides 3.
 - **Example 2:** a foe with 15 speed attacks somebody with 10. With the crest it strikes once.
 - **Test first:** battles in which somebody must not get away.
@@ -190,7 +198,7 @@ Six cards say it more exactly now. The rules behind them are the ones that were 
 
 **Crest:** Also friends two tiles away.
 
-- **When:** at the start of the company's turn, together with what forts give.
+- **When:** at the start of the company's turn. First whoever wakes up this turn is awake, then everybody is healed at the same moment, by where they stand. People of nobody's side get it at the start of their own turn.
 - **How much:** a tenth of the full health, rounded up. If a fort would give more, that counts instead. Never both.
 - **Doesn't count:** the holder, whoever is carried, and places where nobody can be healed.
 - **Example 1:** somebody with 34 health in full gets 4.
@@ -225,7 +233,7 @@ Six cards say it more exactly now. The rules behind them are the ones that were 
 **Crest:** When attacked, they answer with a weapon that beats the attacker's, if they carry one.
 
 - **Counts:** the foe loses its advantage, and the holder loses their disadvantage. If the triangle is in the holder's favor, it stays.
-- **The crest:** if the weapon in hand reaches the foe and already beats its weapon, it stays. Otherwise the first weapon in the bag that reaches and beats it is taken. If there is none, everything is as without the crest. After the fight the old weapon is in hand again.
+- **The crest:** if the weapon in hand reaches the foe and already beats its weapon, it stays. Otherwise the first weapon in the bag that reaches and beats it is taken. It has to be one they can use right now. What beats what is asked as it is in this battle, before the first half of the rule takes anything away. If there is no such weapon, everything is as without the crest. After the fight the bag is in its old order, without what has broken.
 - **You decide with the order in the bag** which weapon is worn down first.
 - **You see:** the weapon they would answer with, in the forecast and in "What can hit me here?".
 - **Example 1:** the holder has a sword, the foe a lance. The foe would do 10 damage at 80%, the holder 8 at 60%. With the rule it is 9 at 65%, and 9 at 75%.
@@ -267,21 +275,22 @@ Six cards say it more exactly now. The rules behind them are the ones that were 
 **Crest:** That foe can't strike twice for being faster in this fight.
 
 - **Counts:** all blows of that foe in that fight, each rounded up.
-- **Used up** by the first attack, also if it misses or does nothing. It is back when the next foes' turn begins.
+- **Used up** by the first attack that could do damage, also if it misses. An attack that can't do any damage doesn't use it up. It is back when the next foes' turn begins.
 - **You see:** the sign beside the holder, hollow after the first attack.
-- **"What can hit me here?"** counts the worst case, in which the attack is halved that loses the least by it.
+- **"What can hit me here?"** counts the worst case, in which the attack is halved that loses the least by it, blow by blow. An attack that would do 1 loses nothing.
 - **Example 1:** a foe strikes twice for 9. That makes 5 and 5.
 - **Example 2:** three foes would do 14, 10 and 8. The number on the screen is 14 + 10 + 4 = 28.
+- **What the number means:** every blow lands and none is critical. The screen has to say that, for everybody and not only here.
 
 ### 19. Once in each foes' turn they strike first when attacked
 
 **Crest:** Every time.
 
-- **Counts:** the holder's first blow comes before everything else. After that the fight goes on in the usual order.
-- **Used up** by the first attack they can strike back at. An attack from out of reach doesn't use it up.
+- **Counts:** the holder's first blow moves to the front. It isn't an additional one. After that the fight goes on in the usual order.
+- **Used up** by the first attack they can strike back at, also if their blow misses. An attack from out of reach doesn't use it up.
 - **Doesn't count:** without a weapon that reaches the foe.
 - **A weapon that always strikes twice** strikes once first, and the second time at its usual place.
-- **Example 1:** the foe has 8 health, the holder does 9 at 90%. Nine times in ten the foe never strikes.
+- **Example 1:** the foe has 8 health, the holder does 9. If that first blow lands, the foe never strikes.
 - **Example 2:** a foe with a bow attacks from two tiles, and the holder has a sword. The foe strikes as always, and the rule is still there for the next one.
 
 ### 20. Once in a battle, a blow that would strike them down leaves them with 1 health
@@ -291,7 +300,8 @@ Six cards say it more exactly now. The rules behind them are the ones that were 
 - **Counts:** in both turns, for blows in a fight. It also holds if they have only 1 health.
 - **Doesn't count:** damage outside a fight.
 - **Without the crest** the fight goes on, and a second blow can strike them down.
-- **The crest** ends the fight for both sides, also for the holder's own next blow.
+- **The blow itself is an ordinary one.** It counts with the health it really took: with 7 health that is 6, also for a weapon that heals the one who strikes. The weapon wears, and nobody has fallen.
+- **The crest** ends the fight for both sides after this blow, also for the holder's own next one. If the blow misses, the fight goes on and nothing is used up.
 - **You see:** the forecast says "Would leave 1 health", and the sign is hollow for the rest of the battle once it is used.
 - **"What can hit me here?"** shows the full sum and doesn't take the rule off, since a second attack would come through.
 - **Example 1:** the holder has 7 health and is struck for 12. They have 1.
@@ -300,7 +310,7 @@ Six cards say it more exactly now. The rules behind them are the ones that were 
 ### Spares
 
 - **S1. When they attack without having walked, their bow reaches one tile farther. Crest:** also after up to two steps. Being carried, traded or put down counts as having walked. Striking back has the usual reach. The danger they are in doesn't change, so a spare for the back row only.
-- **S2. Once in each foes' turn they can strike back at a foe one tile beyond their weapon's reach. Crest:** every time. Used up like rule 19. If the weapon reaches anyway, it isn't used up.
+- **S2. Once in each foes' turn they can strike back at a foe one tile beyond the far end of their weapon's reach. Crest:** every time. Used up like rule 19. If the weapon reaches anyway, it isn't used up.
 
 The plan had no crest for the spares. These two are my suggestion.
 
@@ -374,7 +384,27 @@ Only the floors that are known by now. For every later one the same question get
 | Two people reach each other | 2, 5, 6 | A trade counts |
 | Carry people to safety | 3, 8 | How many can be fetched in a turn |
 
-**The farthest anybody can come in one turn:** their own steps, two tiles by one trade, and two extra steps after a deed of their own. So four tiles more than without the rules, and it takes the holders of 5 and 2, both with a crest. Rule 1 comes on top where the ground is slow. Whoever is carried is put down in a later turn at the earliest, as in Banneret, and has finished then. Somebody on foot who picks a person up can walk two steps on with them by rule 3. A battle that is won by reaching a tile has to stand up to that.
+### How far somebody can come in one turn
+
+- **On their own feet:** at most four tiles farther than without the rules. Two come from one trade (5 with a crest) and two from their own extra steps (2 with a crest).
+- **Carried:** at most six. In Banneret a rider can already fetch somebody who has finished their turn and ride on with them, so that alone is a long way. New are the two extra steps of the one who is carried, before that, two for whoever carries them on foot (3), and two if the carrier is traded forward (5).
+- **On top of both:** rule 1 where the ground is slow, and rule 2 where foes close the way.
+
+Whoever is carried hasn't arrived anywhere. The only exception is the one from Banneret: a carrier who leaves through an exit takes them along. Whoever is put down has finished.
+
+These numbers are for planning a map and no proof. For every battle that is won by reaching a tile, the earliest turn is worked out by a tool that really walks, carries and trades with the holders of 1, 2, 3, 5 and 8.
+
+### Three and more at once
+
+These get a test of their own, since they are the likeliest to go wrong:
+
+- 12, 18 and 20: a quarter, a half and the last blow.
+- 6, 9 and 10: a slowed foe who has to stop and wants to go for somebody.
+- 14, 15 and 19: another weapon, another speed, another order.
+- 5 and 8 with somebody who rides on.
+- 13 and 16 with a crest, when the attacker could choose between several tiles.
+
+In each one a forecast is asked twice before the fight, and nothing may have changed by asking: no charge, no tile, no dice.
 
 ## If a rule fails
 
