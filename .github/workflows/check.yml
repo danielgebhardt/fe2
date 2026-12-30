@@ -29,7 +29,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        checks: [trials, trials-small, trials-wide, turns round, books pace, told, closing1, closing5]
+        checks: [trials, trials-small, trials-wide, turns, round, books pace, told, closing1, closing5]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
