@@ -28,11 +28,11 @@ Rules:
 | Isak and Ylva | 13 | Somebody who isn't allowed to lie, and somebody who has nothing of her own to say | She recites his own song to him. It is worse than he thought. / He asks for her opinion. She looks behind herself. / She has one. It is devastating, and he is happy. |
 | Arlo and Stellan | 20 | Brothers | He gets scolded for the first time, for snoring. / The two lost fingers. "I'd do it again. I'd be faster." / Stellan breaks something. Arlo makes him carry wood. |
 
-Part four has only four days, so it brings at most four evenings. That is why the pair Arlo and Stellan can be chosen three times in a row there, and is put at the top.
+Part four has only four days, and between 23 and 26 lies a single night, so it brings two or three evenings at most, and not one for every battle. That is why the pair Arlo and Stellan can be chosen three times in a row there, and is put at the top.
 
 # B. Side battles
 Ten, and never needed. Until 13 each one belongs to the company that is in that country at the time.
-**When one is open:** from the chapter in the table on, until 21 begins (the page says so before that). Its person has to be there; if they have fallen, the column "without" says what happens. "Closed" means that it disappears from the map without a word, and whatever it would have given (crest, gold) is handed out by another one that is still open, so that nobody is punished twice. Each one can be won once, so they are no place to collect experience.
+**When one is open:** from the chapter in the table on, until 21 begins (the page says so before that). Its person has to be there; if they have fallen, the column "without" says what happens. "Closed" means that it disappears from the map without a word, and whatever it would have given (crest, gold) is handed out by another one that is still open, so that nobody is punished twice. Every prize that exists only once has a name of its own in the save, and is given exactly once: a battle that has been won has given its prize, and never gives it again. Whatever hasn't been given when 21 begins, because no battle was left to give it, lies on the first of the forty sledges ("Somebody sent this along for you"), so no crest can be lost for good. Each one can be won once, so they are no place to collect experience.
 Goals and maps belong to the level plan. Here is only what they tell.
 | | After | Company | Name | Whose | Without | What happens |
 |---|---|---|---|---|---|---|

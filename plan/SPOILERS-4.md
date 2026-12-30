@@ -112,7 +112,7 @@ From 15 on the player gets one of the real letters after every chapter, as a pag
 | 22 | 28 | Ragna, 13 | "I'm never getting married, I'm never going to be a baker, and I'm never coming to Vardal. You can come here, though. You're the only one I wouldn't mind." |
 | 23 | 33 | Arlo, 14 | "People here think before they answer. I have counted: Gunnar needs eleven breaths. If you wait that long, he always says something true. Most people don't wait." |
 | 24 | 41 | Ragna, 16 | "Did you get my last letter? You don't have to say anything. Just say that you got it." |
-| 25 | 48 | Arlo, 18 | "Is it possible to miss somebody whom you have only seen fourteen times, from a hundred steps away? I'm asking out of interest." |
+| 25 | 48 | Arlo, 18 | "Is it possible to miss somebody whom you have only seen twelve times, from a hundred steps away? I'm asking out of interest." |
 | 26 | 56 | Ragna, 20 | "See you on the first of March! I'm bringing a cheese. I'm going to shake your hand, and then I'm going to yell at you, and then I want you to tell me everything. Don't be polite. I'll know." |
 
 ---
@@ -274,6 +274,24 @@ arlo: No.
 > It feels as if something were missing at the end of the sentence. He thinks about it, and leaves it off.
 ```
 
+## All eight, dear (16, at the beginning)
+```
+> All of Calloway is on its feet. It takes a long time until anybody can hear Arlo.
+> Josephine was here before them. She has embraced him in front of everybody, and now she is holding his arm.
+arlo: Thank you. Please. Nobody may sleep at Halfway at midwinter. The Light melts the ice. She's going to open the shutters.
+> He turns to her. He doesn't know what else to do. He asks.
+arlo: Josephine, is that so? Are you going to open them?
+josephine: All eight, dear. As bright as I can make it.
+> It gets very quiet. Every child in Estmark has learned in school what the keeper did on the Night of the Thaw.
+> She opened every shutter, to show the drowning the way.
+> Somebody begins to clap. A man in the first row is crying, and doesn't wipe his face.
+arlo(shock): No! It melts the ICE!
+pike: The weather did that, son. We were all very sad about it.
+clerk: Excuse me, where is that written? If I could have the page, I'd read it out.
+> Arlo has a box with a hundred and six letters, and two orders, and a sheet that two countries are supposed to sign.
+arlo: ...It isn't written anywhere.
+```
+
 ## Yes, dear (16)
 ```
 > The Assembly of Calloway. Arlo has two sheets of paper in his hand. Josephine is holding his other arm, as if he might fall.
@@ -307,8 +325,10 @@ gunnar: It would have changed nothing. The Queen's stone would still lie there. 
 gunnar: Ask me next time.
 arlo: ...Yes, sir.
 stellan: The sun is coming up.
+> Arlo's coat lies over the chair by the door, folded.
 stellan: "The guest of this house dies by the hand of this house." I said that. I laid the stone. It has to be whole.
 > Nobody says anything. In the kitchen something is boiling over, and nobody goes.
+> Arlo has read that sentence a hundred times. He has never heard it. *Of this house.* He looks at his coat on the chair.
 arlo: ...The second sentence.
 stellan: What?
 arlo: I'm sorry. It's only a habit. "The guest shall not be made one of the house." It's the second sentence of the Peace.
@@ -326,6 +346,7 @@ arlo: Yes.
 ragna: Wait. You can just DO that?
 stellan: The Peace said that this house may not take him in. Nobody keeps the Peace any more. So this house has taken him in.
 stellan: My word was for the guest of this house. This house has no guest. So there's nobody left for it to mean, and the stone is whole.
+stellan: It was my father's stone first. It's whole, so he has a voice again.
 stellan: I'm the Lawspeaker, and I'm saying it. Has anybody seen a guest?
 bodil: No.
 ragna: No!
@@ -390,7 +411,12 @@ arlo: You had my father's letter for four years. Why didn't you give it to me?
 josephine: ...It wasn't addressed to me.
 arlo: If he had said it to you. Would you have stopped?
 josephine: I used to know.
-> She looks at her hands for a while, as if they were somebody else's.
+> Behind Arlo the Queen puts out her hand. Her guard gives her his bow. The hatch is wide enough.
+josephine: It closes from here, dear, and the door is bolted on my side. You'd have nobody to close it.
+> The Queen doesn't lower the bow.
+arlo: Everybody who ever stood in this house with the Light was afraid, Your Majesty. And they all wanted to be first.
+> It takes a long time. Then she gives the bow back.
+> Josephine looks at her hands for a while, as if they were somebody else's.
 josephine: I wrote "guest," Arlo. In the third sentence. I could have written "child." I always left you a door. I was so glad when you found it.
 > The hatch closes. The crank begins to turn again.
 ```
@@ -403,10 +429,15 @@ josephine: You used to read to the cat.
 > He reads them to her. He reads slowly, and he does the voices a little, as you do for somebody who knows the people.
 arlo: "...We are both coming home as soon as it thaws. Keep some soup for us. Don't be angry with anybody. Nils."
 > The beam goes around. Down on the ice there are two thin rows of lanterns, and the dark that they walk in is getting narrower.
+> He takes the second sheet. The writing on it is terrible.
+arlo: "Mother, he WAS wrong about the boat. He's fine, he's too thin, I gave him my bread."
+arlo: "...We laughed until the sergeant came, and then the sergeant laughed."
+arlo: "It's over, Mother. Somebody just has to say so. We'll be home at the thaw. Toby."
+> The Light hums. For a long time nobody says anything.
 josephine: I thought I knew what they would want. For fourteen years I've known it.
 josephine: I never asked them.
-> She takes the sheet out of his hand and looks at it. The boy had a terrible handwriting.
-josephine: Well. He's told me now.
+> She takes the two sheets out of his hand, and lays them side by side on her knees.
+josephine: Well. They've told me now.
 > She pulls the lever down, with both hands.
 ```
 

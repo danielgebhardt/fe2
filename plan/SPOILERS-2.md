@@ -206,7 +206,7 @@ Estmark's marshal, who gave the other order. Funny and kind by day. He couldn't 
 ### Karin, 25, lieutenant of the Strait Guard
 - **Before:** found on the shore of Halfway on the morning after the Night of the Thaw, eleven years old, the daughter of a cook in the southern camp. Josephine took her in. She has lived fourteen years in the small room beside the stairs. She has seen the two big rooms being furnished, with presents for two children who only existed on paper.
 - **She is seen from the prologue on,** silent, one step behind Josephine, with a tray or a cake (P, 2, 4, 12). Nobody says her name before 14.
-- She does everything right, always, and has never been told so. She knows nothing of the plan. Josephine has told her: "They'll all come at midwinter, and it will be ended for good." She takes that for a signing.
+- She does everything right, always, and has never been told so. She knows nothing of the plan. Josephine has told her: "They'll all come at midwinter, and it will be ended for good." She takes that for a signing. In 15 Arlo and Ragna tell her what it really means. She half believes them, and does what she has learned: she asks for a sheet with the signatures of both countries, since the keeper can't be relieved without one. In 24 there is only one name on it, and she goes without it.
 - **Her turn:** 24, when the fourth shutter opens. She stands on duty before the iron door and asks through it: "Was there a room for me?" Josephine doesn't understand the question. "But you *live* here, dear." In 25 Karin opens the gate of Halfway for everybody, against orders.
 - **Voice:** clipped, correct, official. "I'm not upset. I'm reporting."
 - **After the end:** she commands what is left of the Guard, which now pulls people out of the water, whoever they are. She has moved into the big room with the window.
@@ -215,14 +215,14 @@ Estmark's marshal, who gave the other order. Funny and kind by day. He couldn't 
 **Winslow Ames** of Estmark lost his husband on the Night of the Thaw, **Jorund Falk** of Vardal his daughter. They know the whole plan. Ames has bad dreams about it and goes on. Falk has none. In 24, when both armies hear "we did it," Ames takes the arrow off his man's string, says aloud whose coats they were, and lays down his sword. Falk doesn't. He has a scene of his own in 18, across a burning barn: his daughter was seventeen and carried water. "I'm told that it'll be quick this time, too."
 
 ### Einar, 19
-He looked after the horses at Krag Hall, and lent Arlo his gloves on the morning of March 1. He is killed on the ice by Josephine's people. Arlo wears the gloves all through the game and gives them to his mother at the end. He is the reason why Josephine isn't forgiven, and the narrator says his name more than once.
+He looked after the horses at Krag Hall, and lent Arlo his gloves on the morning of March 1. He is killed on the ice by Josephine's people. Arlo wears the gloves all through the game and gives them back to Einar's mother at the end. He is the reason why Josephine isn't forgiven, and the narrator says his name more than once.
 
 ---
 ## Both countries
 
 - **Queen Dagmar of Vardal, 66.** She led the army over the ice fourteen years ago because her people were starving, and was told that the weather had taken half of it. Hard, fair, tired, not stupid. She can't take back a word, and hates that no less than Ragna does. Voice: few words, all of them final. "I am glad that you are alive. It changes nothing."
 - **Barnard Pike, 55,** one of the Three, chosen by the city. A friendly man who always agrees with whoever spoke last. In March he said "War!" in front of the whole city, because they were so sad, and since then he has been unable to find the moment to take it back. His son **Rupert**, 18, has tied his ribbon to the Volunteers. Pike hasn't slept since. Estmarkers can't take back a word, either, if enough people have clapped.
-- The other two of the Three: **Lady Cressida Ferrers, 44,** always worried, votes for whatever sounds safest, and says, "I sign, but never for anybody else. It's a rule in my family." **Abbess Sparrow, 81,** of Saint Avis, who voted no, and votes no on principle. She hears what Josephine says to Arlo in 16. Nobody believes her, because she is old, so she gets on a sledge and says it to eleven thousand people on the ice (21, 22). They believe her because nobody has ever caught her wanting anything.
+- The other two of the Three: **Lady Cressida Ferrers, 44,** always worried, votes for whatever sounds safest, and says, "I sign, but never for anybody else. It's a rule in my family." **Abbess Sparrow, 81,** of Saint Avis, who voted no, and votes no on principle. She hears what Josephine says to Arlo in 16. Nobody believes her, because she is old, so she gets on a sledge and says it again to the five thousand Volunteers on the ice (22). They believe her because nobody has ever caught her wanting anything.
 - **Thane Orm Haug, 50.** His land in the north has had no harvest worth the name for three years. He eats last, and one can see it. He is the reason that this war isn't only a misunderstanding. When the flour comes (21), he goes home. Voice: polite, proud, never mentions hunger; others do it for him.
 - **Torsten, 45,** huntsman of Krag Hall. He believes in the word and in nothing else. He would do it for Stellan, and thinks that this would be a kindness. The chief enemy in the field in 2, 10 and 20.
 - **Captain Rufus Bolt, 30,** of the Volunteers. Splendid uniform, has never seen a battle. In 22 he has, and does something brave, badly.
@@ -253,6 +253,8 @@ The eleven who can be lost are never needed for a fact, a goal or a turn of the 
 | 22 | Linus | for Fern; or Ragna gives him Fern's ribbon |
 | 23 | Gunnar gets to the tent | he can't be lost; too badly hurt, he is somebody to be protected |
 | 24 | the pot / the bread | Egil, Bodil / Morris, Harriet |
+| 24 | takes the bow at the hatch | the Queen |
+| 25 | "That's how I got home" | Egil, or left out: Vigdis has said it |
 | 24, epilogue | speaks for both sides at the hearing | Octavia, Abbess Sparrow |
 | Epilogue | the speech / the wedding / the song | Siv, or Bodil says Siv's five words / only if Fern is there / Isak, or everybody |
 

@@ -48,7 +48,7 @@ He learns to say what he wants. She learns to give her word and keep it. The las
 Magic from books and staffs exists as a craft, as in the first game, and has nothing to do with the plot. There is one old thing, **the Light** in the lighthouse of Halfway. Four rules, and no more:
 1. It burns by itself, behind eight iron shutters. Nobody knows who built it. One shutter open is a normal lighthouse.
 2. Each further shutter makes it hotter. A narrow beam cuts through ice like a hot knife.
-3. With all eight open it melts the ice as far as it can be seen.
+3. With all eight open it melts the ice as far as it can be seen. What lies in shadow stays frozen. The Light stands still and the rocks do, too, so their shadows always fall on the same place, one to the north and one to the south.
 4. It is turned and opened by hand, from the keeper's chair in the lamp room, and closed from there, too. Opening a shutter is slow, hard work with a crank.
 
 ## What really happened fourteen years ago
@@ -91,19 +91,19 @@ Her own words (24): "I never said which children."
 ## What the plan needs, and how it is stopped
 She needs both armies at Halfway in the same night, and all eight shutters open.
 0. From 15 on the company knows **what** she means to do: she has the Light, and any army that crosses has to sleep at Halfway. Eighteen people can't take a house held by six hundred who believe in her, so they have to keep the armies off the ice. From then on they have a place and a date: Halfway, at midwinter. What they don't know until 21 is **since when**: that it was written into the Peace.
-1. The two leads find the orders and tell both countries the truth. **It makes everything worse** (16, 17). Estmark believes both orders and says, "We only did it because they were about to." Vardal refuses to have heard it. She had counted on that. She has held this truth back for fourteen years, for the moment when it would do the most harm.
+1. The two leads find the orders and tell both countries the truth. **It makes everything worse** (16, 17). Estmark believes both orders and says, "We only did it because they were about to." Vardal refuses to have heard it. She had counted on that. She has held this truth back for fourteen years, for the moment when it would do the most harm. They also say what she is going to do. She confirms it herself ("All eight, dear"), and it is taken for a kindness, since everybody has learned that she lit the way for the drowning. And as soon as both countries know what the Light can do, neither of them can stay away from it: the other one would have it. That is what brings both armies to Halfway in the same night.
 2. The hunger in Vardal is a real reason for the war, and no paper changes it. Forty sledges of flour do (21).
 3. In Estmark people may leave, if somebody reminds them of it (22).
 4. In Vardal nobody may break a promise, but the wording can be read again (20, 23).
 5. **21 to 23 take away the reasons for the war, and not the grief.** Eleven thousand people stand a hundred steps from the children of those who drowned their fathers. The same truth is told once more, this time to the ones it was done to, by the ones who did it (24): Arlo reads his father's own letter to the army of Vardal, and a widow from Estmark asks Gunnar, "Did you?" and he says, "Yes." "They did it" started the war. "We did it," without any "because they," ends it, and it is the soldiers who say it.
-6. By then the shutters are already opening. Two armies that no longer want to fight are standing on melting ice, and pull each other out (25).
+6. By then the shutters are already opening. She has not let the Queen in, who came to have the Light put out, and that attempt has brought both armies to the same shore. Two armies that no longer want to fight are standing on melting ice, and pull each other out (25).
 7. Josephine is not defeated by a sword. For fourteen years she has spoken for her sons and known what they would want. In her drawer lie two letters that she has never opened, although she has opened every other letter in the world: her sons wrote them on the last evening (26). They say, "Don't be angry with anybody." She: "I thought I knew what they would want. I never asked them."
 
 ## The three sentences of law that are solved by their wording
 This is how Arlo thinks, since he grew up in the Lawspeaker's house. Each sentence is said early, word for word, and repeated once before it is solved.
 | Sentence | Said | Solved | How |
 |---|---|---|---|
-| **Stellan's** word: "The guest of this house dies by the hand of this house." | 1 | 20 | *Gunnar's* word began with "If Estmark breaks the Peace." After 15 everybody knows that Estmark didn't, so it never came due. In 17 Ragna tries that, and Stellan says: "My father's word said 'if.' Mine doesn't." He was hurt and angry in that night and said it short, and so the word that nearly kills Arlo is Stellan's own and nobody else's. **But it says "guest."** What makes Arlo a guest is the second sentence of the Peace, which forbids the Krags to make him one of the house. Nobody keeps the Peace any more: the Queen has sworn a war, the Three have raised an army. So nothing forbids it. Stellan asks him whether he still wants the hook that he asked for at nine. Arlo says yes. There is no guest in this house any more, and the word has nobody left whom it means. Stellan says that once, aloud, in full sentences, as the Lawspeaker. |
+| **Stellan's** word: "The guest of this house dies by the hand of this house." | 1 | 20 | *Gunnar's* word began with "If Estmark breaks the Peace." On March 1 Estmark had *not* broken the Peace, so his promise hadn't come due when he took his stone off (everybody knows that after 15). Taking it off ended his promise and broke the law. What Estmark does later can't wake it up again. In 17 Ragna tries that, and Stellan says: "My father's word said 'if.' Mine doesn't." He was hurt and angry in that night and said it short, and so the word that nearly kills Arlo is Stellan's own and nobody else's, a separate promise without any condition. **But it says "guest."** What makes Arlo a guest is the second sentence of the Peace, which forbids the Krags to make him one of the house. Nobody keeps the Peace any more: the Queen has sworn a war, the Three have raised an army. So nothing forbids it. Stellan asks him whether he still wants the hook that he asked for at nine. Arlo says yes. There is no guest in this house any more, and the word has nobody left whom it means. Stellan says that once, aloud, in full sentences, as the Lawspeaker. |
 | The Queen's word: "A daughter of Vardal was given, and a daughter of Vardal was taken. When the Sunder freezes, I will set out with every spear in Vardal, and I will not turn back until I stand before the one who took her from us." | 5 | 23 | **The riddle is posed in 12.** Ragna is alive, so who took her? "Nobody! I'm here!" "Then I can never turn back." In 23 it is answered: fourteen years ago Josephine took Ragna by the hand and led her across the ice. The Queen says honestly that she meant something else when she said it, and that she chooses to read it this way: "It is what I said." So she has to go to Halfway, and no farther. |
 | The Peace: "until the children are grown" | prologue | 21 | See above. The one that isn't solved by the good people. In 21 it is a suspicion with good reasons, and in 24 Josephine confirms it. |
 
@@ -139,13 +139,15 @@ Both come from the changed letters, are said aloud early, and are cleared up whe
 | 12 | Ragna is alive | the Queen and all of Vardal. She tells Josephine, of all people, that somebody is changing the letters |
 | 13 | Both letters that lured them to Sandwick have the same words. The attackers were Strait Guard: a spiked boot lies in the ferry house | both, together. Two explanations are said aloud: somebody on Halfway deceives Josephine, or it is Josephine. Arlo thinks the second one and hardly dares to say it |
 | 14 | The false part of the Guard is led by Ames and Falk, and those two report only to Josephine | both, from Karin, who doesn't notice what she has said |
-| 15 | It is Josephine. The real letters. The two orders. **What she means to do**: turn the Light on both armies when they sleep at Halfway | both. Gunnar has to admit his order, Casper comes along. Not yet known: since when, and why |
+| 15 | It is Josephine. The real letters. The two orders. **What she means to do**: turn the Light on both armies when they sleep at Halfway | both. Gunnar has to admit his order, Casper comes along. Not yet known: since when, and why. **Karin** is told, too, and needs both countries' signatures before she may act |
+| 16 | She will open all eight shutters at midwinter. She says so herself when Arlo asks her | all of Estmark, which takes it for a kindness and claps. After the orders have been read it also knows what the Light can do, and wants to be there before Vardal |
 | 16 | Both orders are real (Josephine says so when Arlo asks her). The coats were hers | the first: all of Estmark, which says "because they were about to." The second: she says it too softly for the noise; only the company and **Abbess Sparrow**, who stands beside her, have heard it |
 | 17 | Estmark turned the Light on Vardal's camp | all of Vardal. Gunnar says the other half aloud, and nobody is allowed to have heard it |
+| 17 | It will be done again at midwinter | all of Vardal. From Gunnar nobody may hear it, and Ragna doesn't lay a stone on it |
 | 17 | Stellan's word has no "if" in it | the company |
 | 21 | Since when: "until the children are grown" meant the armies | Arlo, then the whole company, as a suspicion. Josephine confirms it in 24 |
-| 22 | The coats were hers | the Volunteers, from Abbess Sparrow, whom nobody has ever caught wanting anything |
-| 23 | Gunnar can be heard again; Josephine never said "dead"; she is the one who took Ragna | the Queen |
+| 22 | The coats were hers, and what "all eight" means (many believe it; they stay because the others would have the Light) | the Volunteers, from Abbess Sparrow, whom nobody has ever caught wanting anything |
+| 23 | Gunnar can be heard again; Josephine never said "dead"; she is the one who took Ragna; what she is going to do tonight | the Queen, who therefore walks to the island at once |
 | 24 | We did it | both armies, each from the one who did it, or from his own letter |
 | 26 | What the sons wrote | Josephine. Casper has known it for thirteen years, and never told her that he had opened the letters |
 
@@ -168,6 +170,8 @@ Every clue is said once in plain words, and it is only a clue: nobody stops to w
 | Winnie: a neat rectangle has been cut out of Ragna's fourth letter | 10 | 15: the scrap ("We have a baby. She is very loud.") |
 | Karin, silent, carries the cake behind Josephine | P, 2, 4, 12 | 14, 24 |
 | Arlo asked for a hook once | (real letter 13, given after 18) | 20 |
+| The shadows of the two Candlesticks | 14 | 25, 26 |
+| Karin's sheet, on which two names are missing | 15 (asked for in 16, 17 and 23) | 24, 25 |
 | Two sealed letters in a drawer, in two different hands, both addressed "Mother" | 15 | 26 |
 | Both guests bow or stick out their tongue across the hundred steps | P | 13, epilogue |
 
@@ -200,7 +204,7 @@ Until 12 each lead has a company of their own, with their own things and their o
 - Enemies are people. No prophecy, and nobody is chosen: Arlo and Ragna were *picked*, by somebody with a reason.
 - The two leads are not a couple and never will be. They are the only two people in the world to whom this has happened. They call each other **"the other one."** The narrator explains that at its first use, in the prologue, and nobody else in the game is ever called that.
 - **"Home" never stands alone** outside of a person's mouth, since each lead has two: "home to Larkmoor," "home to Krag Hall." This goes for the narrator, recaps, cards and entries.
-- **A battle against people who don't want to hurt you.** In 1, 4, 5, 10, 11, 12, 13 and 16 nobody can be lost for good, on either side: whoever is struck down sits down and is out of this battle. The page before the battle says so ("Nobody dies here"), it is shown for the first time in 1, and the same word is used every time. In all others Classic is Classic. 6, 7, 8, 9, 14, 15, 18, 21, 22, 23 and 24 have foes whom one may simply fight: wreckers, Torsten's hired men, and Ames's and Falk's people.
+- **A battle against people who don't want to hurt you.** In ten battles nobody can be lost for good, on either side: whoever is struck down sits down and is out of this battle. Which ones stands in one place only, the table at the beginning of `SPOILERS-3`. The page before the battle says so ("Nobody dies here"), it is shown for the first time in 1, and the same word is used every time. In all others Classic is Classic.
 
 ## One name for one thing
 | Always | Never |
@@ -220,6 +224,7 @@ Until 12 each lead has a company of their own, with their own things and their o
 | the Stone Field (where the clans of Vardal meet) | the Thing (that word exists, and nobody would understand it) |
 | the Assembly (of Estmark, in Calloway) | parliament, council |
 | the two orders | the documents, the papers |
+| Karin's sheet (relieves the keeper once both countries have signed it) | the order, the paper |
 | the Volunteers (Estmark's new army) | militia, levies |
 
 ## What may be mentioned from two hundred years ago
