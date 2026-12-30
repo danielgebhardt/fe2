@@ -6,9 +6,11 @@ No finished maps and no exact numbers: what is written here is what a map and it
 
 `plan/levels.md` is the same plan for Daniel, without anything that tells the story.
 
-**Parts:** 1 all battles at a glance | 2 rules for every battle | 3 the twelve goals | 4 the rules that come back | 5 three risky things, tried on paper | 6 the battles of the story | 7 side battles | 8 the tower | 9 strength, crests, gold | 10 small companies | 11 what has to be built | 12 what this asks of the story | 13 length | 14 where I am unsure
+**Parts:** 1 all battles at a glance | 2 rules for every battle | 3 the twelve goals | 4 the rules that come back | 5 three risky things, tried on paper | 6 the battles of the story | 7 side battles | 8 the tower | 8b the board | 9 strength, crests, gold | 10 small companies | 11 what has to be built | 12 what this asks of the story | 13 length | 14 where I am unsure
 
 **What is settled (Daniel's picks):** special and plain battles take turns; about twelve kinds of goals, and every new rule comes back with a twist; demanding from about chapter 3 on; a tower with a quirk on every floor from about chapter 5 on; 18 people; foes who keep up; crests one at a time. The personal rules aren't picked yet, so **no battle here counts on one of them**.
+
+**What Daniel has decided about this plan** (2026-12-29, point by point): more hours by optional battles that don't touch the balance (part 8b); all ten battles with blunted weapons stay; each leader has an answer of their own at the notch and it stays a surprise; the measure is the first game's 5, 9 and 12, only the peaks go beyond it, and no Hard setting before the story is complete; the goals of the story stay as they are.
 
 **What Daniel has said about the first game's battles**, and what follows from it:
 | Daniel | Here |
@@ -89,7 +91,7 @@ What is in quotation marks behind "To read" in part 6 is what is counted.
 11. **Experience is there for the goal, too.** A person carried to safety, a word that counts, a stolen sack brought back is worth as much as a foe of that level, or the talking and carrying battles would leave a company behind.
 12. **A clock is measured and never guessed.** Three numbers, and they are never mixed up: *paper* = the turns that the planner needs; *person* = paper times 1.4 (`tools/length.ts`), and that is what stands under "Turns" in part 1; *clock* = the slowest of nine in ten of those games, for a person, and at least two turns more than "Turns". Where there are several things to do on the way (6, 11, 15, 24) the whole way is played and not worked out from rows. What the story needs at a certain moment (the fourth shutter) hangs on its own number, so that the clock can be moved without it. Nobody loses to a clock on the last turn of a good game.
 13. **One picture means one thing** in the whole game. The table of rings in part 4 decides.
-14. **Whether the one who has to arrive may be carried** is said for each of the "Get there" battles, or all of them have the same answer (a rider): 5 no, 10 no, 23 yes. It is said on the person's card. Changing places with a friend (one of the personal rules) counts like a walk on every map, so each battle that is won by reaching a tile has to stand up to **four tiles more in one turn**.
+14. **Whether the one who has to arrive may be carried** is said for each of the "Get there" battles, or all of them have the same answer (a rider): 5 no, 10 no, 23 yes. It is said on the person's card. Changing places with a friend (one of the personal rules) counts like a walk on every map, so each battle that is won by reaching a tile has to stand up to **four tiles more in one turn on foot, and six when carried** (`rule-pages.md`; less before there are crests). For each of them **the earliest turn on which it can be won that way is worked out before the map is drawn.** By hand, as planned: in 10, 24 and 26 somebody has to be beaten or drawn off first, in 13 there is the smoke, and in 23 the closed gap with six in armor in it, which has to hold against six tiles more. In 5 nothing stood in the way, so Arlo begins farther off now.
 15. **At most one lesson about a personal rule in a battle,** and none in one with a new rule if it can wait. The order stands in `SPOILERS-2`.
 16. **One order at the end of each turn, in all battles.** "End turn", then: (1) what hangs on where ours stand *now*: whoever is in the light is burned, whoever is in the smoke goes for the nearest outline; (2) the others move and strike; (3) theirs are burned; (4) the ground changes: ice, tide, smoke, crowd, the Light goes on; (5) whoever comes later arrives, on free tiles only, and waits if there is none; (6) the clock. **The battle is judged after each step** by one function that the counter, the marks, the players on paper and the page before the battle read, too. If winning and losing fall into the same step, it is won, unless a lead has fallen.
     So everything under (1) happens exactly as the screen shows it when the button is pressed. Nothing that the others do afterwards can take a shadow away from somebody without a turn to react.
@@ -188,7 +190,7 @@ Daniel's two strongest take a leader of the first game from full health to nothi
 
 Bold = the battle can't be won without beating them. The others can be left standing, so their notch only keeps them from being a gift, and it never stands in the way of the goal.
 
-**How it is measured,** with a company like Daniel's (its two strongest side by side): never beaten by one person in one turn; two to four turns from the first blow to the last in nine of ten games where there are two notches, in eight of ten where there is one; and what the leader does at the notch has to change where at least one of ours goes next.
+**How it is measured,** with a company like Daniel's (its two strongest side by side): never beaten by one person in one turn; two to four turns from the first blow to the last in nine of ten games where there are two notches, in eight of ten where there is one; and what the leader does at the notch has to change where at least one of ours goes next. **From 17 on also with the personal rules 13, 16 and 17 and their crests in the company:** together they nearly triple a blow against somebody on a throne or a gate (`rule-pages.md`). The bar is the one in `rule-pages.md`: one fight never beats a leader who has to be beaten, the two strongest people alone don't usually do it in one turn from full health, and a company that has prepared it well may. If a leader fails it, the answer is where they go at the notch or who stands in front of them, not more health.
 
 **Measured in the first game** *(prototype, by the thread that looks at its bosses; 80 fights over its chapters 13 to 24, a company like Daniel's, careful player):*
 
@@ -240,7 +242,7 @@ Measured in the first game as it is now *(paper: `Two Banks`, 22x22, twelve peop
 
 ## Battles in which nobody dies (ten of 25)
 The worry: without anything to lose there is no tension, and somebody throws people away. And from 10 to 13 there are four of them in a row, so in Classic nobody can be lost in the story from 9 until 15.
-**Position: keep all ten, make them the bold ones, and don't bet everything on them.** Because nobody can be lost, they may be harder: 1.0 to 2.0 people sit down per battle for the planner in seven of them. What is at stake is something else:
+**Daniel, 2026-12-29: keep all ten** (and is asked again after the second test battle). **Position: keep all ten, make them the bold ones, and don't bet everything on them.** Because nobody can be lost, they may be harder: 1.0 to 2.0 people sit down per battle for the planner in seven of them. What is at stake is something else:
 1. **One line for all ten, with the real number: "You can lose up to 3 people here."** It is a third of the places that the company could fill, rounded up: 1 of 3, 2 of 6, 3 of 7 or 8, 4 of 10 to 12. The number is fixed when the battle begins, and it goes by who has been *lost* before and not by who comes along, so bringing fewer people buys nothing. Those who are led only for this battle count like ours; helpers from "Few" don't. It isn't a second counter: beside the number of the turn stand small stools, as many as may be taken, and each person who sits down takes one. One more than that, and the battle is lost. So everybody who is lost is felt at once, and the cheapest way (the lead runs, everybody else stays behind) is closed. The same in side battles A, C, G and H; the tower keeps its own rule.
 2. **Each has something else as well by which it can be lost,** by a clock or a place. The table says what.
 3. **Whoever sits down is out of this battle** and gets no experience from the rest of it.
@@ -369,7 +371,7 @@ For each battle: **Goal** and what loses it. **Ground** and the **decision** tha
 ## 5. The Stone Field: *Get there*. One line
 - **Ground:** a high plain, open, with cairns as high as a man that nobody can cross or shoot over. The people of the clans sit in rows, and the rows are drawn and count as low walls. The way out is the sheep gate in the south. **Decision:** around the cairns by the west (longer, covered from archers) or straight through the middle.
 - **To read:** "Nothing hurts Stellan. If he reaches Arlo, the battle is lost."
-- **Begins:** six of us in the middle, foes on three sides. **Worse:** **Stellan** walks toward Arlo from turn 2 on, four tiles a turn, by the shortest way, and strikes at nobody else. He can be blocked: by people, or by a cairn. His way for the next turn is shown.
+- **Begins:** six of us in the north, Arlo at least fifteen steps from the gate (so not before turn 3 with everything that can help him by then), foes on three sides. **Worse:** **Stellan** walks toward Arlo from turn 2 on, four tiles a turn, by the shortest way, and strikes at nobody else. He can be blocked: by people, or by a cairn. His way for the next turn is shown.
 - **Needs:** Arlo at the gate, on his own feet: nobody can carry him here ("He says that he would rather walk"), or one rider ends the battle on turn 2. **Before:** the Queen's word.
 - **Leader:** Stellan. He asks for distance, and for somebody who will stand in his way.
 - **Late:** two of the Queen's riders close the sheep gate on turn 5.
@@ -638,6 +640,72 @@ Twelve floors, six of us, ten foes, five turns, about ten minutes. Blunted weapo
 - **After the end:** two signs at once, on any floor (this is a "maybe" in the improvements, and costs no new map).
 
 ---
+# 8b. The board: battles with a fixed team
+
+**Daniel, 2026-12-29:** "Longer would be better, but maybe there are optional things that can be added that add to the fun and challenge factor, without affecting the balance of the game." The idea is Daniel's (certain people with fixed stats and weapons, opening bit by bit like the tower), and so is the yes to the three kinds below. About ten hours, so that everything together comes to about 30.
+
+**What it is in the world:** the board game that everybody in Vardal plays in winter. Isak carries one with him, and Octavia has the Estmark rules and thinks that they are better. The people on the board are wooden figures. So nobody can be hurt, nobody who has fallen has to be explained (their figure is still in the box and says nothing), and whoever leads the "foes" has done nothing wrong.
+
+**Real fights with a twist** (Daniel agreed on 2026-12-29): at most two or three of the twelve set battles are about sneaking or running. Now it is one (3).
+
+**What holds for all of it**
+1. **Nothing goes in and nothing comes out.** Level, class, weapons, personal rule and crest of everybody are written down with the battle. No experience, no gold, no crest, no weapon, no growing together, no wear. It doesn't matter for anything in the story, and no scene asks for it.
+2. **What one wins is for show:** colors and borders for the banner, looks for weapons, another box for the figures. Never a number.
+3. **Only people the player has met** are named, in the order of the story. Everybody else is "a spearman." No figure stands for somebody whose side isn't known yet, and the box never shows an empty place where somebody is still to come.
+4. **Three marks for each battle:** won; won within so many turns; won with nobody lost. They are kept one by one and needn't be won in the same try.
+5. **It opens a few at a time** and never closes, except during the four days of part four. It stands on the world map's page and in camp, for both companies alike.
+6. Losing costs nothing. "Again" is one tap.
+7. It is the right place to try out a class or a crest that one doesn't have yet. The page says so.
+
+## Twelve set battles (about 25 minutes each)
+Harder than the story, since the team is known to the unit: the planner wins about half of the first tries, and each has to be won by the planner in at least one of four. New maps of about 12x13, blunted weapons in name only (one can lose whomever one likes; the third mark asks for more).
+
+| | After | Team | What makes it its own |
+|---|---|---|---|
+| 1 | 2 | Arlo, Bodil, Siv, Tilda, level 8 | hold a jetty six turns. One lance, one bow, no second line |
+| 2 | 4 | Ragna, Morris, Kestrel, Octavia, level 9 | the bridge is one tile wide, and there is one sword on the other side that Morris can't stand up to |
+| 3 | 4 | Zeb alone, level 12, and five locked rooms | nobody has to be beaten, and he hits like a wet towel |
+| 4 | 7 | Egil and Isak, four fishermen | everybody has an axe. So do they, but they also have swords |
+| 5 | 9 | four healers and one knight | who heals whom, and who has to strike with a staff |
+| 6 | 9 | Fern and three riders | open field against thirty who walk. Never stand still |
+| 7 | 11 | six, promoted, with the crest of their rule | the first look at the second classes: what the crests are for |
+| 8 | 13 | three pairs who have rules that help each other | each pair has its own corner, and they are too far apart |
+| 9 | 16 | everybody has one weapon with five uses | thirty foes have thirty weapons, and whoever falls drops theirs |
+| 10 | 18 | nobody on foot against nobody on a horse | the ground decides, and one may choose where to stand first |
+| 11 | 20 | Arlo and Ragna, level 40 | two against forty. Short, loud, and easier than it looks if they stay together |
+| 12 | 20 | twelve, all promoted, the best weapons | three leaders with notches at once, each with a different second half |
+
+## Twelve puzzles (5 to 15 minutes each)
+- **Seven to nine tiles square, the whole board on one screen, three to five of ours.** "Beat the one in the middle in one turn." The first six take one turn, the others two.
+- **No luck:** on this page every blow lands and none is critical, for them as well. It is said once and stands on every puzzle.
+- Undo of each step, as often as one likes, and no counter for it.
+- **Each is about one thing the game can do:** the steps after helping somebody (Tilda), trading places (Octavia), picking up and putting down (Egil), the third more against somebody unhurt (Ragna first), the triangle turned by a change of weapon, a shove from a door, striking last with the right person. So each personal rule has one place where it shines, and whoever has done the puzzle uses it in the story.
+- Opened two at a time: after 2, 4, 7, 11, 16 and 20.
+- **Checked by a program** that tries all orders: there is an answer; the obvious order (strongest first, nearest first) isn't one; and if there are more than three answers that are really different, it isn't a puzzle.
+- A hint when asked for, in two steps: who moves first, then where to.
+
+## Six battles from the other side (about 30 minutes each)
+The map and the people of a battle that has been won, and the player leads the others. Each opens as soon as its battle is won.
+
+| | Battle | What one leads, and what one learns about it |
+|---|---|---|
+| 1 | 2 | Torsten and his men on the jetties: keep five people from getting to one man |
+| 2 | 8 | the quiet people: two doors, four windows, and a blanket. One has to get him out unhurt |
+| 3 | 9 | the thin ones: get five sacks up two roads, and whoever is told "Let them have it" may go |
+| 4 | 10 | the household: keep her from the gate, and Torsten can't keep his temper |
+| 5 | 11 | the guards: before each turn one sets which way they walk, and six people one can't see try to get past |
+| 6 | 17 | the ones who hide: stand among neighbors, and be found last |
+
+- **Our company is played by the machine** then, and that is what is new to build here: it needs to play for a goal and not only strike (`tools/person.ts` has a player like that already, but a slow one). If it isn't good enough, more people help it and not cheating.
+- 13, 15, 20 and everything after 20 are left out: from the other side they would say what the story says at another place. In 2 and 10 nobody is told that they are the ones who want to kill somebody; on the board one catches a figure.
+- **The riskiest third.** It is tried with number 1 before the other five are planned further.
+
+## How it is built
+- A battle with people of its own is there (`Def.guests` of the first game: nothing but a prize comes home, and here not even that). New are the page with three marks for each, the undo of single steps, the program that checks the puzzles, and a machine that plays for a goal.
+- **When:** after everything of the story's part it belongs to. The story never waits for the board. The first six puzzles are cheap and come with part 2.
+- **Later, if Daniel likes it:** an endless fight with a team from a fixed budget, on fixed maps; and set battles in which one picks six of ten.
+
+---
 # 9. Strength, crests, gold
 
 ## Levels
@@ -870,10 +938,11 @@ With the first game's formula (13 seconds for each of ours, 5 for a foe's move, 
 | Story, 25 battles and 27 chapters | about 14½ |
 | Ten side battles | about 3 |
 | Tower, each floor once | about 2 |
-| **Everything** | **about 19 to 20** |
+| The board (part 8b): twelve set battles, twelve puzzles, six from the other side | about 10 |
+| **Everything** | **about 30** |
 
 Give or take a quarter. **The first game comes to 20 and 30.** The difference has two reasons: until 13 the companies have six to eight people instead of ten to twelve, so a battle takes 20 to 30 minutes with everything instead of 40, and later ones about 40; and there are ten side battles instead of fifteen. (More foes and lower maps nearly cancel each other out.) `SPOILERS-1` says "about 20 hours for the story alone." That isn't so with this plan.
-I would leave it. A short battle that is full is better than a long one with empty turns, and that is what Daniel has said about chapter 10. If Daniel wants more, more side battles are the cheap way (each half an hour, with goals and rules that are there), and bigger maps the bad one. This is a question for Daniel's page.
+The battles themselves stay as short as they are: a short battle that is full is better than a long one with empty turns, and that is what Daniel has said about chapter 10. **Daniel wanted more hours all the same, but as something optional that doesn't touch the balance.** That is the board (part 8b), and with it the second game is about as long as the first.
 
 ---
 # 14. After the review
