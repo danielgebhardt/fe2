@@ -1238,6 +1238,8 @@ export const witnessed = (b: Battle): string[] => [
     ? []
     : [...joins(BATTLES[b.id]!)].filter((id) => promised(b.id).includes(id) && b.units.some((u) => u.id === id && u.side === 'player' && u.hp <= 0))
   ).map((id) => `fell:${id}`),
+  // somebody of another story who was led by the player, was struck down, and is only hurt
+  ...(soft(b) ? [] : b.units).filter((u) => u.guest && u.hp <= 0 && BATTLES[b.id]?.along?.[u.id]).map((u) => `down:${u.id}`),
   ...wonOver(b).map((id) => `lord:${id}`),
   // how many were struck down who didn't want to fight
   ...(tells(b) ? [`struck:${regretted(b)}`] : []),

@@ -93,6 +93,10 @@ export const PART_ONE: Def[] = [
     goalText: 'Beat everyone',
     how: 'Beat all of the men in red coats.',
     blunt: 'free',
+    quotes: {
+      stellan: { hurts: "I'm fine! I only have to sit down. Don't look at me, look at *them!*" },
+      gunnar: { hurts: 'I will sit here for a while. Do not let them pass.' },
+    },
     untouched: 'arlo',
     gives: [],
     mood: 'snow',
@@ -448,6 +452,12 @@ export const PART_ONE: Def[] = [
     before: 'b3a',
     opening: 'b3b',
     after: 'b3c',
+    quotes: {
+      pike: { dies: 'I would like to sit down now. Could somebody please...' },
+      cressida: { dies: "I knew that it wasn't safe. I said so. I had it written down." },
+      sparrow: { dies: 'You were a good horse, child. Go on.' },
+      harriet: { hurts: "It's only my leg. Don't look at me, Ragna! Look at the Three!" },
+    },
     gold: 2000,
   },
   {
@@ -483,7 +493,7 @@ export const PART_ONE: Def[] = [
       '  r    p    r  ',
       '      p        ',
       '        p      ',
-      ' p           p ',
+      'p             p',
       '       r       ',
       ' r           r ',
       '            F  ',
@@ -498,7 +508,7 @@ export const PART_ONE: Def[] = [
       r: lad(4, 'r', { ai: 'wait', sight: 6 }),
       a: { cls: 'archer', lv: 4, items: ['ironbow'], name: 'Volunteer', look: 'volunteer', face: 'villager:vola', ai: 'wait', sight: 6 },
       c: { cls: 'cavalier', lv: 3, items: ['slimlance'], name: 'Volunteer', look: 'volunteer', face: 'villager:volc' },
-      F: { cls: 'cavalier', lv: 6, items: [], hero: 'fern', id: 'fern', ai: 'none', name: 'Fern' },
+      F: { cls: 'cavalier', lv: 6, items: [], hero: 'fern', id: 'fern', ai: 'none', name: 'Fern', iron: true },
       B: {
         cls: 'champion',
         lv: 8,
@@ -558,8 +568,13 @@ export const PART_ONE: Def[] = [
     how: "Those with lowered spears don't want to fight. It will be remembered how many of them you strike down.",
     blunt: true,
     houses: {
+      '5,14': {
+        text: ["Mrs. Hale is in the kitchen. She won't come to the door. But she told me to put this out, in case somebody happened to need it."],
+        item: 'elixir',
+        as: 'f1',
+      },
       '10,14': {
-        text: ['It is Ragna! We never thought that it was you, dear. Well, my husband did. Take this, and go by the north road.'],
+        text: ["It's Ragna! We never believed that you had anything to do with it. Well, my husband did. Take this, and go by the north road."],
         item: 'vulnerary',
         as: 'f2',
       },

@@ -380,7 +380,11 @@ left ragna shock
 ragna(shock): ARLO! *ARLO!*
 > Nobody answers. She can't see the other side any more.
 right harriet sad
+if saw:down:harriet
+> Harriet has tied a scarf around her leg. She limps to Ragna, takes her by the collar, and pulls her away from the edge.
+else
 > Harriet takes her by the collar, and pulls her away from the edge.
+fi
 ragna(shock): Somebody jumped in after him! I saw it!
 harriet(sad): Come away from there, Ragna. I'm not going to lose two of you in one day.
 out all
@@ -459,7 +463,7 @@ right josephine
 josephine: Have I come at a bad time, dear? I've brought a cake.
 > It is Josephine. A carriage stands in the yard. Behind her a young lieutenant in a white coat carries the cake, and says nothing.
 josephine: Here is a letter, dear.
-letter The letter, as it arrives | Dear Ragna, | I am alive, and {quite safe,} and {I know} that you are, too. | Please tell {no one} that you have heard from me. I believe it might {do harm.} | {I am staying where I am until it is over. It is quite comfortable.} | Could you {do the same?} I know that this is a lot to ask. | Yours, Arlo
+letter The letter, as it arrives | Dear Ragna, | I am alive, and {quite safe, and I know} that you are, too. | Please tell {no one} that you have heard from me. I believe it might {do harm.} | {I am staying where I am until it is over. It is quite comfortable.} | Could you {do the same?} I know that this is a lot to ask. | Yours, Arlo
 > You have seen how Arlo wrote this letter. The words that are marked aren't his. Ragna doesn't know that.
 ragna(shock): He's *alive!*
 josephine: I took you across myself, dear, when you were six. You had no gloves. Let me take you once more. There's a room ready for you on Halfway.
@@ -593,7 +597,7 @@ bg L green night
 song home
 left arlo
 right siv
-siv: Tilda's soup. You want some?
+siv: There's soup. You want some?
 arlo: I don't think that I could eat any more.
 > He counts on his fingers. That was nine words.
 siv: One word. Say no.
@@ -785,7 +789,7 @@ octavia: I have been asking myself that for eleven years.
 octavia(shock): That's the only copy.
 fern: I know!
 > She lets go. They burn quickly.
-fern(glad): I'm going to ask him when this is over. I'll just *ask* him, and then I'll see what I do! And you?
+fern(glad): I'm going to ask him the next time I see him. I'll just *ask* him, and then I'll see what I do! And you?
 octavia: I'm going to lie down now, and I'm not going to count anything.
 > Octavia sleeps until noon. Nobody wakes her. Fern has told them that it's the law.
 `,
