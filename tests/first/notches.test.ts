@@ -477,7 +477,14 @@ describe('the leaders of the story', () => {
                 .filter((v) => v.done || v === a)
                 .map((v) => all.filter((t) => t.has(key(b, v.x, v.y))).length);
             },
-            was = foesAt(),
+            // (with the health they will have by then: whoever stands still and is worn down that far can fall to what comes back, and make room for the next one, whatever they answer)
+            was = (() => {
+              const hp = d.hp;
+              d.hp = floorOf(d) || hp;
+              const n = foesAt();
+              d.hp = hp;
+              return n;
+            })(),
             far = new Map(b.units.map((v) => [v.id, dist(d, v)])),
             alive = b.units.filter((u) => u.hp > 0).length,
             still = new Map(b.units.map((u) => [u.id, `${u.x},${u.y}`])),

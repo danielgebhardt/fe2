@@ -105,7 +105,7 @@ export type Goal =
   /** everybody who still stands leaves by one of these tiles, one after the other; with a wall, the lead has to leave and the others only have to be south of it */
   | { kind: 'leave'; tiles: [number, number][]; wall?: number }
   /** this many of those who walk by themselves get where they are going, or no foe is left who could stop them */
-  | { kind: 'bring'; need: number; tiles: [number, number][] }
+  | { kind: 'bring'; need: number; tiles: [number, number][]; /** nobody counts as out before they are there, also when no foe is left */ arrive?: boolean }
   /** this many pens are opened before anybody hauls away what is in them */
   | { kind: 'free'; need: number }
   /** no foe may stand on this tile until these turns are over */

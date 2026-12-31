@@ -35,10 +35,12 @@ export function talksAhead(g: Game): Talk[] {
   }
   return out;
 }
-/** they have had their talk */
-export function talked(g: Game, t: Talk) {
+/** they have had their talk; nothing at all (false) if it wasn't open, or not any more: with one evening, one pair can talk */
+export function talked(g: Game, t: Talk): boolean {
+  if (!talksOpen(g).some((q) => q.key === t.key && q.rank === t.rank)) return false;
   g.co.ranks[t.key] = t.rank;
-  if (BOOK.evenings) g.evenings = Math.max(0, g.evenings - 1);
+  if (BOOK.evenings) g.evenings--;
+  return true;
 }
 /** the battle that is still to be fought at a place */
 export const toFight = (g: Game, p: Place): string | undefined => (p.battle && !g.done.includes(p.battle) ? p.battle : undefined);

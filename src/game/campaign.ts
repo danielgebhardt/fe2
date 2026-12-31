@@ -25,19 +25,20 @@ import {
   told,
   turnTo,
   type Game,
+  RING,
 } from './save.ts';
 import { bringIn, sendOut, sendRaw } from '../ui/transfer.ts';
 import { recall } from './said.ts';
 import { afterPages } from '../ui/after.ts';
 import { recapPage } from '../ui/help.ts';
 import { atHome } from '../story/script.ts';
-import { whyLost } from '../rules/battle.ts';
+import { risen, whyLost } from '../rules/battle.ts';
 import { ITEMS } from '../rules/data.ts';
 import { hero } from '../rules/setup.ts';
 import { BATTLES } from '../story/battles.ts';
 import { CAST } from '../story/cast.ts';
 import type { Battle } from '../rules/types.ts';
-import { byBattle, last, nextOf, place, season, TO_COME, TROOPS } from '../story/route.ts';
+import { byBattle, finished, last, nextOf, place, season, TO_COME, TROOPS } from '../story/route.ts';
 import { BOOK } from '../rules/book.ts';
 import { talksOpen } from './between.ts';
 import { friendsPage } from '../ui/camp.ts';
@@ -398,7 +399,7 @@ export class Campaign {
     await this.app.wait(0.8);
     if (!g.news.told) await this.earned(g);
     if (!g.news.again) await this.evening(g);
-    if (g.news.id === last() && TO_COME.text) await notice(this.app, TO_COME.text);
+    if (g.news.id === last() && !finished(g.done)) await notice(this.app, TO_COME.text!);
     else if (g.news.id === last()) {
       g.news = { id: g.news.id, told: true };
       keep(g);
@@ -427,20 +428,14 @@ export class Campaign {
         `${names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)} have` : `${names[0]} has`} gone their own way, with everything they were carrying.`,
       );
     }
-    if (raised) {
-      const { level } = g.co.units.find((u) => u.id === raised)!;
+    for (const u of g.co.units.filter((q) => raised?.includes(q.id))) {
       sfx('level');
-      await notice(
-        this.app,
-        `${nameOf(raised)} is promoted. She rides, she may carry a lance as well, and ${
-          level > 1 ? `with everything she had saved up she is at level ${level} of her new class already.` : 'she starts again at level 1 with better numbers.'
-        }`,
-      );
+      await notice(this.app, risen(u, hero(u.id).cls));
     }
-    if (ring)
+    for (const h of ring ?? [])
       await notice(this.app, [
-        itemIcon(ring),
-        `${nameOf(p.raises!)} has been riding for a while already, so the company gives her a ${ITEMS[ring]!.name} instead. It's in the wagon now.`,
+        itemIcon(RING),
+        `${nameOf(h)} was promoted before this, so the company gives ${nameOf(h)} a ${ITEMS[RING]!.name}. It's in the wagon now.`,
       ]);
     const gone = again ? [] : (p.leaves ?? []).filter((h) => CAST[h]);
     for (const h of gone) await notice(this.app, `${nameOf(h)} is no longer with the company. The things they carried are in the wagon.`);

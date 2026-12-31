@@ -15,7 +15,7 @@ describe('What can hit me here?', () => {
     let blows = 0,
       full = 0;
     for (const id of WHOLE)
-      for (const [i, kind] of ['plain', 'half'].entries()) {
+      for (const [i, kind] of ['plain', 'half', 'worn'].entries()) {
         const g = repair(JSON.parse(JSON.stringify(party(id, kind))), 1)!,
           r = foretold(id, reunited(g, id), i + 1);
         blows += r.blows;

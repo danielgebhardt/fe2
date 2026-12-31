@@ -62,8 +62,8 @@ export type Game = {
     id: string;
     came?: string;
     gone?: string[];
-    raised?: string;
-    ring?: string;
+    raised?: string[];
+    /** and for whom there is a ring instead, since a crest did it before */ ring?: string[];
     practiced?: [id: string, level: number][];
     /** a floor of the tower that was won before: nothing else was earned */ again?: boolean;
     /** the notices have been read, and what comes after them (the last pages) hasn't */ told?: boolean;
@@ -186,12 +186,17 @@ export function repair(q: unknown, slot: number): Game | null {
   if (out.round && (out.round.id !== (out.battle?.id ?? out.defeat?.id) || out.round.turn !== (now?.turn ?? 0) - (now?.dawn ? 1 : 0))) out.round = undefined;
   if (out.before && (out.before.id !== out.round?.id || out.before.turn !== out.round.turn - 1)) out.before = undefined;
   if (out.news && !BATTLES[out.news.id]) out.news = undefined;
+  const names = (l: unknown): string[] => [l].flat().filter((h): h is string => typeof h === 'string' && !!CAST[h]);
+  const raised = names(out.news?.raised);
+  if (out.news?.raised) out.news.raised = raised;
+  // (it was once kept as the thing itself, for the only one there could be)
+  if (out.news?.ring) out.news.ring = [out.news.ring].flat().includes(RING) ? (byBattle(out.news.id).raises ?? []) : names(out.news.ring);
   for (const n of [out.next, out.news]) {
     const l: unknown = n?.practiced;
     if (!n || l === undefined) continue;
     const told = (Array.isArray(l) && l.every((q) => Array.isArray(q) && CAST[q[0]] && Number.isInteger(q[1])) ? l : []) as [string, number][],
       // (an older version may have written down a level that came before the last step)
-      now = levelsNow(out.co.units, told, out.news?.raised);
+      now = levelsNow(out.co.units, told, raised);
     if (now.length) n.practiced = now;
     else delete n.practiced;
   }
@@ -489,15 +494,18 @@ export function part(g: Game, p: Place): string[] {
   g.co.units = g.co.units.filter((u) => !gone.includes(u));
   return gone.map((u) => u.id);
 }
-/** made a banneret after a battle, without a crest; says who, if it is anything new */
-export function raise(g: Game, p: Place): string | undefined {
-  const u = g.co.units.find((v) => v.id === p.raises);
-  if (!u || CLASSES[u.cls]!.tier === 2) return;
-  promote(u, CLASSES[u.cls]!.to![0]!);
-  unstore(u);
-  u.hp = u.stats.hp;
-  return u.id;
+/** promoted by the story after a battle, without a crest; says for whom it is anything new */
+export function raise(g: Game, p: Place): string[] {
+  const all = g.co.units.filter((u) => p.raises?.includes(u.id) && CLASSES[u.cls]!.tier === 1);
+  for (const u of all) {
+    promote(u, CLASSES[u.cls]!.to![0]!);
+    unstore(u);
+    u.hp = u.stats.hp;
+  }
+  return all.map((u) => u.id);
 }
+/** what somebody gets in its place whom a crest has promoted before */
+export const RING = 'powerring';
 /** the company as a battle needs it in which those who went away come back */
 export const reunited = (g: Game, id: string): Company =>
   BATTLES[id]?.returns && g.away.length ? { ...g.co, units: [...g.co.units, ...g.away], back: g.away.map((u) => u.id) } : g.co;
@@ -682,8 +690,8 @@ export function home(g: Game, b: Battle) {
   } else g.next = { id: b.id, part: 'after', picked: null, saw: witnessed(b), ...(practiced.length && { practiced }) };
 }
 /** the news of who has practiced: the level they have now, whatever has happened since. Whoever was raised begins again, and that is told by itself. */
-const levelsNow = (units: Unit[], told: [id: string, level: number][], raised?: string) =>
-  told.flatMap(([h]): [string, number][] => units.filter((u) => u.id === h && h !== raised).map((u) => [h, u.level]));
+const levelsNow = (units: Unit[], told: [id: string, level: number][], raised: string[] = []) =>
+  told.flatMap(([h]): [string, number][] => units.filter((u) => u.id === h && !raised.includes(h)).map((u) => [h, u.level]));
 /** the scene after a battle has been told: who joins and who leaves, and what the news on the map will be */
 export function settled(g: Game, id: string) {
   const p = byBattle(id),
@@ -700,9 +708,9 @@ export function settled(g: Game, id: string) {
   g.next = undefined;
   if (p.at) g.at = p.id;
   const raised = raise(g, p),
-    ring = p.raises && !raised && g.co.units.some((u) => u.id === p.raises) ? 'powerring' : undefined;
-  if (ring) g.co.convoy.push(carried(ring)); // a crest did it before, and nothing may be lost by that
+    ring = g.co.units.filter((u) => p.raises?.includes(u.id) && !raised.includes(u.id)).map((u) => u.id);
+  for (const _ of ring) g.co.convoy.push(carried(RING)); // a crest did it before, and nothing may be lost by that
   if (!g.done.includes(id)) g.done.push(id);
   const practiced = levelsNow(g.co.units, learned ?? [], raised);
-  g.news = { id, came, ...(gone.length && { gone }), ...(raised && { raised }), ...(ring && { ring }), ...(practiced.length && { practiced }) };
+  g.news = { id, came, ...(gone.length && { gone }), ...(raised.length && { raised }), ...(ring.length && { ring }), ...(practiced.length && { practiced }) };
 }

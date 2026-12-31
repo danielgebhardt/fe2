@@ -2504,7 +2504,8 @@ b.max {
   color: #6d4a3c;
   border-bottom: 1px solid #b98e4e80;
 }
-.letter mark {
+.letter mark,
+.said mark {
   color: #7a1c2c;
   background: #f2b8a066;
   text-decoration: underline wavy #b0343c 1.5px;

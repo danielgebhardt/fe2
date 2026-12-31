@@ -153,14 +153,14 @@ describe('a company that parts', () => {
 it('somebody is promoted by the story, once, and not if a crest did it before', () => {
   const g = upTo('c13'),
     p = place('c13'),
-    u = g.co.units.find((v) => v.id === p.raises)!;
+    u = g.co.units.find((v) => p.raises!.includes(v.id))!;
   expect(cls(u).tier).not.toBe(2);
   Object.assign(u, { level: 20, exp: 0, stored: 230 });
-  expect(raise(g, p)).toBe(p.raises);
+  expect(raise(g, p)).toEqual(p.raises);
   expect(cls(u).tier).toBe(2);
   expect([u.level, u.exp, u.stored, u.hp]).toEqual([3, 30, undefined, u.stats.hp]);
   const kept = structuredClone(u);
-  expect(raise(g, p)).toBeUndefined();
+  expect(raise(g, p)).toEqual([]);
   expect(u).toEqual(kept);
 });
 

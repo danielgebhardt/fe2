@@ -2,7 +2,7 @@
 import { stoolsFor } from './stools.ts';
 import { BATTLES, howOf, type Def, type Foe, type Wave } from '../story/battles.ts';
 import { CAST, type Hero } from '../story/cast.ts';
-import { CLASSES, ITEMS, STATS, type Kind } from './data.ts';
+import { capOf, CLASSES, ITEMS, STATS, type Kind } from './data.ts';
 import { menace, peril, threat } from './ai.ts';
 import { byId, key, take, unitAt } from './battle.ts';
 import { owed, rising } from './corners.ts';
@@ -96,12 +96,12 @@ export function foe(f: Foe, x: number, y: number, key: string): Unit {
   // foes of one kind are not all the same: a little more of this, a little less of that
   STATS.forEach((k, i) => {
     const g = (c.grow[k] * up) / 100;
-    s[k] = Math.min(c.cap[k], Math.max(0, Math.floor(g + small(x * 31 + y * 17 + i * 7)) + s[k] + (f.plus?.[k] ?? 0)));
+    s[k] = Math.min(capOf(c)[k], Math.max(0, Math.floor(g + small(x * 31 + y * 17 + i * 7)) + s[k] + (f.plus?.[k] ?? 0)));
   });
   if (c.tier === 2) {
     const t = 9;
     STATS.forEach((k) => {
-      s[k] = Math.min(c.cap[k], s[k] + Math.floor(((c.grow[k] * t) / 100) * 0.35));
+      s[k] = Math.min(capOf(c)[k], s[k] + Math.floor(((c.grow[k] * t) / 100) * 0.35));
     });
   }
   s.lck = Math.min(s.lck, f.boss ? 8 : 3) + (f.plus?.lck ?? 0);
@@ -234,9 +234,9 @@ export const everyPlace = (d: Def) => d.goal.kind === 'wake';
 /** who was hurt in the scene before this battle and stays out of it */
 export const hurt = (d: Def, units: { id: string }[]): string | undefined => d.absent?.find((id) => units.some((u) => u.id === id));
 export const MOST_SHORT = 9;
-/** how many people this company is short of, at most `MOST_SHORT`: too few are left to fill the places of the battle. Only where there is a crowd, and whoever could come but stays at home doesn't count. Those who come back in the middle of it (`Company.back`) fill no place at the beginning. */
+/** how many people this company is short of, at most `MOST_SHORT`: too few are left to fill the places of the battle. In the first game only where there is a crowd. Whoever could come but stays at home doesn't count. Those who come back in the middle of it (`Company.back`) fill no place at the beginning. */
 export const few = (d: Def, units: { id: string }[], lost: string[]): number =>
-  d.crowd ? Math.min(MOST_SHORT, missed(d.id, unfilled(d, units, lost), d.slots ?? 0)) : 0;
+  d.crowd || BOOK.short ? Math.min(MOST_SHORT, missed(d.id, unfilled(d, units, lost), d.slots ?? 0)) : 0;
 /** places of the battle that nobody is left to fill */
 function unfilled(d: Def, units: { id: string }[], lost: string[]): number {
   const gone = missing(d, units, lost),
@@ -271,10 +271,10 @@ export const stowed = (b: Battle): string[] =>
         ? [`${who}'s hands are full, so the ${ITEMS[i]!.name} is in the wagon.`]
         : [`${who} has a ${ITEMS[i]!.name} in hand now. The ${ITEMS[out]!.name} is in the wagon.`];
   });
-/** and all the others are a level weaker for each, and their leaders have a notch less for every three: whoever has to do it alone needs a whole turn for each */
-const eased = (f: Foe, short = 0): Foe => {
+/** and all the others are a level weaker for each, where there is a crowd; and their leaders have a notch less for every three, everywhere: whoever has to do it alone needs a whole turn for each */
+const eased = (d: Def, f: Foe, short = 0): Foe => {
   if (!short || f.hero || (f.side ?? 'enemy') !== 'enemy') return f;
-  return { ...f, notches: f.notches?.slice(Math.floor(short / 3)), lv: Math.max(1, f.lv - short) };
+  return { ...f, notches: f.notches?.slice(Math.floor(short / 3)), lv: d.crowd ? Math.max(1, f.lv - short) : f.lv };
 };
 /** how many steps better the foes of this battle are for this company */
 export const stiffer = (d: Def, co: Company, lost: string[]): number =>
@@ -318,7 +318,7 @@ export const outlook = (
   const net = () => {
     const all = Object.values(d.foes)
         .filter((f) => !f.hero && !f.iron && (f.side ?? 'enemy') === 'enemy')
-        .map((f) => [foe(f, 0, 0, 'q').stats, harden(foe(eased(f, short), 0, 0, 'q'), up).stats] as const),
+        .map((f) => [foe(f, 0, 0, 'q').stats, harden(foe(eased(d, f, short), 0, 0, 'q'), up).stats] as const),
       mean = (of: (s: Unit['stats']) => number) => Math.round(all.reduce((n, [was, is]) => n + of(is) - of(was), 0) / Math.max(1, all.length));
     return { hp: mean((s) => s.hp), skl: mean((s) => s.skl), rest: mean((s) => (s.pow + s.spd + s.def + s.res) / 4) };
   };
@@ -326,7 +326,7 @@ export const outlook = (
   const lead = (): Lead => {
     const theirs = Object.values(d.foes).filter((f) => (f.side ?? 'enemy') === 'enemy'),
       who = up ? theirs.filter((f) => f.tougher) : [],
-      count = (f: Foe) => eased(f, short).notches?.length ?? 0;
+      count = (f: Foe) => eased(d, f, short).notches?.length ?? 0;
     return {
       more: who.length ? stern(up) : 0,
       of: who.length,
@@ -339,10 +339,10 @@ export const outlook = (
 /** a leader as a company that is so many steps ahead meets them */
 const tougher = (f: Foe, up = 0): Foe => (f.tougher?.length && up >= WELL ? { ...f, notches: f.tougher } : f);
 /** a foe as this battle has them: weaker where the company is short of people, better where it is ahead of the story. Every place that brings foes goes through here. */
-const enlist = (b: Pick<Battle, 'few' | 'ahead' | 'stern'>, f: Foe, x: number, y: number, key: string): Unit => {
+const enlist = (b: Pick<Battle, 'id' | 'few' | 'ahead' | 'stern'>, f: Foe, x: number, y: number, key: string): Unit => {
   if (f.hero) return f.side === 'ally' ? lend(foe(f, x, y, key), b.ahead) : foe(f, x, y, key);
   const more = b.stern && f.tougher ? b.ahead : 0,
-    u = harden(foe(eased(tougher(f, more), b.few), x, y, key), b.ahead);
+    u = harden(foe(eased(BATTLES[b.id]!, tougher(f, more), b.few), x, y, key), b.ahead);
   for (const s of ['def', 'res'] as const) u.stats[s] += stern(more);
   return u;
 };
@@ -361,7 +361,7 @@ export function start(
   const { fixed } = places(d),
     units: Unit[] = [],
     { up, short } = outlook(d, co, lost),
-    band = { few: short, ahead: up, stern: up > 0 };
+    band = { id, few: short, ahead: up, stern: up > 0 };
   const put = (u: Unit, x: number, y: number) => {
     u.x = x;
     u.y = y;

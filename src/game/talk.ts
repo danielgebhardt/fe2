@@ -21,7 +21,7 @@ import { play } from '../audio/music.ts';
 import { sfx, type Sound } from '../audio/sfx.ts';
 import { settings } from './settings.ts';
 import { hear, keepSaid } from './said.ts';
-import { crossingCard, letterSheet, plainLetter } from '../ui/papers.ts';
+import { crossingCard, letterSheet, letterText } from '../ui/papers.ts';
 import { DZ, Stage } from '../gfx/stage.ts';
 export type Line = [who: string, text: string, mood?: Mood];
 type Side = 'left' | 'right';
@@ -237,7 +237,7 @@ export async function talk(
   for (const l of list) {
     const [k, ...r] = l.split(' ') as [string, ...string[]];
     if (k === '>') hear('', r.join(' '));
-    else if (k === 'letter') hear('', plainLetter(r.join(' ')));
+    else if (k === 'letter') hear('', letterText(r.join(' ')));
     else if (k === 'known') playing.cues.add(`${what as string}:${r[0]}`);
     else {
       const m = /^([\w:]+)(?:\(\w+\))?: (.*)$/.exec(l);

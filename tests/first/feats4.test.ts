@@ -64,7 +64,7 @@ describe('the one whose life a battle is about', () => {
   it('loses the battle by falling, and is not carried away from it', () => {
     const { b, v, t } = hall();
     t.stats.con = 40;
-    expect(canRescue(t, v)).toBe(false);
+    expect(canRescue(b, t, v)).toBe(false);
     expect(verdict(b)).toBeUndefined();
     v.hp = 0;
     expect(verdict(b)).toBe('lost');

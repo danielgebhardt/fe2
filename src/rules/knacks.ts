@@ -37,6 +37,8 @@ export const CRESTS: Record<Knack, string> = {
   18: "That foe can't strike twice for being faster in this fight.",
   19: 'Every time.',
 };
+/** the rules whose crest does what it says. Before anybody can have a crest, all that the company has must stand here (`tests/outside.test.ts`): the card promises them from the first battle on. */
+export const CRESTED: Knack[] = [];
 /** the rule of somebody who can use it now: nobody has one over a shoulder, asleep or down */
 const has = (u: Unit, n: Knack) => u.knack === n && u.hp > 0 && !u.carriedBy && !u.status?.some((s) => s.kind === 'sleep');
 
@@ -112,6 +114,37 @@ export const slips = (u: Unit) => has(u, 2);
 // ------------------------------------------------------------------ 8: with somebody over a shoulder
 /** 8: picking somebody up or putting somebody down doesn't take the place of a deed, once a turn */
 export const handy = (b: Battle, u: Unit) => has(u, 8) && !usedUp(b, u);
+/** up or down, not both: whoever has used it this turn neither picks anybody up nor puts them down again before the next */
+export const laden = (b: Battle, u: Unit) => has(u, 8) && usedUp(b, u);
+/** somebody who was picked up from here, or put down here, by rule 8, and it can still be taken back */
+export interface Load {
+  v: string;
+  up: boolean;
+  x: number;
+  y: number;
+}
+/** Picks somebody up or puts them down, and nothing that follows from it yet: that comes with the deed or with Wait (`landed`). */
+export function shoulder(b: Battle, u: Unit, l: Load) {
+  const v = byId(b, l.v)!;
+  useUp(b, u);
+  if (l.up) hold(u, v);
+  else {
+    u.carries = v.carriedBy = undefined;
+    Object.assign(v, { x: l.x, y: l.y, done: true });
+  }
+}
+/** and back again */
+export function unshoulder(b: Battle, u: Unit, l: Load) {
+  const v = byId(b, l.v)!;
+  giveBack(b, u);
+  if (!l.up) return hold(u, v);
+  u.carries = v.carriedBy = undefined;
+  Object.assign(v, { x: l.x, y: l.y });
+}
+const hold = (u: Unit, v: Unit) => {
+  u.carries = v.id;
+  Object.assign(v, { carriedBy: u.id, x: u.x, y: u.y });
+};
 
 // ------------------------------------------------------------------ 11: beside a surgeon
 /** 11: how much somebody gets back as their turn begins, because of who stands next to them. (Whoever wakes up this turn is awake by then.) */

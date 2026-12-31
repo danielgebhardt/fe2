@@ -5,8 +5,8 @@ import { button, el, hide, show, type Kid } from './dom.ts';
 import { itemRow, weaponFacts } from './cards.ts';
 import { sign } from '../art/icons.ts';
 import { sfx } from '../audio/sfx.ts';
-import { armed, canDrink, canUse, cls, drink, isWeapon, item, promote, trades } from '../rules/battle.ts';
-import { CLASSES, type Item, type Stat } from '../rules/data.ts';
+import { armed, canDrink, canUse, cls, drink, isWeapon, item, KINDS, promote, trades } from '../rules/battle.ts';
+import { capOf, CLASSES, type Item, type Kind, type Stat } from '../rules/data.ts';
 import { CAST } from '../story/cast.ts';
 import type { Battle, Carried, Unit } from '../rules/types.ts';
 import { ask } from './ask.ts';
@@ -162,7 +162,7 @@ export const why = (u: Unit, c: Carried) => {
               ? `${u.name} has been promoted already.`
               : `${u.name} has to reach level 10 first.`
           : i.use === 'boost'
-            ? `${u.name}'s ${BOOST[i.stat!]} can't get any higher${cls(u).to?.some((k) => CLASSES[k]!.cap[i.stat as Stat] > u.stats[i.stat as Stat]) ? ' before a promotion' : ''}.`
+            ? `${u.name}'s ${BOOST[i.stat!]} can't get any higher${cls(u).to?.some((k) => capOf(CLASSES[k]!)[i.stat as Stat] > u.stats[i.stat as Stat]) ? ' before a promotion' : ''}.`
             : 'Not now.';
 };
 /** which way to go at a promotion: what it brings, and also what it costs, before anybody says yes */
@@ -201,7 +201,7 @@ export function choosePath(app: App, u: Unit, pick: (to: string) => void) {
           'p',
           'dim',
           `Moves ${c.move} · ${Object.keys(c.kinds)
-            .map((k) => ({ sword: 'swords', lance: 'lances', axe: 'axes', bow: 'bows', anima: 'elements', light: 'light', dark: 'dark', staff: 'staves' })[k])
+            .map((k) => KINDS[k as Kind])
             .join(', ')}`,
         ),
         more.length ? el('p', 'better', `${u.name} ${and(more)}.`) : null,

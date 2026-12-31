@@ -63,7 +63,7 @@ import { homecoming, fresh, newcomers, part, raise, reunited, turnTo, welcome, t
 import { byBattle, FIRST, PLACES, WHOLE } from '../src/story/route.ts';
 import { CAST } from '../src/story/cast.ts';
 import { floorOf } from '../src/rules/notches.ts';
-import { ITEMS, CLASSES } from '../src/rules/data.ts';
+import { capOf, ITEMS, CLASSES } from '../src/rules/data.ts';
 import { suggest } from '../src/rules/suggest.ts';
 import { stays } from '../src/rules/trials.ts';
 import { canLift, lift } from '../src/rules/unwilling.ts';
@@ -471,7 +471,7 @@ function decide(M: Mind, u: Unit, pass: number, canto = false): Pl {
   }
   const plays = !!cls(u).plays && !canto,
     // people who walk across by themselves and can be carried: the ones who are slowest and the water is closest to
-    walkers = carts.filter((v) => !cls(v).thing && canRescue(u, v)),
+    walkers = carts.filter((v) => !cls(v).thing && canRescue(b, u, v)),
     late = (v: Unit) => {
       const f = M.far(v, 'over', () => spots(g))[key(b, v.x, v.y)]!;
       return f / Math.max(1, movement(v)) - Math.max(0, stays(b, v.x, v.y));
@@ -998,7 +998,7 @@ export function camp(g: Life, w: W, next: string) {
   const co = g.co,
     U = co.units;
   // friends talk
-  for (let t = talksOpen(g); t.length; t = talksOpen(g)) for (const q of t) talked(g, q);
+  for (let [t] = talksOpen(g); t; [t] = talksOpen(g)) talked(g, t);
   const goods = wares(g);
   const all = () => [...U.flatMap((u) => u.items.map((c) => ({ c, from: u.items as Carried[] }))), ...co.convoy.map((c) => ({ c, from: co.convoy }))];
   const sell = (c: Carried, from: Carried[]) => {
@@ -1015,7 +1015,7 @@ export function camp(g: Life, w: W, next: string) {
       const v = [...U]
         .filter((u) => !u.lead || s !== 'mov')
         .sort((p, q) => power(q) - power(p))
-        .find((u) => (s === 'mov' ? true : u.stats[s as 'pow'] + 2 <= cls(u).cap[s as 'pow']));
+        .find((u) => (s === 'mov' ? true : u.stats[s as 'pow'] + 2 <= capOf(cls(u))[s as 'pow']));
       if (v) {
         from.splice(from.indexOf(c), 1);
         drink({} as Battle, Object.assign(v, { items: [c, ...v.items] }), c);

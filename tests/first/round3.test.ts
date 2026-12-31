@@ -83,7 +83,7 @@ describe('news that an older version has written down', () => {
       expect(q).toEqual([now[0]]);
     expect(told([[away, 3]])).toEqual([undefined, undefined]);
     // whoever was raised begins again, and that is told by itself
-    expect(told([[a.id, 20]], { raised: a.id })).toEqual([undefined]);
+    expect(told([[a.id, 20]], { raised: [a.id] })).toEqual([undefined]);
   });
 });
 describe('somebody who joins in the middle of a battle', () => {

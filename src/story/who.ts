@@ -22,7 +22,7 @@ export const WHO: Who[] = [
       {
         from: 'b3a',
         by: 'ragna',
-        text: 'The son of the Hales of Estmark, a guest at Krag Hall in Vardal since he was six. Ragna has never been closer to him than a hundred steps, but they write to each other four times a year.',
+        text: 'The son of the Hales of Estmark, a guest at Krag Hall in Vardal since he was six. For fourteen years Ragna never got closer to him than a hundred steps, but they write to each other four times a year.',
       },
     ],
   },
@@ -31,7 +31,7 @@ export const WHO: Who[] = [
     told: [
       {
         from: 'b0a',
-        text: 'The daughter of Gunnar Krag of Vardal. She was given to Estmark as a guest when Arlo was given to Vardal. He has only ever seen her from a hundred steps away.',
+        text: 'The daughter of Gunnar Krag of Vardal. She was given to Estmark as a guest when Arlo was given to Vardal. For fourteen years he only ever saw her from a hundred steps away.',
       },
       {
         from: 'b3a',

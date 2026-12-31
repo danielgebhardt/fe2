@@ -5,26 +5,18 @@ import { face } from '../art/faces.ts';
 
 /** the parts of a line of a scene: `caption | line | line` */
 export const partsOf = (t: string) => t.split('|').map((q) => q.trim());
-/** a letter without its marks, for the page with what was said */
-export const plainLetter = (t: string) => partsOf(t).slice(1).join(' ').replace(/[{}*]/g, '');
+/** a letter as one text, for the page with what was said: the marks stay in it, since people talk about them (`marked`) */
+export const letterText = (t: string) => partsOf(t).slice(1).join(' ').replaceAll('*', '');
+/** a text with `{…}` in it: what stands there is marked */
+export const marked = (t: string): HTMLElement[] =>
+  quotes(t)
+    .split(/(\{[^}]*\})/)
+    .filter(Boolean)
+    .map((q) => (q.startsWith('{') ? el('mark', {}, q.slice(1, -1)) : el('span', {}, q)));
 /** A letter. What stands in `{…}` was changed by somebody on the way, and is marked, every time. */
 export function letterSheet(t: string): HTMLElement {
   const [caption = '', ...lines] = partsOf(t);
-  return el(
-    'div',
-    'letter',
-    el('small', {}, quotes(caption)),
-    ...lines.map((l) =>
-      el(
-        'p',
-        {},
-        ...quotes(l)
-          .split(/(\{[^}]*\})/)
-          .filter(Boolean)
-          .map((q) => (q.startsWith('{') ? el('mark', {}, q.slice(1, -1)) : el('span', {}, q))),
-      ),
-    ),
-  );
+  return el('div', 'letter', el('small', {}, quotes(caption)), ...lines.map((l) => el('p', {}, ...marked(l))));
 }
 /** the strait, drawn small, and where the two companies are */
 function strait(now: string): SVGSVGElement {

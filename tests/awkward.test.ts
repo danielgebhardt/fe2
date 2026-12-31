@@ -226,8 +226,6 @@ describe('what the forecast says is what happens', () => {
       if (!mild(a, v)) expect(r.blows.at(-1)!.hpD, `${name}: what is left of the one attacked`).toBe(Math.max(0, hp[1]! - t.d));
       if (!mild(v, a)) expect(r.blows.at(-1)!.hpA, `${name}: what is left of the attacker`).toBe(Math.max(0, hp[0]! - t.a));
     }
-    // (nobody has a notch yet; the first one is planned for a later chapter, and this line goes then)
-    if (!ALL.some((id) => battleOf(id, 'plain').b.units.some((u) => u.notches?.length))) came.notch = 99;
     for (const [k, times] of Object.entries(came)) expect(times, `fights of the kind: ${k}`).toBeGreaterThan(5);
   });
 });

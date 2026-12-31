@@ -400,7 +400,25 @@ export function think(b: Battle, u: Unit): Order {
   void y;
   return { id: u.id, path: p, act: { kind: 'wait' } };
 }
-/** the tiles a unit could get to in its next turn: twice as far for somebody who has been paid, and also where one of its own stands who moves before it and may make room */
+/**
+ * Somebody who strikes from where they stand and could fall to what comes back, critical hits and all: then their tile is free for whoever moves after them.
+ */
+const mortal = (b: Battle, v: Unit): boolean =>
+  v.ai === 'hold' &&
+  !floorOf(v) &&
+  !asleep(v) &&
+  b.units.some(
+    (w) =>
+      w.hp > 0 &&
+      !w.carriedBy &&
+      foes(v, w) &&
+      weapons(v).some((c) => {
+        if (!inRange(item(c), dist(v, w))) return false;
+        const o = forecast(b, v, c, w).d;
+        return o.can && o.hit > 0 && o.dmg * landing(o) * (o.crit > 0 ? 3 : 1) * (v.paid || payday(b).has(v.id) ? 2 : 1) >= v.hp;
+      }),
+  );
+/** the tiles a unit could get to in its next turn: twice as far for somebody who has been paid, and also where one of its own stands who moves before it and may make room, or may fall there */
 export function ground(b: Battle, u: Unit): Reach {
   if (u.ai === 'hold' || u.ai === 'none') return new Map([[key(b, u.x, u.y), { cost: 0, from: null }]]);
   const line = inOrder(b),
@@ -412,7 +430,7 @@ export function ground(b: Battle, u: Unit): Reach {
           line.findIndex((v) => v.id === u.id),
         ),
       )
-      .filter((v) => v.hp > 0 && !v.carriedBy && v.side === u.side && v.ai !== 'hold' && v.ai !== 'none' && !asleep(v)),
+      .filter((v) => v.hp > 0 && !v.carriedBy && v.side === u.side && v.ai !== 'none' && !asleep(v) && (v.ai !== 'hold' || mortal(b, v))),
     room = new Set(leaves.map((v) => key(b, v.x, v.y))),
     walk = (from?: Iterable<number>): Reach => {
       const { stop, all } = reach(b, { ...u, spent: 0 }, { from });
@@ -459,7 +477,7 @@ const sum = (each: Peril['each']) => {
   return each.reduce((n, q) => n + q.most, 0) - (less.length ? Math.min(...less) : 0);
 };
 /**
- * The most that ordinary hits could take from somebody on this tile before they have moved again: everybody who can get there strikes with the worst they have from a tile they can really stand on, and every blow lands (none of them critical). Says how many could, too.
+ * The most that ordinary hits could take from somebody on this tile before they have moved again: everybody who can get there strikes with the worst they have from a tile they can really stand on, and every blow lands (none of them critical), also once a weapon has broken that they would strike back with. Says how many could, too.
  * It is a bound and may be more than what can happen, never less, as long as the ways are as they are now (`all` says which; `harm` also counts the ways that open when somebody of ours falls):
  * - nobody is left out, however few tiles there are around the spot: whoever falls to the answer leaves a free tile for the next one;
  * - the friends of whoever is attacked don't count, since they can fall first; the friends of whoever attacks do, wherever they stand now, since they can walk along.
@@ -481,44 +499,72 @@ export function peril(
     later: Battle = { ...b, used: { ...b.used, [u.id]: b.turn } },
     W = b.rows[0]!.length;
   const each: Peril['each'] = [];
-  let by = 0,
-    lucky = false;
-  const rich = all.length ? payday(b) : new Set<string>();
-  for (const { u: f, t, from } of all) {
+  let lucky = false;
+  const rich = all.length ? payday(b) : new Set<string>(),
     // (whoever waits strikes at everybody within reach as well, however far they look: `sight` only says when they set out, see `think`)
-    if (!t.has(key(b, x, y)) || (f.side === 'enemy' && untouched(b, u))) continue;
-    by++;
-    const far = new Set(from.map((k) => Math.abs((k % W) - x) + Math.abs(Math.floor(k / W) - y))),
-      mates = b.units.filter((q) => q.id !== f.id && q.id !== u.id && q.hp > 0 && !q.carriedBy && !foes(f, q)),
-      worst = (then: Battle) => {
-        let most = 0;
-        for (const w of weapons(f)) {
-          const i = item(w);
-          for (let d = i.range![0]; d <= i.range![1]; d++) {
-            if (!far.has(d)) continue;
-            // Nothing but the distance decides from here on: everybody who helps this foe stands with them, and only the other half of a pair right beside them.
-            // (Where standing beside a friend halves a blow, the pair is tried side by side and alone, and the worse one counts.)
-            for (const near of i.pair ? [1, 0] : [0]) {
-              const units = [at, f, ...mates.map((q) => ({ ...q, x, y: y + d + (near && q.items.some((c) => c.id === i.pair) ? 1 : 0) }))],
-                o = forecast({ ...then, units }, f, w, at, x, y + d).a;
-              if (o.hit > 0) most = Math.max(most, o.dmg * landing(o) * (crit && o.crit > 0 ? 3 : 1));
-              if (o.hit > 0 && o.dmg > 0 && o.crit > 0) lucky = true;
-            }
+    come = all
+      .filter(({ u: f, t }) => t.has(key(b, x, y)) && !(f.side === 'enemy' && untouched(b, u)))
+      .map(({ u: f, from }) => ({
+        f,
+        // (whoever has been paid acts twice, and can strike twice)
+        times: f.paid || rich.has(f.id) ? 2 : 1,
+        far: new Set(from.map((k) => Math.abs((k % W) - x) + Math.abs(Math.floor(k / W) - y))),
+        mates: b.units.filter((q) => q.id !== f.id && q.id !== u.id && q.hp > 0 && !q.carriedBy && !foes(f, q)),
+      })),
+    /** the worst one attack of this foe can do to them, and how often they could strike back at it */
+    worst = ({ f, far, mates }: (typeof come)[number], then: Battle, at: Unit) => {
+      let most = 0,
+        back = 0;
+      for (const w of weapons(f)) {
+        const i = item(w);
+        for (let d = i.range![0]; d <= i.range![1]; d++) {
+          if (!far.has(d)) continue;
+          // Nothing but the distance decides from here on: everybody who helps this foe stands with them, and only the other half of a pair right beside them.
+          // (Where standing beside a friend halves a blow, the pair is tried side by side and alone, and the worse one counts.)
+          for (const near of i.pair ? [1, 0] : [0]) {
+            const units = [at, f, ...mates.map((q) => ({ ...q, x, y: y + d + (near && q.items.some((c) => c.id === i.pair) ? 1 : 0) }))],
+              { a: o, d: answer } = forecast({ ...then, units }, f, w, at, x, y + d);
+            if (o.hit > 0) most = Math.max(most, o.dmg * landing(o) * (crit && o.crit > 0 ? 3 : 1));
+            if (o.hit > 0 && o.dmg > 0 && o.crit > 0) lucky = true;
+            if (answer.can) back = Math.max(back, answer.times);
           }
         }
-        return most;
-      };
-    const most = worst(later);
-    // (whoever has been paid acts twice, and can strike twice)
-    each.push({ id: f.id, most: most * (f.paid || rich.has(f.id) ? 2 : 1), ...(most > 0 && braced(b, at) && { less: most - worst(b) }) });
+      }
+      return { most, back };
+    },
+    first = come.map((q) => worst(q, later, at)),
+    // What they hold may break while they strike back at the others, and then the next foe meets the next weapon in the bag, or bare hands: `bare[k]` = without the first k of them.
+    // It goes on for as long as there could be enough blows to wear all of these out before this foe comes.
+    bare = come.map((q) => {
+      const out: Unit[] = [],
+        blows = come.reduce((n, o, j) => n + (o.times - Number(o === q)) * first[j]!.back, 0);
+      let now = at,
+        left = u.side === 'enemy' ? 0 : blows;
+      for (const c of weapons(at)) {
+        if (item(c).lasting || c.uses > left) break;
+        left -= c.uses;
+        now = { ...now, items: now.items.filter((o) => o !== c) };
+        out.push(now);
+      }
+      return out;
+    });
+  for (const [i, q] of come.entries()) {
+    const most = Math.max(first[i]!.most, ...bare[i]!.map((v) => worst(q, later, v).most));
+    // (the attack that is halved is the first of the turn: nothing has broken by then)
+    each.push({ id: q.f.id, most: most * q.times, ...(most > 0 && braced(b, at) && { less: most - worst(q, b, at).most }) });
   }
-  return { n: sum(each), by, crit: lucky, each };
+  return { n: sum(each), by: come.length, crit: lucky, each };
 }
 /**
  * What can hit somebody on this tile, for whoever asks before they confirm a step. The same count as `peril`, with the ways that can open while the foes move: whoever of the company could fall by this very count
  * is no wall for the foes who come after (asked again until nothing changes). A foe doesn't come through a gap that nobody but itself could have made, since it has struck by then, unless it acts twice.
  */
-export function harm(b: Battle, u: Unit, x = u.x, y = u.y): Omit<Peril, 'each'> & { who: string[] } {
+export function harm(
+  b: Battle,
+  u: Unit,
+  x = u.x,
+  y = u.y,
+): Omit<Peril, 'each'> & { /** the same with every blow a critical hit that could be one */ top: number; who: string[] } {
   const at: Unit = { ...u, x, y },
     here: Battle = { ...b, units: b.units.map((v) => (v.id === u.id ? at : v)) },
     foe = here.units.filter((f) => foes(u, f) && f.side === (u.side === 'enemy' ? 'player' : 'enemy') && f.hp > 0),
@@ -546,6 +592,12 @@ export function harm(b: Battle, u: Unit, x = u.x, y = u.y): Omit<Peril, 'each'> 
     all = all.map((q) => (more.has(q.u) ? ways(q.u) : q));
     if (more.size) continue;
     const { n, by, crit } = peril(here, all, at);
-    return { n, by, crit, who: all.filter((q) => q.t.has(key(b, x, y)) && !(q.u.side === 'enemy' && untouched(b, u))).map((q) => q.u.id) };
+    return {
+      n,
+      by,
+      crit,
+      top: crit ? peril(here, all, at, at.x, at.y, true).n : n,
+      who: all.filter((q) => q.t.has(key(b, x, y)) && !(q.u.side === 'enemy' && untouched(b, u))).map((q) => q.u.id),
+    };
   }
 }

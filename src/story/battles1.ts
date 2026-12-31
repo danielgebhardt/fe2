@@ -275,6 +275,7 @@ export const PART_ONE: Def[] = [
         ai: 'hold',
         nose: true,
         stirs: 5,
+        notches: [[0.5, 'leap']],
         plus: { hp: 5, pow: -3, def: 1, res: 2 },
       },
     },
@@ -441,6 +442,7 @@ export const PART_ONE: Def[] = [
     goal: {
       kind: 'bring',
       need: 3,
+      arrive: true,
       tiles: [3, 4, 5, 6, 7, 8, 9].map((x): [number, number] => [x, 13]),
     },
     goalText: 'See the Three across',
