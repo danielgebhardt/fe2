@@ -3,6 +3,7 @@
  * a battle that stops with an error; and a locked door without a key.
  * `npx tsx e2e/books.ts [412x892] [folder for pictures]` (needs `npm run dev`)
  */
+import './story.ts';
 import { HOME, launch } from './browser.ts';
 import type { Game } from '../src/game/save.ts';
 import { trial } from '../src/game/trial.ts';
@@ -61,7 +62,7 @@ const set = (k: string, t: string) => p.evaluate(([a, c]) => localStorage.setIte
 const g: Game = { ...trial(['p0', 'c1', 'c2']), slot: 1, saved: Date.now() };
 g.battle = start('c3', g.co, null, 5);
 const F = '(__bn.game.fight)';
-await p.goto(`${HOME}/?old`);
+await p.goto(`${HOME}/`);
 await set('save1', '{"v":1,"co"');
 await set('save2', JSON.stringify({ ...g, slot: 2 }));
 await open();

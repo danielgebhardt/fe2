@@ -2,6 +2,7 @@
  * What the goal at the top of a battle covers: on every map the first row can be pulled out from under it, however many lines it has,
  * every tile has enough of it in sight for a finger, and the forecast tells only of blows that will be struck (`npx tsx e2e/top.ts [c1,c2,…]`, needs `npm run dev`).
  */
+import './story.ts';
 import { availableParallelism } from 'node:os';
 import { HOME, launch } from './browser.ts';
 import { BATTLES } from '../src/story/battles.ts';

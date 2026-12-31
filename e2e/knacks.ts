@@ -2,6 +2,7 @@
  * Personal rules as they are shown and tapped: `npx tsx e2e/knacks.ts [dir]` (needs `npm run dev`).
  * Swapping places and taking it back, also after Wait and after the page was closed in the middle; the steps after helping; what the forecast, the cards and the shield say.
  */
+import './story.ts';
 import { HOME, launch } from './browser.ts';
 const dir = process.argv[2],
   br = await launch();
@@ -56,9 +57,7 @@ for (const [w, h] of [
     /** where the figure stands in the picture */
     piece = (id: string) => js<string>(`(() => { const q = ${F}.view.pieces.get('${id}'); return q.x + ',' + q.y; })()`),
     kept = (id: string) =>
-      js<string>(
-        `(() => { const u = JSON.parse(localStorage['fe2game.trials.v1']).battle.units.find((u) => u.id === '${id}'); return u.x + ',' + u.y; })()`,
-      ),
+      js<string>(`(() => { const u = JSON.parse(localStorage['fe2game.trials.v1']).battle.units.find((u) => u.id === '${id}'); return u.x + ',' + u.y; })()`),
     state = () => js<string>(`${F}.state`),
     text = (q: string) => js<string>(`[...document.querySelectorAll('${q}')].map((e) => e.textContent).join(' ')`),
     shot = async (n: string) => dir && void (await p.screenshot({ path: `${dir}/${n}-${w}.png` })),
@@ -71,7 +70,7 @@ for (const [w, h] of [
     },
     open = async () => {
       // (a busy machine needs longer for the page than for anything that is tapped on it)
-      await p.goto(`${HOME}/`, { timeout: 30000 });
+      await p.goto(`${HOME}/?trials`, { timeout: 30000 });
       await p.waitForFunction('window.__bn?.ready', undefined, { timeout: 30000 });
       await adv(0.3);
     };

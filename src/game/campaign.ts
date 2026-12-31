@@ -36,7 +36,7 @@ import { hero } from '../rules/setup.ts';
 import { BATTLES } from '../story/battles.ts';
 import { CAST } from '../story/cast.ts';
 import type { Battle } from '../rules/types.ts';
-import { byBattle, nextOf, place, season, LAST } from '../story/route.ts';
+import { byBattle, last, nextOf, place, season } from '../story/route.ts';
 import { nameOf } from '../story/people.ts';
 import { button, el, hide, quotes, show } from '../ui/dom.ts';
 import { sheet } from '../ui/pages.ts';
@@ -382,8 +382,8 @@ export class Campaign {
     if (!g.news) return;
     await this.app.wait(0.8);
     if (!g.news.told) await this.earned(g);
-    if (g.news.id === LAST) {
-      g.news = { id: LAST, told: true };
+    if (g.news.id === last()) {
+      g.news = { id: g.news.id, told: true };
       keep(g);
       await new Promise<void>((done) => afterPages(this.app, g, done));
     }

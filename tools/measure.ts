@@ -4,6 +4,7 @@
  * Columns: won, turns, how many fall, falls on turn 1, health of the company at its worst, turns in which nobody struck, turns after the last blow the company took.
  * A number can be off by 5 to 8 points. ONLY=story|sides asks for one kind of game, SEE=1 also says who falls to whom, KINDS=careful,planner asks for some of the players, CREST=20 keeps everybody from being promoted before that level.
  */
+import '../e2e/story.ts';
 import { fork } from 'node:child_process';
 import { availableParallelism } from 'node:os';
 import { reunited } from '../src/game/save.ts';

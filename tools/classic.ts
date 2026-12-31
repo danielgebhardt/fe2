@@ -2,6 +2,7 @@
  * Whether a Classic game can get stuck: `npx tsx tools/classic.ts [games] [until]`. Whole games are played on paper with every loss accepted, by a careful and a plain player, with and without side battles.
  * Whoever loses people arrives with fewer and fewer of them, and no battle may become one that can't be won any more. Fails as soon as one can't be won in 38 tries. `measure.ts` doesn't show this, since nobody is lost there.
  */
+import '../e2e/story.ts';
 import { fork } from 'node:child_process';
 import { availableParallelism } from 'node:os';
 import { KIND, life, WHOLE } from './person.ts';

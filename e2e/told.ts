@@ -4,6 +4,7 @@
  * Also: nothing on the map can be tapped before it has told its news, and no text there ever lies over the menu.
  * `npx tsx e2e/told.ts [412x892]` (needs `npm run dev`)
  */
+import './story.ts';
 import { HOME, launch } from './browser.ts';
 import { notices } from '../src/game/due.ts';
 import type { Game } from '../src/game/save.ts';
@@ -11,8 +12,8 @@ import { trial } from '../src/game/trial.ts';
 import { KEY } from '../src/name.ts';
 import { start } from '../src/rules/setup.ts';
 import { after } from '../src/story/after.ts';
-import { LAST, WHOLE } from '../src/story/route.ts';
-import { FLOORS } from '../src/story/tower.ts';
+import { last, WHOLE } from '../src/story/route.ts';
+import { FLOORS } from '../tests/first/story/tower.ts';
 import { party } from '../tests/parties.ts';
 const [w, h] = (process.argv[2] ?? '412x892').split('x').map(Number) as [number, number];
 const b = await launch();
@@ -42,7 +43,7 @@ const put = async (g: Game, taught: string[]) => {
   );
 };
 const open = async () => {
-  await p.goto(`${HOME}/?old`);
+  await p.goto(`${HOME}/`);
   await p.waitForFunction('window.__bn?.ready');
   await go(1);
   await p.locator('#continue').tap({ force: true });
@@ -177,7 +178,7 @@ for (const [sw, sh] of [
 await p.setViewportSize({ width: w, height: h });
 
 // 3. the last pages go on where they were left
-const end: Game = { ...trial(WHOLE), next: undefined, news: { id: LAST } };
+const end: Game = { ...trial(WHOLE), next: undefined, news: { id: last()! } };
 const pages = await twice(end, '#company', 'the last pages', ['wear', 'friends', 'steep']);
 must(pages.length > after(end).length, 'all of them were there');
 

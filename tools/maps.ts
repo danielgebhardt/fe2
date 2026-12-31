@@ -1,4 +1,5 @@
 /** Pictures of whole maps in one go: `npx tsx tools/maps.ts <dir> p0 c1 ...` (needs `npm run dev`) */
+import '../e2e/story.ts';
 import { HOME, launch } from '../e2e/browser.ts';
 const [dir, ...ids] = process.argv.slice(2);
 const b = await launch();

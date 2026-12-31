@@ -1,5 +1,5 @@
 /**
- * Closes the game after everything that is ever kept, and opens it again: `npx tsx e2e/closing.ts c2:full:3 [c5:half …]` (battle, company from `tests/parties.ts`, `kept` = a game of an older version from `tests/kept/`, `real` = a company from a whole game on paper from `tests/real/`, dice; needs `npm run dev`).
+ * Closes the game after everything that is ever kept, and opens it again: `npx tsx e2e/closing.ts c2:full:3 [c5:half …]` (battle, company from `tests/parties.ts`, `kept` = a game of an older version from `tests/first/kept/`, `real` = a company from a whole game on paper from `tests/first/real/`, dice; needs `npm run dev`).
  *
  * A player who tries out everything (`tests/whim.ts`) plays a battle, what follows it and the way to the next one. What they tap depends only on what is kept.
  * Whoever closes the game goes on from the last thing that was kept; so for each of these the page is opened again and played on until one more thing is kept,
@@ -8,6 +8,7 @@
  * reached is lost, and at the end the battle has to be won and written down as won.
  * `--part=1/7` plays a part of `CASES`. `--all` opens every kept game, otherwise only as many of each kind as `--each` says (2). `--pages=3` side by side. `--scenes` with fights from the side, `--lessons` with the explanations.
  */
+import './story.ts';
 import { readdirSync, readFileSync } from 'node:fs';
 import type { Page } from 'playwright';
 import { HOME, launch } from './browser.ts';
@@ -16,7 +17,10 @@ import type { Game } from '../src/game/save.ts';
 import { stores } from '../src/rules/battle.ts';
 import type { Unit } from '../src/rules/types.ts';
 import { KEY } from '../src/name.ts';
-import { CASES, hardy, party } from '../tests/parties.ts';
+import { CASES as FIRST_CASES } from '../tests/first/cases.ts';
+import { CASES as OWN } from '../tests/cases.ts';
+import { hardy, party } from '../tests/parties.ts';
+const CASES = process.env.VITE_FIRST ? FIRST_CASES : OWN;
 import type { Kept, Run } from '../tests/whim.ts';
 
 const arg = (k: string) => {
@@ -47,7 +51,7 @@ async function open(seed: number): Promise<{ p: Page; errors: string[] }> {
     },
     [KEY, String(seed), arg('scenes'), arg('lessons')] as const,
   );
-  await p.goto(`${HOME}/?old`);
+  await p.goto(`${HOME}/`);
   await p.waitForFunction('window.__bn?.ready');
   return { p, errors };
 }
@@ -90,7 +94,7 @@ const say = (t: string) => {
 };
 /** a game in the middle of this battle as a version kept it that was live once */
 function older(id: string): string {
-  const at = new URL('../tests/kept/', import.meta.url),
+  const at = new URL('../tests/first/kept/', import.meta.url),
     f = readdirSync(at).find((n) => n.endsWith(`-in-${id}.json`));
   if (!f) throw new Error(`no game kept in ${id}`);
   const g = { ...(JSON.parse(readFileSync(new URL(f, at), 'utf8')) as Game), slot: 1 };
@@ -98,8 +102,8 @@ function older(id: string): string {
   hardy(g);
   return JSON.stringify(g);
 }
-/** a company that has really come this far, played on paper with every side battle (`tests/real/`): the only kind for which foes grow (`rules/pace.ts`) */
-const real = (id: string): string => readFileSync(new URL(`../tests/real/${id}.json`, import.meta.url), 'utf8');
+/** a company that has really come this far, played on paper with every side battle (`tests/first/real/`): the only kind for which foes grow (`rules/pace.ts`) */
+const real = (id: string): string => readFileSync(new URL(`../tests/first/real/${id}.json`, import.meta.url), 'utf8');
 /** the lead as this kept game has her, in a battle or at home */
 function leadOf(text: string): Unit {
   const g = JSON.parse(text) as Game;

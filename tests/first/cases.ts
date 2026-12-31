@@ -1,0 +1,5 @@
+/** `e2e/closing.ts` plays each of these on every pull request: every battle with a company that makes trouble, and its dice; then the games of older versions */
+export const CASES =
+  'p0:older:1 c1:plain:2 s1:full:3 c2:worn:4 c3:half:5 s2:others:6 c4:worn:7 s3:full:8 c5:others:9 c6:half:10 c7:full:11 s4:worn:12 c8:others:13 c9:half:14 s5:worn:15 c10:full:16 c10:real:21 s6:high:19 c11:worn:18 s7:others:19 c12:others:20 c13:half:21 s8:full:22 t1:plain:23 t2:worn:24 t3:half:25 t4:full:26 c3:kept:27 c6:kept:28 c8:kept:29 c9:kept:30 c11:kept:31 c13:kept:32 s8:kept:33 c14:high:34 c15:half:35 c16:others:36 c17:half:37 s9:high:38 s10:others:39 s11:real:40 c18:half:45 s12:worn:46 c19:others:47 s13:worn:48 c20:high:49 s14:full:50 c17:kept:60 c19:kept:72 t5:high:56 t6:worn:42 t7:full:43 t8:half:44 c13:high:45 c16:alone:46 c18:alone:51 c19:alone:52 c21:half:61 s15:others:62 c22:alone:63 c23:half:64 c24:others:74 c25:half:66 c26:others:71 c26:alone:8 t9:high:68 t10:worn:69 t11:others:70 t12:half:71 c17:real:80 c23:real:81 t10:real:82'.split(
+    ' ',
+  );

@@ -3,6 +3,7 @@
  * Finished battles are played on paper and their words counted; the rest go by what SPOILERS-plan.md asks for (`PLAN`), until they are built.
  * The seconds were fitted to Daniel's 59 minutes for the prologue and chapters 1 and 2 (2026-12-26). Give or take a quarter; correct them whenever another time is known.
  */
+import '../e2e/story.ts';
 import { BATTLES } from '../src/story/battles.ts';
 import { SCENES } from '../src/story/scenes.ts';
 import { KIND, life } from './person.ts';

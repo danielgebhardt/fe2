@@ -2,6 +2,7 @@
  * Plays by script and takes pictures, with the game's clock stepped by hand, so that it is quick and always the same:
  * `npx tsx tools/walk.ts <dir> "/?map=p0" "adv 3; tap 5,10; adv .5; shot a; click #end; film f 12 .05"` (needs `npm run dev`)
  */
+import '../e2e/story.ts';
 import { type Page } from 'playwright';
 import { HOME, launch } from '../e2e/browser.ts';
 const [dir, url, script] = process.argv.slice(2) as [string, string, string],

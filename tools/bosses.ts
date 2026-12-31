@@ -1,9 +1,10 @@
 /**
- * How long leaders last: a company like the owner's (`tests/real/c10.json`) is played on to the end on paper, with everything there is on the side, and every
+ * How long leaders last: a company like the owner's (`tests/first/real/c10.json`) is played on to the end on paper, with everything there is on the side, and every
  * battle from chapter 13 on is fought a few times with it: `npx tsx tools/bosses.ts [games] [fights] [--without]` (without the notches of `story/leaders.ts`).
  * For every leader: turns from the first blow to the last, how many fell in the turn they were first hit, and how many to one person alone.
  * `SEE=1` = who struck whom when. SPOILERS: names.
  */
+import '../e2e/story.ts';
 import { fork } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -23,7 +24,7 @@ if (process.send) {
   const seed = Number(process.env.SEED),
     out: Done = { won: 0, all: 0, down: 0, fell: [] },
     g = {
-      ...repair(JSON.parse(readFileSync(new URL('../tests/real/c10.json', import.meta.url), 'utf8')), 1)!,
+      ...repair(JSON.parse(readFileSync(new URL('../tests/first/real/c10.json', import.meta.url), 'utf8')), 1)!,
       log: [],
       bought: {},
       spent: 0,

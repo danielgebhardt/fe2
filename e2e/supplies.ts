@@ -2,6 +2,7 @@
  * Who has what, by real taps on a phone's screen: giving, a swap with full hands, the wagon, undo, buying, selling, trading in a battle.
  * `npx tsx e2e/supplies.ts [--size=360x640] [--shots=<dir>]` (needs `npm run dev`)
  */
+import './story.ts';
 import { HOME, launch } from './browser.ts';
 const arg = (k: string, d: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3) ?? d,
   [w, h] = arg('size', '412x892').split('x').map(Number) as [number, number],
@@ -156,7 +157,7 @@ const open = async (url: string) => {
   await tap('.buyer[data-who=edda]');
   const s4 = await state();
   ok('bought for the slot', s4.edda!.length === s3.edda!.length + 1);
-  await p.goto(`${HOME}/?old`);
+  await p.goto(`${HOME}/`);
   await p.waitForSelector('#continue');
   await adv(1.5);
   await tap('#continue');

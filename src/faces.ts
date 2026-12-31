@@ -4,6 +4,7 @@ import { CAST } from './story/cast.ts';
 import { BOSSES } from './story/looks.ts';
 import { picture } from './art/faces.ts';
 import { PEOPLE } from './story/people.ts';
+if (import.meta.env.DEV && import.meta.env.VITE_FIRST) await import('../tests/first/install.ts');
 const q = new URLSearchParams(location.search),
   all = [...Object.keys(CAST), ...Object.keys(BOSSES), ...Object.keys(PEOPLE)],
   who = q.get('who')?.split(',') ?? all,

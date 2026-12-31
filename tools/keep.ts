@@ -1,7 +1,8 @@
 /**
- * Keeps a game in the middle of a battle (turn 2) as this version writes it, for `tests/kept/`: `npx tsx tools/keep.ts "/?done=p0,c1&next=c2" tests/kept/<name>.json [port] [levels ahead]`
+ * Keeps a game in the middle of a battle (turn 2) as this version writes it, for `tests/first/kept/`: `npx tsx tools/keep.ts "/?done=p0,c1&next=c2" tests/first/kept/<name>.json [port] [levels ahead]`
  * Run it in a checkout of the version that is live, before a new part changes how battles are kept.
  */
+import '../e2e/story.ts';
 import { writeFileSync } from 'node:fs';
 import { launch } from '../e2e/browser.ts';
 import { ahead } from './ahead.ts';

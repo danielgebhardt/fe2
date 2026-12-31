@@ -1,4 +1,5 @@
 /** Whether two kept games are the same, and where they differ. */
+import './story.ts';
 import type { Game } from '../src/game/save.ts';
 const sorted = (v: unknown): unknown =>
   !v || typeof v !== 'object'

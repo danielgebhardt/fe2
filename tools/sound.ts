@@ -2,6 +2,7 @@
  * Whether music stays easy on the processor and comes back after a phone has taken the sound away: `npx tsx tools/sound.ts [seconds] [song...]` (needs `npm run dev`).
  * The load is the share of its time that the browser spends on sound; it must not climb while a song goes on (it once did, because finished notes were never taken out).
  */
+import '../e2e/story.ts';
 import { HOME } from '../e2e/browser.ts';
 import { chromium } from 'playwright';
 const secs = Number(process.argv[2] ?? 16),

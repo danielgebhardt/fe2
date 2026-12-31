@@ -1,3 +1,4 @@
+import '../e2e/story.ts';
 import type { Page } from 'playwright';
 
 /** The company of `?done=` is a poor one: from chapter 5 on the simple player needs better weapons and `levels` more, as real players have by then */

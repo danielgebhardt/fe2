@@ -1,4 +1,5 @@
 /** The numbers of everybody on the other side: `npx tsx tools/foes.ts c3` */
+import '../e2e/story.ts';
 import { hero, start } from '../src/rules/setup.ts';
 import { CAST } from '../src/story/cast.ts';
 import { BATTLES } from '../src/story/battles.ts';

@@ -81,7 +81,7 @@ import { STIR } from './stir.ts';
 import { talk } from './talk.ts';
 import { promised } from '../story/route.ts';
 import { voice } from '../story/people.ts';
-import { FOUND, WOKEN } from '../story/scenes5.ts';
+import { FOUND, WOKEN } from '../story/scenes.ts';
 import { company, onField, version } from '../story/script.ts';
 import { teach, untold } from '../ui/teach.ts';
 import { gained, levelUp, notice, putAside, reportPage } from '../ui/notes.ts';

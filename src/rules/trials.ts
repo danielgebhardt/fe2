@@ -5,7 +5,6 @@
  *  3. Ground that goes under piece by piece (`Def.sinks`), and people to be fetched from it (goal `ferry`). The first battle has it, too.
  */
 import { BATTLES, type Def } from '../story/battles.ts';
-import { TRIALS } from '../story/trials.ts';
 import {
   byId,
   clear,
@@ -337,7 +336,7 @@ export function haul(b: Battle, u: Unit, v: Unit) {
 export const LOADED = 3;
 export const prey = (b: Battle): Unit | undefined => (def(b)?.prey ? byId(b, def(b)!.prey!.id) : undefined);
 /** nobody of the company can pick them up: over a friend's shoulder no carrier could ever get at them */
-export const keepsOff = (v: Unit) => Object.values(TRIALS).some((d) => d.prey?.id === v.id);
+export const keepsOff = (v: Unit) => Object.getOwnPropertyNames(BATTLES).some((id) => BATTLES[id]!.prey?.id === v.id);
 export const carrier = (b: Battle): Unit | undefined => {
   const p = prey(b);
   return p?.carriedBy ? byId(b, p.carriedBy) : undefined;

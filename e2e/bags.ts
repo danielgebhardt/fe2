@@ -1,4 +1,5 @@
 /** The pages about bags and the shop on small phones, upright and held sideways: every button can be seen whole and is big enough for a finger, and nothing can be sold or given that isn't in sight. `npx tsx e2e/bags.ts [dir]` */
+import './story.ts';
 import type { Game } from '../src/game/save.ts';
 import { trial } from '../src/game/trial.ts';
 import { KEY } from '../src/name.ts';
@@ -50,7 +51,7 @@ const begin = async (g: Game) => {
     },
     [`${KEY}.save1.v1`, JSON.stringify(g)],
   );
-  await p.goto(`${HOME}/?old`);
+  await p.goto(`${HOME}/`);
   await p.waitForFunction('window.__bn?.ready');
   await go(1);
   await tap('#continue');

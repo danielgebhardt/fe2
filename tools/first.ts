@@ -1,4 +1,5 @@
 /** Who can be reached in the first enemy turn if nobody but them moves up: every hero on every starting tile (`npx tsx tools/first.ts`). Nobody who is easily hurt may be in danger before the player has moved. */
+import '../e2e/story.ts';
 import { BATTLES } from '../src/story/battles.ts';
 import { start } from '../src/rules/setup.ts';
 import { menace, peril } from '../src/rules/ai.ts';

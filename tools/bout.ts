@@ -2,6 +2,7 @@
  * Films one fight, blow by blow, small: `npx tsx tools/bout.ts <dir> <name> <map>:<ground> <who> <foe> [weapon|-] [hit|crit|miss] [from] [count] [step]` (needs `npm run dev`).
  * Every picture is what the game shows, one screen pixel for each of its own, with the middle of the stage cut out.
  */
+import '../e2e/story.ts';
 import { HOME, launch } from '../e2e/browser.ts';
 const b = await launch();
 const [dir, ...rest] = process.argv.slice(2) as string[],

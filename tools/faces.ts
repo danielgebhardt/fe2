@@ -1,4 +1,5 @@
 /** Contact sheets of the portraits (SPOILERS): `npx tsx tools/faces.ts out.png "who=tamsin&moods=1&k=2" [width]` (needs `npm run dev`) */
+import '../e2e/story.ts';
 import { HOME } from '../e2e/browser.ts';
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';

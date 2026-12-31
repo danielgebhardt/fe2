@@ -3,10 +3,10 @@ import { fresh, part, raise, type Game } from './save.ts';
 import { hero, returning } from '../rules/setup.ts';
 import { gain } from '../rules/battle.ts';
 import type { Battle } from '../rules/types.ts';
-import { COMES as JOIN, byBattle } from '../story/route.ts';
+import { COMES as JOIN, byBattle, FIRST } from '../story/route.ts';
 import { BATTLES } from '../story/battles.ts';
-import { ITEMS } from '../rules/data.ts';
-import { BONDS } from '../story/cast.ts';
+import { CLASSES, ITEMS } from '../rules/data.ts';
+import { BONDS, CAST } from '../story/cast.ts';
 export function trial(done: string[], next?: string): Game {
   const g = fresh(0, true),
     b = { seed: 77 } as Battle;
@@ -15,8 +15,8 @@ export function trial(done: string[], next?: string): Game {
   g.co.gold = 1500 * done.length;
   g.co.even = true; // (its levels are made up)
   for (const d of done) {
-    for (const h of JOIN[d] ?? []) if (!g.co.units.some((u) => u.id === h)) g.co.units.push(d === 'p0' ? hero(h) : returning(h));
-    for (const u of g.co.units) for (let i = 0; i < 2; i++) gain(b, u, u.id === 'garrick' ? 15 : 70);
+    for (const h of JOIN[d] ?? []) if (!g.co.units.some((u) => u.id === h)) g.co.units.push(d === FIRST.battle ? hero(h) : returning(h));
+    for (const u of g.co.units) for (let i = 0; i < 2; i++) gain(b, u, FIRST.units.includes(u.id) && CLASSES[CAST[u.id]!.cls]!.tier === 2 ? 15 : 70);
     const p = byBattle(d);
     if (p.leaves) g.co.units = g.co.units.filter((u) => !p.leaves!.includes(u.id));
     if (BATTLES[d]?.returns) g.co.units.push(...g.away.splice(0));

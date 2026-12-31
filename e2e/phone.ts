@@ -2,6 +2,7 @@
  * The built game as a phone has it: it can be installed, opens without a connection, the Back button steps back instead of leaving, and the picture
  * comes back after the graphics card was taken away. `npx vite build && npx tsx e2e/phone.ts`
  */
+import './story.ts';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';

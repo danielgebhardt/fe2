@@ -1,7 +1,9 @@
 import { Stage } from './gfx/stage.ts';
 import { Field } from './world/field.ts';
 import { BATTLES } from './story/battles.ts';
+import { FIRST } from './story/route.ts';
 import { MOODS } from './game/moods.ts';
+if (import.meta.env.DEV && import.meta.env.VITE_FIRST) await import('../tests/first/install.ts');
 const q = new URLSearchParams(location.search);
 const s = new Stage(document.querySelector('canvas')!);
 const fit = () => {
@@ -10,7 +12,7 @@ const fit = () => {
   s.resize(Math.round(innerWidth * d), Math.round(innerHeight * d));
 };
 fit();
-const d = BATTLES[q.get('map') ?? 'p0']!,
+const d = BATTLES[q.get('map') || FIRST.battle]!,
   f = new Field(s, { rows: d.rows, levels: d.levels, ground: d.ground, seed: d.seed });
 s.mood = MOODS[d.mood]!;
 s.cx = d.rows[0]!.length / 2;

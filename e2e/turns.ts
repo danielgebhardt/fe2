@@ -3,6 +3,7 @@
  * a rider who may only ride on, a page that explains itself, foes who are announced, and a phone that is turned.
  * `npx tsx e2e/turns.ts [412x892] [folder for pictures]` (needs `npm run dev`)
  */
+import './story.ts';
 import { HOME, launch, reshape } from './browser.ts';
 import { trial } from '../src/game/trial.ts';
 import { start } from '../src/rules/setup.ts';
@@ -76,9 +77,9 @@ const keep = async (q: Game) => {
     },
     [`${KEY}.save1.v1`, JSON.stringify(q)],
   );
-  await p.goto(`${HOME}/?old`);
+  await p.goto(`${HOME}/`);
 };
-await p.goto(`${HOME}/?old`);
+await p.goto(`${HOME}/`);
 await keep({ ...g, next: { id: 'c2', part: 'before', picked: null } });
 await p.reload();
 await p.waitForFunction('window.__bn?.ready');

@@ -1,4 +1,5 @@
 /** Pictures of the backs of fights: `npx tsx tools/backs.ts <dir> [--size=412x892] p0:. c5:^ c3:i ...` = map and letter of the ground (needs `npm run dev`) */
+import '../e2e/story.ts';
 import { HOME, launch } from '../e2e/browser.ts';
 const [dir, ...rest] = process.argv.slice(2),
   size = rest.find((a) => a.startsWith('--size='))?.slice(7) ?? '412x892',

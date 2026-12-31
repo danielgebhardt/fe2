@@ -8,7 +8,7 @@ import type { Battle, Carried, Unit } from '../rules/types.ts';
 import { BONDS, CAST } from '../story/cast.ts';
 import { BATTLES } from '../story/battles.ts';
 import { ITEMS, CLASSES } from '../rules/data.ts';
-import { byBattle, latest, nextOf, open, PLACES, promised, type Place } from '../story/route.ts';
+import { byBattle, FIRST, latest, nextOf, open, PLACES, promised, type Place } from '../story/route.ts';
 export type Game = {
   v: 1;
   slot: number;
@@ -54,9 +54,9 @@ const key = (n: number) => `${KEY}.save${n}.v1`; // book 0 is only for trials
 export const fresh = (slot: number, casual: boolean): Game => ({
   v: 1,
   slot,
-  co: { units: ['tamsin', 'garrick', 'edda'].map(hero), bonds: {}, ranks: {}, gold: 0, convoy: [], casual },
+  co: { units: FIRST.units.map(hero), bonds: {}, ranks: {}, gold: 0, convoy: [], casual },
   done: [],
-  at: 'larkmoor',
+  at: FIRST.at,
   seconds: 0,
   turns: 0,
   born: Date.now(),
@@ -67,7 +67,7 @@ export const fresh = (slot: number, casual: boolean): Game => ({
   last: [],
   fought: [],
   known: [],
-  next: { id: 'p0', part: 'before', picked: null },
+  next: { id: FIRST.battle, part: 'before', picked: null },
 });
 /** puts a kept game right, whatever version wrote it; nothing at all = it can't be read */
 export function repair(q: unknown, slot: number): Game | null {
@@ -89,7 +89,7 @@ export function repair(q: unknown, slot: number): Game | null {
   }
   out.co.convoy = things(out.co.convoy);
   out.done = out.done.filter((d) => BATTLES[d]);
-  if (!PLACES.some((p) => p.id === out.at)) out.at = 'larkmoor';
+  if (!PLACES.some((p) => p.id === out.at)) out.at = FIRST.at;
   if (!out.co.units.some((u) => u.lead)) return null;
   heirloom([...out.co.units, ...out.away], out.co.convoy);
   for (const k of ['battle', 'round', 'before'] as const) out[k] = whole(out[k], out);
@@ -142,7 +142,7 @@ function sound<T extends object>(o: T, base: T) {
   }
 }
 /** somebody with everything a person needs: what can't be read is as it was when they came */
-function person(u: Unit, was: Unit = CAST[u.id] ? hero(u.id) : hero('tamsin')) {
+function person(u: Unit, was: Unit = CAST[u.id] ? hero(u.id) : hero(FIRST.units[0]!)) {
   const { name, level, exp, stats, hp, wexp, side, x, y, done, spent } = was; // the rest may be missing on purpose
   u.items = things(u.items);
   sound<object>(u, { name, level, exp, stats: { ...stats }, hp, wexp: { ...wexp }, side, x, y, done, spent });
@@ -207,8 +207,6 @@ function whole(b: Battle | undefined, g: Game): Battle | undefined {
   out.report = Array.isArray(out.report) ? out.report.filter((n) => n && out.units.some((u) => u.id === n.who) && (!n.item || ITEMS[n.item])) : undefined;
   out.untold = Array.isArray(out.untold) ? out.untold.filter((k) => /^(aid|gave):\d+$/.test(String(k))) : undefined;
   if (!out.untold?.length) delete out.untold;
-  // the stair of the tomb was two tiles farther east until 2026-12-26
-  if (out.id === 'c10' && out.rows[7]![18] === 'u') out.rows = out.rows.map((r, y) => (y === 7 ? r.slice(0, 16) + 'uii' + r.slice(19) : r));
   if (base.boats) out.boats = base.boats.map((q, i) => (typeof (out.boats?.[i]?.y ?? 0) === 'number' && out.boats?.[i] ? out.boats[i]! : q));
   for (const u of out.units) {
     const was = base.units.find((v) => v.id === u.id);

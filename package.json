@@ -9,9 +9,11 @@
     "dev": "vite --port 5210 --strictPort",
     "check": "tsc --noEmit -p .",
     "build": "tsc --noEmit -p . && vite build",
-    "test": "vitest run --testTimeout=20000",
+    "test": "vitest run --testTimeout=20000 --project game",
     "e2e": "tsx e2e/all.ts",
-    "format": "prettier --log-level warn --write ."
+    "format": "prettier --log-level warn --write .",
+    "e2e:first": "VITE_FIRST=1 tsx e2e/all.ts",
+    "test:first": "vitest run --testTimeout=20000 --project first"
   },
   "dependencies": {
     "@fontsource/alegreya": "6.0.0",

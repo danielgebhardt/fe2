@@ -2,6 +2,7 @@
  * What is done between two battles, by touch: who comes along and is remembered, a look at the field, warnings, refusals, Help, what was said, the wagon's parts, selling in one go, the news after closing the game.
  * `npx tsx e2e/between.ts [412x892] [folder for pictures]` (needs `npm run dev`)
  */
+import './story.ts';
 import { HOME, launch, reshape } from './browser.ts';
 import { trial } from '../src/game/trial.ts';
 import type { Game } from '../src/game/save.ts';
@@ -83,7 +84,7 @@ const open = async () => {
 };
 await p.goto(`${HOME}/src/name.ts`);
 await p.evaluate(([k, t]) => localStorage.setItem(k!, t!), [`${KEY}.save1.v1`, JSON.stringify(g)]);
-await p.goto(`${HOME}/?old`);
+await p.goto(`${HOME}/`);
 await open();
 must(await until(`!!document.querySelector('.notice')`), 'what the last battle earned is told, though the game was closed');
 await shot('news');
@@ -300,7 +301,7 @@ must((await kept()).next?.id === 'c6', 'the company has set out, and that is kep
 const early: Game = { ...trial(['p0', 'c1', 'c2', 'c3', 'c4']), slot: 1, next: undefined, saved: Date.now() };
 await p.goto(`${HOME}/src/name.ts`);
 await p.evaluate(([k, t]) => localStorage.setItem(k!, t!), [`${KEY}.save1.v1`, JSON.stringify(early)]);
-await p.goto(`${HOME}/?old`);
+await p.goto(`${HOME}/`);
 await open();
 let marched = false; // (nobody may set out before the notice has come: the page before the battle would cover it)
 for (let i = 0; i < 40 && !(await p.locator('.lesson').count()); i++) {
@@ -336,7 +337,7 @@ const begin2 = async (g: Game) => {
     },
     [`${KEY}.save1.v1`, JSON.stringify(g)],
   );
-  await p.goto(`${HOME}/?old`);
+  await p.goto(`${HOME}/`);
   await open();
   for (let i = 0; i < 40 && !(await p.locator('#company').count()); i++) {
     if (await p.locator('#got').count()) await tap('#got');

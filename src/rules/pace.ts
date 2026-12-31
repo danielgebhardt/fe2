@@ -1,6 +1,7 @@
 /** Foes who keep up with a company that is ahead of the story. Whoever plays every side battle and the tower is four or five levels ahead late in the game; without this nothing there could hurt them any more. */
 import { cls } from './battle.ts';
 import type { Unit } from './types.ts';
+import { HARD, PACE } from '../story/pacing.ts';
 import { COUNT } from './words.ts';
 
 /**
@@ -24,41 +25,6 @@ export const might = ({ stats: s }: Pick<Unit, 'stats'>) => s.pow + s.skl + s.sp
  * everything before chapter 10, tales with people of their own, and the floor where the company meets itself.
  * The second number is how much the foes make of it: less in the first chapters that have it, more where a strong company had it too easy (`tools/measure.ts`).
  */
-export const PACE: Record<string, [at: number, share?: number]> = {
-  c10: [68, 0.6],
-  s6: [72, 0.4],
-  c11: [72, 0.6],
-  s7: [74.5, 0.4],
-  c12: [74.5, 0.5],
-  c13: [74.5, 0.6],
-  s8: [87.5],
-  c14: [87.5],
-  s9: [93.5],
-  c15: [93.5],
-  s10: [97.5],
-  t5: [97.5],
-  t6: [97.5],
-  t8: [97.5],
-  c16: [97.5, 1.2],
-  s11: [100],
-  c17: [100],
-  c18: [104],
-  s13: [105.5],
-  c19: [105.5],
-  c20: [107.5, 1.5],
-  s14: [109, 1.5],
-  c21: [109],
-  s15: [111, 0.4],
-  t9: [111],
-  t10: [111],
-  t11: [111],
-  t12: [111],
-  c22: [111, 0.6],
-  c23: [112.5],
-  c24: [113.5, 1.3],
-  c25: [115.5],
-  c26: [116],
-};
 /** so much more of it makes the foes one step better, and more than so many steps would make other people of them */
 export const STEP = 3,
   MOST_AHEAD = 9;
@@ -78,7 +44,6 @@ export const ahead = (id: string, units: Unit[], /** people the battle has place
   return Math.min(MOST_AHEAD, Math.max(0, Math.round((over / STEP) * share) - gap));
 };
 /** The stretch that is hardest for whoever goes straight through the story: below this, a side battle first is good advice (halfway between a company that has played everything and one that hasn't). */
-export const HARD: Record<string, number> = { c5: 48, c6: 52, c7: 58, c8: 64, c9: 68 };
 export const behind = (id: string, units: Unit[]): boolean => best(units, might) < (HARD[id] ?? 0);
 /**
  * From chapter 16 on a company has more people than any battle has places for, and one empty place is no hardship yet: of so many places nobody can fill, this is how many count (`few` in `setup.ts`): all but one, and from five on all of them.

@@ -1,4 +1,5 @@
 /** Whether the tiles somebody can walk to, attack or be attacked on can be seen on every kind of ground: compares the picture with and without each mark (`npx tsx e2e/marks.ts [c1,c2,…]`, needs `npm run dev`). */
+import './story.ts';
 import { availableParallelism } from 'node:os';
 import { HOME, launch } from './browser.ts';
 import { BATTLES } from '../src/story/battles.ts';

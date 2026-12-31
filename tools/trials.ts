@@ -1,5 +1,6 @@
 /** How hard the test battles are: `npx tsx tools/trials.ts [games] [x5,x4,x2,x3] [all]` (`all`: also somebody who tries out several turns first; `WITHOUT=5,18` takes personal rules away). Each is played on paper by somebody who reads what the screen shows and by somebody who doesn't. */
-import { game, KINDS, type Kind } from '../tests/trialplay.ts';
+import '../e2e/story.ts';
+import { game, KINDS, type Kind } from '../tests/first/trialplay.ts';
 const N = Number(process.argv[2] ?? 20),
   ids = (process.argv[3] ?? 'x5,x4,x2,x3').split(',');
 const row = (id: string, name: string, k: Kind) => {

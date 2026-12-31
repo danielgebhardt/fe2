@@ -1,4 +1,5 @@
 /** What a picture costs: triangles, and milliseconds per frame without a graphics card, standing still and while the map is dragged (`npx tsx tools/cost.ts [maps… | world]`, needs `npm run dev`). Only good for comparing before and after. */
+import '../e2e/story.ts';
 import { HOME, launch } from '../e2e/browser.ts';
 const b = await launch();
 const maps = process.argv.slice(2);

@@ -15,7 +15,7 @@ import { suggest } from '../rules/suggest.ts';
 import { snapshot } from '../rules/supplies.ts';
 import { brings, RULES, type Rule } from '../rules/tower.ts';
 import { armed, cls, item, staves } from '../rules/battle.ts';
-import { pressing, season, type Place } from '../story/route.ts';
+import { FIRST, pressing, season, type Place } from '../story/route.ts';
 import { itemIcon } from '../art/icons.ts';
 import { losing } from './battlemenu.ts';
 import { button, el, hide, quotes, show } from './dom.ts';
@@ -34,7 +34,7 @@ import { fieldView } from '../game/lookout.ts';
 const RANK = ['–', 'C', 'B', 'A'];
 /** the company as if it stood in a battle, for the rules that need one */
 const asBattle = (g: Game): Battle => ({
-  id: 'p0',
+  id: FIRST.battle,
   rows: ['.'],
   turn: 1,
   phase: 'player',

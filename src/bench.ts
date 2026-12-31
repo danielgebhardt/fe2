@@ -211,6 +211,7 @@ if (q.has('mounts'))
     },
   );
 if (q.has('heroes')) {
+  if (import.meta.env.DEV && import.meta.env.VITE_FIRST) await import('../tests/first/install.ts');
   const { lookOf, toolOf } = await import('./story/looks.ts'),
     { CAST } = await import('./story/cast.ts'),
     { CLASSES } = await import('./rules/data.ts'),

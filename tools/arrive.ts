@@ -1,4 +1,5 @@
 /** The company as it really arrives at a battle: everything before it is played on paper (`person.ts`), once per seed. */
+import '../e2e/story.ts';
 import type { Company } from '../src/rules/setup.ts';
 import { KIND, life, type Life } from './person.ts';
 const kept = new Map<string, Map<string, Life>>();

@@ -1,4 +1,5 @@
 /** One picture out of every scene: `npx tsx tools/scenes.ts <dir> [--size=] [--tap=3] p0a c1a ...` (needs `npm run dev`; SPOILERS) */
+import '../e2e/story.ts';
 import { HOME, launch } from '../e2e/browser.ts';
 const [dir, ...rest] = process.argv.slice(2),
   arg = (k: string, d: string) => rest.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3) ?? d,

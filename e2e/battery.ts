@@ -1,4 +1,5 @@
 /** What the game costs while nobody needs anything from it: pictures a second, music that is turned off, and the world map, which is worked out beforehand. `npx tsx e2e/battery.ts` (needs `npm run dev`) */
+import './story.ts';
 import { readFileSync } from 'node:fs';
 import { HOME, launch } from './browser.ts';
 import { trial } from '../src/game/trial.ts';
@@ -21,7 +22,7 @@ await p.evaluate(
   ([k, t]) => localStorage.setItem(k!, t!),
   [`${KEY}.save1.v1`, JSON.stringify({ ...trial(WHOLE.slice(0, WHOLE.indexOf('c17'))), slot: 1, saved: Date.now(), news: undefined })],
 );
-await p.goto(`${HOME}/?old`);
+await p.goto(`${HOME}/`);
 await p.waitForFunction('window.__bn?.ready');
 // this machine has no graphics card: only the pictures are counted, not drawn
 await js('(window.N = 0, __bn.app.stage.render = () => { N++; })');
@@ -109,7 +110,7 @@ await p.waitForTimeout(1500);
 const [ground, now] = await js<[string, string]>('[__bn.app.scene.field.map.ground, NOW]');
 must(now === 'autumn' && ground === now, `the talk of ${pair} is told in the season of the story (${ground})`);
 // another game than the newest one, which goes on in a battle: its country is worked out during that battle
-const old = JSON.parse(readFileSync('tests/kept/after-c2-in-c3.json', 'utf8')) as object;
+const old = JSON.parse(readFileSync('tests/first/kept/after-c2-in-c3.json', 'utf8')) as object;
 await p.evaluate(([k, t]) => localStorage.setItem(k!, t!), [`${KEY}.save2.v1`, JSON.stringify({ ...old, slot: 2, saved: 1000 })]);
 await p.reload();
 await p.waitForFunction('window.__bn?.ready');

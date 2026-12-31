@@ -2,6 +2,7 @@
  * A person on paper: plays battles and whole games with the live rules (houses, chests, keys, canto, shops, crests, friends, homecoming, wear).
  * Four of them (`KIND`): careful, plain, careless, and a planner who tries several ways to play each turn. `tests/sim.ts` is the small one that only fights.
  */
+import '../e2e/story.ts';
 import { spread } from '../src/rules/corners.ts';
 import {
   armed,
@@ -51,7 +52,7 @@ import { HALT, halted, think, threat } from '../src/rules/ai.ts';
 import { asleep } from '../src/rules/column.ts';
 import { call, coming, heir, pull, shift, smash } from '../src/rules/ground.ts';
 import { again, burned, calls, escape, featsAt, perform, type Feat } from '../src/rules/feats.ts';
-import { FLOORS } from '../src/story/tower.ts';
+import { FLOORS } from '../tests/first/story/tower.ts';
 import { BATTLES } from '../src/story/battles.ts';
 import { found, pairs } from '../src/rules/names.ts';
 import { arrivals, carried, hero, hurt, joined, joins, missing, reads, seats, start, type Company } from '../src/rules/setup.ts';

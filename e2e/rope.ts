@@ -2,6 +2,7 @@
  * Who can be pulled with the rope, as it is shown and tapped: `npx tsx e2e/rope.ts [dir]` (needs `npm run dev`).
  * Danger is switched on and a foe reaches those who can be pulled: no stripes may lie over them, a tap on their body or on their head chooses them, and whoever can't be pulled says why.
  */
+import './story.ts';
 import { HOME, launch } from './browser.ts';
 const dir = process.argv[2],
   br = await launch();
@@ -44,7 +45,7 @@ for (const [w, h] of [
     },
     chosen = () => js<string | undefined>(`${F}.chosen?.v?.id`),
     card = () => js<string>(`document.querySelector('.card.tip')?.textContent ?? ''`);
-  await p.goto(`${HOME}/`);
+  await p.goto(`${HOME}/?trials`);
   await p.waitForFunction('window.__bn?.ready');
   await adv(0.3);
   await p.locator('#play-x3').click({ force: true });

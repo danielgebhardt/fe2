@@ -13,7 +13,7 @@ import { nextOf, place } from '../src/story/route.ts';
 import type { Battle, Unit } from '../src/rules/types.ts';
 import { repair, ways, type Game } from '../src/game/save.ts';
 import { KEY } from '../src/name.ts';
-import { OF_THEIR_OWN } from './parties.ts';
+import { ofTheirOwn } from './parties.ts';
 import { careful, isDeed, spot, type View } from './robot.ts';
 import { differs, letters, plain } from '../e2e/same.ts';
 
@@ -112,7 +112,7 @@ function sound(g: Game): string[] {
     for (const u of [...g.co.units, ...g.away]) {
       if (u.items.length > ROOM) out.push(`${u.id} carries ${u.items.length} things`);
       if (g.lost.includes(u.id) && !BATTLES[g.next?.id ?? '']) out.push(`${u.id} has fallen and is here`);
-      const over = Object.entries(u).flatMap(([k, v]) => (v === undefined || OF_THEIR_OWN.has(k) ? [] : [k]));
+      const over = Object.entries(u).flatMap(([k, v]) => (v === undefined || ofTheirOwn(k) ? [] : [k]));
       if (over.length || u.done || u.spent) out.push(`${u.id} brings something home that belongs to one battle: ${over.join()}`);
       if (u.hp !== u.stats.hp) out.push(`${u.id} is still hurt at home`);
       if (u.stored !== undefined && !(u.stored > 0 && R.stores(u))) out.push(`${u.id} still has ${u.stored} put aside at home`);

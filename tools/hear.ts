@@ -1,4 +1,5 @@
 /** Works songs out in a browser and says how loud each part is: `npx tsx tools/hear.ts [dir for wav files] [song...]` (needs `npm run dev`) */
+import '../e2e/story.ts';
 import { HOME } from '../e2e/browser.ts';
 import { writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';

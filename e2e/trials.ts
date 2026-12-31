@@ -2,10 +2,11 @@
  * The test battles played by taps, from the list to the questions at the end: `npx tsx e2e/trials.ts [x5,x4,x2,x3] [--size=412x892] [--close] [--shots=<dir>] [--seed=5]` (needs `npm run dev`).
  * A player on paper (`tests/trialplay.ts`) says what to do. After every deed and after every turn the screen's battle has to stand exactly as the one on paper. `--close` closes the page after every third deed and goes on.
  */
+import './story.ts';
 import type { Page } from 'playwright';
 import { item, reach, verdict } from '../src/rules/battle.ts';
 import type { Battle } from '../src/rules/types.ts';
-import { choose, KINDS, perform, rest } from '../tests/trialplay.ts';
+import { choose, KINDS, perform, rest } from '../tests/first/trialplay.ts';
 import { HOME, launch } from './browser.ts';
 const arg = (k: string, d = '') => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3) ?? d,
   ids = (process.argv[2]?.startsWith('x') ? process.argv[2] : 'x5,x4,x2,x3').split(','),
@@ -159,7 +160,7 @@ const same = async (paper: Battle, what: string) => {
   fail(`${what}: on paper …${a.slice(Math.max(0, i - 60), i + 80)}…, on the screen …${c.slice(Math.max(0, i - 60), i + 80)}…`);
 };
 const open = async () => {
-  await p.goto(`${HOME}/`);
+  await p.goto(`${HOME}/?trials`);
   await p.waitForFunction('window.__bn?.ready');
   await adv(0.3);
 };

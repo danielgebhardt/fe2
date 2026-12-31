@@ -2,10 +2,12 @@
  * How far the company has come before a battle: `npx tsx tools/levels.ts [games]` plays whole games on paper (`person.ts`), with and without everything there is on the side, and fails if the best eight are not where the plan wants them ("Growth" in `SPOILERS-plan.md`).
  * A number is a level, and ten more in the second class; the last level there is is 30. Add a line to `PLAN` for every few chapters that are built.
  */
+import '../e2e/story.ts';
 import { fork } from 'node:child_process';
 import { availableParallelism } from 'node:os';
 import { cls } from '../src/rules/battle.ts';
-import { best, might, PACE } from '../src/rules/pace.ts';
+import { best, might } from '../src/rules/pace.ts';
+import { PACE } from '../src/story/pacing.ts';
 import { KIND, life, WHOLE } from './person.ts';
 
 /** the best eight before this battle: with the story alone, and with everything */

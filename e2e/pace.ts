@@ -2,6 +2,7 @@
  * How quickly a battle goes, by touch: how many taps an attack takes, also from another tile or with another weapon, and how long the same foes' turn lasts with every fight shown from the side and without;
  * what that turn brought is told in one go. `npx tsx e2e/pace.ts [360x640] [folder for pictures]` (needs `npm run dev`)
  */
+import './story.ts';
 import { HOME, launch } from './browser.ts';
 import { trial } from '../src/game/trial.ts';
 import { carried, start } from '../src/rules/setup.ts';
@@ -98,7 +99,7 @@ const open2 = async (scenes: unknown) => {
     },
     [`${KEY}.save1.v1`, JSON.stringify({ ...g, battle: B }), `${KEY}.settings.v1`, scenes === undefined ? '' : JSON.stringify({ scenes })],
   );
-  await p.goto(`${HOME}/?old`);
+  await p.goto(`${HOME}/`);
   await p.waitForFunction('window.__bn?.ready');
   await go(0.8);
   await click('#continue');

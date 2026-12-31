@@ -5,12 +5,14 @@ import { CLASSES, ITEMS } from '../src/rules/data.ts';
 import { canUse, promote } from '../src/rules/battle.ts';
 import { carried, hero } from '../src/rules/setup.ts';
 import { ROOM } from '../src/rules/supplies.ts';
-import { byBattle, WHOLE } from '../src/story/route.ts';
-import { FLOORS } from '../src/story/tower.ts';
+import { byBattle, FIRST, WHOLE } from '../src/story/route.ts';
+import { BATTLES } from '../src/story/battles.ts';
 import { CAST } from '../src/story/cast.ts';
 
 /** what belongs to a person; everything else on them belongs to one battle and has to stay there */
-export const OF_THEIR_OWN = new Set([...Object.keys(hero('tamsin')), 'wins', 'fights', 'look', 'mov', 'stored', 'trained']);
+let own: Set<string> | undefined;
+export const ofTheirOwn = (k: string) =>
+  (own ??= new Set([...Object.keys(hero(FIRST.units[0]!)), 'wins', 'fights', 'look', 'mov', 'stored', 'trained'])).has(k);
 const everybody = (g: Game) => [...g.co.units, ...(g.away ?? [])];
 /** who falls for good: they leave their things in the wagon */
 function falls(g: Game, id: string) {
@@ -89,9 +91,12 @@ export function hardy(g: Game) {
 }
 /** the battles that come before one, as somebody plays who leaves nothing out */
 export const before = (id: string): string[] => {
-  const n = FLOORS.findIndex((f) => f.id === id);
+  const floors = Object.values(BATTLES)
+      .filter((d) => d.rule)
+      .map((d) => d.id),
+    n = floors.indexOf(id);
   if (n < 0) return WHOLE.slice(0, WHOLE.indexOf(id));
-  return [...WHOLE.slice(0, WHOLE.indexOf(byBattle(id).needs.at(-1)!) + 1), ...FLOORS.slice(0, n).map((f) => f.id)];
+  return [...WHOLE.slice(0, WHOLE.indexOf(byBattle(id).needs.at(-1)!) + 1), ...floors.slice(0, n)];
 };
 /** a game on the way into a battle with one of these companies */
 export function party(id: string, kind: string): Game {
@@ -110,8 +115,3 @@ export function party(id: string, kind: string): Game {
   if (['worn', 'alone', 'half', 'others'].includes(kind)) hardy(g);
   return g;
 }
-/** `e2e/closing.ts` plays each of these on every pull request: every battle with a company that makes trouble, and its dice; then the games of older versions */
-export const CASES =
-  'p0:older:1 c1:plain:2 s1:full:3 c2:worn:4 c3:half:5 s2:others:6 c4:worn:7 s3:full:8 c5:others:9 c6:half:10 c7:full:11 s4:worn:12 c8:others:13 c9:half:14 s5:worn:15 c10:full:16 c10:real:21 s6:high:19 c11:worn:18 s7:others:19 c12:others:20 c13:half:21 s8:full:22 t1:plain:23 t2:worn:24 t3:half:25 t4:full:26 c3:kept:27 c6:kept:28 c8:kept:29 c9:kept:30 c11:kept:31 c13:kept:32 s8:kept:33 c14:high:34 c15:half:35 c16:others:36 c17:half:37 s9:high:38 s10:others:39 s11:real:40 c18:half:45 s12:worn:46 c19:others:47 s13:worn:48 c20:high:49 s14:full:50 c17:kept:60 c19:kept:72 t5:high:56 t6:worn:42 t7:full:43 t8:half:44 c13:high:45 c16:alone:46 c18:alone:51 c19:alone:52 c21:half:61 s15:others:62 c22:alone:63 c23:half:64 c24:others:74 c25:half:66 c26:others:71 c26:alone:8 t9:high:68 t10:worn:69 t11:others:70 t12:half:71 c17:real:80 c23:real:81 t10:real:82'.split(
-    ' ',
-  );

@@ -1,4 +1,5 @@
 /** Pictures of the game as it is: `npx tsx tools/see.ts <out.png> [--size=390x844] [--dpr=3] [--js="code run on the page"] [--clip=x,y,w,h] [--url=/path]` (needs `npm run dev`) */
+import '../e2e/story.ts';
 import { HOME, launch } from '../e2e/browser.ts';
 const arg = (k: string, d: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3) ?? d;
 const [w, h] = arg('size', '390x844').split('x').map(Number) as [number, number];
