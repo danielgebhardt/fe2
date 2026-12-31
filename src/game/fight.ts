@@ -3570,9 +3570,10 @@ export class Fight implements Scene {
     this.panel();
     this.light(new Map());
     this.view.unpoint();
+    // (before anybody is greeted: what is kept then must not give the turn back)
+    if (u.hp > 0) u.done = true;
     if (await this.landing()) this.waited = null;
     if (u.hp > 0) {
-      u.done = true;
       const p = this.view.pieces.get(u.id);
       if (p) {
         p.keen = false;

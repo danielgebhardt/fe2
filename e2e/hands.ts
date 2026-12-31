@@ -242,39 +242,48 @@ for (const [w, h] of [
     await key('#back');
     must(!(await js(`${F}.b.put`)) && (await js(`${F}.b.units.find((u) => u.id === 'egil').done`)), 'and Done ends the turn');
 
-    // put down beside the one they have come for, a blow, and the game is closed before the two have greeted each other
-    const ends: string[] = [];
-    for (const closed of [false, true]) {
-      if (closed) await battle('?done=b0,b1&next=b2', 2);
-      await set(
-        `${down} Object.assign(foes[1], { x: 6, y: 6 }); Object.assign(b.units.find((u) => u.id === 'siv'), { side: 'ally', ai: 'none', seeks: foes[1].id });`,
-      );
-      await walk();
-      await act('Set down');
-      await tap(5, 6);
-      await act('Attack');
-      await p.locator('#go').last().click({ force: true });
-      const kept = () =>
-        js<{ done: boolean; put?: string }>(
-          `(() => { const b = JSON.parse(localStorage.getItem('fe2game.save1.v1')).battle; return { done: b.units.find((u) => u.id === 'egil').done, put: b.put }; })()`,
+    // put down beside the one they have come for, then a blow or Wait, and the game is closed at the first moment that is kept: before the two have greeted each other, or while they leave
+    for (const deed of ['Attack', 'Wait']) {
+      const ends: string[] = [];
+      for (const closed of [false, true]) {
+        await battle('?done=b0,b1&next=b2', 2);
+        await set(
+          `${down} Object.assign(foes[1], { x: 6, y: 6 }); Object.assign(b.units.find((u) => u.id === 'siv'), { side: 'ally', ai: 'none', seeks: foes[1].id });`,
         );
-      for (let i = 0; i < 200 && !(await kept()).done; i++) await adv(0.05);
-      if (closed) {
-        must((await kept()).put === 'siv', 'the blow is kept, and that somebody is still to be greeted');
-        await p.goto(`${HOME}/`);
-        await p.waitForFunction('window.__bn?.ready', undefined, { timeout: 30000 });
-        await adv(1);
-        await p.locator('#continue').click({ force: true });
-        await adv(3);
-      } else await adv(6);
-      await free();
-      ends.push(
-        await js<string>(
-          `(() => { const b = JSON.parse(localStorage.getItem('fe2game.save1.v1')).battle; return JSON.stringify([b.put, b.flags, b.units.filter((u) => u.carriedBy === '*road' || u.id === 'siv').map((u) => [u.id, u.carriedBy, u.hp > 0]), b.units.find((u) => u.id === 'egil').done]); })()`,
-        ),
-      );
+        await walk();
+        await act('Set down');
+        await tap(5, 6);
+        const was = await js<string>(`localStorage.getItem('fe2game.save1.v1')`),
+          kept = () =>
+            js<{ done: boolean; put?: string; found: boolean }>(
+              `(() => { const b = JSON.parse(localStorage.getItem('fe2game.save1.v1')).battle; return { done: b.units.find((u) => u.id === 'egil').done, put: b.put, found: Object.keys(b.flags).some((k) => k.startsWith('found:')) }; })()`,
+            );
+        if (deed === 'Attack') {
+          await act(deed);
+          await p.locator('#go').last().click({ force: true });
+        } else await p.locator('.act', { hasText: deed }).first().click({ force: true });
+        for (let i = 0; i < 200 && (await js<string>(`localStorage.getItem('fe2game.save1.v1')`)) === was; i++) await adv(0.05);
+        if (closed) {
+          const k = await kept();
+          must(
+            k.done && (deed === 'Wait' ? k.found : k.put === 'siv'),
+            `${deed}: the turn is over in what is kept first, and the greeting is there or still to come (${JSON.stringify(k)})`,
+          );
+          await p.goto(`${HOME}/`);
+          await p.waitForFunction('window.__bn?.ready', undefined, { timeout: 30000 });
+          await adv(1);
+          await p.locator('#continue').click({ force: true });
+          await adv(3);
+        } else await adv(6);
+        await free();
+        ends.push(
+          await js<string>(
+            `(() => { const b = JSON.parse(localStorage.getItem('fe2game.save1.v1')).battle; return JSON.stringify([b.put, b.flags, b.units.filter((u) => u.carriedBy === '*road' || u.id === 'siv').map((u) => [u.id, u.carriedBy, u.hp > 0]), b.units.find((u) => u.id === 'egil').done]); })()`,
+          ),
+        );
+      }
+      must(ends[0] === ends[1] && /found:/.test(ends[0]!), `${deed}, closed in between: it ends the same way (${ends.join(' and ')})`);
     }
-    must(ends[0] === ends[1] && /found:/.test(ends[0]!), `closed in between, it ends the same way (${ends.join(' and ')})`);
   }
 
   // the line beside Back
