@@ -1,3 +1,4 @@
+import { known as met } from '../../src/story/who.ts';
 import { describe, expect, it } from 'vitest';
 import { SCENES } from '../../src/story/scenes.ts';
 import { BATTLES } from '../../src/story/battles.ts';
@@ -27,6 +28,9 @@ describe('scenes', () => {
           expect(t.length, `${t} (${t.length})`).toBeLessThan(SAID);
           expect(STARS(t), t).toBe(true);
         }
+  });
+  it('knows nobody of the other story, so that Help can be opened at any time', () => {
+    expect(met({ ...fresh(1, false), done: ['p0', 'c1', 'c2'] })).toEqual([]);
   });
   it('has every scene that a battle asks for', () => {
     const want = Object.values(BATTLES)

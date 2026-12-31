@@ -12,6 +12,7 @@ import { HARD, PACE } from '../../src/story/pacing.ts';
 import { PEOPLE } from '../../src/story/people.ts';
 import { RECAP } from '../../src/story/recap.ts';
 import { BEGINS, COMES, FIRST, LAND, PLACES, SEASONS, TO_COME, TROOPS, WHOLE } from '../../src/story/route.ts';
+import { WHO } from '../../src/story/who.ts';
 import { FOUND, SCENES, WOKEN } from '../../src/story/scenes.ts';
 import * as after from './story/after.ts';
 import * as battles from './story/battles.ts';
@@ -63,6 +64,7 @@ export function install() {
   swap(BEFORE, after.BEFORE);
   list(OTHERS, after.OTHERS);
   list(ALWAYS, after.ALWAYS);
+  list(WHO, []); // (that game has no such page)
   list(LAND, route.LAND);
   list(PLACES, route.PLACES);
   list(WHOLE, route.WHOLE);
