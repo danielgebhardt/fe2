@@ -34,7 +34,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        checks: [closing1, closing2, closing3, closing4, through, pages-412x892 pages-360x640, pages-320x568 pages-740x360 pages-568x320, told marks top, hands saving saving-wide, speech battery]
+        checks: [closing1, closing2, closing3, closing4, through, pages-412x892 pages-360x640, pages-320x568 pages-740x360 pages-568x320, told marks top, hands, saving, saving-wide, speech battery]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -50,7 +50,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        checks: [trials, trials-small, trials-wide, rope knacks, turns turns-small turns-wide, round saving saving-wide, books pace top, between, between-small, bags, supplies battery speech, told, marks, through late, tomb column, apart pages, supper, moot tower, river, finale top12, closing1, closing2, closing3, closing4, closing5, closing6, closing7, closing8, closing9]
+        checks: [trials, trials-small, trials-wide, rope knacks, turns turns-small turns-wide, round, saving, saving-wide, books pace top, between, between-small, bags, supplies battery speech, told, marks, through late, tomb column, apart pages, supper, moot tower, river, finale top12, closing1, closing2, closing3, closing4, closing5, closing6, closing7, closing8, closing9]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
