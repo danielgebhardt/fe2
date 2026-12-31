@@ -3,12 +3,13 @@ import { cls } from './battle.ts';
 import type { Unit } from './types.ts';
 import { HARD, PACE } from '../story/pacing.ts';
 import { COUNT } from './words.ts';
+import { BOOK } from './book.ts';
 
 /**
  * How far somebody has come. A promotion begins at level 1 again and counts as ten levels, the fewest there can be before it, but nobody falls back by being promoted: whoever
  * waited for level 20 stands at 20 until the new class has caught up. (Adding all twenty instead would put them far ahead of everybody else, and pull those who stay at home along with them.)
  */
-export const rank = (u: Unit) => (cls(u).tier === 2 ? Math.max(u.trained ?? 10, 10 + u.level) : u.level);
+export const rank = (u: Unit) => (!BOOK.long && cls(u).tier === 2 ? Math.max(u.trained ?? 10, 10 + u.level) : u.level);
 /** the middle of the best eight of a company, or of as many as there are */
 export const best = (units: Unit[], by: (u: Unit) => number = rank, n = 8): number => {
   const all = units

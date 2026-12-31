@@ -5,6 +5,7 @@
 import { SITTERS } from '../../src/art/faces.ts';
 import { ALWAYS, BEFORE, FATES, GONE, OTHERS, TOGETHER } from '../../src/story/after.ts';
 import { BATTLES, enroll } from '../../src/story/battles.ts';
+import { BOOK } from '../../src/rules/book.ts';
 import { BONDS, CAST } from '../../src/story/cast.ts';
 import { BOSSES, LIKE, MOUNTS } from '../../src/story/looks.ts';
 import { HARD, PACE } from '../../src/story/pacing.ts';
@@ -33,6 +34,7 @@ const swap = (own: object, first: object) => {
   },
   list = <T>(own: T[], first: T[]) => own.splice(0, own.length, ...first);
 export function install() {
+  BOOK.long = false;
   swap(BATTLES, {});
   enroll(Object.values(battles.BATTLES), leaders.LEADERS, leaders.TOUGHER);
   // (asked for by name only: the checks that go through all battles leave them alone)

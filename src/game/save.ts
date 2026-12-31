@@ -3,6 +3,7 @@ import { KEY } from '../name.ts';
 import { cls, emptied, gain, grow, pair, perfect, promote, putBy, rested, unused, stores, unstore, verdict, whyLost, witnessed } from '../rules/battle.ts';
 import { carried, hero, joined, mark, MOST_SHORT, onTheWay, returning, start, type Company } from '../rules/setup.ts';
 import { best, MOST_AHEAD, rank } from '../rules/pace.ts';
+import { BOOK, TOP } from '../rules/book.ts';
 import { sane } from '../rules/notches.ts';
 import type { Battle, Carried, Unit } from '../rules/types.ts';
 import { BONDS, CAST } from '../story/cast.ts';
@@ -348,11 +349,11 @@ export const newest = () =>
     .sort((a, b) => b.saved - a.saved)[0] ?? null;
 /** levels as somebody would have gained them anyway, as long as they are `behind`; what they have learned toward the next one stays */
 function practice(u: Unit, behind: () => boolean, b: Pick<Battle, 'seed'>, /** no more levels than this at once */ most = Infinity) {
-  for (let n = 0; n < most && behind() && u.level < 20; n++) {
+  for (let n = 0; n < most && behind() && u.level < TOP(); n++) {
     const exp = u.exp;
     u.exp = 0;
     gain(b, u, 100);
-    u.exp = u.level < 20 ? exp : 0;
+    u.exp = u.level < TOP() ? exp : 0;
     if (u.level >= 20 && stores(u)) putBy(u, exp);
   }
   u.hp = u.stats.hp;
@@ -380,6 +381,7 @@ const learned = (u: Unit) => (cls(u).tier === 2 ? (u.trained ?? 10) : 0) + u.lev
 export function catchUp(g: Game, fought: Set<string>, b: Battle, /** those `arrive` takes care of */ but: string[] = []): [id: string, level: number][] {
   const went = g.co.units.filter((u) => fought.has(u.id));
   if (!went.length) return [];
+  if (BOOK.long) return atHome(g, went, b, but);
   // the one in the middle counts, so that a single veteran pulls nobody up
   const goal = (by: (u: Unit) => number) => went.map(by).sort((p, q) => p - q)[(went.length - 1) >> 1]! - 2,
     far = goal(rank),
@@ -397,6 +399,16 @@ export function catchUp(g: Game, fought: Set<string>, b: Battle, /** those `arri
     if (u.level > was) out.push([u.id, u.level]);
   }
   return out;
+}
+/** On the long scale: whoever wasn't on the field goes up to two levels below the lower middle of those who were, by two levels at most. Whoever fought has their experience. */
+function atHome(g: Game, went: Unit[], b: Battle, but: string[]): [id: string, level: number][] {
+  const mark = went.map((u) => u.level).sort((p, q) => p - q)[(went.length - 1) >> 1]! - 2;
+  return g.co.units.flatMap((u): [string, number][] => {
+    if (went.includes(u) || but.includes(u.id)) return [];
+    const was = u.level;
+    practice(u, () => u.level < mark, b, 2);
+    return u.level > was ? [[u.id, u.level]] : [];
+  });
 }
 /** some of the company go their own way after a battle, and take along what they carry. Says who. */
 export function part(g: Game, p: Place): string[] {

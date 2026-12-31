@@ -11,6 +11,7 @@ import { CAST } from '../story/cast.ts';
 import { BATTLES } from '../story/battles.ts';
 import { ROOM } from './supplies.ts';
 import { spares } from './ready.ts';
+import { BOOK, TOP } from './book.ts';
 import { joins } from './setup.ts';
 import { promised } from '../story/route.ts';
 import { braced, cost, fresh, THIRD } from './knacks.ts';
@@ -662,19 +663,19 @@ export function wake(b: Battle, u: Unit): string[] {
   return free.map((v) => v.id);
 }
 
-const tierUp = (u: Unit) => (cls(u).tier === 2 ? 20 : 0);
+const tierUp = (u: Unit) => (cls(u).tier === 2 && !BOOK.long ? 20 : 0);
 export function expFor(u: Unit, v: Unit, hurt: boolean, killed: boolean): number {
   if (!hurt && !killed) return 1;
   const p = cls(u).power,
     base = Math.max(1, Math.floor((44 + (v.level + tierUp(v)) - (u.level + tierUp(u))) / p));
   if (!killed) return Math.min(100, base);
   const q = cls(v).power,
-    score = v.level * q + (cls(v).tier === 2 ? 60 : 0) - (u.level * p + (cls(u).tier === 2 ? 60 : 0));
+    score = BOOK.long ? (v.level - u.level) * 3 : v.level * q + (cls(v).tier === 2 ? 60 : 0) - (u.level * p + (cls(u).tier === 2 ? 60 : 0));
   return Math.min(100, Math.max(1, base + Math.max(0, score + 40) + (v.boss ? 40 : 0) + (cls(v).steal ? 20 : 0)));
 }
 /** adds experience; a level gained says what grew */
 export function gain(b: Pick<Battle, 'seed'>, u: Unit, n: number): LevelUp | undefined {
-  if (u.level >= 20) {
+  if (u.level >= TOP()) {
     u.exp = 0;
     return;
   }
@@ -682,7 +683,7 @@ export function gain(b: Pick<Battle, 'seed'>, u: Unit, n: number): LevelUp | und
   if (u.exp < 100) return;
   u.exp -= 100;
   u.level++;
-  if (u.level >= 20) u.exp = 0;
+  if (u.level >= TOP()) u.exp = 0;
   const g: LevelUp = { id: u.id, level: u.level, gains: {} },
     cap = cls(u).cap,
     G = u.grow ?? cls(u).grow;
@@ -721,18 +722,18 @@ const SETTLED = 0.4;
 const SEASONED = 10,
   SLOW = 0.25;
 /** how much of what a blow teaches somebody keeps */
-const pace = (u: Unit) => (cls(u).tier === 1 ? 1 : u.level < SEASONED ? SETTLED : SLOW);
+const pace = (u: Unit) => (BOOK.long || cls(u).tier === 1 ? 1 : u.level < SEASONED ? SETTLED : SLOW);
 /** everybody else at the last level of the first class can use a crest whenever they like; the lead has to wait for the story, and nothing she learns until then may be lost */
-export const stores = (u: Unit) => !!u.lead && u.level >= 20 && cls(u).tier === 1;
+export const stores = (u: Unit) => !BOOK.long && !!u.lead && u.level >= 20 && cls(u).tier === 1;
 export function earn(b: Battle, u: Unit, full: number): Earned {
   const from = u.exp,
     n = Math.ceil(full * pace(u));
   if (n <= 0) return { exp: 0, from };
   let exp = 0,
     up: LevelUp | undefined;
-  if (u.level < 20) {
+  if (u.level < TOP()) {
     up = gain(b, u, n);
-    exp = u.level >= 20 ? Math.min(n, 100 - from) : n;
+    exp = u.level >= TOP() ? Math.min(n, 100 - from) : n;
   }
   if (!stores(u) || n <= exp) return { exp, from, up };
   return { exp, from, up, stored: putBy(u, n - exp) }; // (also what is left over from the blow that brought the last level)
@@ -761,10 +762,12 @@ export function promote(u: Unit, to: string): Partial<Stats> {
     }
   }
   u.hp += out.hp ?? 0;
-  if (cls(u).tier === 1) u.trained = u.level;
+  if (cls(u).tier === 1 && !BOOK.long) u.trained = u.level;
   u.cls = to;
-  u.level = 1;
-  u.exp = 0;
+  if (!BOOK.long) {
+    u.level = 1;
+    u.exp = 0;
+  }
   for (const [k, n] of Object.entries(c.kinds) as [Kind, number][]) u.wexp[k] = Math.max(u.wexp[k] ?? 0, 0) + (u.wexp[k] ? 40 : n >= 71 ? 71 : n);
   return out;
 }

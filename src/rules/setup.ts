@@ -11,6 +11,7 @@ import { bars, shift } from './ground.ts';
 import { called, drift, relief } from './feats.ts';
 import { ahead, harden, lend, missed, stern, unlend, WELL, type Lead } from './pace.ts';
 import { sink } from './trials.ts';
+import { BOOK } from './book.ts';
 import { checkIn, useful } from './tower.ts';
 import type { Battle, Carried, Side, Unit } from './types.ts';
 
@@ -85,7 +86,8 @@ export function foe(f: Foe, x: number, y: number, key: string): Unit {
   const c = CLASSES[f.cls];
   if (!c) throw new Error(`no class ${f.cls}`);
   const s = { ...c.base },
-    up = f.lv - 1 + (c.tier === 2 ? 0 : 0);
+    // (on the long scale somebody of the second class has been through the first one, and its numbers begin where that one ends)
+    up = BOOK.long && c.tier === 2 ? Math.max(0, f.lv - 13) : f.lv - 1;
   // foes of one kind are not all the same: a little more of this, a little less of that
   STATS.forEach((k, i) => {
     const g = (c.grow[k] * up) / 100;
@@ -492,7 +494,7 @@ function doubles(b: Battle, d: Def, co: Company) {
   const came = b.units.filter((v) => v.side === 'player'),
     home = co.units
       .filter((v) => !came.some((u) => u.id === v.id))
-      .sort((p, q) => CLASSES[q.cls]!.tier * 20 + q.level - CLASSES[p.cls]!.tier * 20 - p.level)
+      .sort((p, q) => (BOOK.long ? q.level - p.level : CLASSES[q.cls]!.tier * 20 + q.level - CLASSES[p.cls]!.tier * 20 - p.level))
       .slice(0, Math.max(0, (d.slots ?? 0) - came.length));
   for (const [i, u] of [...came, ...home].entries()) {
     const p = at[i];
