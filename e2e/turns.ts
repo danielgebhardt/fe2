@@ -194,7 +194,8 @@ await click('#here');
 must(/^\d+ foes? can hit this tile/.test(await p.locator('#risk').innerText()), 'the line beside Back says how many could strike here');
 must(
   await js(
-    `[...document.querySelectorAll('#risk, #risk *')].every((e) => { const r = e.getBoundingClientRect(), o = document.querySelector('#risk').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight && r.top >= o.top - 1 && r.bottom <= o.bottom + 1 && e.scrollWidth <= e.clientWidth + 1; })`,
+    // (a panel that is still sliding in counts as if it had arrived)
+    `(document.getAnimations().forEach((a) => a.effect?.getComputedTiming().endTime !== Infinity && a.finish()), [...document.querySelectorAll('#risk, #risk *')]).every((e) => { const r = e.getBoundingClientRect(), o = document.querySelector('#risk').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight && r.top >= o.top - 1 && r.bottom <= o.bottom + 1 && e.scrollWidth <= e.clientWidth + 1; })`,
   ),
   'all of it can be read',
 );

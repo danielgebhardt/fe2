@@ -266,6 +266,10 @@ function page(e: HTMLElement): string {
   paged = true;
   if (visible('#battle', e).length) {
     const r = luck();
+    // (somebody still has no place, or every place has to be filled: the page says so, and whoever reads it does what it asks for)
+    const other = visible('.crowd .head.may', e),
+      home = /every place has to be filled/.test(e.textContent ?? '') && !other.length ? visible('.crowd .head:not(.on)', e) : other;
+    if (taps > 25 && taps % 2 && home.length) return click(one(home));
     if (r < 0.45 || taps > 25) return click(visible('#battle', e)[0]);
     const worry = visible('.worry', e),
       list = worry.length && luck() < 0.7 ? worry : visible('.worry, .crowd .head', e);
@@ -342,8 +346,9 @@ function battle(f: Fight): string {
       tile(on.x, on.y);
       return `goes on: ${on.id}`;
     }
-    // nobody has anything left to strike with: the way that the notice names
-    if (R.bare(b) && f.canChoose) {
+    // nobody has anything left to strike with, and that is what this battle asks for: the way that the notice names
+    // (from the map this player goes on with the story, so somebody who is anywhere else stays, and begins again after 30 turns)
+    if (R.bare(b) && f.canChoose && ['rout', 'boss'].includes(b.goal.kind) && nextOf(hook().game.g!.done)?.battle === b.id) {
       rearm = true;
       return click(visible('#menu')[0]);
     }
@@ -357,7 +362,8 @@ function battle(f: Fight): string {
     if (!left.length || taps > 60) return click(visible('#end')[0]);
     if (luck() < 0.03) return click(visible('#end')[0]);
     // somebody who has lost a few times plays it safe
-    const wild = Math.max(0, 0.5 - tries() * 0.1);
+    // (never quite: with the dice of the check always the same, somebody without a whim would lose the same battle in the same way for ever)
+    const wild = Math.max(tries() > 5 ? 0.08 : 0, 0.5 - tries() * 0.1);
     // the simple player loses some battles again and again; whoever has lost `LEARNED` times plays like the careful one of `tools/person.ts`
     const think = tries() < LEARNED ? decide : careful;
     let u = left[0]!;
@@ -530,7 +536,8 @@ export async function play(o: { until: 'kept' | string; seconds: number; giveUp?
       (nextOf(game.g.done) ? game.g.battle?.turn === 1 && game.g.battle.id !== o.until : game.atlas && taps > 20)
     )
       end = 'won';
-    else if (tries() > (o.giveUp ?? 14)) end = 'gave up';
+    // (somebody who taps about wins the hardest cases once in five tries or so; a battle that can't be won at all runs out of time instead)
+    else if (tries() > (o.giveUp ?? 40)) end = 'gave up';
     else if (performance.now() - t0 > o.seconds * 1000) end = 'out of time';
     if (end) break;
     const s = tap();

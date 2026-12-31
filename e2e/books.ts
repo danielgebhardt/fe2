@@ -102,7 +102,7 @@ await p.evaluate(
 await click('#new');
 await click('#slot2');
 await click('#yes');
-must(/From chapter 5 on/.test(await text('.veil')), 'a new game says beforehand that it gets harder from chapter 5 on');
+must(/Whoever falls there only sits down/.test(await text('.veil')), 'a new game says beforehand that nobody is lost in some battles');
 await shot();
 await click('#casual');
 must(/no room/.test(await text('.notice')) && /"c3"/.test((await get('save2'))!), 'without room for the old game nothing is replaced');

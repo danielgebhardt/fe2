@@ -20,7 +20,7 @@ export const NOTICES: Record<string, (b: Battle) => string[]> = {
   bare: (b) =>
     R.bare(b)
       ? [
-          `Nobody here has a weapon left to fight with. The menu can take you ${
+          `Nobody here has a weapon left to fight with. If you can’t win without one, the menu can take you ${
             b.id === FIRST.battle || isTrial(b)
               ? 'back to the first turn of this battle'
               : 'back to the map, where you can bring other weapons and begin this battle anew'
