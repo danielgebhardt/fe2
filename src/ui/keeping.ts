@@ -1,6 +1,6 @@
 /** What the player is told about saving: that the game couldn't be kept, that another window has gone on with it, and what can be done about either. */
 import type { App } from '../game/app.ts';
-import { giveUp, insist, keep, onClash, onTrouble, retry, unsaved, type Game } from '../game/save.ts';
+import { elsewhere, insist, keep, left, onClash, onTrouble, retry, unsaved, type Game } from '../game/save.ts';
 import { keepSaid } from '../game/said.ts';
 import { sign } from '../art/icons.ts';
 import { sfx } from '../audio/sfx.ts';
@@ -9,7 +9,7 @@ import { sendOut } from './transfer.ts';
 
 let app: App,
   mark: HTMLElement | null = null,
-  /** the page about it that is open, and what closes it once the game is kept */ done: (() => void) | null = null,
+  /** closes the page about it that is open */ done: ((ok: boolean) => void) | null = null,
   /** the question about another window, as long as it stands */ asked: Promise<void> | null = null,
   quiet = false;
 
@@ -30,7 +30,8 @@ function question(text: string, ...keys: HTMLElement[]) {
 const copyKey = () => button('Copy this game as text', () => void (unsaved() && sendOut(app, unsaved()!)), { id: 'copygame' });
 
 /** The game isn't kept. `leave` = somebody is about to leave it: true if they may. */
-function trouble(leave: boolean): Promise<boolean> {
+function trouble(leave: boolean, /** instead of going on: something has gone wrong, and this only leads back there */ stuck = false): Promise<boolean> {
+  done?.(false); // (never two of them: only the newest would close)
   return new Promise((r) => {
     const end = (ok: boolean) => {
       done = null;
@@ -52,7 +53,6 @@ function trouble(leave: boolean): Promise<boolean> {
           button(
             'Leave anyway',
             () => {
-              giveUp();
               end(true);
             },
             { id: 'anyway' },
@@ -60,18 +60,22 @@ function trouble(leave: boolean): Promise<boolean> {
           button('Stay', () => end(false), { id: 'no', sound: 'back' }),
         )
       : question(
-          "This browser won't let the game save. Perhaps there is no room left on this device. You can go on playing, but until it can be saved, closing the game loses everything since the last save.",
+          stuck
+            ? "This browser won't let the game save. Perhaps there is no room left on this device. Until it can be saved, loading it again loses everything since the last save."
+            : "This browser won't let the game save. Perhaps there is no room left on this device. You can go on playing, but until it can be saved, closing the game loses everything since the last save.",
           again,
           copyKey(),
-          button('Go on', () => end(false), { id: 'no', sound: 'back' }),
+          button(stuck ? 'Back' : 'Go on', () => end(false), { id: 'no', sound: 'back' }),
         );
-    done = () => end(true);
+    done = end;
   });
 }
 /** the same page, asked for */
 export const unkept = () => {
   if (!done) void trouble(false);
 };
+/** and from the page that comes after an error */
+export const unkeptThere = () => trouble(false, true);
 /** in a menu: whether the game is saved. It is put right by itself when that changes. */
 export const savedLine = () =>
   unsaved()
@@ -98,13 +102,18 @@ function paint() {
 }
 /** Whoever leaves a game goes through here: only what is kept may be left without a word. */
 export async function leaving(g: Game): Promise<boolean> {
+  const ok = await asks(g);
+  if (ok) left();
+  return ok;
+}
+async function asks(g: Game): Promise<boolean> {
   quiet = true;
   const ok = keep(g);
   quiet = false;
   if (ok) return true;
   if (asked) {
     await asked;
-    return leaving(g);
+    return asks(g);
   }
   return trouble(true);
 }
@@ -118,7 +127,6 @@ function clash() {
         'Go on here',
         () => {
           if (!insist()) return q.say('There is no room on this device to set the other game aside, so nothing was replaced.');
-          keepSaid();
           asked = null;
           hide(q.veil);
           r();
@@ -131,13 +139,16 @@ function clash() {
 }
 export function keeping(a: App) {
   app = a;
+  window.addEventListener('storage', elsewhere);
   onClash(() => {
     clash();
     paint();
   });
   onTrouble((bad) => {
     paint();
-    if (!bad) done?.();
-    else if (!quiet) unkept();
+    if (!bad) {
+      done?.(true);
+      keepSaid();
+    } else if (!quiet) unkept();
   });
 }

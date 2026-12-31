@@ -17,6 +17,7 @@ import {
   mended,
   welcome,
   newest,
+  plays,
   raw,
   reunited,
   settle,
@@ -337,6 +338,7 @@ export class Campaign {
   }
   private async play(g: Game) {
     playing.cues.clear();
+    plays(g);
     recall(g);
     expectCountry(this.app, g.done); // (another game than the newest one may be in another season)
     // (nothing of the game that was played before this one)
@@ -364,7 +366,7 @@ export class Campaign {
           const heard = this.heard === id;
           this.heard = null;
           if (d.before && !g.done.includes(id) && !heard) await talk(this.app, d.before);
-          if ((await this.battle(g, false, picked)) === 'title' && (await leaving(g))) return;
+          if ((await this.battle(g, false, picked, heard)) === 'title' && (await leaving(g))) return;
           continue;
         }
         // (the country changes with the season: it is worked out while the scene is told)
@@ -456,7 +458,12 @@ export class Campaign {
       );
     if (p.goods && p.battle && !again) await notice(this.app, `The shops of ${place(p.id).name} are open to you now.`);
   }
-  private battle(g: Game, resume: boolean, picked: string[] | null = null): Promise<'on' | 'title'> {
+  private battle(
+    g: Game,
+    resume: boolean,
+    picked: string[] | null = null,
+    /** what is said on the field first was heard a moment ago */ heard = false,
+  ): Promise<'on' | 'title'> {
     this.tell(g, true);
     return new Promise((done) => {
       const id = resume ? g.battle!.id : g.next!.id,
@@ -503,10 +510,16 @@ export class Campaign {
       f.dawn = () => g.round;
       f.eve = () => g.before;
       f.canChoose = g.done.length > 0;
-      f.onLeave = (why) => {
+      f.heard = heard;
+      f.onLeave = (why, early) => {
         this.fight = null;
         if (why === 'title') {
-          g.battle = f.b;
+          // (a battle that hasn't begun isn't kept as one that has: whoever stays or comes back gives people their places)
+          if (early) {
+            this.heard = id;
+            g.battle = undefined;
+            g.next = { id, part: 'before', picked: who };
+          } else g.battle = f.b;
           done('title'); // (`leaving` keeps it)
         } else if (why === 'map') {
           this.heard = id;

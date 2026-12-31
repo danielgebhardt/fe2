@@ -3,9 +3,10 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import {
   aside,
   damaged,
+  elsewhere,
   erase,
   fresh,
-  giveUp,
+  left,
   insist,
   keep,
   load,
@@ -46,7 +47,7 @@ const plain = <T>(x: T) => JSON.parse(JSON.stringify(x)) as T,
 beforeEach(() => {
   box.clear();
   full = () => false;
-  giveUp();
+  left();
   onClash(() => {});
   onTrouble(() => {});
 });
@@ -156,6 +157,60 @@ describe('a game that cannot be kept', () => {
     expect(insist()).toBe(true);
     expect([load(1)!.done, aside()!.done, unsaved()]).toEqual([['p0'], ['p0', 'c1'], null]);
   });
+  it('is not written over a newer one by trying again either', () => {
+    const g = game('p0');
+    keep(g);
+    let asked = 0;
+    onClash(() => asked++);
+    full = () => true;
+    keep(g);
+    full = () => false;
+    box.set(key(1), JSON.stringify({ ...load(1)!, turns: 77, saved: g.saved + 5 }));
+    expect(retry()).toBe(false);
+    expect([load(1)!.turns, asked]).toEqual([77, 1]);
+  });
+  it('is asked about when two windows write in the same moment, and nothing is gone', () => {
+    for (const tie of [false, true]) {
+      box.clear();
+      left();
+      const g = game('p0');
+      keep(g);
+      let asked = 0;
+      onClash(() => asked++);
+      elsewhere();
+      expect(asked, 'its own game is no news').toBe(0);
+      // the other window had looked before this one wrote, and writes after it
+      const other = { ...load(1)!, turns: 77, saved: tie ? g.saved : g.saved + 1 };
+      box.set(key(1), JSON.stringify(other));
+      g.turns = 5; // (in the middle of a step)
+      elsewhere();
+      expect(asked).toBe(1);
+      expect(keep(g), 'nothing is written as long as the question stands').toBe(false);
+      expect(load(1)!.turns).toBe(77);
+      expect(insist()).toBe(true);
+      expect([load(1)!.turns, aside()!.turns]).toEqual([5, 77]);
+      elsewhere();
+      expect(asked).toBe(1);
+    }
+    left();
+    box.set(key(1), JSON.stringify({ ...game('p0'), turns: 78 }));
+    elsewhere();
+    expect(unsaved(), 'on the first page nobody is asked').toBeNull();
+  });
+  it('can be begun in a slot that was erased, also without any room', () => {
+    keep(game('p0'));
+    erase(1);
+    let asked = 0;
+    onClash(() => asked++);
+    full = () => true;
+    const g = fresh(1, false);
+    expect(settle(g, 1)).toBe(false);
+    expect(keep(g)).toBe(false);
+    expect(asked, 'there is no other window').toBe(0);
+    full = () => false;
+    expect(retry()).toBe(true);
+    expect(load(1)!.done).toEqual([]);
+  });
   it('is not brought into a slot that did not take it', () => {
     full = () => true;
     expect(settle(game('p0'), 2)).toBe(false);
@@ -165,6 +220,8 @@ describe('a game that cannot be kept', () => {
 describe('what was said', () => {
   it('is forgotten when an earlier copy, or another game, takes the slot', () => {
     for (const how of ['settle', 'erase'] as const) {
+      box.clear();
+      left();
       const g = game('p0'),
         copy = plain(g);
       keep(g);
@@ -184,6 +241,30 @@ describe('what was said', () => {
       expect(said()).toEqual([]);
     }
   });
+});
+it('what was said is never written beside a game that it does not belong to', () => {
+  const g = game('p0'),
+    copy = plain(g);
+  keep(g);
+  recall(g);
+  hear('tamsin', 'Early.');
+  keepSaid();
+  // the game can't be kept any more, but there would be room for a few lines
+  full = (k) => k.includes('.save1.');
+  keep(g);
+  hear('tamsin', 'Later.');
+  keepSaid();
+  recall(load(1)!);
+  expect(said().map((l) => l.text)).toEqual(['Early.']);
+  full = () => false;
+  left();
+  // another window brings an earlier copy back while this one goes on
+  recall(g);
+  settle(copy, 1);
+  hear('tamsin', 'Later.');
+  keepSaid();
+  recall(load(1)!);
+  expect(said()).toEqual([]);
 });
 it('a kept battle remembers every kind of notice that has not been read', () => {
   const g = game('p0', 'c1'),

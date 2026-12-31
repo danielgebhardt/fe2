@@ -4,7 +4,7 @@
  * `npx tsx e2e/saving.ts [360x640] [folder for pictures]` (needs `npm run dev`)
  */
 import { first } from './story.ts';
-import { HOME, launch } from './browser.ts';
+import { HOME, launch, reshape } from './browser.ts';
 import type { Game } from '../src/game/save.ts';
 import { pack, unpack } from '../src/game/transfer.ts';
 import { trial } from '../src/game/trial.ts';
@@ -114,6 +114,7 @@ await Promise.all([p.waitForNavigation(), p.locator('#theirs').tap()]);
 must((await get(1))!.turns === 78, 'the other one can be loaded');
 
 // asked just as one part of the game gives way to the next: the question outlives both
+await p.evaluate(([k, t]) => localStorage.setItem(k!, t!), [`${KEY}.said.1.v1`, JSON.stringify({ born: 1, list: [{ who: 'tamsin', text: 'Early.' }] })]);
 await open();
 await click('#continue');
 await until(idle);
@@ -123,6 +124,13 @@ must(await until(`!!document.querySelector('#company')`), 'the map comes');
 must((await there('#mine')) && (await get(1))!.turns === 79, 'and the question still stands above it');
 await click('#mine');
 must(!(await there('#mine')) && !(await get(1))!.battle, 'and is answered there');
+must((await p.evaluate((k) => localStorage.getItem(k), `${KEY}.said.1.v1`))?.includes('Early.'), 'with what was said in this game');
+// and from the map into the battle; the scene that was heard a moment ago isn't told again, but the next time it is
+await put({ ...map, turns: 81, saved: Date.now() + 9700 });
+await p.evaluate(`__bn.game.atlas.end({ go: '${NEXT}', picked: null })`);
+must(await until(`!!${F}`), 'the battle begins, without its scene');
+must((await there('#mine')) && (await get(1))!.turns === 81, 'and a question asked on the way still stands');
+must(await p.evaluate('__bn.game.heard === null'), 'what was heard is used up');
 
 // ------------------------------------------------------------------ the storage refuses
 await put({ ...old, saved: Date.now() + 10000 });
@@ -165,6 +173,101 @@ await click('#leave');
 await click('#anyway');
 must((await until(`!!document.querySelector('#continue')`)) && !(await there('#unsaved')), 'whoever wants to leave may');
 await room(null);
+// before the first turn, and after a defeat
+await put({ ...map, next: { id: NEXT, part: 'before', picked: null }, saved: Date.now() + 15000 });
+await open();
+await click('#continue');
+// (a battle can have a scene before it and one on the field)
+for (let i = 0; i < 40 && !(await p.evaluate(`${F}?.state === 'place'`)); i++) {
+  await p.evaluate(`document.querySelector('#skip:not(.out #skip)')?.click()`);
+  await go(0.5);
+}
+must(await until(`${F}?.state === 'place'`), 'people are given their places');
+await room('.');
+await click('#menu');
+await click('#leave');
+must(await there('#anyway'), 'leaving a battle that has yet to begin asks');
+await click('#no');
+must((await until(`${F}?.state === 'place'`)) && !(await there('.stage')), 'and whoever stays gives them their places again, without the scene');
+await click('#menu');
+must(await there('#others'), 'and may still go back to bring others');
+await click('#close');
+await room(null);
+await put({ ...old, battle: undefined, round: old.battle, defeat: { id: NEXT, picked: null }, saved: Date.now() + 17000 });
+await open();
+await click('#continue');
+must(await until(`!!document.querySelector('#round')`), 'a defeat');
+await room('.');
+await click('#totitle');
+must(await there('#anyway'), 'leaving after a defeat asks');
+await click('#no');
+must(await until(`!!document.querySelector('#round')`), 'and whoever stays has the way back');
+await room(null);
+// Back closes what lies on top, also when something under it came later
+await put({ ...old, saved: Date.now() + 18000 });
+await open();
+await click('#continue');
+await until(idle);
+await room('.');
+await p.evaluate(`(() => { const f = ${F}; f.keep(f.b); f.menu(); })()`);
+await p.keyboard.press('Escape');
+await p.waitForTimeout(300);
+must(!(await there('.saving')) && (await there('#leave')), 'Back closes what lies on top, whichever came first');
+// an error while nothing can be saved
+await p.evaluate(`(() => { __bn.app.manual = false; setTimeout(() => { throw new Error('made up'); }, 0); })()`);
+await p.waitForSelector('#over');
+must(/isn.t saved/.test(await text('.ask')), 'after an error it is said that the game is not saved');
+await p.evaluate('window.here = true');
+await p.locator('#tomap').tap();
+await p.waitForSelector('#tryagain');
+must(
+  (await p.evaluate('window.here === true')) && !/go on playing/.test(await text('.saving .ask')),
+  'nothing is loaded again as long as that cannot be saved',
+);
+await room(null);
+await p.locator('#tryagain').tap();
+await p.waitForTimeout(400);
+must(/is safe/.test(await text('.ask')), 'once it is saved, that page says so');
+await p.locator('#tomap').tap();
+await p.waitForFunction('window.__bn?.ready && !window.here');
+must(!(await get(1))!.battle, 'and leads back to the map');
+wrong.length = 0;
+// room for the questions, and for the sign on the map
+for (const [x, y] of [
+  [320, 480],
+  [484, 320],
+  [568, 320],
+  [740, 360],
+] as const) {
+  await reshape(p, x, y);
+  await put({ ...map, saved: Date.now() + 19000 });
+  await open();
+  await click('#continue');
+  await until(`!!document.querySelector('#company')`);
+  await room('.');
+  await click('#menu');
+  await click('#tryagain');
+  const whole = () =>
+    p.evaluate(
+      `(() => { const a = [...document.querySelectorAll('.veil.saving:not(.out) .ask')].pop(), r = a.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && a.scrollHeight <= a.clientHeight + 1; })()`,
+    );
+  must(await whole(), `${x}x${y}: the question is whole, with its note`);
+  await click('#no');
+  await click('#totitle');
+  await click('#tryagain');
+  must(await whole(), `${x}x${y}: and so is the one on leaving`);
+  await click('#no');
+  await until(`!!document.querySelector('#company')`);
+  must(
+    await p.evaluate(
+      `(() => { const s = document.querySelector('#unsaved').getBoundingClientRect(); return [...document.querySelectorAll('#ui > .bar > *, #ui > .dock > *')].every((e) => { const r = e.getBoundingClientRect(); return r.right <= s.left || r.left >= s.right || r.bottom <= s.top || r.top >= s.bottom; }); })()`,
+    ),
+    `${x}x${y}: the sign on the map covers nothing`,
+  );
+  if (dir) await shot();
+  await room(null);
+}
+await reshape(p, w, h);
 // on the map
 await put({ ...map, saved: Date.now() + 20000 });
 await open();
@@ -182,6 +285,35 @@ await room(null);
 await click('#tryagain');
 must(await until(`!!document.querySelector('#continue')`), 'once it is saved, leaving goes on by itself');
 
+// the phone goes away just as somebody leaves: one page about it, not two
+await put({ ...map, saved: Date.now() + 25000 });
+await open();
+await click('#continue');
+await until(`!!document.querySelector('#company')`);
+await click('#menu');
+await room('.');
+await p.evaluate(`(() => { document.querySelector('#totitle').click(); __bn.app.frame(.05, false);
+  Object.defineProperty(document, 'hidden', { value: true, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); delete document.hidden; })()`);
+must((await there('.saving')) === 1, 'the phone goes away on the way out, and it is said that the game cannot be saved');
+must(await until(`!!document.querySelector('#anyway')`), 'then leaving asks');
+await p.waitForTimeout(300);
+must((await there('.saving')) === 1, 'in the place of the first page, not above it');
+await click('#anyway');
+must((await until(`!!document.querySelector('#continue')`)) && !(await there('.saving')), 'and nothing of it is left on the first page');
+await room(null);
+// two real windows
+await put({ ...old, saved: Date.now() + 26000 });
+await open();
+await click('#continue');
+await until(idle);
+const q = await ctx.newPage();
+await q.goto(`${HOME}/src/name.ts`);
+await q.evaluate(([k, t]) => localStorage.setItem(k!, t!), [`${KEY}.save1.v1`, JSON.stringify({ ...old, turns: 80, saved: (await get(1))!.saved })]);
+await q.close();
+must(await until(`!!document.querySelector('#mine')`), 'a write of another window is noticed at once, also one of the same moment');
+await click('#mine');
+await open();
+
 // ------------------------------------------------------------------ brought in without room
 await click('#load');
 await click('#bring');
@@ -198,8 +330,8 @@ must(/Which slot/.test(await text('.page h2')), 'and it can be tried again');
 await room(null);
 await click('#slot2');
 must((await get(2))?.turns === 5, 'with room it is there');
-// nothing can be kept at all: it can still be played
-await p.evaluate(`Object.keys(localStorage).forEach((k) => /save|stamp|before/.test(k) && localStorage.removeItem(k))`);
+// nothing can be kept at all: it can still be played, also in a slot that was erased (its stamp is still there)
+await p.evaluate(`Object.keys(localStorage).forEach((k) => /save|before/.test(k) && localStorage.removeItem(k))`);
 await open();
 await room('.');
 await click('#new');

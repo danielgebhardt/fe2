@@ -2905,8 +2905,31 @@ b.max {
 #ui.telling > .unsaved {
   z-index: 9;
 }
+.wide #ui:has(> .dock > .card.spot) > .unsaved {
+  top: calc(8px + var(--st));
+  right: calc(64px + var(--sr));
+}
 .veil.saving {
   z-index: 10;
+}
+.saving > .ask {
+  max-height: 100%;
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+@media (max-height: 400px) {
+  .saving > .ask {
+    width: min(560px, 100%);
+    padding: 12px 14px;
+    font-size: 17px;
+  }
+  .saving > .ask p {
+    margin-bottom: 9px;
+  }
+  .saving > .ask .keys.col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
 }
 .saved .sign {
   color: var(--green);

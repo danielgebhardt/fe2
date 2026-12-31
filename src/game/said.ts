@@ -1,6 +1,6 @@
 /** What people have said lately, to read again: also what was skipped. Kept beside the game, so that it isn't written with every step of a battle. */
 import { KEY } from '../name.ts';
-import type { Game } from './save.ts';
+import { holds, type Game } from './save.ts';
 
 /** who = nobody: told, not said; a line without text is where another scene begins */
 export type Said = { who: string; text: string };
@@ -34,7 +34,8 @@ export function hear(who: string, text: string) {
   if (list.length > MOST) list.splice(0, list.length - MOST);
 }
 export function keepSaid() {
-  if (of)
+  // (never beside a game that isn't kept or that another window has replaced: it would tell what comes later)
+  if (of && holds(of))
     try {
       localStorage.setItem(key(of.slot), JSON.stringify({ born: of.born, list }));
     } catch {

@@ -817,7 +817,7 @@ export class Fight implements Scene {
       await this.app.wait(1.9);
       hide(card);
       await this.app.wait(0.25);
-      if (d.opening) await this.tell(d.opening);
+      if (d.opening && !this.heard) await this.tell(d.opening);
       const woken = d.held?.or.find(([id]) => R.byId(b, id) && !R.byId(b, id)!.held);
       if (woken) await this.tell(woken[1]);
       // where the foe is, once, before anybody has to decide
@@ -3682,6 +3682,8 @@ export class Fight implements Scene {
   }
   /** nothing has been done yet: people are being given their places */
   canChoose = false;
+  /** its opening was heard a moment ago, before somebody went back to the map or stayed after all */
+  heard = false;
   get early() {
     return this.state === 'place';
   }
@@ -3726,10 +3728,11 @@ export class Fight implements Scene {
         c.y = u.y;
       }
     } // (a walk without a deed isn't kept)
+    const early = this.early;
     this.close();
-    this.onLeave?.(why);
+    this.onLeave?.(why, early);
   }
-  onLeave?: (why: Leave) => void;
+  onLeave?: (why: Leave, /** people were still being given their places */ early: boolean) => void;
   /** the battle is lost for certain: only `check` says so */
   onLost?: () => void;
   /** how everything stood when the player's turn began, if that is known */

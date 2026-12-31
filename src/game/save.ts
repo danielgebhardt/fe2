@@ -349,6 +349,7 @@ export const damaged = (slot: number) => !!read(key(slot)) && !load(slot);
 const stamp = (slot: number) => `${KEY}.stamp.${slot}.v1`;
 /** a game that couldn't be kept, as it was then (whoever tries again later may be in the middle of a step); `clash` = because another window has gone on with it */
 let pending: { g: Game; copy: Game; clash: boolean } | null = null,
+  /** the game that is being played here, and the text of it that was written last */ mine: { g: Game; text: string | null } | null = null,
   tell: (bad: boolean) => void = () => {},
   clash = () => {};
 /** what isn't kept, or nothing if everything is */
@@ -361,9 +362,9 @@ export const onTrouble = (f: (bad: boolean) => void) => {
 export const onClash = (f: () => void) => {
   clash = f;
 };
-function hold(g: Game, by: boolean) {
+function hold(g: Game, by: boolean, text = JSON.stringify(g)) {
   const was = pending;
-  pending = { g, copy: JSON.parse(JSON.stringify(g)) as Game, clash: by };
+  pending = { g, copy: JSON.parse(text) as Game, clash: by };
   if (was?.g === g && was.clash === by) return;
   if (by) clash();
   else tell(true);
@@ -397,13 +398,29 @@ function put(g: Game): boolean {
 const overtaken = (g: Game) => !!g.slot && written(g.slot) > g.saved;
 /** true only if it stands in its slot now */
 export function keep(g: Game): boolean {
-  const late = overtaken(g);
+  const late = overtaken(g) || (pending?.clash === true && pending.g === g);
   if (late || !put(g)) {
     hold(g, late);
     return false;
   }
+  mine = { g, text: read(key(g.slot)) };
   free();
   return true;
+}
+/** may anything that belongs to this game be written beside it? Not as long as the game itself isn't kept, nor once another one stands in its place. */
+export const holds = (g: Game) => pending?.g !== g && !overtaken(g);
+/**
+ * Something was written by another window. Looking at the time and writing are two steps, so two windows that do it in the same moment can both get through (there is no lock that doesn't make
+ * everybody wait): whichever of them doesn't stand in the slot afterwards hears of it here and still has its game, so that nothing is gone without a question.
+ */
+export function elsewhere() {
+  if (mine && mine.g.slot && !pending?.clash && read(key(mine.g.slot)) !== mine.text)
+    hold(mine.g, true, pending ? JSON.stringify(pending.copy) : (mine.text ?? undefined));
+}
+function stands(q: NonNullable<typeof pending>) {
+  q.g.saved = q.copy.saved;
+  mine = { g: q.g, text: read(key(q.g.slot)) };
+  free();
 }
 /** once more what couldn't be written */
 export function retry(): boolean {
@@ -416,8 +433,7 @@ export function retry(): boolean {
     return false;
   }
   if (!put(q.copy)) return false;
-  q.g.saved = q.copy.saved;
-  free();
+  stands(q);
   return true;
 }
 /** this window's game and not the one from another window, which is set aside; false = there is no room for that, and nothing was replaced */
@@ -425,12 +441,16 @@ export function insist(): boolean {
   const q = pending;
   if (!q) return true;
   if (!settle(q.copy, q.copy.slot)) return false;
-  q.g.saved = q.copy.saved;
-  free();
+  stands(q);
   return true;
 }
-/** the player leaves it, and knows that it isn't kept */
-export const giveUp = free;
+/** the player goes on with this game */
+export const plays = (g: Game) => void (mine = { g, text: read(key(g.slot)) });
+/** the player has left the game, whether it is kept or not */
+export function left() {
+  mine = null;
+  free();
+}
 export function erase(slot: number) {
   const when = written(slot);
   write(key(slot), null);
@@ -453,6 +473,7 @@ export function settle(g: Game, slot: number): boolean {
     forget(slot); // (what was said there belongs to another game, or to a later part of this one)
     return true;
   }
+  if (!text) g.saved = written(slot); // (an empty slot remembers when it was erased, and that isn't another window)
   // (if not even the old one can be put back, it stays set aside)
   if (old && (read(key(slot)) === text || write(key(slot), text))) write(ASIDE, was);
   return false;
