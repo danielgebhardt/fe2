@@ -337,6 +337,29 @@ it('nor when somebody leaves a game that could not be kept', () => {
   recall(load(1)!);
   expect(said().map((l) => l.text)).toEqual(['Early.']);
 });
+it('what was said is there again whenever a game is opened that was put into a slot, also after going on here', () => {
+  const g = game('p0');
+  expect(settle(g, 1)).toBe(true);
+  expect(g.branch).toBeGreaterThan(0);
+  recall(g);
+  hear('tamsin', 'Early.');
+  keepSaid();
+  recall(load(1)!);
+  expect(said()).toHaveLength(1);
+  // another window goes on with the same game, and then this one does
+  plays(g);
+  const other = { ...load(1)!, turns: 77, saved: g.saved + 1 };
+  box.set(key(1), JSON.stringify(other));
+  elsewhere();
+  expect(insist()).toBe(true);
+  expect(g.branch, 'the game that goes on is the one in the slot').toBe(load(1)!.branch);
+  expect(g.branch, 'and no longer the one of the other window').not.toBe(other.branch);
+  recall(g);
+  hear('tamsin', 'Later.');
+  keepSaid();
+  recall(load(1)!);
+  expect(said().map((l) => l.text)).toEqual(['Later.']);
+});
 it('nor is it taken for the past of an earlier copy when it is written only after that one came back', () => {
   const g = game('p0');
   keep(g);
