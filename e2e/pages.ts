@@ -10,6 +10,10 @@ import { mkdirSync } from 'node:fs';
 import type { Game } from '../src/game/save.ts';
 import { ways } from '../src/game/save.ts';
 import { talksOpen } from '../src/game/between.ts';
+import { neededNames, blunted, list } from '../src/rules/stools.ts';
+import { start } from '../src/rules/setup.ts';
+import { BATTLES, type Def } from '../src/story/battles.ts';
+import { CAST } from '../src/story/cast.ts';
 import { trial } from '../src/game/trial.ts';
 import { KEY } from '../src/name.ts';
 import { byBattle, WHOLE } from '../src/story/route.ts';
@@ -27,6 +31,8 @@ const diary = (id: string, i: number): Game['diary'][number] => ({
   fell: i % 2 ? ['siv', 'bodil'] : [],
   most: ['bodil', 4],
 });
+/** as `ui/battlemenu.ts` puts it, which needs a page around it */
+const losing = (d: Def) => d.lose ?? `Lost if ${list(neededNames(d, CAST[byBattle(d.id).troop!]!.name), 'or')} falls.`;
 let bad = 0,
   seen = 0;
 const said = new Set<string>();
@@ -179,6 +185,13 @@ for (const size of SIZES) {
         await tap('#march');
         if (await until('#battle')) {
           await look(`the page before ${next.battle}`);
+          // how many may sit down, and without whom it is lost, stands there as the battle itself will have it
+          const now = await kept(),
+            q = start(next.battle!, now.co, null, 1, undefined, now.lost),
+            d = BATTLES[next.battle!]!,
+            text = (await p.locator('.veil:not(.out) .page').last().innerText()).replaceAll('\u2019', "'");
+          for (const t of [losing(d), ...(d.blunt ? [blunted(d, q.stools)!] : [])])
+            must(text.includes(t), `${size}, the page before ${next.battle} says: ${t}`);
           await shut();
         } else must(false, `${size}: the page before ${next.battle} comes`);
       }

@@ -2,13 +2,14 @@
  * Whether a Classic game can get stuck: `npx tsx tools/classic.ts [games] [until]`. Whole games are played on paper with every loss accepted, by a careful and a plain player, with and without side battles.
  * Whoever loses people arrives with fewer and fewer of them, and no battle may become one that can't be won any more. Fails as soon as one can't be won in 38 tries. `measure.ts` doesn't show this, since nobody is lost there.
  */
-import '../e2e/story.ts';
+import { first } from '../e2e/story.ts';
 import { fork } from 'node:child_process';
 import { availableParallelism } from 'node:os';
+import { byBattle } from '../src/story/route.ts';
 import { KIND, life, WHOLE } from './person.ts';
 
 const games = Number(process.argv[2] ?? 24),
-  until = process.argv[3] ?? WHOLE.filter((id) => id.startsWith('c')).at(-1)!;
+  until = process.argv[3] ?? WHOLE.filter((id) => (first ? id.startsWith('c') : !byBattle(id).side)).at(-1)!;
 type Line = { who: string; stuck?: string; left: number; low: number; /** battles at the side that couldn't be won */ hard: string[] };
 if (process.send) {
   const part = Number(process.env.PART),

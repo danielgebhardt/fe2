@@ -8,7 +8,7 @@ import type { Def } from '../story/battles.ts';
 import { BATTLES } from '../story/battles.ts';
 import { BOOK } from '../rules/book.ts';
 import { BONDS, CAST } from '../story/cast.ts';
-import { everyPlace, howAhead, hurt, joins, missing, outlook, seats } from '../rules/setup.ts';
+import { everyPlace, howAhead, hurt, joins, missing, outlook, seats, start } from '../rules/setup.ts';
 import { advice } from './advice.ts';
 import { equip, makesRoom, needy, remedies, worry } from '../rules/ready.ts';
 import { briefly, harder } from '../rules/pace.ts';
@@ -18,7 +18,7 @@ import { brings, RULES, type Rule } from '../rules/tower.ts';
 import { armed, cls, item, staves } from '../rules/battle.ts';
 import { FIRST, pressing, season, type Place } from '../story/route.ts';
 import { itemIcon } from '../art/icons.ts';
-import { blunted, stoolsFor } from '../rules/stools.ts';
+import { blunted } from '../rules/stools.ts';
 import { losing } from './battlemenu.ts';
 import { button, el, hide, quotes, show } from './dom.ts';
 import { unitPage, weaponFacts } from './cards.ts';
@@ -409,7 +409,8 @@ export function prepare(app: App, g: Game, d: Def, go: (picked: string[] | null)
               )
             : null,
           el('span', 'losing', quotes(losing(d))),
-          d.blunt ? el('span', {}, quotes(blunted(d, stoolsFor(d.id, (few ? on.size : all.length) + Object.keys(d.along ?? {}).length))!)) : null,
+          // (asked of the battle itself: somebody may join as soon as it begins)
+          d.blunt ? el('span', {}, quotes(blunted(d, start(d.id, reunited(g, d.id), few ? [...on] : null, 1, undefined, g.lost).stools)!)) : null,
           ahead ? el('span', { class: 'ahead' }, ahead) : null,
         ),
         ...advice(g, d).map((t) => el('div', 'news advice', el('span', {}, quotes(t)))),

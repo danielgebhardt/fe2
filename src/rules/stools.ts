@@ -29,7 +29,7 @@ export const lostOne = (b: Battle): Unit | undefined => {
   const all = new Set(needed(b));
   return b.units.find((u) => all.has(u.id) && u.hp <= 0);
 };
-/** the same people by their names, worked out before there is a battle (`tests/stools.test.ts` compares both) */
+/** the same people by their names, worked out before there is a battle (`tests/companies.test.ts` compares both) */
 export const neededNames = (d: Def, lead: string): string[] => {
   const those = d.goal.kind === 'bring' ? Object.values(d.foes).filter((f) => f.to && f.side === 'ally') : [],
     life = d.life ? (CAST[d.life]?.name ?? Object.values(d.foes).find((f) => f.id === d.life)?.name) : undefined;
