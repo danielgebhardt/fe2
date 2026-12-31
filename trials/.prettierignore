@@ -1,7 +1,0 @@
-dist
-node_modules
-tests/kept
-package-lock.json
-*.md
-*.html
-.github
