@@ -16,7 +16,7 @@ await Promise.all(
       await p.addInitScript(() => {
         (window as never as { __manual: boolean }).__manual = true;
       });
-      await p.goto(`${HOME}/?map=p0&scene=${id}`);
+      await p.goto(`${HOME}/?map=b0&scene=${id}`);
       await p.waitForFunction('window.__bn?.ready');
       const go = (n: number) =>
         p.evaluate(async (k) => {

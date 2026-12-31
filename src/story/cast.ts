@@ -144,7 +144,7 @@ export const CAST: Record<string, Hero> = {
     knack: 3,
     look: {
       skin: 'skin',
-      hair: 'hairred',
+      hair: 'hairbrown',
       style: 'curly',
       female: true,
       main: 'linen',

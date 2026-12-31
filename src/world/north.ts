@@ -427,3 +427,129 @@ export function lighthouse(m: Mesh, tx: number, ty: number, y: number, lamps: La
   m.box(hx - 0.1, y - 0.02, z + 0.31, 0.2, 0.34, 0.03, { ramp: 'navy', pat: 'planks', tone: 0.3, id: hid });
   m.box(hx + 0.22, y + 0.15, z + 0.31, 0.18, 0.17, 0.03, { ramp: 'glow', pat: 'glow', tone: -0.4, id: hid });
 }
+/** A room of a wooden house, seen from the side: walls of planks, beams, a hearth with a fire, shelves, a window. `laid` = a long bare table with bowls on it in front. */
+export function cabin(m: Mesh, z: number, lamps: Lamp[], laid: boolean, seed: number) {
+  const id = newId(),
+    X0 = -5,
+    X1 = 24,
+    cx = (X0 + X1) / 2,
+    W = X1 - X0;
+  m.box(cx, -0.1, z - 0.3, W, 7, 0.6, { ramp: 'wood', pat: 'planks', tone: -0.1, id });
+  m.box(cx, 0, z + 0.05, W, 0.2, 0.12, { ramp: 'stone', pat: 'masonry', id });
+  m.box(cx, 2.96, z + 0.1, W, 0.22, 0.2, { ramp: 'timber', pat: 'timber', tone: 0.4, id: newId() });
+  for (let x = X0 + 0.6; x < X1; x += 2.4) {
+    const p = newId();
+    m.box(x, 0, z + 0.1, 0.26, 3, 0.2, { ramp: 'timber', pat: 'timber', tone: 0.5, id: p });
+    m.box(x, 3.18, z + 1.6, 0.26, 0.26, 3.4, { ramp: 'timber', pat: 'timber', tone: 0, id: p });
+  }
+  m.box(cx, 3.5, z + 1.6, W, 0.14, 3.6, { ramp: 'timber', pat: 'planks', tone: -1.4, id });
+  // the hearth, of field stones, with a hood and a kettle on its chain
+  const h = newId(),
+    hx = 11.35;
+  m.box(hx, 0, z + 0.3, 1.9, 0.34, 0.8, { ramp: 'rockwarm', pat: 'masonry', id: h });
+  for (const s of [-0.8, 0.8]) m.box(hx + s, 0.34, z + 0.26, 0.34, 1.05, 0.6, { ramp: 'rockwarm', pat: 'masonry', tone: 0.1, id: h });
+  m.box(hx, 1.36, z + 0.28, 2.05, 0.2, 0.7, { ramp: 'timber', tone: 0.6, id: newId() });
+  m.box(hx, 1.56, z + 0.16, 1.7, 1.6, 0.5, { ramp: 'rockwarm', pat: 'masonry', tone: 0.2, id: h }, { taper: 0.6 });
+  m.box(hx, 0.34, z + 0.02, 1.3, 1.02, 0.1, { ramp: 'black', id: newId() });
+  const f = newId();
+  for (const [dx, a, l] of [
+    [-0.2, 0.42, 0.34],
+    [0.05, 0.62, 0.3],
+    [0.26, 0.38, 0.3],
+  ] as const)
+    m.lathe(
+      hx + dx,
+      0.36,
+      z + 0.3,
+      [
+        [l * 0.4, 0],
+        [l * 0.5, a * 0.3],
+        [l * 0.2, a * 0.75],
+        [0.01, a],
+      ],
+      { ramp: 'fire', pat: 'glow', tone: 0, id: f, sway: 0.2 },
+      { seg: 7 },
+    );
+  for (const s of [-1, 1]) m.box(hx + s * 0.1, 0.33, z + 0.42, 0.8, 0.12, 0.12, { ramp: 'bark', tone: -0.3, id: f });
+  lamps.push({ x: hx, y: 0.7, z: z + 0.9, r: 4.4, color: '#ff9a4a', flicker: 0.12 });
+  m.box(hx, 0.98, z + 0.3, 0.02, 0.4, 0.02, { ramp: 'iron', id });
+  m.ball(hx, 0.92, z + 0.3, 0.2, 0.15, 0.16, { ramp: 'black', tone: 0.6, id: newId() }, 9, 6);
+  // shelves with jugs and bowls
+  for (const [x, y] of [
+    [7.1, 1.5],
+    [7.1, 2.1],
+    [14.6, 1.7],
+  ] as const) {
+    m.box(x, y, z + 0.16, 1.7, 0.06, 0.3, { ramp: 'timber', tone: 0.9, id: newId() });
+    for (let i = 0; i < 5; i++) {
+      const k = hash2(i + seed, Math.floor(x * 10 + y * 10), 3),
+        w = 0.08 + k * 0.05;
+      m.lathe(
+        x - 0.68 + i * 0.34,
+        y + 0.06,
+        z + 0.18,
+        k > 0.5
+          ? [
+              [w * 0.7, 0],
+              [w, 0.1],
+              [w * 0.5, 0.2],
+              [w * 0.6, 0.26],
+            ]
+          : [
+              [w * 0.6, 0],
+              [w * 1.3, 0.12],
+            ],
+        { ramp: (['brick', 'linen', 'teal', 'bronze'] as const)[Math.floor(hash2(i, seed, 5) * 3.99)]!, tone: 0.3, id: newId() },
+        { seg: 9 },
+      );
+    }
+  }
+  // a window, with a lamp on its sill
+  const w = newId();
+  m.box(9.1, 1.36, z + 0.03, 1.02, 1.02, 0.08, { ramp: 'timber', tone: 0.8, id: w });
+  m.box(9.1, 1.44, z + 0.05, 0.84, 0.86, 0.08, { ramp: 'roofblue', tone: 0.2, id: w });
+  m.box(9.1, 1.44, z + 0.08, 0.05, 0.86, 0.06, { ramp: 'timber', tone: 0.8, id: w });
+  m.box(9.1, 1.84, z + 0.08, 0.84, 0.05, 0.06, { ramp: 'timber', tone: 0.8, id: w });
+  m.box(9.1, 1.32, z + 0.16, 1.1, 0.06, 0.26, { ramp: 'timber', tone: 1, id: w });
+  // hams, herbs and nets under the beams
+  for (let i = 0; i < 9; i++) {
+    const x = 5.4 + i * 1.08;
+    m.box(x, 2.5, z + 0.5, 0.015, 0.68, 0.015, { ramp: 'linen', id });
+    m.ball(x, 2.44, z + 0.5, 0.1, 0.17, 0.09, { ramp: i % 3 ? 'olive' : 'brick', tone: 0.2, id: newId() }, 7, 5);
+  }
+  if (!laid) return;
+  const t = newId(),
+    tz = z + 1.75;
+  m.box(9.5, 0.8, tz, 9.6, 0.09, 0.8, { ramp: 'wood', pat: 'planks', tone: 0.6, id: t });
+  for (const x of [5.3, 7.9, 11.1, 13.7]) m.box(x, 0, tz, 0.16, 0.8, 0.6, { ramp: 'timber', tone: 0.3, id: t });
+  for (let i = 0; i < 6; i++) {
+    const x = 6 + i * 1.4,
+      b = newId();
+    m.lathe(
+      x,
+      0.89,
+      tz + 0.1,
+      [
+        [0.08, 0],
+        [0.2, 0.1],
+        [0.22, 0.17],
+      ],
+      { ramp: i % 2 ? 'linen' : 'brick', tone: 0.4, id: b },
+      { seg: 11 },
+    );
+    m.ball(x, 1.03, tz + 0.1, 0.18, 0.03, 0.15, { ramp: 'gold', tone: -0.3, id: b }, 9, 4);
+  }
+  m.ball(9.7, 1.02, tz - 0.12, 0.34, 0.16, 0.17, { ramp: 'thatch', tone: -0.2, id: newId() }, 9, 6);
+  m.box(11.9, 0.89, tz - 0.1, 0.08, 0.22, 0.08, { ramp: 'white', id: newId() });
+  m.ball(11.9, 1.17, tz - 0.1, 0.045, 0.085, 0.045, { ramp: 'glow', pat: 'glow', tone: 1, id: newId() }, 6, 5);
+  lamps.push({ x: 11.9, y: 1.2, z: tz + 0.1, r: 2.6, color: '#ffc070', flicker: 0.08 });
+}
+/** the heap in front of a house of Vardal: a stone for every promise that hasn't been kept yet */
+export function cairn(m: Mesh, x: number, y: number, z: number, k = 1) {
+  for (let i = 0; i < 16; i++) {
+    const t = i / 16,
+      a = i * 2.4,
+      r = 0.42 * (1 - t) * k;
+    m.ball(x + Math.cos(a) * r, y + (0.08 + t * 0.62) * k, z + Math.sin(a) * r * 0.6, 0.17 * k, 0.11 * k, 0.14 * k, { ramp: i % 3 ? 'rock' : 'rockwarm', pat: 'rock', tone: 0.2, id: newId() }, 7, 5);
+  }
+}

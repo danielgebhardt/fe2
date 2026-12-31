@@ -2443,6 +2443,88 @@ b.max {
   background: #d8a65a;
   color: #51152f;
 }
+/* a letter that is held up in a scene, and the card that says whose company it goes on with */
+.letter {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 46%;
+  width: min(360px, calc(100vw - 32px));
+  max-height: calc(100% - 40px);
+  overflow: auto;
+  translate: -50% -46%;
+  rotate: -0.6deg;
+  padding: 18px 22px 20px;
+  color: #34202c;
+  font: 500 19px/1.32 var(--serif);
+  background: linear-gradient(#fdf7e6, #f3e6c6);
+  border-radius: 2px;
+  box-shadow: 0 10px 30px #05040cb0;
+  opacity: 0;
+  transition: opacity 0.16s;
+}
+.letter.in {
+  opacity: 1;
+}
+.letter p {
+  margin: 0 0 7px;
+}
+.letter > small {
+  display: block;
+  margin: 0 0 10px;
+  padding-bottom: 7px;
+  font: 500 15px/1.2 var(--sans);
+  color: #6d4a3c;
+  border-bottom: 1px solid #b98e4e80;
+}
+.letter mark {
+  color: #7a1c2c;
+  background: #f2b8a066;
+  text-decoration: underline wavy #b0343c 1.5px;
+  text-underline-offset: 4px;
+}
+.letter.crossing {
+  rotate: none;
+  text-align: center;
+}
+.letter.crossing h2 {
+  margin: 0 0 12px;
+  font: 600 25px/1.15 var(--big);
+  color: #51152f;
+}
+.letter.crossing svg {
+  display: block;
+  width: 100%;
+  border-radius: 4px;
+}
+.letter .whose {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0 8px;
+  text-align: left;
+}
+.letter .whose small,
+.letter .whose b {
+  display: block;
+}
+.letter .whose small {
+  font-size: 16px;
+  color: #6d4a3c;
+}
+@media (max-height: 460px) {
+  .letter {
+    width: min(620px, calc(100vw - 32px));
+    font-size: 17px;
+    padding: 12px 20px;
+  }
+  .letter p {
+    margin-bottom: 3px;
+  }
+  .letter.crossing svg {
+    height: 96px;
+  }
+}
 .whois {
   display: flex;
   gap: 12px;

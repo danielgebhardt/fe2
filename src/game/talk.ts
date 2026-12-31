@@ -1,6 +1,7 @@
 /**
  * People talking: over the map, or in a place of their own. A scene is a small play in lines:
  * `bg H green morning` (a place: letter of the ground, kind of country, light), `left edda` / `right garrick sad` (somebody comes in), `out edda` / `out all`,
+ * `letter caption | line | {changed} line` (held up to be read; what somebody has changed is marked), `card arlo | title | when and where | what they want` (whose company it goes on with),
  * `> text` (told, not said), `edda(angry): text` (`*so*` is stressed), `hob|edda: text` (the first of them who is there), `song night`, `sfx door`, `wait 1`, `shake`, `black`.
  */
 import type { App, Scene } from './app.ts';
@@ -19,6 +20,7 @@ import { play } from '../audio/music.ts';
 import { sfx, type Sound } from '../audio/sfx.ts';
 import { settings } from './settings.ts';
 import { hear, keepSaid } from './said.ts';
+import { crossingCard, letterSheet, plainLetter } from '../ui/papers.ts';
 import { DZ, Stage } from '../gfx/stage.ts';
 export type Line = [who: string, text: string, mood?: Mood];
 type Side = 'left' | 'right';
@@ -215,10 +217,26 @@ export async function talk(
     if (!skip) sfx('tap');
     sp.remove();
   };
+  /** something that is held up to be read, until a tap */
+  const holdUp = async (e: HTMLElement) => {
+    saying = null;
+    for (const q of here.values()) q.box.classList.remove('on');
+    box.append(e);
+    void e.offsetWidth;
+    e.classList.add('in');
+    sfx('open');
+    // (a tap that was meant for the line before doesn't put it away)
+    await pause(0.35);
+    await tap();
+    e.classList.remove('in');
+    await pause(0.16);
+    e.remove();
+  };
   let field: Field | null = null;
   for (const l of list) {
     const [k, ...r] = l.split(' ') as [string, ...string[]];
     if (k === '>') hear('', r.join(' '));
+    else if (k === 'letter') hear('', plainLetter(r.join(' ')));
     else {
       const m = /^([\w:]+)(?:\(\w+\))?: (.*)$/.exec(l);
       if (m) hear(m[1]!, m[2]!);
@@ -256,7 +274,9 @@ export async function talk(
       await app.tween(0.4, (q) => {
         s.shake = q >= 1 ? [0, 0] : [Math.round(Math.sin(q * 60) * 5 * (1 - q)), Math.round(Math.cos(q * 47) * 4 * (1 - q))];
       });
-    } else if (k === '>') await say(null, r.join(' '));
+    } else if (k === 'letter') await holdUp(letterSheet(r.join(' ')));
+    else if (k === 'card') await holdUp(crossingCard(r.join(' ')));
+    else if (k === '>') await say(null, r.join(' '));
     else {
       const m = /^([\w:]+)(?:\((\w+)\))?: (.*)$/.exec(l);
       if (!m) throw new Error(`scene ${typeof what === 'string' ? what : ''}: ${l}`);

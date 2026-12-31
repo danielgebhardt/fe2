@@ -7,6 +7,7 @@ import { bush, pine, tree } from './plants.ts';
 import { camp, causeway, cave, cellar, crags, crossing, crypt, feast, goods, hall, hay, home, pavilion, rampart, ruin, street } from './rooms.ts';
 import { chapel, mill, pen, sails } from './places.ts';
 import { barge, monolith } from './works.ts';
+import { boat, cabin, cairn, fold, lighthouse, loft, longhouse, nets, ridge, sledge } from './north.ts';
 
 const W = 19,
   H = 21;
@@ -17,7 +18,7 @@ type Deco = NonNullable<MapPicture['decor']>;
 /** how things shrink towards the horizon: the rows behind the fighters stand for ground that is much farther away */
 const far = (y: number) => (y < 0.9 ? 0.4 : y < 1.9 ? 0.55 : y < 2.9 ? 0.75 : 1);
 /** pictures for talks only, by name: none of them is a letter of the map */
-export const VIEWS = ['sea', 'sands', 'cliff', 'pens', 'bridge', 'mill', 'fort', 'ruin', 'feast', 'cellar', 'mere', 'stones', 'barge', 'sitting'];
+export const VIEWS = ['sea', 'sands', 'cliff', 'pens', 'bridge', 'mill', 'fort', 'ruin', 'feast', 'cellar', 'mere', 'stones', 'barge', 'sitting', 'ice', 'lead', 'krag', 'harbor', 'kitchen', 'room', 'fold'];
 /** what lies behind and before the two who fight, by the ground they stand on */
 export function backdrop(c: string, ground: string, seed: number): MapPicture {
   const m = Array.from({ length: H }, () => Array(W).fill('.') as string[]),
@@ -34,6 +35,11 @@ export function backdrop(c: string, ground: string, seed: number): MapPicture {
   if (c === 'cellar') {
     for (let y = 0; y < H; y++) put(y, 'i');
     deco.push((q, a) => cellar(q, 1.4 * DZ, a.style.wall, a.lamps, rng(seed + 5)));
+    return done();
+  }
+  if (c === 'kitchen' || c === 'room') {
+    for (let y = 0; y < H; y++) put(y, 'i');
+    deco.push((q, a) => cabin(q, 1.4 * DZ, a.lamps, c === 'kitchen', seed));
     return done();
   }
   if (ground === 'keep' || ground === 'tower' || ground === 'loft' || ground === 'palace') {
@@ -179,6 +185,75 @@ export function backdrop(c: string, ground: string, seed: number): MapPicture {
       deco.push((q) => causeway(q, 10, -0.05, 2.75 * DZ, 6.15 * DZ));
     }
     deco.push((q, a) => street(q, (x, y) => up(a, x, y), 2 * DZ, a.snow, seed));
+    return done();
+  }
+  if (ground === 'floe') {
+    // ice as far as one can see, pressed up into ridges here and there, and the lighthouse on its island
+    for (let y = 0; y < H; y++) put(y, (x) => (noise2(x * 0.45, y * 0.9 + seed, 7) > 0.52 ? '.' : '*'));
+    if (c === 'lead') for (let y = 2; y < 5; y++) put(y, '~');
+    const shore = ',>.f'.includes(c);
+    if (shore) line(0.5);
+    deco.push((q, a) => {
+      const n = rng(seed + 4);
+      if (c !== 'lead' && !shore) q.at(9.1, up(a, 9, 1), 0.4 * DZ, 0, 1.05, () => lighthouse(q, 0, 0, 0, a.lamps, true));
+      for (let i = 0; i < 9; i++) {
+        const x = -3 + i * 2.7 + n(),
+          y = c === 'lead' ? 0.4 : 1.2 + n() * 1.6;
+        q.at(x, up(a, x, y), y * DZ, 0, 1.1 + n() * 0.6, () => ridge(q, -0.5, 0, 0));
+      }
+      // pieces that float
+      if (c === 'lead')
+        for (let i = 0; i < 11; i++) {
+          const x = 1 + i * 1.7 + n(),
+            y = 2.5 + n() * 2.2;
+          q.at(x, -0.06, y * DZ, n() * 3, 1, () => q.box(0, 0, 0, 0.7 + n() * 0.6, 0.1, 0.4 + n() * 0.3, { ramp: 'ice', tone: 0.6, id: 225 }, { top: { ramp: 'snow', tone: 0.9, id: 225 } }));
+        }
+      else
+        for (const [x, y] of [
+          [6.6, 4.4],
+          [13.9, 4.1],
+        ] as const)
+          q.at(x, up(a, x, y), y * DZ, 0, 1.5, () => sledge(q, -0.5, 0, 0));
+    });
+    return done();
+  }
+  if (c === 'krag') {
+    // Krag Hall from outside: the longhouse, its lit windows, and the cairn before the door
+    line(0.35);
+    put(5, ':');
+    deco.push((q, a) => {
+      q.at(10.1, up(a, 9.7, 1.4), 1.5 * DZ, 0, 1.12, () => longhouse(q, -3.5, -1, 7, 2, 0, (x) => (x * 7 + seed) % 3 !== 0, [], a.lamps, a.snow));
+      cairn(q, 7.6, up(a, 7.6, 4.2), 4.2 * DZ, 1.25);
+    });
+    return done();
+  }
+  if (c === 'harbor' || 'ox09'.includes(c)) {
+    for (let y = 0; y < 4; y++) put(y, '~');
+    put(4, '=');
+    put(5, ':');
+    put(6, ':');
+    deco.push((q) => {
+      for (const [x, y] of [
+        [7.2, 2.5],
+        [9.7, 1.9],
+        [13.2, 2.6],
+        [2.6, 2.2],
+        [17, 2.1],
+      ] as const)
+        q.at(x, 0, y * DZ, 0, 1.6, () => boat(q, -0.5 + (x > 9 ? 0 : 0), -0.5, false));
+      q.at(5.9, 0, 5 * DZ, 0, 1.5, () => nets(q, -0.5, 0, 0));
+      q.at(12.4, 0, 4.4 * DZ, 0, 1.9, () => loft(q, -1.5, -0.5, 3, 1, 0));
+    });
+    return done();
+  }
+  if (c === 'fold' || c === '{') {
+    line(0.35);
+    deco.push((q, a) => {
+      const rows = { w: 60, h: 3, at: (_x: number, y: number) => (y === 1 ? '{' : '.') };
+      q.at(-3, up(a, 9, 3), 3.1 * DZ, 0, 1.5, () => {
+        for (let x = 0; x < 17; x++) if (x % 9 !== 7) fold(q, rows as never, x, 1, 0, a.snow);
+      });
+    });
     return done();
   }
   near();
@@ -476,6 +551,6 @@ export function arena(stage: Stage, c: string, ground: string, mood: string, see
   for (let i = 1; i < front; i++) back.rows.push(back.rows[back.rows.length - 1]!);
   const f = new Field(stage, { ...back, ground, seed: Math.abs(seed) + 11 });
   const sky = SKIES[mood] ?? SKIES.day!;
-  stage.sky = ['sea', 'sands', 'cliff', 'pens'].includes(c) ? { ...sky, hills: undefined, low: HAZE[mood] ?? sky.low } : sky;
+  stage.sky = ['sea', 'sands', 'cliff', 'pens'].includes(c) || (ground === 'floe' && !',>.f'.includes(c)) ? { ...sky, hills: undefined, low: HAZE[mood] ?? sky.low } : sky;
   return f;
 }

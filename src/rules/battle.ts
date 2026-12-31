@@ -1209,6 +1209,8 @@ export function perfect(b: Battle): boolean {
           ? !b.flags.alarm && b.units.some((u) => u.ai === 'watch')
           : false;
 }
+/** a battle in which nobody dies: whoever goes down in it only sits down */
+export const soft = (b: Battle) => !!(BATTLES[b.id]?.friendly || BATTLES[b.id]?.blunt);
 /** what the story may ask about later: the Sworn woke up, a leader was beaten, something was lost that could have been saved */
 export const witnessed = (b: Battle): string[] => [
   ...(b.flags.awake ? ['awake'] : []),
@@ -1221,7 +1223,7 @@ export const witnessed = (b: Battle): string[] => [
   // who has talked to whom in it
   ...(BATTLES[b.id]?.talks ?? []).filter((t) => b.flags[t.scene]).map((t) => `heard:${t.scene}`),
   // somebody who might have come along and was struck down, by the company or, a lord, by the others; one of a household whom everybody knows by name; and the captain of a garrison that can be woken
-  ...(BATTLES[b.id]?.friendly ? [] : b.units)
+  ...(soft(b) ? [] : b.units)
     .filter(
       (u) =>
         u.hp <= 0 &&
@@ -1230,7 +1232,7 @@ export const witnessed = (b: Battle): string[] => [
     )
     .map((u) => `fell:${u.id}`),
   // somebody who joined in the middle of it, was struck down as one of the company, and comes along afterwards all the same
-  ...(BATTLES[b.id]?.friendly
+  ...(soft(b)
     ? []
     : [...joins(BATTLES[b.id]!)].filter((id) => promised(b.id).includes(id) && b.units.some((u) => u.id === id && u.side === 'player' && u.hp <= 0))
   ).map((id) => `fell:${id}`),

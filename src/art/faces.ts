@@ -2,6 +2,7 @@
 import type { Sitter, Mood } from './portrait/index.ts';
 import { portrait } from './portrait/index.ts';
 import { gooseFace, houndFace } from './portrait/hound.ts';
+import { FACES } from '../story/faces.ts';
 import { CAST } from '../story/cast.ts';
 import { BOSSES, lookOf } from '../story/looks.ts';
 import { PEOPLE, villager } from '../story/people.ts';
@@ -9,7 +10,7 @@ import { crateFace } from './portrait/hound.ts';
 import type { Look } from '../figure/body.ts';
 export type { Mood } from './portrait/index.ts';
 /** the faces of those who have one of their own; `src/story/faces.ts` puts them in */
-export const SITTERS: Record<string, Sitter> = {};
+export const SITTERS: Record<string, Sitter> = { ...FACES };
 const kept = new Map<string, HTMLCanvasElement>();
 const who = (id: string): [Look, Sitter] => {
   if (id.startsWith('villager')) {

@@ -6,6 +6,7 @@ import type { Mount } from '../figure/beast.ts';
 import { ITEMS, type Item } from '../rules/data.ts';
 import type { Unit } from '../rules/types.ts';
 import { CAST } from './cast.ts';
+import { PEOPLE } from './people.ts';
 import { villager } from './villager.ts';
 
 type Team = { main: Ramp; second: Ramp; trim: Ramp; cape: Ramp; metal: Ramp };
@@ -166,11 +167,22 @@ export function woven(cls: string, trim: Ramp, o: Partial<Look>, n = 0): Look {
   return { ...L, ...W, sash: trim, ...(L.mount && { mount: { ...L.mount, coat: 'linen', mane: 'cloth', cloth: 'cloth', trim } }), ...o };
 }
 /** people who have a look of their own and are none of the company */
-export const BOSSES: Record<string, Look> = {};
+export const BOSSES: Record<string, Look> = {
+  torsten: own(
+    'huntsman',
+    { main: 'black', second: 'leather', trim: 'hide', cape: 'hide', metal: 'leather' },
+    { skin: 'skintan', hair: 'hairblack', style: 'long', hat: 'none', beard: 'full', beardRamp: 'hairsilver', cape: 'hide', capeLen: 0.8, tall: 1.08, broad: 1.16 },
+  ),
+  bolt: own(
+    'champion',
+    { main: 'yellow', second: 'white', trim: 'crimson', cape: 'crimson', metal: 'gold' },
+    { skin: 'skin', hair: 'hairblond', style: 'swept', hat: 'plume', hatTrim: 'crimson', beard: 'mustache', sash: 'crimson', capeLen: 0.9, tall: 1.05 },
+  ),
+};
 /** somebody who is met under another name, and who that is */
 export const LIKE: Record<string, string> = {};
 /** the animals of those who ride */
-export const MOUNTS: Record<string, Mount> = {};
+export const MOUNTS: Record<string, Mount> = { fern: horse('horsebay', 'teal', 'orange', 'hairblond') };
 const cartLook = (n: number): Look =>
   ({
     skin: pick(SKIN, n),
@@ -320,6 +332,7 @@ export function lookOf(u: Pick<Unit, 'id' | 'cls' | 'side' | 'sworn'> & Partial<
   if (u.cls === 'crate') return CRATE;
   if (u.look === 'cloth') return woven(u.cls, 'crimson', {}, seedOf(u.id));
   if (BOSSES[u.id]) return BOSSES[u.id]!;
+  if (PEOPLE[u.id]) return PEOPLE[u.id]!.look;
   if (u.cls === 'townsfolk') return BOSSES[u.face ?? ''] ?? villager(`villager:${u.id}`).look;
   // (somebody out of the crowd looks the same on the field and in the speech box)
   if (u.face?.startsWith('villager:')) {
