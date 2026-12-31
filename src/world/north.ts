@@ -550,6 +550,16 @@ export function cairn(m: Mesh, x: number, y: number, z: number, k = 1) {
     const t = i / 16,
       a = i * 2.4,
       r = 0.42 * (1 - t) * k;
-    m.ball(x + Math.cos(a) * r, y + (0.08 + t * 0.62) * k, z + Math.sin(a) * r * 0.6, 0.17 * k, 0.11 * k, 0.14 * k, { ramp: i % 3 ? 'rock' : 'rockwarm', pat: 'rock', tone: 0.2, id: newId() }, 7, 5);
+    m.ball(
+      x + Math.cos(a) * r,
+      y + (0.08 + t * 0.62) * k,
+      z + Math.sin(a) * r * 0.6,
+      0.17 * k,
+      0.11 * k,
+      0.14 * k,
+      { ramp: i % 3 ? 'rock' : 'rockwarm', pat: 'rock', tone: 0.2, id: newId() },
+      7,
+      5,
+    );
   }
 }

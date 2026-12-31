@@ -11,7 +11,6 @@ import { doze, inStep, march } from './column.ts';
 import { bars, shift } from './ground.ts';
 import { called, drift, relief } from './feats.ts';
 import { ahead, harden, lend, missed, stern, unlend, WELL, type Lead } from './pace.ts';
-import { sink } from './trials.ts';
 import { BOOK } from './book.ts';
 import { checkIn, useful } from './tower.ts';
 import type { Battle, Carried, Side, Unit } from './types.ts';
@@ -461,7 +460,6 @@ export function start(
     const first = d.held.or.find(([id]) => units.some((u) => u.id === id))?.[0];
     for (const u of units) if (u.side === 'player' && !d.held.but.includes(u.id) && u.id !== first) u.held = CALLS;
   }
-  sink(b);
   shift(b); // the ground as it is on the first turn: nobody plans a way over what is gone when the battle begins
   const own = units.filter((u) => u.side === 'player' && placed.has(u.id));
   // (each bank for itself, or one of the two would be left with fewer people)

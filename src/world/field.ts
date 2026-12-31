@@ -69,7 +69,7 @@ export const GROUNDS: Record<
   /** the first weeks after the snow: last year's grass, mud, hardly a leaf */
   thaw: {
     g: { ground: 'grassdry', road: 'mud', sand: 'rockwarm', bank: 'mud', cliff: 'rock', floor: 'mud' },
-    leaf: ['olive', 'olive', 'bark'],
+    leaf: ['olive', 'olive', 'leaf'],
     pine: 'pine',
     rock: 'rock',
     roof: 'slate',

@@ -18,6 +18,7 @@ import { brings, RULES, type Rule } from '../rules/tower.ts';
 import { armed, cls, item, staves } from '../rules/battle.ts';
 import { FIRST, pressing, season, type Place } from '../story/route.ts';
 import { itemIcon } from '../art/icons.ts';
+import { blunted, stoolsFor } from '../rules/stools.ts';
 import { losing } from './battlemenu.ts';
 import { button, el, hide, quotes, show } from './dom.ts';
 import { unitPage, weaponFacts } from './cards.ts';
@@ -408,6 +409,7 @@ export function prepare(app: App, g: Game, d: Def, go: (picked: string[] | null)
               )
             : null,
           el('span', 'losing', quotes(losing(d))),
+          d.blunt ? el('span', {}, quotes(blunted(d, stoolsFor(d.id, (few ? on.size : all.length) + Object.keys(d.along ?? {}).length))!)) : null,
           ahead ? el('span', { class: 'ahead' }, ahead) : null,
         ),
         ...advice(g, d).map((t) => el('div', 'news advice', el('span', {}, quotes(t)))),

@@ -1,5 +1,6 @@
 /** The menu during a battle, in three parts: how it stands, who is here, settings. */
 import { leadName } from '../story/lead.ts';
+import { blunted, list, neededNames } from '../rules/stools.ts';
 import type { Fight } from '../game/fight.ts';
 import { button, el } from './dom.ts';
 import { sheet } from './pages.ts';
@@ -13,7 +14,7 @@ import { howOf, type Def } from '../story/battles.ts';
 import type { Unit } from '../rules/types.ts';
 
 /** how it is lost: always said, also where another text explains how the battle works */
-export const losing = (d: Def) => d.lose ?? `Lost if ${leadName()} falls.`;
+export const losing = (d: Def) => d.lose ?? `Lost if ${list(neededNames(d, leadName()), 'or')} falls.`;
 const PARTS = [
   ['goal', 'Goal'],
   ['people', 'People'],
@@ -42,6 +43,7 @@ export function battleMenu(f: Fight, part: typeof last = 'goal') {
       d.how ? el('span', {}, howOf(d, b)) : null,
       aided(d, b) ? el('span', {}, aided(d, b)!) : null,
       el('span', 'losing', losing(d)),
+      d.blunt ? el('span', {}, blunted(d, b.stools)!) : null,
     ),
     el(
       'div',

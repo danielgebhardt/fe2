@@ -6,11 +6,7 @@ import { face } from '../art/faces.ts';
 /** the parts of a line of a scene: `caption | line | line` */
 export const partsOf = (t: string) => t.split('|').map((q) => q.trim());
 /** a letter without its marks, for the page with what was said */
-export const plainLetter = (t: string) =>
-  partsOf(t)
-    .slice(1)
-    .join(' ')
-    .replace(/[{}*]/g, '');
+export const plainLetter = (t: string) => partsOf(t).slice(1).join(' ').replace(/[{}*]/g, '');
 /** A letter. What stands in `{…}` was changed by somebody on the way, and is marked, every time. */
 export function letterSheet(t: string): HTMLElement {
   const [caption = '', ...lines] = partsOf(t);

@@ -5,7 +5,7 @@ import { boatsNext, drift } from './feats.ts';
 import { snuffed } from './names.ts';
 import { aboard } from './setup.ts';
 import { scratch } from './notches.ts';
-import { next } from './trials.ts';
+import { next, sink } from './trials.ts';
 import type { Battle, Unit } from './types.ts';
 
 /** `rows` is the map in its other state, which begins on turn `first`, lasts `stay[1]` turns, and then the first state comes back for `stay[0]` */
@@ -141,6 +141,10 @@ export const flowName = (b: Battle): string => {
 /** the ground as it has to be on this turn. Water carries whoever it catches to the nearest dry tile and bruises them; a gate waits for whoever stands in it. */
 export function shift(b: Battle): Washed & { boats?: Sailed } {
   const d = BATTLES[b.id];
+  if (d?.sinks) {
+    const s = sink(b);
+    return { tiles: s.tiles, washed: s.wet };
+  }
   if (d?.boats && b.turn > 1) {
     const s = drift(b);
     return { tiles: [], washed: [], boats: { ...s, units: s.came.flatMap((i) => aboard(b, i)) } };

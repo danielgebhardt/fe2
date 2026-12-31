@@ -31,7 +31,11 @@ const simple = ({ act: a, ...p }: Pl): Plan => ({
           ? { k: 'drink', c: a.w! }
           : a.k === 'feat'
             ? { k: 'feat', f: a.f! }
-            : { k: 'wait' },
+            : a.k === 'pick'
+              ? { k: 'feat', f: { k: 'lift', v: a.v! } }
+              : a.k === 'put'
+                ? { k: 'feat', f: { k: 'set', x: a.at![0], y: a.at![1] } }
+                : { k: 'wait' },
 });
 /** what the careful player of `tools/person.ts` would do */
 export const careful = (b: Battle, u: Unit, pass: number): Plan => simple(wise(b, u, pass));
@@ -58,7 +62,7 @@ const DEEDS = [
   'Open',
 ];
 /** (a button may say more than its first word: "Call, 1 of 2") */
-export const isDeed = (t: string) => DEEDS.includes(t) || /^Call\b/.test(t);
+export const isDeed = (t: string) => DEEDS.includes(t) || /^(Call|Point of order)\b/.test(t);
 /** the next tap; says what it did */
 export function step(bn: { app: import('../src/game/app.ts').App; game: import('../src/game/campaign.ts').Campaign }): string {
   const veil = shown('.veil'),
@@ -89,6 +93,13 @@ export function step(bn: { app: import('../src/game/app.ts').App; game: import('
       fell++;
     }
     return yes ? 'ANEW' : did('begins again');
+  }
+  // (several people could be picked up: the one who was meant)
+  const cards = veil && want?.act.k === 'feat' && want.act.f.k === 'lift' ? [...veil.querySelectorAll<HTMLElement>('.ask .list .unit')] : [];
+  if (cards.length) {
+    const name = want!.act.k === 'feat' && want!.act.f.k === 'lift' ? want!.act.f.v.name : '';
+    (cards.find((e) => e.textContent!.includes(name)) ?? cards[0]!).click();
+    return did('picks');
   }
   if (veil) {
     const b = veil.querySelector<HTMLElement>('#yes, #retry, #battle, .ask .btn.main');

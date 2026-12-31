@@ -59,33 +59,32 @@ import { Stage } from '../gfx/stage.ts';
 import { Figure } from '../figure/figure.ts';
 import { pose } from '../figure/rig.ts';
 import { lookOf } from '../story/looks.ts';
-import { Standard } from '../world/standard.ts';
 import { DZ } from '../gfx/stage.ts';
 
+/** the frozen strait in the evening: a lighthouse, and two people who stand a long way apart */
 class TitleScene implements Scene {
   busy = false;
   t = 0;
   field: Field;
-  private flag: Standard;
-  private who: Figure;
+  private who: Figure[];
   constructor(private app: App) {
     const s = app.stage;
     s.fresh(0);
-    this.field = arena(s, 'K', 'green', 'morning', 8, 4);
-    s.mood = { ...MOODS.morning!, vignette: 0.2 };
+    this.field = arena(s, 'ice', 'floe', 'snowdusk', 8, 4);
+    s.mood = { ...MOODS.snowdusk!, vignette: 0.2 };
     s.dirty();
-    const up = (x: number, y: number) => this.field.land.height(x, y),
-      x = MIDDLE - 0.98,
-      y = 6.7;
-    // she stands with one hand on the pole and looks out over the country, and the wind blows from behind her
-    this.who = new Figure(s, lookOf(hero('tamsin')), false, 1.72);
-    this.who.yaw = 0.62;
-    this.who.wind.set(8.5, 0.6, 0);
-    this.who.at.set(x, up(x, y), y * DZ);
-    this.who.pose = pose({ rh: [0.62, 0.34, 0.5], lh: [-0.42, -0.62, 0.34], head: [0.16, -0.05, 0], rf: [-0.05, 0, 0.1], lf: [0.07, 0, -0.08], twist: -0.12 });
-    for (let i = 0; i < 40; i++) this.who.update(1 / 30);
-    const h = this.who.hand();
-    this.flag = new Standard(s, h.x, up(h.x, y) - 0.02, (h.z - 0.03) / DZ);
+    const up = (x: number, y: number) => this.field.land.height(x, y);
+    this.who = Object.keys(TROOPS).map((id, i) => {
+      const f = new Figure(s, lookOf(hero(id)), false, 1.3),
+        x = MIDDLE + (i ? 1.5 : -1.5),
+        y = 6.1;
+      f.yaw = i ? -1.25 : 1.25;
+      f.wind.set(6, 0.5, 0);
+      f.at.set(x, up(x, y), y * DZ);
+      f.pose = pose({ rh: [0.4, -0.7, 0.1], lh: [-0.4, -0.7, 0.1], head: [0, -0.02, 0] });
+      for (let k = 0; k < 40; k++) f.update(1 / 30);
+      return f;
+    });
     app.scene = this;
     this.resize();
   }
@@ -102,10 +101,11 @@ class TitleScene implements Scene {
     this.t += dt;
     this.app.stage.cx = MIDDLE + this.aside + Math.sin(this.t * 0.07) * 0.2;
     this.field.step(this.app.stage.time);
-    this.flag.step(dt);
-    this.who.gait.breath = Math.sin(this.t * 1.8) * 0.5 + 0.5;
-    this.who.wind.x = 8.5 + Math.sin(this.t * 1.3) * 3 + Math.sin(this.t * 0.47) * 1.5;
-    this.who.update(dt);
+    this.who.forEach((f, i) => {
+      f.gait.breath = Math.sin(this.t * 1.8 + i * 1.7) * 0.5 + 0.5;
+      f.wind.x = 6 + Math.sin(this.t * 1.3 + i) * 3;
+      f.update(dt);
+    });
   }
   close() {
     const s = this.app.stage,
@@ -431,7 +431,7 @@ export class Campaign {
       sfx('level');
       await notice(
         this.app,
-        `${nameOf(raised)} is a Banneret now. She rides, she may carry a lance as well, and ${
+        `${nameOf(raised)} is promoted. She rides, she may carry a lance as well, and ${
           level > 1 ? `with everything she had saved up she is at level ${level} of her new class already.` : 'she starts again at level 1 with better numbers.'
         }`,
       );

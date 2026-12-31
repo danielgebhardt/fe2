@@ -18,7 +18,29 @@ type Deco = NonNullable<MapPicture['decor']>;
 /** how things shrink towards the horizon: the rows behind the fighters stand for ground that is much farther away */
 const far = (y: number) => (y < 0.9 ? 0.4 : y < 1.9 ? 0.55 : y < 2.9 ? 0.75 : 1);
 /** pictures for talks only, by name: none of them is a letter of the map */
-export const VIEWS = ['sea', 'sands', 'cliff', 'pens', 'bridge', 'mill', 'fort', 'ruin', 'feast', 'cellar', 'mere', 'stones', 'barge', 'sitting', 'ice', 'lead', 'krag', 'harbor', 'kitchen', 'room', 'fold'];
+export const VIEWS = [
+  'sea',
+  'sands',
+  'cliff',
+  'pens',
+  'bridge',
+  'mill',
+  'fort',
+  'ruin',
+  'feast',
+  'cellar',
+  'mere',
+  'stones',
+  'barge',
+  'sitting',
+  'ice',
+  'lead',
+  'krag',
+  'harbor',
+  'kitchen',
+  'room',
+  'fold',
+];
 /** what lies behind and before the two who fight, by the ground they stand on */
 export function backdrop(c: string, ground: string, seed: number): MapPicture {
   const m = Array.from({ length: H }, () => Array(W).fill('.') as string[]),
@@ -206,7 +228,9 @@ export function backdrop(c: string, ground: string, seed: number): MapPicture {
         for (let i = 0; i < 11; i++) {
           const x = 1 + i * 1.7 + n(),
             y = 2.5 + n() * 2.2;
-          q.at(x, -0.06, y * DZ, n() * 3, 1, () => q.box(0, 0, 0, 0.7 + n() * 0.6, 0.1, 0.4 + n() * 0.3, { ramp: 'ice', tone: 0.6, id: 225 }, { top: { ramp: 'snow', tone: 0.9, id: 225 } }));
+          q.at(x, -0.06, y * DZ, n() * 3, 1, () =>
+            q.box(0, 0, 0, 0.7 + n() * 0.6, 0.1, 0.4 + n() * 0.3, { ramp: 'ice', tone: 0.6, id: 225 }, { top: { ramp: 'snow', tone: 0.9, id: 225 } }),
+          );
         }
       else
         for (const [x, y] of [
@@ -551,6 +575,9 @@ export function arena(stage: Stage, c: string, ground: string, mood: string, see
   for (let i = 1; i < front; i++) back.rows.push(back.rows[back.rows.length - 1]!);
   const f = new Field(stage, { ...back, ground, seed: Math.abs(seed) + 11 });
   const sky = SKIES[mood] ?? SKIES.day!;
-  stage.sky = ['sea', 'sands', 'cliff', 'pens'].includes(c) || (ground === 'floe' && !',>.f'.includes(c)) ? { ...sky, hills: undefined, low: HAZE[mood] ?? sky.low } : sky;
+  stage.sky =
+    ['sea', 'sands', 'cliff', 'pens'].includes(c) || (ground === 'floe' && !',>.f'.includes(c))
+      ? { ...sky, hills: undefined, low: HAZE[mood] ?? sky.low }
+      : sky;
   return f;
 }

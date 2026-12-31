@@ -69,7 +69,12 @@ export const WHO: Who[] = [
   },
   {
     id: 'bodil',
-    told: [{ from: 'b0', text: 'The cook at Krag Hall. She was a shield bearer in the Ice War, and she has looked after Arlo since he came.' }],
+    told: [
+      {
+        from: 'b0',
+        text: "The housekeeper of Krag Hall. She stood in the shield line when she was young. She was Ragna's nurse, and has looked after Arlo since the day after Ragna left.",
+      },
+    ],
   },
   {
     id: 'einar',
@@ -100,31 +105,78 @@ export const WHO: Who[] = [
       },
     ],
   },
-  { id: 'siv', told: [{ from: 'b1', text: 'A hunter at Krag Hall. She says very little. She has left the house to bring Arlo to safety.' }] },
+  {
+    id: 'siv',
+    told: [
+      {
+        from: 'b1',
+        text: "A seal hunter who never says more than she has to. She helps Arlo because he once carried a letter for her mother, who couldn't read.",
+      },
+    ],
+  },
   {
     id: 'torsten',
-    told: [{ from: 'b1', text: "The Queen's hunter. He follows a trail until it ends, and he has never come home without what he was sent for." }],
+    told: [{ from: 'b1', text: 'The huntsman of Krag Hall. He believes in the word, and in nothing else. He has never lost a trail.' }],
   },
-  { id: 'tilda', told: [{ from: 'b2', text: 'She rides with the mail along the coast of Vardal, knows everybody, and talks to all of them.' }] },
+  {
+    id: 'tilda',
+    told: [
+      {
+        from: 'b2',
+        text: 'A healer in Sildvik, and the ninth of nine daughters. She likes to talk, and she has never been able to keep a secret. She says so beforehand.',
+      },
+    ],
+  },
   {
     id: 'egil',
-    told: [{ from: 'b2', text: 'He mends nets in Sildvik and gives lost people a place in his loft. In the Ice War he was a soldier.' }],
+    told: [
+      {
+        from: 'b2',
+        text: "A big fisherman in Sildvik who laughs easily. He was on the ice in the Ice War, and hasn't set foot on it since. He took Arlo in and hid him in his loft.",
+      },
+    ],
   },
   {
     id: 'queen',
     thing: 'The Queen of Vardal',
     told: [{ from: 'b1', text: 'She rules Vardal. In April the clans meet on the Stone Field, and she will give her word there for war or against it.' }],
   },
-  { id: 'harriet', told: [{ from: 'b3', text: "Arlo's mother. She runs the farm Larkmoor in Estmark, and she raised Ragna." }] },
+  {
+    id: 'harriet',
+    told: [
+      { from: 'b3', text: "Arlo's mother. She runs the farm Larkmoor in Estmark, and she raised Ragna." },
+      {
+        from: 'b4+',
+        text: "Arlo's mother. She runs the farm Larkmoor in Estmark, and she raised Ragna. She signed the Peace, with the sentence in it that says that the guest has to die.",
+      },
+    ],
+  },
+  {
+    id: 'winnie',
+    told: [{ from: 'b4', text: "Harriet's daughter, and Arlo's sister. She was born after he left. She has a long list of questions for him." }],
+  },
+  {
+    id: 'lieutenant',
+    thing: 'The silent lieutenant',
+    told: [{ from: 'b0', text: "She wears the white coat of the Strait Guard, carries Josephine's cups, and never says a word." }],
+  },
   {
     id: 'leonard',
     thing: 'Leonard Hale',
     told: [{ from: 'b3', by: 'ragna', text: "Harriet's husband and Arlo's father. He died four years ago. Arlo hasn't been told, as far as Ragna knows." }],
   },
-  { id: 'morris', told: [{ from: 'b3', text: 'An old soldier who works on the farm Larkmoor. He expects the worst every day and carries a rope for it.' }] },
+  {
+    id: 'morris',
+    told: [{ from: 'b3', text: 'The gardener of the Hales, and a soldier in the Ice War. He expects the worst, and is pleasantly surprised every day.' }],
+  },
   {
     id: 'kestrel',
-    told: [{ from: 'b3', text: 'A healer who grew up in the abbey of Saint Avis. She counts every wound, and remembers who got it by being foolish.' }],
+    told: [
+      {
+        from: 'b3',
+        text: 'A surgeon who was a foundling in the abbey of Saint Avis, where everybody is named after a bird. She keeps a list of who owes her a sensible decision.',
+      },
+    ],
   },
   {
     id: 'three',
@@ -133,36 +185,50 @@ export const WHO: Who[] = [
       { from: 'b3', text: 'Estmark has no king. Three people speak for it: Barnard Pike, Lady Cressida and Abbess Sparrow. All three have to sign a law.' },
     ],
   },
-  { id: 'pike', told: [{ from: 'b3', text: 'One of the Three who speak for Estmark. He is a loud man who is quick to be sure.' }] },
-  { id: 'cressida', told: [{ from: 'b3', text: 'One of the Three who speak for Estmark. She counts votes, and money, and usually both.' }] },
+  {
+    id: 'pike',
+    told: [{ from: 'b3', text: 'One of the Three who speak for Estmark, chosen by the city. A friendly man who always agrees with whoever spoke last.' }],
+  },
+  {
+    id: 'cressida',
+    told: [
+      {
+        from: 'b3',
+        text: 'One of the Three who speak for Estmark. She is always worried, and votes for whatever sounds safest. She never signs for anybody else.',
+      },
+    ],
+  },
   {
     id: 'sparrow',
     told: [
       {
         from: 'b3',
-        text: 'One of the Three who speak for Estmark, and the head of the abbey of Saint Avis. She is very old and hears more than people think.',
+        text: 'One of the Three who speak for Estmark, and the abbess of Saint Avis. She is very old, and she votes no on principle.',
       },
     ],
   },
   {
     id: 'zeb',
-    told: [{ from: 'b4', text: "He has robbed mail coaches for years and knows every seal there is. He can't read, and he is a little sensitive about it." }],
+    told: [{ from: 'b4', text: "A thief who opens letters so well that nobody notices, and puts them back. He knows every kind of seal. He can't read." }],
   },
   {
     id: 'fern',
     told: [
       {
         from: 'b4',
-        text: "She rides with the volunteers of Larkmoor and is Ragna's friend. She has been engaged to Linus for six years, and they have never agreed on a date.",
+        text: "A rider from the country around Larkmoor who does everything fast. She has been engaged to Linus for six years, because they can't agree on a date.",
       },
     ],
   },
-  { id: 'octavia', told: [{ from: 'b4', text: 'She is paid to object: in Estmark somebody has to speak against every law before it is signed.' }] },
+  {
+    id: 'octavia',
+    told: [
+      { from: 'b4', text: 'An advocate from Calloway, the city of the Three. She argues both sides of every case so well that she never knows who was right.' },
+    ],
+  },
   {
     id: 'bolt',
-    told: [
-      { from: 'b4', text: "Captain of the volunteers of Larkmoor. He owns a scar and tells everybody about it. He doesn't like what he has been sent to do." },
-    ],
+    told: [{ from: 'b4', text: 'Captain Rufus Bolt of the Volunteers. He has a splendid uniform, and has never seen a battle.' }],
   },
   {
     id: 'peace',

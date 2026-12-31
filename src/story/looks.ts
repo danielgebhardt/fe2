@@ -171,7 +171,18 @@ export const BOSSES: Record<string, Look> = {
   torsten: own(
     'huntsman',
     { main: 'black', second: 'leather', trim: 'hide', cape: 'hide', metal: 'leather' },
-    { skin: 'skintan', hair: 'hairblack', style: 'long', hat: 'none', beard: 'full', beardRamp: 'hairsilver', cape: 'hide', capeLen: 0.8, tall: 1.08, broad: 1.16 },
+    {
+      skin: 'skintan',
+      hair: 'hairblack',
+      style: 'long',
+      hat: 'none',
+      beard: 'full',
+      beardRamp: 'hairsilver',
+      cape: 'hide',
+      capeLen: 0.8,
+      tall: 1.08,
+      broad: 1.16,
+    },
   ),
   bolt: own(
     'champion',

@@ -343,6 +343,8 @@ export const whyLost = (b: Battle): string | undefined => {
     m = meeting(b);
   if (b.units.some((u) => u.lead && u.hp <= 0)) return d.friendly || d.guests ? d.lostText : undefined;
   if ((stoolsLeft(b) ?? 0) < 0) return 'Too many of your people are out of the fight.';
+  const one = lostOne(b);
+  if (one && !d.lostText) return `${one.name} was struck down.`;
   if (spent(b)) return d.spentText ?? d.lostText;
   if (speechless(b)) return 'Nobody is left on the field who could talk to her.';
   return m && d.lostText ? `${tooLate(m)} ${d.lostText}` : d.lostText;
