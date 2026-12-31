@@ -7,14 +7,26 @@ import { BATTLES } from '../story/battles.ts';
 import * as R from '../rules/battle.ts';
 import { marked } from '../rules/ground.ts';
 import { aided, stowed } from '../rules/setup.ts';
+import { isTrial } from '../rules/trials.ts';
+import { FIRST } from '../story/route.ts';
 import { gloomed } from '../rules/dark.ts';
 import { payday } from '../rules/feats.ts';
 import type { Battle } from '../rules/types.ts';
 
-/** notices of the first turn */
+/** notices: of the first turn, but for `bare`, which is said once, in the turn in which it is so */
 export const NOTICES: Record<string, (b: Battle) => string[]> = {
   aid: (b) => [aided(BATTLES[b.id]!, b) ?? []].flat(),
   gave: stowed,
+  bare: (b) =>
+    R.bare(b)
+      ? [
+          `Nobody here has a weapon left to fight with. The menu can take you ${
+            b.id === FIRST.battle || isTrial(b)
+              ? 'back to the first turn of this battle'
+              : 'back to the map, where you can bring other weapons and begin this battle anew'
+          }.`,
+        ]
+      : [],
 };
 /** the text of one of them, by its name and number (`gave:1`) */
 export const noticed = (b: Battle, id: string): string | undefined => {
@@ -23,7 +35,9 @@ export const noticed = (b: Battle, id: string): string | undefined => {
 };
 /** those that have something to say in this battle, each text by itself */
 export const notices = (b: Battle): string[] | undefined => {
-  const l = b.turn === 1 ? Object.keys(NOTICES).flatMap((k) => NOTICES[k]!(b).map((_, i) => `${k}:${i}`)) : [];
+  const l = Object.keys(NOTICES)
+    .filter((k) => (k === 'bare' ? !b.flags.bare : b.turn === 1))
+    .flatMap((k) => NOTICES[k]!(b).map((_, i) => `${k}:${i}`));
   return l.length ? l : undefined;
 };
 const GOALS = ['meet', 'wake', 'corners', 'paper', 'leave', 'bells', 'boats', 'moot', 'winch', 'herd', 'save', 'sight', 'join', 'keep', 'ferry', 'clear'];
@@ -49,12 +63,13 @@ export function due(b: Battle): string[] {
   if (first) {
     say(d.dark, d.dark?.fog ? 'fog' : 'dark');
     say(gloomed(b), 'gloom');
-    say(true, ...(b.untold ?? []).filter((k) => noticed(b, k)));
+    say(true, ...(b.untold ?? []).filter((k) => !k.startsWith('bare') && noticed(b, k)));
     say(d.life && R.byId(b, d.life)?.firm, 'life');
     say(d.house, d.house?.lesson ?? 'house');
     say(d.logs, 'logs');
     say(d.dives, 'dives');
   }
+  say(true, ...(b.untold ?? []).filter((k) => k.startsWith('bare') && noticed(b, k)));
   if (b.told?.length) say(true, 'orders');
   else say(payday(b).size, 'pays');
   say(first && b.units.some((u) => u.clever && u.side === 'enemy'), 'clever');

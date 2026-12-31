@@ -22,6 +22,7 @@ type Fight = {
   b: Battle;
   state: string;
   busy: boolean;
+  canChoose: boolean;
   plan: { u: Unit; reach: Map<number, unknown>; canto: boolean } | null;
   left: boolean;
   view: View & { look: (x: number, y: number, at: boolean) => void };
@@ -248,6 +249,7 @@ const click = (e: HTMLElement | undefined, what?: string) => {
   return t;
 };
 let /** has had enough of this battle and wants to begin it again */ anew = false,
+  /** goes back to the map for other weapons */ rearm = false,
   /** what somebody is about to drink, by its place in their bag */ sip: { at: number; n: number } | null = null,
   rest = 0;
 /** a page over the map or the battle: anything on it, and before long the way out */
@@ -283,6 +285,11 @@ function lost(e: HTMLElement): string {
 function over(e: HTMLElement): string {
   if (visible('#retry', e).length) return lost(e);
   const yes = visible('#yes', e)[0];
+  if (rearm) {
+    if (!yes) return click(visible('#rearm', e)[0]);
+    rearm = false;
+    return click(yes, 'goes for other weapons');
+  }
   if (anew) {
     if (!yes) return click(visible('#again', e)[0]);
     anew = false;
@@ -334,6 +341,11 @@ function battle(f: Fight): string {
       plan = null;
       tile(on.x, on.y);
       return `goes on: ${on.id}`;
+    }
+    // nobody has anything left to strike with: the way that the notice names
+    if (R.bare(b) && f.canChoose) {
+      rearm = true;
+      return click(visible('#menu')[0]);
     }
     // whoever gets nowhere begins the battle again
     if (b.turn > 30) {

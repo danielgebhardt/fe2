@@ -161,6 +161,8 @@ export const canUse = (u: Unit, i: Item) => {
 };
 export const weapons = (u: Unit) => u.items.filter((c) => isWeapon(item(c)) && canUse(u, item(c)));
 export const staves = (u: Unit) => u.items.filter((c) => item(c).kind === 'staff' && canUse(u, item(c)));
+/** nobody of the company who still stands has anything left to strike with, so a battle that needs it can't be won any more (nobody's own weapon is sure to last) */
+export const bare = (b: Battle): boolean => b.units.filter((u) => u.side === 'player' && u.hp > 0).every((u) => !weapons({ ...u, status: undefined }).length);
 /** what somebody fights back with */
 export const armed = (u: Unit) => weapons(u)[0];
 export const inRange = (i: Item, d: number) => !!i.range && d >= i.range[0] && d <= i.range[1];

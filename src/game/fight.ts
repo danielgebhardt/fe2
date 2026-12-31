@@ -1080,6 +1080,7 @@ export class Fight implements Scene {
       if (await this.check()) return;
       delete b.dawn;
       b.untold = notices(b);
+      if (b.untold?.includes('bare:0')) b.flags.bare = true;
       this.keep(b, true);
       await this.instruct();
       this.idle();

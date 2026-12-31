@@ -9,6 +9,7 @@ import { readKeys } from './help.ts';
 import { settingsList } from './settings.ts';
 import { unitCard, unitPage } from './cards.ts';
 import { sfx } from '../audio/sfx.ts';
+import { bare } from '../rules/battle.ts';
 import { aided } from '../rules/setup.ts';
 import { howOf, type Def } from '../story/battles.ts';
 import type { Unit } from '../rules/types.ts';
@@ -103,6 +104,11 @@ export function battleMenu(f: Fight, part: typeof last = 'goal') {
                     ),
                   { id: 'before' },
                 )
+              : null,
+            f.canChoose && bare(b)
+              ? button('Back to the map for other weapons', () => back('map', 'Go back to the map? This battle begins anew when you come back.', 'Go back'), {
+                  id: 'rearm',
+                })
               : null,
             button('Start the battle over', () => back('again', 'Begin this battle again from the first turn?', 'Start over'), { id: 'again' }),
           ),
