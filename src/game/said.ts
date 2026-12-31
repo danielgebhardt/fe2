@@ -20,6 +20,14 @@ export function recall(g: Game) {
     /* nothing was said */
   }
 }
+/** another game takes this slot, or an earlier copy of the same one: what was said there isn't its past */
+export function forget(slot: number) {
+  try {
+    localStorage.removeItem(key(slot));
+  } catch {
+    /* forbidden */
+  }
+}
 export function hear(who: string, text: string) {
   if (!text && !list.at(-1)?.text) return;
   list.push({ who, text });

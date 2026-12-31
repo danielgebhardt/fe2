@@ -21,6 +21,8 @@ const FIRST: Record<string, string[]> = {
   'turns-wide': ['e2e/turns.ts', '740x360'],
   round: ['e2e/round.ts'],
   books: ['e2e/books.ts'],
+  saving: ['e2e/saving.ts', '360x640'],
+  'saving-wide': ['e2e/saving.ts', '740x360'],
   pace: ['e2e/pace.ts', '360x640'],
   between: ['e2e/between.ts', '412x892'],
   'between-small': ['e2e/between.ts', '360x640'],
@@ -59,6 +61,9 @@ const OWN: Record<string, string[]> = {
   told: ['e2e/told.ts', '360x640'],
   marks: ['e2e/marks.ts'],
   top: ['e2e/top.ts'],
+  hands: ['e2e/hands.ts'],
+  saving: ['e2e/saving.ts', '360x640'],
+  'saving-wide': ['e2e/saving.ts', '740x360'],
   speech: ['tools/speech.ts'],
   battery: ['e2e/battery.ts'],
 };

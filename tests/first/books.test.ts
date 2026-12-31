@@ -1,6 +1,26 @@
 /** What is kept and what is never lost: slots that can't be read, a second window, the replaced game, a defeat, a game as text. */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { aside, damaged, erase, fresh, keep, load, newest, onClash, repair, settle, type Game } from '../../src/game/save.ts';
+import {
+  aside,
+  damaged,
+  erase,
+  fresh,
+  giveUp,
+  insist,
+  keep,
+  load,
+  newest,
+  onClash,
+  onTrouble,
+  raw,
+  repair,
+  retry,
+  settle,
+  unsaved,
+  type Game,
+} from '../../src/game/save.ts';
+import { NOTICES } from '../../src/game/due.ts';
+import { hear, keepSaid, recall, said } from '../../src/game/said.ts';
 import { pack, unpack } from '../../src/game/transfer.ts';
 import { trial } from '../../src/game/trial.ts';
 import { KEY } from '../../src/name.ts';
@@ -8,10 +28,14 @@ import { start } from '../../src/rules/setup.ts';
 import { open, PLACES } from '../../src/story/route.ts';
 
 const box = new Map<string, string>();
+let full: (k: string) => boolean = () => false;
 Object.assign(globalThis, {
   localStorage: {
     getItem: (k: string) => box.get(k) ?? null,
-    setItem: (k: string, v: string) => void box.set(k, v),
+    setItem: (k: string, v: string) => {
+      if (full(k)) throw new Error('QuotaExceededError');
+      box.set(k, v);
+    },
     removeItem: (k: string) => void box.delete(k),
   },
 });
@@ -21,7 +45,10 @@ const plain = <T>(x: T) => JSON.parse(JSON.stringify(x)) as T,
   again = (g: unknown) => repair(plain(g), 1)!;
 beforeEach(() => {
   box.clear();
+  full = () => false;
+  giveUp();
   onClash(() => {});
+  onTrouble(() => {});
 });
 
 describe('the slots', () => {
@@ -58,8 +85,9 @@ describe('the slots', () => {
     keep(a);
     expect(told).toBe(1);
     expect(load(1)!.done).toEqual(['p0', 'c1']);
-    keep(a, true);
+    expect(insist()).toBe(true);
     expect(load(1)!.co.gold).toBe(9);
+    expect(aside()!.done, 'the other one can be brought back').toEqual(['p0', 'c1']);
     keep(a);
     expect(told).toBe(1);
   });
@@ -82,6 +110,86 @@ describe('the slots', () => {
     expect(t).toContain('FE2GAME1.');
     expect(await unpack(t.replace('FE2GAME1.', 'BANNERET1.'))).toBeNull();
   });
+});
+describe('a game that cannot be kept', () => {
+  it('stays unsaved until it is written, and says both', () => {
+    const g = game('p0'),
+      told: boolean[] = [];
+    keep(g);
+    const was = g.saved;
+    onTrouble((bad) => told.push(bad));
+    full = () => true;
+    for (let i = 1; i <= 3; i++) {
+      g.co.gold = i;
+      expect(keep(g)).toBe(false);
+      expect(unsaved()!.co.gold, 'the newest state is the one to be saved').toBe(i);
+    }
+    expect(told).toEqual([true]);
+    expect(g.saved, 'it was not saved, so it does not say so').toBe(was);
+    expect(retry()).toBe(false);
+    full = () => false;
+    g.co.gold = 99; // (in the middle of a step)
+    expect(retry()).toBe(true);
+    expect(load(1)!.co.gold).toBe(3);
+    expect([unsaved(), told]).toEqual([null, [true, false]]);
+    expect(keep(g)).toBe(true);
+  });
+  it('is never written over what another window has kept meanwhile', () => {
+    const g = game('p0');
+    keep(g);
+    const other = load(1)!;
+    let asked = 0;
+    onClash(() => asked++);
+    full = () => true;
+    keep(g);
+    full = () => false;
+    other.done.push('c1');
+    keep(other);
+    keep(g);
+    expect([asked, load(1)!.done]).toEqual([1, ['p0', 'c1']]);
+    expect(retry()).toBe(false);
+    full = (k) => k.includes('.before.');
+    expect(insist(), 'no room to set the other one aside').toBe(false);
+    expect(load(1)!.done).toEqual(['p0', 'c1']);
+    expect(unsaved()).toBeTruthy();
+    full = () => false;
+    expect(insist()).toBe(true);
+    expect([load(1)!.done, aside()!.done, unsaved()]).toEqual([['p0'], ['p0', 'c1'], null]);
+  });
+  it('is not brought into a slot that did not take it', () => {
+    full = () => true;
+    expect(settle(game('p0'), 2)).toBe(false);
+    expect(raw(2)).toBeNull();
+  });
+});
+describe('what was said', () => {
+  it('is forgotten when an earlier copy, or another game, takes the slot', () => {
+    for (const how of ['settle', 'erase'] as const) {
+      const g = game('p0'),
+        copy = plain(g);
+      keep(g);
+      recall(g);
+      hear('tamsin', 'Later.');
+      keepSaid();
+      recall(g);
+      expect(said().length).toBe(1);
+      full = (k) => k.includes('.save1.');
+      expect(settle(plain(copy), 1)).toBe(false);
+      full = () => false;
+      recall(g);
+      expect(said().length, 'nothing was replaced').toBe(1);
+      if (how === 'settle') settle(copy, 1);
+      else erase(1);
+      recall(copy);
+      expect(said()).toEqual([]);
+    }
+  });
+});
+it('a kept battle remembers every kind of notice that has not been read', () => {
+  const g = game('p0', 'c1'),
+    all = Object.keys(NOTICES).map((k) => `${k}:0`);
+  g.battle = { ...start('c2', g.co, null), untold: [...all, 'nonsense:0'] };
+  expect(again(g).battle!.untold).toEqual(all);
 });
 describe('a game with a part missing', () => {
   const g = game('p0', 'c1', 'c2'),

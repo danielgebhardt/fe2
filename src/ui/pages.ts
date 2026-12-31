@@ -11,8 +11,14 @@ import { CAST } from '../story/cast.ts';
 import type { Battle, Carried, Unit } from '../rules/types.ts';
 import { ask } from './ask.ts';
 
-export function sheet(app: App, title: Kid, body: HTMLElement, back: () => void, o: { class?: string; foot?: Kid[] } = {}) {
-  const veil = show(app.ui, el('div', 'veil')),
+export function sheet(
+  app: App,
+  title: Kid,
+  body: HTMLElement,
+  back: () => void,
+  o: { class?: string; foot?: Kid[]; /** above everything else, also above the questions about saving */ top?: boolean } = {},
+) {
+  const veil = show(app.ui, el('div', o.top ? 'veil top saving' : 'veil')),
     end = () => {
       hide(veil);
       back();

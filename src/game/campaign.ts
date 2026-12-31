@@ -47,6 +47,7 @@ import { nameOf } from '../story/people.ts';
 import { button, el, hide, quotes, show } from '../ui/dom.ts';
 import { sheet } from '../ui/pages.ts';
 import { ask } from '../ui/ask.ts';
+import { leaving } from '../ui/keeping.ts';
 import { notice } from '../ui/notes.ts';
 import { settingsList } from '../ui/settings.ts';
 import { itemIcon, sign } from '../art/icons.ts';
@@ -228,9 +229,10 @@ export class Campaign {
                 return;
               page.close();
               if (!bring) return this.mode(n, go);
-              if (!settle(bring, n)) void this.full();
+              const kept = settle(bring, n);
+              if (!kept) await this.full();
               changed();
-              this.books('load', go, changed);
+              this.books('load', go, changed, kept ? undefined : bring);
             })(),
         );
         const row = el('div', 'bookrow', e);
@@ -289,11 +291,11 @@ export class Campaign {
     const page = sheet(app, bring ? 'Which slot should it go to?' : why === 'new' ? 'Choose a slot' : 'Load a game', body, () => {});
     paint();
   }
-  /** nothing is replaced as long as the old game can't be set aside */
+  /** nothing is replaced as long as there is no room for both, the old game and the new one */
   private full() {
     return notice(
       this.app,
-      "There is no room on this device to set the old game aside, so nothing was replaced. Erase a game you don't need, or copy it as text first.",
+      "There is no room on this device, so nothing was saved and nothing was replaced. Erase a game you don't need, or copy it as text first.",
     );
   }
   private mode(slot: number, go: (g: Game) => void) {
@@ -301,7 +303,11 @@ export class Campaign {
       page.close();
       const g = fresh(slot, casual);
       if (settle(g, slot)) go(g);
-      else void this.full();
+      else if (raw(slot)) void this.full();
+      else {
+        keep(g); // where nothing can be kept at all it can still be played, and that is said
+        go(g);
+      }
     };
     const way = (name: string, text: string, casual: boolean, id: string) => {
       const e = el('button', { class: 'path', type: 'button', id }, el('h3', {}, name), el('p', {}, text));
@@ -333,15 +339,17 @@ export class Campaign {
     playing.cues.clear();
     recall(g);
     expectCountry(this.app, g.done); // (another game than the newest one may be in another season)
-    if (g.saved && Date.now() - g.saved > AWAY && !g.next && !this.app.manual) this.away = true;
+    // (nothing of the game that was played before this one)
+    this.heard = null;
+    this.away = !!g.saved && Date.now() - g.saved > AWAY && !g.next && !this.app.manual;
     for (;;) {
       if (g.defeat) {
         const d = g.defeat;
-        if ((await this.lost(g, d.id, d.picked, g.round, d.why)) === 'title') return;
+        if ((await this.lost(g, d.id, d.picked, g.round, d.why)) === 'title' && (await leaving(g))) return;
         continue;
       }
       if (g.battle) {
-        if ((await this.battle(g, true)) === 'title') return;
+        if ((await this.battle(g, true)) === 'title' && (await leaving(g))) return;
         continue;
       }
       if (g.next) {
@@ -353,8 +361,10 @@ export class Campaign {
           turnTo(g, p.troop);
           this.tell(g);
           welcome(g, p.joins ?? [], hero);
-          if (d.before && !g.done.includes(id) && this.heard !== id) await talk(this.app, d.before);
-          if ((await this.battle(g, false, picked)) === 'title') return;
+          const heard = this.heard === id;
+          this.heard = null;
+          if (d.before && !g.done.includes(id) && !heard) await talk(this.app, d.before);
+          if ((await this.battle(g, false, picked)) === 'title' && (await leaving(g))) return;
           continue;
         }
         // (the country changes with the season: it is worked out while the scene is told)
@@ -387,7 +397,7 @@ export class Campaign {
       await this.app.fade(1, 0.45);
       a.close();
       this.atlas = null;
-      if (way === 'title') return;
+      if (way === 'title' && (await leaving(g))) return;
     }
   }
   /** the game was closed for hours: the story so far comes first */
@@ -497,8 +507,7 @@ export class Campaign {
         this.fight = null;
         if (why === 'title') {
           g.battle = f.b;
-          keep(g);
-          done('title');
+          done('title'); // (`leaving` keeps it)
         } else if (why === 'map') {
           this.heard = id;
           g.battle = g.next = g.round = g.before = undefined;

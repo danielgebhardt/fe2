@@ -567,7 +567,7 @@ export const PART_ONE: Def[] = [
       ],
     },
     goalText: 'Everybody gets away',
-    how: "Those with lowered spears don't want to fight. It will be remembered how many of them you strike down.",
+    how: "Those with lowered spears don't want to fight. It will be remembered how many of them you strike down, also when you strike back.",
     blunt: true,
     houses: {
       '5,14': {

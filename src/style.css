@@ -2885,6 +2885,29 @@ b.max {
   align-items: center;
   gap: 10px;
 }
+.saved.not {
+  margin-bottom: 10px;
+  justify-content: space-between;
+}
+.saved.not b {
+  color: var(--red);
+}
+/* the game couldn't be kept: this stays until it is, below the buttons in the corner */
+.btn.unsaved {
+  position: absolute;
+  top: calc(64px + var(--st));
+  right: calc(8px + var(--sr));
+  z-index: 4;
+  min-height: 44px;
+  color: #ffd9cf;
+  background: #7c2734;
+}
+#ui.telling > .unsaved {
+  z-index: 9;
+}
+.veil.saving {
+  z-index: 10;
+}
 .saved .sign {
   color: var(--green);
   flex: none;

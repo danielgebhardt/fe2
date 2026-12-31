@@ -22,6 +22,7 @@ import { blunted } from '../rules/stools.ts';
 import { losing } from './battlemenu.ts';
 import { button, el, hide, quotes, show } from './dom.ts';
 import { unitPage, weaponFacts } from './cards.ts';
+import { savedLine } from './keeping.ts';
 import { sheet } from './pages.ts';
 import { suppliesPage } from './supplies.ts';
 import { readKeys } from './help.ts';
@@ -615,19 +616,13 @@ function holds(e: HTMLElement, held: () => void, tap: () => void) {
 export function campMenu(app: App, g: Game, leave: () => void) {
   const h = Math.floor(g.seconds / 3600),
     m = Math.floor(g.seconds / 60) % 60;
-  keep(g);
   const page = sheet(
     app,
     'Menu',
     el(
       'div',
       'bmenu',
-      el(
-        'p',
-        'saved',
-        sign('save'),
-        el('span', {}, el('b', {}, 'Your game is saved.'), ' It saves by itself after everything you do, also in the middle of a battle.'),
-      ),
+      savedLine(),
       el(
         'div',
         'tally',
@@ -647,7 +642,6 @@ export function campMenu(app: App, g: Game, leave: () => void) {
           'Save and go to the title',
           () => {
             page.close();
-            keep(g);
             leave();
           },
           { id: 'totitle' },
@@ -656,5 +650,6 @@ export function campMenu(app: App, g: Game, leave: () => void) {
     ),
     () => {},
   );
+  keep(g); // (whatever comes of it is told above this page, and the line in it is put right)
 }
 export { BATTLES, CAST };

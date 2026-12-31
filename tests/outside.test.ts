@@ -1,7 +1,8 @@
 /** What two outside reviews of the opening found (2026-12-31), one test for each kind of mistake. What needs a screen is in `e2e/hands.ts` and `e2e/kept.ts`. */
 import { afterAll, describe, expect, it } from 'vitest';
+import { notices } from '../src/game/due.ts';
 import { talked, talksOpen } from '../src/game/between.ts';
-import { enter, home, settled } from '../src/game/save.ts';
+import { enter, home, repair, settled } from '../src/game/save.ts';
 import { trial } from '../src/game/trial.ts';
 import { canRescue, escaped, forecast, gain, promote, rescue, risen, verdict, weapons } from '../src/rules/battle.ts';
 import { TOP } from '../src/rules/book.ts';
@@ -14,7 +15,7 @@ import { closes } from '../src/rules/unwilling.ts';
 import type { Battle, Unit } from '../src/rules/types.ts';
 import { BATTLES } from '../src/story/battles.ts';
 import { CAST } from '../src/story/cast.ts';
-import { finished, PLACES, TO_COME, WHOLE } from '../src/story/route.ts';
+import { finished, LAND, landNow, PLACES, season, SEASONS, TO_COME, WHOLE } from '../src/story/route.ts';
 import { SCENES } from '../src/story/scenes.ts';
 import { letterText } from '../src/ui/papers.ts';
 import { field, forget } from './field.ts';
@@ -179,6 +180,40 @@ describe('one evening', () => {
     expect(open.length).toBeGreaterThan(1);
     expect(open.map((t) => talked(g, t)).filter(Boolean)).toHaveLength(1);
     expect([g.evenings, Object.values(g.co.ranks).reduce((n, r) => n + r, 0)]).toEqual([0, 1]);
+  });
+});
+describe('a warning that was open when the game was closed', () => {
+  it('is still there afterwards: nobody has a weapon left', () => {
+    const g = party('b2', 'plain'),
+      b = start('b2', g.co, null, 5, undefined, g.lost);
+    for (const u of b.units) if (u.side === 'player') u.items = u.items.filter((c) => !weapons(u).includes(c));
+    b.untold = notices(b);
+    expect(b.untold).toContain('bare:0');
+    b.flags.bare = true;
+    g.battle = b;
+    g.next = undefined;
+    expect(repair(JSON.parse(JSON.stringify(g)), 1)!.battle!.untold).toContain('bare:0');
+  });
+});
+describe('the world map', () => {
+  it('has ice on the sea in the cold months, less of it after the first weeks, and on nothing but the sea', () => {
+    const ice = (done: string[]) => {
+      const { rows } = landNow(done);
+      let n = 0;
+      rows.forEach((r, y) =>
+        [...r].forEach((c, x) => {
+          if (c === LAND[y]![x]) return;
+          expect([LAND[y]![x], c], `${x},${y}`).toEqual(['~', '*']);
+          n++;
+        }),
+      );
+      return n;
+    };
+    const [begin, later] = [ice([]), ice([SEASONS[0]![0]])];
+    expect(season([])).not.toBe(season([SEASONS[0]![0]]));
+    expect(begin).toBeGreaterThan(later);
+    expect(later).toBeGreaterThan(0);
+    expect(landNow([])).toEqual(landNow([]));
   });
 });
 describe('pages', () => {

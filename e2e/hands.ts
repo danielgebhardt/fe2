@@ -162,7 +162,9 @@ for (const [w, h] of [
   // the line beside Back
   await battle('?done=b0,b1&next=b2', 2);
   const line = async (o: string, name: string, cl: string) => {
-    await set(`${rest} put('egil', 3, 6); foes.slice(0, 4).forEach((u, i) => Object.assign(u, { x: [4, 2, 5, 3][i], y: [5, 5, 5, 4][i], ai: 'charge' })); const e = b.units.find((u) => u.id === 'egil'); ${o}`);
+    await set(
+      `${rest} put('egil', 3, 6); foes.slice(0, 4).forEach((u, i) => Object.assign(u, { x: [4, 2, 5, 3][i], y: [5, 5, 5, 4][i], ai: 'charge' })); const e = b.units.find((u) => u.id === 'egil'); ${o}`,
+    );
     await tap(3, 6);
     await tap(3, 6);
     const q = await js<{ text: string; cl: string; over: number; low: number; crits: string }>(
