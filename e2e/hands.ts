@@ -219,6 +219,7 @@ for (const [w, h] of [
       await p.locator('.page #close, .veil #close').last().click();
       await adv(0.5);
       await free();
+      must((await now()) !== before.join() && (await back()) === 'Back', `${name}: on the field it still stands, and can still be taken back`);
       await key('#back');
       must((await now()) === before.join() && (await back()) === 'Done', `${name}: Back takes only that back, and the turn goes on`);
       await do8();
