@@ -87,7 +87,11 @@ export const TOPICS: Topic[] = [
             p('Foes are somewhat better when your company is far ahead of the story. The page before a battle says how much.'),
           ]
         : [
-            p('Somebody of level 10 or higher can be promoted with a ', b("Knight's Crest"), '. They get stronger at once, and begin again at level 1.'),
+            p(
+              'Somebody of level 10 or higher can be promoted with a ',
+              b("Knight's Crest"),
+              '. They get stronger at once, and begin again at level 1. Only pipers have no second class.',
+            ),
             p(
               'Nobody gets past level 20 in the same class. The one who leads has no use for a crest, so what they learn at level 20 is saved up and counts later.',
             ),

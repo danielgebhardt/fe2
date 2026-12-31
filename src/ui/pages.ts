@@ -5,7 +5,7 @@ import { button, el, hide, show, type Kid } from './dom.ts';
 import { itemRow, weaponFacts } from './cards.ts';
 import { sign } from '../art/icons.ts';
 import { sfx } from '../audio/sfx.ts';
-import { armed, canDrink, canUse, cls, drink, isWeapon, item, KINDS, promote, trades } from '../rules/battle.ts';
+import { armed, canDrink, canUse, climbs, cls, drink, isWeapon, item, KINDS, promote, trades } from '../rules/battle.ts';
 import { capOf, CLASSES, type Item, type Kind, type Stat } from '../rules/data.ts';
 import { CAST } from '../story/cast.ts';
 import type { Battle, Carried, Unit } from '../rules/types.ts';
@@ -162,11 +162,13 @@ export const why = (u: Unit, c: Carried) => {
       : i.use === 'cure'
         ? `${u.name} isn't poisoned.`
         : i.use === 'promote'
-          ? u.lead
-            ? `${u.name}'s time will come in another way.`
-            : cls(u).tier === 2
-              ? `${u.name} has been promoted already.`
-              : `${u.name} has to reach level 10 first.`
+          ? {
+              now: 'Not now.',
+              done: `${u.name} has been promoted already.`,
+              lead: `${u.name}'s time will come in another way.`,
+              never: `${u.name} can't be promoted. There is no second class for ${an(cls(u).name.toLowerCase())}.`,
+              level: `${u.name} has to reach level 10 first.`,
+            }[climbs(u)]
           : i.use === 'boost'
             ? `${u.name}'s ${BOOST[i.stat!]} can't get any higher${cls(u).to?.some((k) => capOf(CLASSES[k]!)[i.stat as Stat] > u.stats[i.stat as Stat]) ? ' before a promotion' : ''}.`
             : 'Not now.';
