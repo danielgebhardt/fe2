@@ -1,8 +1,11 @@
-# The game on GitHub Pages. Until the opening chapters are ready the test battles stay where they are, so nothing goes there by itself: only by hand (Actions -> Run workflow).
+# The game on GitHub Pages: test, build and deploy on every push to main.
 # Needs Settings -> Pages -> Source = "GitHub Actions".
 name: Game (GitHub Pages)
 
 on:
+  push:
+    branches: [main]
+    paths-ignore: ['plan/**', '*.md']
   workflow_dispatch:
 
 permissions:

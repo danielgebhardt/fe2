@@ -1,6 +1,7 @@
 /** Copying a game out of this device, and bringing one in. */
 import type { App } from '../game/app.ts';
 import type { Game } from '../game/save.ts';
+import { GAME_NAME } from '../name.ts';
 import { pack, unpack } from '../game/transfer.ts';
 import { sfx } from '../audio/sfx.ts';
 import { button, el } from './dom.ts';
@@ -31,7 +32,7 @@ function give(app: App, text: string, how: string) {
     }
   };
   const save = () => {
-    const a = el('a', { download: 'test-battles.txt' });
+    const a = el('a', { download: `${GAME_NAME.toLowerCase().replaceAll(' ', '-')}.txt` });
     a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
