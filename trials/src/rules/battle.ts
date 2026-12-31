@@ -210,6 +210,7 @@ export type Odds = {
   weapon?: Carried;
   /** the one who strikes gets back what the blow takes */ drain?: boolean;
   /** a personal rule has changed the damage: a third more, or half of it */ why?: 'third' | 'half';
+  /** this attack uses up rule 18 of whoever is attacked, whatever else halves it */ spends?: true;
 };
 export type Forecast = { a: Odds; d: Odds; dist: number };
 /** what each half of a pair gains beside the other */
@@ -255,10 +256,13 @@ function odds(
     third = first && fresh(u, v),
     full = third ? THIRD(Math.max(0, atk - def)) : Math.max(0, atk - def),
     chance = asleep || b.rule === 'sure' ? 100 : Math.min(100, Math.max(0, hit - avo)),
-    // (only an attack that could do something uses it up)
-    brace = first && !half && full > 0 && chance > 0 && !v.iron && foes(u, v) && braced(b, v);
+    // everything that lets no harm through at all stands here, so that whatever asks whether an attack could do something gets the same answer
+    harmless = full <= 0 || !!v.iron || (i.kind === 'bow' && v.items.some((c) => item(c).id === 'thedoor')) || (first && metBoss(b, u, v)),
+    // (any attack that could do something uses rule 18 up, also one that something else halves already; only the strongest reduction counts, so it does nothing more there)
+    spends = first && !harmless && chance > 0 && foes(u, v) && braced(b, v),
+    brace = spends && !half;
   return {
-    dmg: v.iron || (i.kind === 'bow' && v.items.some((c) => item(c).id === 'thedoor')) ? 0 : half || brace ? Math.ceil(full / 2) : full,
+    dmg: harmless ? 0 : half || brace ? Math.ceil(full / 2) : full,
     hit: chance,
     crit: Math.min(100, Math.max(0, crit)),
     times: (as - vas >= 4 ? 2 : 1) * (i.brave ? 2 : 1),
@@ -269,7 +273,8 @@ function odds(
     weapon: w,
     // (where nobody may heal, a weapon doesn't either)
     ...(i.drain && b.rule !== 'bare' && { drain: true }),
-    ...((third || brace) && { why: brace ? ('half' as const) : ('third' as const) }),
+    ...(!harmless && (third || brace) && { why: brace ? ('half' as const) : ('third' as const) }),
+    ...(spends && { spends }),
   };
 }
 /** somebody stands right beside the one who takes half of every blow for them */
@@ -303,7 +308,6 @@ export function forecast(b: Battle, a: Unit, w: Carried, d: Unit, x = a.x, y = a
   // on some floors of the tower nobody strikes back, and nobody of the company lifts a hand against people who only do as they are told, or for whom somebody has come
   if (b.rule === 'polite' || ((a.home || missed(b, a)) && d.side !== 'enemy'))
     Object.assign(D, { can: false, dmg: 0, hit: 0, crit: 0, times: 0, tri: 0, eff: false });
-  if (metBoss(b, a, d)) A.dmg = 0;
   return { a: A, d: D, dist: n };
 }
 /** the top floor: everybody may attack the host only once, and any more attacks do nothing */
@@ -476,10 +480,8 @@ export function fight(b: Battle, a: Unit, w: Carried, d: Unit): Fight {
       ranks: [],
     };
   const slept = asleep(d);
-  if (f.a.why === 'half') {
-    d.braced = b.turn;
-    out.halved = true;
-  }
+  if (f.a.spends) d.braced = b.turn;
+  if (f.a.why === 'half') out.halved = true;
   const dw = f.d.can ? f.d.weapon : undefined;
   if (dw && d.items[0] !== dw) {
     d.items.splice(d.items.indexOf(dw), 1);
@@ -935,6 +937,11 @@ export function rested(u: Unit) {
   u.spent = 0;
   u.past = undefined;
   u.paid = undefined;
+}
+/** a battle is over, or a new one begins: the marks of what a personal rule has used up are numbers of turns, and turn 3 of this battle isn't turn 3 of the next */
+export function unused(u: Unit) {
+  u.braced = undefined;
+  u.swapped = undefined;
 }
 /** what every turn alone gives to one of two who have never fought alone */
 export const RAGE = { pow: 2, skl: 2, spd: 1, most: 5 };

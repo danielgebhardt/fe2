@@ -2,7 +2,7 @@
 import { BATTLES, howOf, type Def, type Foe, type Wave } from '../story/battles.ts';
 import { CAST, type Hero } from '../story/cast.ts';
 import { CLASSES, ITEMS, STATS, type Kind } from './data.ts';
-import { peril, threat } from './ai.ts';
+import { menace, peril, threat } from './ai.ts';
 import { byId, key, take, unitAt } from './battle.ts';
 import { owed, rising } from './corners.ts';
 import { CALLS } from './names.ts';
@@ -540,7 +540,7 @@ export function spareThem(b: Battle, who: Unit[], empty: [number, number][]) {
     /** stands everybody there: where the foes get to then, and what is wrong with it all in all */
     stand = (at: number[]) => {
       put(at);
-      const reach = foes.map((u) => ({ u, t: threat(b, u) }));
+      const reach = foes.map((u) => menace(b, u));
       return { at, reach, all: who.reduce((n, u) => n + wrong(peril(b, reach, u).n, u), 0) };
     };
   let best = stand(who.map((_, i) => i));

@@ -1,7 +1,7 @@
 /** What the second round of outside reviews found on 2026-12-29, each as the rule behind it and not as the one case they had seen. */
 import { describe, expect, it } from 'vitest';
 import { brings, RULES, type Rule } from '../src/rules/tower.ts';
-import { peril, think, threat } from '../src/rules/ai.ts';
+import { menace, peril, think } from '../src/rules/ai.ts';
 import { aid, byId, dist, fight, forecast, item, letter, rob, seen, tally, toll, turnLine, unlock, verdict, whyLost } from '../src/rules/battle.ts';
 import { CLASSES, ITEMS } from '../src/rules/data.ts';
 import { rank } from '../src/rules/pace.ts';
@@ -277,10 +277,10 @@ describe('whoever the game places', () => {
         who = b.units.filter((u) => u.side === 'player' && !fixed.includes(u.id) && !u.guest),
         /** everybody the game has placed: what is wrong with where they stand, as the foes would really come */
         all = () => {
-          const reach = foes.map((u) => ({ u, t: threat(b, u) }));
+          const reach = foes.map((u) => menace(b, u));
           return who.map((u) => peril(b, reach, u).n - u.hp).reduce((n, q) => n + (q < 0 ? 0 : 20 + q), 0);
         },
-        reach = foes.map((u) => ({ u, t: threat(b, u) })),
+        reach = foes.map((u) => menace(b, u)),
         now = all();
       for (const u of who) {
         if (peril(b, reach, u).n < u.hp) {
@@ -317,7 +317,7 @@ describe('whoever the game places', () => {
           mine = (q: Battle) => q.units.filter((u) => u.side === 'player' && !fixed.includes(u.id) && !u.guest),
           free = standing(b).filter(([x, y]) => !b.units.some((u) => u.x === x && u.y === y)),
           wrong = (q: Battle) => {
-            const reach = q.units.filter((u) => u.side === 'enemy').map((u) => ({ u, t: threat(q, u) }));
+            const reach = q.units.filter((u) => u.side === 'enemy').map((u) => menace(q, u));
             return mine(q)
               .map((u) => peril(q, reach, u).n - u.hp)
               .reduce((n, m) => n + (m < 0 ? 0 : 20 + m), 0);
@@ -377,7 +377,7 @@ describe('whoever the game places', () => {
           if (v.side !== 'player') continue;
           const [x, y] = o.path[o.path.length - 1]!,
             a = forecast(b, u, o.act.weapon, v, x, y).a,
-            p = peril(b, [{ u, t: threat(b, u) }], v);
+            p = peril(b, [menace(b, u)], v);
           expect(p.by, `${id} ${kind}: ${u.id} strikes at ${v.id}`).toBe(1);
           expect(p.n, `${id} ${kind}: ${u.id} strikes at ${v.id}`).toBeGreaterThanOrEqual(a.hit > 0 ? a.dmg * a.times : 0);
           strikes++;

@@ -1,6 +1,6 @@
 /** What a game remembers, and where it is kept: three books, each written in all the time. */
 import { KEY } from '../name.ts';
-import { cls, emptied, gain, grow, pair, perfect, promote, putBy, rested, stores, unstore, verdict, whyLost, witnessed } from '../rules/battle.ts';
+import { cls, emptied, gain, grow, pair, perfect, promote, putBy, rested, unused, stores, unstore, verdict, whyLost, witnessed } from '../rules/battle.ts';
 import { carried, hero, joined, mark, MOST_SHORT, onTheWay, returning, start, type Company } from '../rules/setup.ts';
 import { best, MOST_AHEAD, rank } from '../rules/pace.ts';
 import { sane } from '../rules/notches.ts';
@@ -85,6 +85,7 @@ export function repair(q: unknown, slot: number): Game | null {
     person(u);
     joined(u); // Wren once kept what she only had while she ran away
     rested(u); // older versions kept what was left of somebody's last turn
+    unused(u);
   }
   out.co.convoy = things(out.co.convoy);
   out.done = out.done.filter((d) => BATTLES[d]);
@@ -502,6 +503,7 @@ export function homecoming(g: Game, b: Battle): { fell: string[]; came: string[]
     if (b.aside?.[u.id]) v.items = b.aside[u.id]!.map((c) => ({ ...c }));
     v.hp = v.stats.hp;
     rested(v);
+    unused(v);
     v.x = v.y = 0;
     v.back = undefined;
     v.bonus = undefined;

@@ -282,15 +282,18 @@ function mind(b: Battle, u: Unit, kind: Kind, danger: { u: Unit; t: Set<number> 
       for (const { u: f, t } of danger) {
         const w = armed(f);
         if (f.hp <= 0 || !w || !t.has(k)) continue;
-        // (rule 18 is taken off once at the end, not from everybody)
+        // (rule 18 is taken off once at the end, not from everybody, and from the worst of them: this is how a player hopes it will go, a guess with chances in it. The number on the screen is `peril`, which never hopes)
         const used = u.braced;
         [u.x, u.y, u.braced] = [x, y, b.turn];
         const o = forecast(b, f, w, u, x, y + item(w).range![0]).a;
         [u.x, u.y, u.braced] = [ox, oy, used];
         q += (o.dmg * o.times * o.hit) / 100;
-        most = Math.max(most, (o.dmg * o.times * o.hit) / 100);
+        [u.x, u.y] = [x, y];
+        const o1 = forecast(b, f, w, u, x, y + item(w).range![0]).a;
+        [u.x, u.y] = [ox, oy];
+        if (o1.why === 'half') most = Math.max(most, ((o.dmg - o1.dmg) * o.times * o.hit) / 100);
       }
-      if (u.knack === 18) q -= most / 2;
+      q -= most;
       const m = (u.lead ? 2 : 1) * kind.fear;
       return q >= u.hp * 0.85 ? (55 + (q - u.hp * 0.85) * 2) * m : q * 0.9 * m;
     },

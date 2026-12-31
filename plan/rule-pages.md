@@ -10,7 +10,7 @@ The cards are what a player reads, **and the words on them stand here and nowher
 
 - **Next to** means the four tiles that share a side. **Two tiles away** is counted like the reach of a weapon, so it includes the tiles next to somebody. Walls don't matter for either, just as staves reach through walls today.
 - **A step** is what walking costs: a road takes one, a forest two on foot and three on a horse. Wherever a rule gives extra steps, the ground costs what it always costs.
-- **A friend** is everybody who isn't a foe: the company, guests, and people of nobody's side. A rule only reaches friends who stand on the field and can be seen, not somebody who is carried, has left or has fallen. Somebody asleep can be helped, but helps nobody.
+- **A friend** is everybody who isn't a foe: the company, guests, and people of nobody's side. (For somebody of ours. In the two places where foes have rules there are no people of nobody's side, so nobody is a friend of both.) A rule only reaches friends who stand on the field and can be seen, not somebody who is carried, has left or has fallen. Somebody asleep can be helped, but helps nobody.
 - **To attack** is to begin a fight with a foe. Breaking a door or a barricade isn't an attack, and neither is stealing.
 - **To help** is to give health back or cure somebody with a staff, to pick somebody up or to put somebody down. Other staves, talking, trading things and opening something aren't helping, or somebody could do it every turn for the extra steps.
 - **A deed** is anything somebody can do once a turn: attack, help, open, visit, talk, drink and so on. Where a card says "and then still attack or help" (5 and 8), any deed is allowed. Only a second swap, or picking up and putting down in the same turn, isn't.
@@ -21,7 +21,7 @@ The cards are what a player reads, **and the words on them stand here and nowher
 
 1. Whether a rule applies to a fight is settled when the fight begins, from where everybody stands then, and stays that way until the fight is over. In a forecast, the attacker stands on the tile they would attack from.
 2. A holder who is carried, asleep or out of the battle has no rule, and nobody gets help from them.
-3. What is used up is kept in the battle itself. Going back a turn brings it back, and closing the game doesn't.
+3. What is used up is kept in the battle itself and never on the person, or turn 3 of one battle is taken for turn 3 of the next. (The test battles keep it on the person and wipe it when a battle ends.) *Test:* a rule is used up on turn 3, and it is there again on turn 3 of the next battle. Going back a turn brings it back, and closing the game doesn't.
 4. A forecast, the danger tiles and "What can hit me here?" never use anything up.
 5. Foes choose their targets by the same forecast as the player, with all rules in it. They get no extra cunning: they don't send the weakest attacker first to use up rule 18.
 
@@ -56,6 +56,15 @@ Every blow is worked out by itself. So two blows of 9 that are halved do 5 and 5
 - A small sign stands beside the health of a holder whose rule can be used up (5, 8, 18, 19, 20). It is hollow when it is used up.
 - A forecast names every personal rule that changes it, in a few words: "Halved: first attack". It names no others.
 - When a holder of 6, 9, 10, 11, 12, 13 or 16 is chosen, the tiles or foes their rule reaches are marked.
+
+**"What can hit me here?"**
+
+1. It adds up every foe who could strike here in its next turn, each with the strongest attack it really has: from a tile it can stand on, with a weapon that reaches from there, and with no more blows than the weapon has left. Every blow lands and none is critical. Whoever acts twice counts twice.
+2. **What protects somebody counts only as long as it can't fall.** That is one principle for everything of ours: a friend who stands in the way, a holder of 6 who stops foes, a holder of 12 beside you, and friends whose friendship makes you harder to hurt. If this same count says that they could fall in this turn, the number is worked out as if they weren't there, and that is asked again until nothing changes. A foe doesn't use a gap that only it could have made, unless it acts twice.
+3. So it is a bound: often more than what happens, never less. The foes' pink tiles show the ways as they are now, so somebody can stand on a tile without pink and still have a number.
+4. **Foes who have rules** walk with them, so 1, 2 and 9 are in their tiles already. What has to be used on purpose (5, 7, 8, or letting somebody act again) the game's side never uses.
+
+*Test:* in fields put together by chance, with and without a wall with one gap in it, the foes' turn is really played, and nobody ever loses more than the number said. The tiles come from the game, never from the test.
 
 ## Words that changed
 
@@ -144,7 +153,7 @@ Nine cards say it more exactly now. The rules behind them are the ones that were
 - **If one of its own stands there,** it can't enter that tile, because it couldn't end its walk on it.
 - **Only once in a row:** a foe that was stopped by the holder walks past them freely in the whole of its next turn, also from one of the four tiles to another. A sign beside the foe shows it. After that turn it can be stopped again. So nobody who runs can be held forever.
 - **Doesn't count:** a foe who begins its turn on one of the four tiles may leave. If its way leads onto another of the four, it stops there, unless it was stopped the turn before.
-- **Foes plan with it.** They look for a way around, and their danger tiles are the ones they can really reach.
+- **Foes plan with it.** They look for a way around, and their danger tiles are the ones they can really reach. "What can hit me here?" counts on the stop only if the holder couldn't fall in this turn (see above).
 - **People of nobody's side** walk past.
 - **You see:** the four tiles are marked while the holder is chosen, and the foes' pink tiles shrink at once.
 - **Example 1:** in a passage two tiles wide, the holder stands on one side. Whoever wants to pass on the other side stops beside them.
@@ -289,7 +298,7 @@ Nine cards say it more exactly now. The rules behind them are the ones that were
 **Crest:** That foe can't strike twice for being faster in this fight.
 
 - **Counts:** all blows of that foe in that fight, each rounded up.
-- **Used up** by the first attack that could do damage before it is halved and has any chance to hit, also if it misses. Any other attack doesn't use it up. It is back when the next foes' turn begins.
+- **Used up** by the first attack that could do damage before it is halved and has any chance to hit, also if it misses, and also if something else halves it already (then it does nothing more, see the seven steps). Any other attack doesn't use it up: one that is stopped by the armor or by something in the battle, or that can't hit. So "does it use up the rule?" and "does the rule halve it?" are two questions. It is back when the next foes' turn begins.
 - **You see:** the sign beside the holder, hollow after the first attack.
 - **"What can hit me here?"** counts the worst case, in which the attack is halved that loses the least by it, blow by blow. An attack that would do 1 loses nothing. With the crest, the second blow that this foe loses counts as well. Each foe is asked twice for its worst: as the first attacker, with this rule, and as a later one, without it. The best tile and weapon can differ between the two. The number is the worst of all choices of who comes first.
 - **Example 1:** a foe strikes twice for 9. That makes 5 and 5.
@@ -362,21 +371,24 @@ Only on one late floor of the tower and in the extra battles from the other side
 | One side | The other side | What happens |
 | --- | --- | --- |
 | 10 (go for them first) | people led by the player | Nothing. The rule tells the game's own people whom to go for, and never the player. The card is gray there and says so |
-| 10 | 10 | Each side's own people follow it, in their own turn. With two holders on one side, the nearer one |
+| 10 | who has to do something else | It is a wish and no order: what the battle tells somebody to do comes first (walk to a tile, go for one person, stay at a gate), then what they are allowed to strike at all, and only among those the holder |
+| 10 | two holders, equally good to reach | The nearer one, and if they are equally near, the one who stands first in the list. "Foe" goes by the holder: where there are three sides, only people who may strike the holder are drawn |
 | 6 (must stop) | people led by the player | The walk ends on the first of the four tiles, as for a foe. The blue tiles show it before the first step, and "stopped once in a row" counts for them, too |
 | 6 | 2 (walks past foes) | 2 wins: whoever isn't there can't be stopped by anybody |
 | 6 | 5 (swapping) | A swap isn't a walk, on either side |
+| 6 | 3, 4 (two extra steps) | What a stop takes away is the rest of the walk. The two steps come after a deed and are there in full, but they end at once on the next of the four tiles, unless this foe has just been stopped ("once in a row") |
 | 18 (first attack halved) | 17 (a third more) | First the third, then the half, in the order of the seven steps |
 | 18 | 12, on the attacked side | Only the half, as always |
 | 19 (strikes first) | 19 | It only counts for whoever is attacked. So the attacked one strikes first, and the attacker's own 19 has nothing to do |
 | 19 | 14, crest (answers with a better weapon) | The weapon is chosen first, then who begins |
+| 14 | 14 | Losing an advantage comes before keeping one. So between two holders the triangle counts for neither of them |
 | 14, crest | 14 | The better weapon is looked for as on its page, before either 14 takes anything away. The attacker's 14 then cancels the advantage, so the other weapon is taken only if it does no worse than the one in hand |
 | 13 (always lands), 16, 17 | 20 (left with 1 health) | 20 is asked last, whatever the blow was |
-| 15 (never struck twice) | 15, crest | Nobody strikes the holder twice for being faster, with whatever lead |
+| 15 (never struck twice), or the crest of 9, 17 or 18 (that foe can't strike twice) | 15, crest (half the lead is enough) | "Can't" wins: nobody strikes twice for being faster there, with whatever lead |
 | 9 (half the steps) | 1, 2, 3, 4 | Half of the steps on the card. What a rule gives on top comes afterwards, in full |
 | 11 (a tenth back) | 11 | Each side at the start of its own turn |
 
-"What can hit me here?" asks the rules of both sides. *Test:* each of the 20 rules is given to a foe once, and the same fight is played with the sides exchanged. It has to come out the same, down to the dice.
+"What can hit me here?" asks the rules of both sides. *Two tests:* each rule that changes a fight (9 and 12 to 20) is given to a foe once, and the same fight, with the same weapon and from the same tiles, is played with the sides exchanged; it has to come out the same, down to the dice. Each rule that changes a walk or the beginning of a turn (1, 2, 6, 9, 11) is given to a foe once, and the tiles and the healing have to be the same. 10 is one-sided on purpose and has a test of its own, and 3, 4, 5, 7 and 8 are used by the player only (3 and 4 count for a foe who has just helped or won a fight).
 
 ### What is there already
 
@@ -424,7 +436,7 @@ Only the floors that are known by now. For every later one the same question get
 
 ### The bar for leaders
 
-13, 16 and 17 all push the same way. A leader on a throne who takes 8 at 50% takes 14 at 80% from the holder of 17 beside the holder of 16 with a crest. That is nearly three times as much on average, and below half health every blow of 13 lands.
+13, 16 and 17 all push the same way, and the crest of 15 does too, since its holder strikes twice with half the lead. A leader on a throne who takes 8 at 50% takes 14 at 80% from the holder of 17 beside the holder of 16 with a crest. That is nearly three times as much on average, and below half health every blow of 13 lands.
 
 The level plan has the answer already: a leader's health bar has notches, and a fight ends at a notch, however hard the blow is. So the three rules together are worth one part of the bar in each fight and not more. **The bar for every leader who has to be beaten,** with the holders of 13, 16 and 17 and their crests in the company:
 
@@ -440,7 +452,7 @@ The level plan has the answer already: a leader's health bar has notches, and a 
 
 Whether somebody who is carried has arrived is up to the battle, and its page says so. Where it says nothing, they haven't, except through an exit: a carrier who leaves takes them along, as in Banneret. Whoever is put down has finished.
 
-These numbers are for planning a map and no proof. For every battle that is won by reaching a tile, the earliest turn is worked out by a tool that really walks, carries and trades with the holders of 1, 2, 3, 5 and 8.
+These numbers are for planning a map and no proof. For every battle that is won by reaching a tile, the earliest turn is worked out by a tool that really walks, carries and swaps with the holders of 1, 2, 3, 5 and 8.
 
 ### Three and more at once
 
@@ -452,7 +464,7 @@ These get a test of their own, since they are the likeliest to go wrong:
 - 5 and 8 with somebody who rides on.
 - 13 and 16 with a crest, when the attacker could choose between several tiles.
 
-- Both sides with rules: 6 against 2, 18 against 17, 19 against 19.
+- Both sides with rules: 6 against 2, 18 against 17, 19 against 19, the crest of 15 against 15 and against the crest of 18.
 
 In each one a forecast is asked twice before the fight, and nothing may have changed by asking: no charge, no tile, no dice.
 
