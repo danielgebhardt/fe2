@@ -5,18 +5,17 @@ import { foreseen, type Foreseen } from '../src/rules/foresee.ts';
 import type { Company } from '../src/rules/setup.ts';
 import { play } from './sim.ts';
 
-/** plays a battle and looks at every blow of the foes; answers how many there were, and how often somebody lost all that was said */
+/** plays a battle and looks at every blow of the foes; answers how many there were, how many of them were critical hits, and how often somebody lost all that was said */
 export function foretold(id: string, co: Company, seed: number, max = 25) {
   let said = new Map<string, Foreseen>(),
-    took = new Map<string, number>(),
-    lucky = false,
+    took = new Map<string, { plain: number; all: number }>(),
     blows = 0,
-    full = 0;
+    full = 0,
+    lucky = 0;
   play(id, co, seed, max, {
     eve(b) {
       said = new Map(b.units.filter((u) => u.side === 'player' && u.hp > 0 && !u.carriedBy).map((u) => [u.id, foreseen(b, u.id)]));
       took = new Map();
-      lucky = false;
     },
     hit(b, f) {
       const at = `${id} seed ${seed} turn ${b.turn}: ${f.a} strikes ${f.d}`,
@@ -24,18 +23,23 @@ export function foretold(id: string, co: Company, seed: number, max = 25) {
       if (!s || byId(b, f.a)!.side !== 'enemy') return;
       blows++;
       expect(s.who, at).toContain(f.a);
-      const theirs = f.blows.filter((q) => q.by === 'a');
-      if (theirs.some((q) => q.crit)) {
-        lucky = true;
-        expect(s.crit, at).toBe(true);
+      // every blow counts twice: as if it had been an ordinary one, against the number at the top, and as it was, against the one with critical hits
+      const theirs = f.blows.filter((q) => q.by === 'a'),
+        n = took.get(f.d) ?? { plain: 0, all: 0 };
+      for (const q of theirs) {
+        n.plain += q.crit ? q.dmg / 3 : q.dmg;
+        n.all += q.dmg;
+        if (q.crit) {
+          lucky++;
+          // (three times nothing is nothing, and nothing is said about it)
+          if (q.dmg) expect(s.crit, at).toBe(true);
+        }
       }
-      const n = (took.get(f.d) ?? 0) + theirs.reduce((m, q) => m + q.dmg, 0);
       took.set(f.d, n);
-      if (!lucky) {
-        expect(n, at).toBeLessThanOrEqual(s.n);
-        if (n === s.n && n > 0) full++;
-      }
+      expect(n.plain, at).toBeLessThanOrEqual(s.n);
+      expect(n.all, at).toBeLessThanOrEqual(s.top);
+      if (n.plain === s.n && n.plain > 0) full++;
     },
   });
-  return { blows, full };
+  return { blows, full, lucky };
 }

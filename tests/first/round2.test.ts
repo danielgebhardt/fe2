@@ -525,7 +525,7 @@ describe('catching up', () => {
     let raised = 0;
     for (const p of PLACES.filter((q) => q.raises)) {
       const g = party(p.battle!, 'plain'),
-        u = g.co.units.find((q) => q.id === p.raises)!;
+        u = g.co.units.find((q) => p.raises!.includes(q.id))!;
       Object.assign(u, { cls: hero(u.id).cls, level: 12, trained: undefined });
       g.next = {
         id: p.battle!,
@@ -537,7 +537,7 @@ describe('catching up', () => {
         ],
       };
       settled(g, p.battle!);
-      expect(g.news!.raised).toBe(u.id);
+      expect(g.news!.raised).toEqual([u.id]);
       // (everybody else with the level they have by then)
       expect(g.news!.practiced).toEqual([['edda', g.co.units.find((q) => q.id === 'edda')!.level]]);
       raised++;

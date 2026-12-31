@@ -70,7 +70,7 @@ export type Place = {
     first: string[];
     or: string;
   };
-  /** made a banneret in earnest afterwards, without a crest */ raises?: string;
+  /** promoted by the story afterwards, without a crest */ raises?: string[];
   /** whose story it is: nobody else can go there without them */ who?: string;
   /** one of these has to be there */ any?: string[];
   /** a tower: small battles one above the other, which can be fought again */ floors?: string[];
@@ -211,6 +211,8 @@ export const landOf = (troop: string, done: string[]): string | undefined => TRO
 export const TO_COME: { text?: string } = {
   text: 'This is as far as the story goes for now. The next chapters are being built, and your game goes on with them as soon as they are there.',
 };
+/** the story has been told to its end, and there are last pages to look at */
+export const finished = (done: string[]): boolean => !TO_COME.text && done.includes(last()!);
 /** the story's next battle, if there is one */
 export const nextOf = (done: string[]) => PLACES.find((p) => p.battle && !p.side && !done.includes(p.battle) && open(p, done));
 /** everything there is to play, in the order somebody plays it who leaves nothing out */

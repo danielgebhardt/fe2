@@ -399,7 +399,7 @@ export function featsAt(b: Battle, u: Unit, x: number, y: number): Feat[] {
   for (const [i, j] of piles(b, x, y)) if (rolls(b, i, j).hits.some((v) => v.side === 'enemy')) out.push({ k: 'roll', x: i, y: j });
   for (const v of b.units) {
     if (dist(v, { x, y }) !== 1) continue;
-    if (g.kind === 'bring' && cls(v).thing && canRescue(u, v)) out.push({ k: 'lift', v });
+    if (g.kind === 'bring' && cls(v).thing && canRescue(b, u, v)) out.push({ k: 'lift', v });
     if (canSway(b, u, v)) out.push({ k: 'sway', v });
     if (canName(b, u, v)) out.push({ k: 'name', v });
     if (canCall(b, u, v)) out.push({ k: 'call', v });
@@ -432,7 +432,7 @@ export function calls(b: Battle, u: Unit): [number, number][] {
   }
   if (g.kind === 'bring') {
     if (u.carries) return g.tiles;
-    return b.units.filter((v) => cls(v).thing && canRescue(u, v)).map((v) => [v.x, v.y]);
+    return b.units.filter((v) => cls(v).thing && canRescue(b, u, v)).map((v) => [v.x, v.y]);
   }
   if (g.kind === 'meet') return b.units.filter((v) => canName(b, u, v)).map((v) => [v.x, v.y]);
   if (g.kind === 'wake') return b.units.filter((v) => canCall(b, u, v)).map((v) => [v.x, v.y]);

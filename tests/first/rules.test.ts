@@ -217,8 +217,8 @@ describe('people', () => {
     const g = at(hero('garrick'), 4, 4),
       e = at(hero('edda'), 4, 5),
       b = field([g, e]);
-    expect(canRescue(g, e)).toBe(true);
-    expect(canRescue(e, g)).toBe(false);
+    expect(canRescue({ id: 'c5' }, g, e)).toBe(true);
+    expect(canRescue({ id: 'c5' }, e, g)).toBe(false);
     rescue(g, e);
     expect(reach(b, g).stop.has(4 * 9 + 5)).toBe(true);
     expect(e.carriedBy).toBe('garrick');

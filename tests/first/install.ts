@@ -8,7 +8,7 @@ import { BATTLES, enroll } from '../../src/story/battles.ts';
 import { BOOK } from '../../src/rules/book.ts';
 import { BONDS, CAST, SINCE } from '../../src/story/cast.ts';
 import { BOSSES, LIKE, MOUNTS } from '../../src/story/looks.ts';
-import { HARD, PACE } from '../../src/story/pacing.ts';
+import { HARD, PACE, ROOM } from '../../src/story/pacing.ts';
 import { PEOPLE } from '../../src/story/people.ts';
 import { RECAP } from '../../src/story/recap.ts';
 import { BEGINS, COMES, FIRST, LAND, PLACES, SEASONS, TO_COME, TROOPS, WHOLE } from '../../src/story/route.ts';
@@ -35,7 +35,8 @@ const swap = (own: object, first: object) => {
   },
   list = <T>(own: T[], first: T[]) => own.splice(0, own.length, ...first);
 export function install() {
-  BOOK.long = BOOK.evenings = false;
+  BOOK.long = BOOK.evenings = BOOK.short = false;
+  BOOK.carried = true;
   Object.assign(BEGINS, { season: 'green', name: 'Estmark', pass: [27, 6], steep: 'c4', ice: undefined });
   delete TO_COME.text;
   swap(TROOPS, {});
@@ -58,6 +59,7 @@ export function install() {
   swap(RECAP, recap.RECAP);
   swap(PACE, pacing.PACE);
   swap(HARD, pacing.HARD);
+  ROOM.from = pacing.PACE.c16![0];
   swap(FATES, after.FATES);
   swap(TOGETHER, after.TOGETHER);
   swap(GONE, after.GONE);

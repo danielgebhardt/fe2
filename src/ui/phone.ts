@@ -20,10 +20,15 @@ const free = () => {
   void (screen.orientation as Turnable | undefined)?.lock?.('any').catch(() => {});
 };
 
+const level = (e: HTMLElement) => Number(getComputedStyle(e).zIndex) || 0;
 /** what Back does: close what lies on top, else a step back in the battle or the menu; never leave a game by accident. False = nothing to go back from */
 function press(app: App): boolean {
-  const veil = [...document.querySelectorAll<HTMLElement>('#ui .veil:not(.out)')].filter((v) => v.style.display !== 'none').pop();
+  const veil = [...document.querySelectorAll<HTMLElement>('#ui .veil:not(.out)')]
+    .filter((v) => v.style.display !== 'none')
+    .sort((a, b) => level(a) - level(b))
+    .pop();
   if (veil) {
+    // (a question that has none of these waits for one of its own answers: Back must never choose something that can't be undone)
     veil.querySelector<HTMLElement>('#close, #no, #got, #back')?.click();
     return true;
   }

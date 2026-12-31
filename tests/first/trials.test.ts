@@ -270,8 +270,8 @@ describe('smoke', () => {
   });
   it('the two groups can’t carry each other', () => {
     const b = fresh('x1');
-    expect(canRescue(u(b, 'x1c'), u(b, 'x1d'))).toBe(true);
-    expect(canRescue(u(b, 'x1c'), u(b, 'x1f'))).toBe(false);
+    expect(canRescue(b, u(b, 'x1c'), u(b, 'x1d'))).toBe(true);
+    expect(canRescue(b, u(b, 'x1c'), u(b, 'x1f'))).toBe(false);
   });
   it('what the lines show is what happens, in sixty games', () => {
     let lines = 0,
@@ -361,7 +361,7 @@ describe('somebody they carry off', () => {
     const b = fresh('x2'),
       { k, p } = near(b),
       c = u(b, 'x2c');
-    expect(canRescue(c, p)).toBe(false);
+    expect(canRescue(b, c, p)).toBe(false);
     rescue(k, p);
     k.hp = 1;
     const a = u(b, 'x2a');
@@ -595,7 +595,7 @@ describe('ground that goes under', () => {
     rescue(a, p);
     drop(b, a, p.x + 1, p.y);
     expect([a.carries, p.carriedBy]).toEqual([undefined, undefined]);
-    expect(canRescue(u(b, 'x3b'), p)).toBe(true);
+    expect(canRescue(b, u(b, 'x3b'), p)).toBe(true);
   });
 });
 

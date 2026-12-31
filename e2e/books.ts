@@ -151,7 +151,7 @@ await p.evaluate(
 );
 must(/another window/.test(await text('.ask')), 'a game changed in another window is not written over');
 await shot();
-await p.locator('#no').tap();
+await p.locator('#mine').tap();
 await go(0.4);
 // something goes wrong
 must(!wrong.length, `no errors ${wrong.join(' | ')}`);

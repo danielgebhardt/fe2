@@ -118,14 +118,20 @@ for (const [w, h] of [
   await key('#unwait');
   must((await at('x5b')) === '5,11' && (await at('x5a')) === '5,8' && (await piece('x5a')) === '5,8', 'and taking back the wait undoes both');
 
-  // items handed on after the swap end the walk, and the swap with it; closed then, it stands
+  // items handed on after the swap (on the page itself) end the walk, and the swap with it; closed then, it stands
   await set(scene);
   await tap(5, 11);
   await tap(5, 9);
   await act('Swap places');
   await key('#do');
   await adv(1);
-  await js(`${F}.left = true; ${F}.stow(); ${F}.toMenu()`);
+  await p.locator('.act', { hasText: 'Trade' }).click({ force: true });
+  await adv(0.3);
+  await p.locator('[data-who=x5b] [data-item]').last().click();
+  await p.locator('[data-who=x5a] .give').click();
+  await p.locator('.page.tall #close').click();
+  await adv(0.5);
+  await free();
   must((await kept('x5b')) === '5,8', 'whoever has given something away keeps the swap');
   await open();
   await p.locator('#continue').click({ force: true });

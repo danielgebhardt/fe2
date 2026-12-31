@@ -337,7 +337,7 @@ export function haul(b: Battle, u: Unit, v: Unit) {
 export const LOADED = 3;
 export const prey = (b: Battle): Unit | undefined => (def(b)?.prey ? byId(b, def(b)!.prey!.id) : undefined);
 /** nobody of the company can pick them up: over a friend's shoulder no carrier could ever get at them */
-export const keepsOff = (v: Unit) => Object.getOwnPropertyNames(BATTLES).some((id) => BATTLES[id]!.prey?.id === v.id);
+export const keepsOff = (b: Pick<Battle, 'id'>, v: Unit) => def(b)?.prey?.id === v.id;
 export const carrier = (b: Battle): Unit | undefined => {
   const p = prey(b);
   return p?.carriedBy ? byId(b, p.carriedBy) : undefined;

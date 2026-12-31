@@ -1,6 +1,6 @@
 /** What a second look at the whole game found: replacing a game without room for the old one, reports, forecasts in the order of the blows, the last foes to arrive, two shortages at once. */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { aside, fresh, keep, mended, repair, settle, type Game } from '../../src/game/save.ts';
+import { aside, fresh, keep, mended, raw, repair, settle, unsaved, type Game } from '../../src/game/save.ts';
 import { trial } from '../../src/game/trial.ts';
 import { KEY } from '../../src/name.ts';
 import { byId, fight, forecast, toll, verdict } from '../../src/rules/battle.ts';
@@ -62,7 +62,11 @@ describe('replacing a game', () => {
   });
   it('still lets somebody play where nothing can be kept at all', () => {
     full = () => true;
-    expect(settle(fresh(1, false), 1)).toBe(true);
+    const g = fresh(1, false);
+    expect(settle(g, 1), 'it never says that it was kept').toBe(false);
+    expect(raw(1), 'an empty slot is what the first page goes by').toBeNull();
+    expect(keep(g)).toBe(false);
+    expect(unsaved()).toBeTruthy();
   });
   it('offers a game again that could not be read once and can be now', () => {
     const g = game('p0', 'c1');

@@ -31,7 +31,8 @@ import {
   type Forecast,
   stores,
 } from '../rules/battle.ts';
-import { CLASSES, rankOf, STATS, type Kind, type Stat, type Terrain } from '../rules/data.ts';
+import { BOOK } from '../rules/book.ts';
+import { capOf, CLASSES, rankOf, STATS, type Kind, type Stat, type Terrain } from '../rules/data.ts';
 import type { Battle, Carried, Unit } from '../rules/types.ts';
 
 export const STAT_NAME: Record<Stat, string> = {
@@ -374,7 +375,9 @@ function asks<T extends HTMLElement>(group: T, list: [HTMLElement, Kid | Kid[]][
 /** the long page: everything about one person */
 export function unitPage(b: Battle | null, u: Unit, extra?: Kid) {
   const c = cls(u),
-    cap = c.cap,
+    cap = capOf(c),
+    // (on the long scale nobody gets to the limit, so there is nothing to mark)
+    whole = BOOK.long ? 40 : 27,
     w = armed(u),
     wi = w && item(w),
     help = b ? aid(b, u) : null;
@@ -386,7 +389,7 @@ export function unitPage(b: Battle | null, u: Unit, extra?: Kid) {
       'stat',
       el('span', {}, s === 'pow' ? powName(u) : STAT_NAME[s]),
       el('b', { class: v >= cap[s] ? 'max' : v < was ? 'down' : v > was ? 'upp' : '' }, v),
-      el('div', 'bar', el('i', { style: `width:${(v / 27) * 100}%` }), el('u', { style: `left:${(cap[s] / 27) * 100}%` })),
+      el('div', 'bar', el('i', { style: `width:${Math.min(1, v / whole) * 100}%` }), BOOK.long ? null : el('u', { style: `left:${(cap[s] / whole) * 100}%` })),
     );
   });
   const n = (k: string, v: Kid) => el('div', 'big', el('b', {}, v), el('span', {}, k));

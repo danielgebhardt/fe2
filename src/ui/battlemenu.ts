@@ -5,6 +5,8 @@ import type { Fight } from '../game/fight.ts';
 import { button, el } from './dom.ts';
 import { sheet } from './pages.ts';
 import { ask } from './ask.ts';
+import { savedLine } from './keeping.ts';
+import { unsaved } from '../game/save.ts';
 import { readKeys } from './help.ts';
 import { settingsList } from './settings.ts';
 import { unitCard, unitPage } from './cards.ts';
@@ -37,6 +39,7 @@ export function battleMenu(f: Fight, part: typeof last = 'goal') {
       }
     });
   const goal = () => [
+    unsaved() ? savedLine() : null,
     el(
       'div',
       'goalbox',

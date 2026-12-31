@@ -1,5 +1,5 @@
 /** The rules of a battle: moving, fighting, helping. Changes the battle it is given and says what happened. */
-import { CLASSES, ITEMS, need, rankOf, STATS, TERRAIN, type Item, type Kind, type Stat, type Stats, type Terrain } from './data.ts';
+import { capOf, CLASSES, ITEMS, need, rankOf, STATS, TERRAIN, type Item, type Kind, type Stat, type Stats, type Terrain } from './data.ts';
 import type { Battle, Carried, Side, Unit } from './types.ts';
 import { asleep, startle, struckDown } from './column.ts';
 import { gloomed } from './dark.ts';
@@ -708,7 +708,7 @@ export function gain(b: Pick<Battle, 'seed'>, u: Unit, n: number): LevelUp | und
   u.level++;
   if (u.level >= TOP()) u.exp = 0;
   const g: LevelUp = { id: u.id, level: u.level, gains: {} },
-    cap = cls(u).cap,
+    cap = capOf(cls(u)),
     G = u.grow ?? cls(u).grow;
   const tryAll = () => {
     for (const s of STATS) {
@@ -778,7 +778,7 @@ export function promote(u: Unit, to: string): Partial<Stats> {
     g = c.gain!,
     out: Partial<Stats> = {};
   for (const s of STATS) {
-    const n = Math.min(g[s], c.cap[s] - u.stats[s]);
+    const n = Math.min(g[s], capOf(c)[s] - u.stats[s]);
     if (n > 0) {
       u.stats[s] += n;
       out[s] = n;
@@ -832,7 +832,7 @@ export const canHelp = (c: Carried, v: Unit) => {
 };
 /** how much a thing that raises a number for good would really do for somebody: nobody gets past what their class can reach */
 export const raises = (u: Unit, i: Item): number =>
-  i.stat === 'mov' ? i.amount! : Math.max(0, Math.min(i.amount!, cls(u).cap[i.stat as Stat] - u.stats[i.stat as Stat]));
+  i.stat === 'mov' ? i.amount! : Math.max(0, Math.min(i.amount!, capOf(cls(u))[i.stat as Stat] - u.stats[i.stat as Stat]));
 export const canDrink = (u: Unit, i: Item, b?: Battle | null) =>
   i.kind === 'use' &&
   canUse(u, i) &&
@@ -868,8 +868,19 @@ export function drink(b: Battle, u: Unit, c: Carried): { hp: number; stat?: stri
 }
 /** how heavy a person somebody can carry */
 export const strength = (u: Unit) => (cls(u).traits?.some((t) => t === 'horse' || t === 'fly') ? 25 - u.stats.con : u.stats.con - 1);
-export const canRescue = (u: Unit, v: Unit) =>
-  u !== v && !apart(u, v) && !keepsOff(v) && !v.lord && !v.firm && !u.carries && !v.carries && !v.carriedBy && !foes(u, v) && strength(u) >= v.stats.con;
+/** Whether somebody can be picked up. (Here the lead never can, `plan/rule-pages.md`, rule 8: on the maps where they have to get somewhere, a rider would end the battle on turn 2.) */
+export const canRescue = (b: Pick<Battle, 'id'>, u: Unit, v: Unit) =>
+  u !== v &&
+  !apart(u, v) &&
+  !keepsOff(b, v) &&
+  (BOOK.carried || !v.lead) &&
+  !v.lord &&
+  !v.firm &&
+  !u.carries &&
+  !v.carries &&
+  !v.carriedBy &&
+  !foes(u, v) &&
+  strength(u) >= v.stats.con;
 export function rescue(u: Unit, v: Unit) {
   u.carries = v.id;
   v.carriedBy = u.id;
@@ -882,13 +893,19 @@ export function drop(b: Battle, u: Unit, x: number, y: number) {
   v.carriedBy = undefined;
   v.x = x;
   v.y = y;
+  landed(b, v);
+  return v;
+}
+/** what it brings about that somebody has been put down here: their turn is over, and maybe their way as well */
+export function landed(b: Battle, v: Unit) {
+  const { x, y } = v;
+  if (b.put === v.id) delete b.put;
   v.done = true;
   // put down where they wanted to be: that is the end of their way
   const own = beside(b, v),
     g = b.goal;
   if (own) found(b, own, v);
   else if (g.kind === 'bring' && v.side === 'ally' && v.to && g.tiles.some(([i, j]) => i === x && j === y)) depart(b, v);
-  return v;
 }
 /** has something a thief could take, and isn't too fast for this one */
 export const canRob = (u: Unit, v: Unit) =>
@@ -917,6 +934,40 @@ export function trades(from: string, to: string): { less: string[]; more: string
   if (b.canto && !a.canto) more.push('can ride on after acting');
   if (b.lock && !a.lock) more.push('can use a lockpick');
   return { less, more };
+}
+/** what weapons of a kind are called, all of them together */
+export const KINDS: Partial<Record<Kind, string>> = {
+  sword: 'swords',
+  lance: 'lances',
+  axe: 'axes',
+  bow: 'bows',
+  anima: 'elements',
+  light: 'light',
+  dark: 'dark',
+  staff: 'staves',
+};
+/** what is said when the story promotes somebody, for any two classes and by the book of rules that is played: `from` = the class they had */
+export function risen(u: Pick<Unit, 'name' | 'cls' | 'level'>, from: string): string {
+  const a = CLASSES[from]!,
+    c = CLASSES[u.cls]!,
+    kinds = (Object.keys(c.kinds) as Kind[]).filter((k) => !(k in a.kinds)).map((k) => KINDS[k]!),
+    can = [
+      ...(c.traits?.includes('horse') && !a.traits?.includes('horse') ? ['rides'] : []),
+      ...(kinds.length ? [`can use ${kinds.join(' and ')}`] : []),
+      ...trades(from, u.cls).more,
+    ],
+    list = can.length > 1 ? `${can.slice(0, -1).join(', ')} and ${can.at(-1)}` : can[0];
+  return [
+    `${u.name} has been promoted: ${c.name}.`,
+    list && `From now on ${u.name} ${list}.`,
+    BOOK.long
+      ? `${u.name} is stronger at once and stays at level ${u.level}.`
+      : u.level > 1
+        ? `With everything that was saved up, ${u.name} is at level ${u.level} of the new class already.`
+        : `${u.name} is stronger at once and starts again at level 1.`,
+  ]
+    .filter(Boolean)
+    .join(' ');
 }
 
 // ------------------------------------------------------------------ turns
@@ -1105,7 +1156,7 @@ const fallenLife = (b: Battle) => {
 };
 /**
  * How many of those who have to get away (`bring`) are out, and how many still have to. As soon as no foe is left, whoever walks by themselves is as
- * good as there; a thing that has to be carried out of a fire isn't, unless nobody is left who could lift it: then it stays where it is.
+ * good as there, unless the goal says `arrive`; a thing that has to be carried out of a fire isn't, unless nobody is left who could lift it: then it stays where it is.
  */
 export function escaped(b: Battle): { out: number; on: number; left: number } {
   const all = b.units.filter((u) => u.to && u.side === 'ally' && u.hp > 0),
@@ -1113,6 +1164,7 @@ export function escaped(b: Battle): { out: number; on: number; left: number } {
     out = all.length - left.length,
     calm = !b.flags.more && !b.units.some((u) => u.side === 'enemy' && u.hp > 0 && !u.carriedBy);
   if (!calm) return { out, on: left.length, left: 0 };
+  if (b.goal.kind === 'bring' && b.goal.arrive) return { out, on: left.length, left: 0 };
   if (!BATTLES[b.id]?.burns) return { out: all.length, on: 0, left: 0 };
   const stay = left.filter((c) => !c.carriedBy && !b.units.some((u) => u.side === 'player' && u.hp > 0 && strength(u) >= c.stats.con)).length;
   return { out, on: left.length - stay, left: stay };

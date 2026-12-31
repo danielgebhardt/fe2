@@ -455,7 +455,7 @@ function mind(b: Battle, u: Unit, kind: Kind, danger: { u: Unit; t: Set<number> 
         for (const q of spots(v)) put(stand + 3 + people(() => (Object.assign(u, { x, y }), drop(b, u, ...q))), x, y, { k: 'down', at: q });
       } else
         for (const v of b.units) {
-          if (!T.isFetched(b, v) || v.carriedBy || dist(at, v) !== 1 || T.isRock(b, v.x, v.y) || !canRescue(u, v)) continue;
+          if (!T.isFetched(b, v) || v.carriedBy || dist(at, v) !== 1 || T.isRock(b, v.x, v.y) || !canRescue(b, u, v)) continue;
           put(stand + people(() => (Object.assign(u, { x, y }), rescue(u, v))), x, y, { k: 'pick', v });
           if (kind.reads)
             for (const q of spots(v)) put(stand + people(() => (Object.assign(u, { x, y }), rescue(u, v), drop(b, u, ...q))), x, y, { k: 'pick', v, at: q });

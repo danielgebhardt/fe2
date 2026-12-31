@@ -45,6 +45,11 @@ export function hide(e: HTMLElement | null | undefined, now = false) {
   if (now) e.remove();
   else setTimeout(() => e.remove(), 220);
 }
+/** another part of the game takes the screen over; what is said about saving stays, or a question would be gone without an answer */
+export function clear(ui: Element, ...kids: Node[]) {
+  for (const e of [...ui.children]) if (!e.matches('.saving, .unsaved')) e.remove();
+  ui.prepend(...kids);
+}
 /** the straight quotes of a text as real ones */
 export const quotes = (s: string) =>
   s

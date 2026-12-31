@@ -5,13 +5,14 @@ import type { Game } from '../game/save.ts';
 import { said } from '../game/said.ts';
 import { nameOf } from '../story/people.ts';
 import { afterPages } from './after.ts';
-import { last } from '../story/route.ts';
+import { finished } from '../story/route.ts';
 import { known as met, playing } from '../story/who.ts';
 import { whoPage } from './who.ts';
 import { diaryPage } from './diary.ts';
 import { recap } from '../story/recap.ts';
 import { sign } from '../art/icons.ts';
 import { BOOK } from '../rules/book.ts';
+import { marked } from './papers.ts';
 import { again, known, LESSONS, wheel } from './teach.ts';
 import { button, el, quotes, spoken, type Kid } from './dom.ts';
 import { sheet } from './pages.ts';
@@ -104,7 +105,7 @@ export const TOPICS: Topic[] = [
     text: () => [
       p('The health bar of some leaders has a notch in it, or two. No blow takes more than down to the next notch, however hard it is.'),
       p(
-        'The fight ends there, and the leader answers at once: they fall back, trade places with one of their own, call others to their side, or raise their guard.',
+        'The fight ends there, and the leader answers at once: they fall back, trade places with one of their own, call others to their side, jump to another place and take another weapon, or raise their guard.',
       ),
       p('Whoever is on guard takes half the damage until their next turn begins. A notch works only once, and healing never brings it back.'),
     ],
@@ -170,7 +171,7 @@ export function saidPage(app: App) {
               ? el('hr')
               : l.who
                 ? el('p', {}, el('b', {}, nameOf(l.who)), ' ', ...spoken(l.text).nodes.map((n) => plain(n)))
-                : el('p', 'told-by', ...spoken(l.text).nodes.map((n) => plain(n))),
+                : el('p', 'told-by', ...(l.text.includes('{') ? marked(l.text) : spoken(l.text).nodes.map((n) => plain(n)))),
           )
         : [el('p', 'dim', 'Nobody has said anything yet.')]),
     );
@@ -200,5 +201,5 @@ export const readKeys = (app: App, g: Game | null) =>
     known2().length ? button('Who is who', () => whoPage(app, playing.g!), { id: 'who' }) : (null as never),
     g?.diary.length ? button('Battle diary', () => diaryPage(app, g), { id: 'diary' }) : (null as never),
     g && recap(g) ? button('Story so far', () => recapPage(app, g), { id: 'recap' }) : (null as never),
-    g?.done.includes(last()!) ? button('What became of them', () => afterPages(app, g), { id: 'after' }) : (null as never),
+    g && finished(g.done) ? button('What became of them', () => afterPages(app, g), { id: 'after' }) : (null as never),
   );

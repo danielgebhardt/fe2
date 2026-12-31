@@ -1,7 +1,7 @@
 /** Foes who keep up with a company that is ahead of the story. Whoever plays every side battle and the tower is four or five levels ahead late in the game; without this nothing there could hurt them any more. */
 import { cls } from './battle.ts';
 import type { Unit } from './types.ts';
-import { HARD, PACE } from '../story/pacing.ts';
+import { HARD, PACE, ROOM } from '../story/pacing.ts';
 import { COUNT } from './words.ts';
 import { BOOK } from './book.ts';
 
@@ -47,11 +47,11 @@ export const ahead = (id: string, units: Unit[], /** people the battle has place
 /** The stretch that is hardest for whoever goes straight through the story: below this, a side battle first is good advice (halfway between a company that has played everything and one that hasn't). */
 export const behind = (id: string, units: Unit[]): boolean => best(units, might) < (HARD[id] ?? 0);
 /**
- * From chapter 16 on a company has more people than any battle has places for, and one empty place is no hardship yet: of so many places nobody can fill, this is how many count (`few` in `setup.ts`): all but one, and from five on all of them.
+ * From a certain chapter on (`ROOM`) a company has more people than any battle has places for, and one empty place is no hardship yet: of so many places nobody can fill, this is how many count (`few` in `setup.ts`): all but one, and from five on all of them.
  * On paper that leaves nine battles of ten won. Letting off two of three or four leaves some that hardly anybody wins, and chapter 15 is hard enough as it is: there everybody counts. So they do where there are fewer than ten places, since one of eight is more than one of thirteen.
  */
 export const missed = (id: string, gap: number, places: number): number =>
-  (PACE[id]?.[0] ?? 0) >= PACE.c16![0] && places >= 10 && gap < 5 ? Math.max(0, gap - 1) : gap;
+  (PACE[id]?.[0] ?? 0) >= ROOM.from && places >= 10 && gap < 5 ? Math.max(0, gap - 1) : gap;
 /** what so many steps are worth to a foe */
 export const gains = (n: number) => ({ hp: 2 * n, skl: n, rest: Math.sign(n) * Math.ceil(Math.abs(n) / 2) });
 /**

@@ -274,7 +274,7 @@ export const PLACES: Place[] = [
     at: [12, 22],
     battle: 'c13',
     needs: ['c12'],
-    raises: 'tamsin',
+    raises: ['tamsin'],
     text: 'A green hill with a hut on top. The shepherd up there minds his own business, and his sheep mind theirs.',
     after: 'A hill with a hut on top. The sheep have eaten everything the battle left behind.',
   },

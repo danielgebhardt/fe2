@@ -275,6 +275,7 @@ export const PART_ONE: Def[] = [
         ai: 'hold',
         nose: true,
         stirs: 5,
+        notches: [[0.5, 'leap']],
         plus: { hp: 5, pow: -3, def: 1, res: 2 },
       },
     },
@@ -441,6 +442,7 @@ export const PART_ONE: Def[] = [
     goal: {
       kind: 'bring',
       need: 3,
+      arrive: true,
       tiles: [3, 4, 5, 6, 7, 8, 9].map((x): [number, number] => [x, 13]),
     },
     goalText: 'See the Three across',
@@ -490,12 +492,12 @@ export const PART_ONE: Def[] = [
       '     p p p     ',
       '               ',
       '      p p      ',
-      '  r         r  ',
+      '               ',
       '      p        ',
       '        p      ',
       'p             p',
       '       r       ',
-      ' r           r ',
+      '               ',
       '            F  ',
       '       R       ',
       '     Z  M      ',
@@ -521,6 +523,13 @@ export const PART_ONE: Def[] = [
         plus: { pow: -4 },
       },
     },
+    // (a company of three may lose only one and one of four two: without this, whoever had lost somebody for good won half as often)
+    crowd: [
+      ['r', 2, 6],
+      ['r', 12, 6],
+      ['r', 1, 11],
+      ['r', 13, 11],
+    ],
     waves: [
       { turn: 3, side: 'player', who: [['octavia', 9, 0]], scene: 'b4d', note: 'Somebody with a stack of papers comes up the road.' },
       {
@@ -565,7 +574,7 @@ export const PART_ONE: Def[] = [
       ],
     },
     goalText: 'Everybody gets away',
-    how: "Those with lowered spears don't want to fight. It will be remembered how many of them you strike down.",
+    how: "Those with lowered spears don't want to fight. It will be remembered how many of them you strike down, also when you strike back.",
     blunt: true,
     houses: {
       '5,14': {

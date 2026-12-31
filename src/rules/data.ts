@@ -1,4 +1,5 @@
 /** Terrain, weapons, items and classes: numbers only. */
+import { BOOK } from './book.ts';
 export type Move = 'foot' | 'armor' | 'horse' | 'wild' | 'mage' | 'hound' | 'fly';
 export type Terrain = { name: string; def: number; avo: number; heal?: number; cost: Record<Move, number>; see?: boolean };
 const T = (
@@ -438,6 +439,16 @@ const C = (
     figure: id,
     ...o,
   };
+};
+/**
+ * How far each number of a class can go. On the scale of 40 levels nobody ever stands still, with or without a crest: the first class has room for all of them, and the second for exactly what the promotion
+ * adds on top of it. So it makes no difference in the end when somebody is promoted (`tests/outside.test.ts`). The shorter scale has the limits of the class itself.
+ */
+export const capOf = (c: Class): Stats => {
+  if (!BOOK.long) return c.cap;
+  const room = stats(90, 50, 50, 50, 50, 50, 50, 20);
+  if (c.tier === 2) for (const s of STATS) room[s] += c.gain?.[s] ?? 0;
+  return room;
 };
 //                                                          hp pw sk sp lk df rs cn    growths
 C(

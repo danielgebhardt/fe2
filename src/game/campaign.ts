@@ -17,6 +17,7 @@ import {
   mended,
   welcome,
   newest,
+  plays,
   raw,
   reunited,
   settle,
@@ -25,19 +26,20 @@ import {
   told,
   turnTo,
   type Game,
+  RING,
 } from './save.ts';
 import { bringIn, sendOut, sendRaw } from '../ui/transfer.ts';
 import { recall } from './said.ts';
 import { afterPages } from '../ui/after.ts';
 import { recapPage } from '../ui/help.ts';
 import { atHome } from '../story/script.ts';
-import { whyLost } from '../rules/battle.ts';
+import { risen, whyLost } from '../rules/battle.ts';
 import { ITEMS } from '../rules/data.ts';
 import { hero } from '../rules/setup.ts';
 import { BATTLES } from '../story/battles.ts';
 import { CAST } from '../story/cast.ts';
 import type { Battle } from '../rules/types.ts';
-import { byBattle, last, nextOf, place, season, TO_COME, TROOPS } from '../story/route.ts';
+import { byBattle, finished, last, nextOf, place, season, TO_COME, TROOPS } from '../story/route.ts';
 import { BOOK } from '../rules/book.ts';
 import { talksOpen } from './between.ts';
 import { friendsPage } from '../ui/camp.ts';
@@ -46,6 +48,7 @@ import { nameOf } from '../story/people.ts';
 import { button, el, hide, quotes, show } from '../ui/dom.ts';
 import { sheet } from '../ui/pages.ts';
 import { ask } from '../ui/ask.ts';
+import { leaving } from '../ui/keeping.ts';
 import { notice } from '../ui/notes.ts';
 import { settingsList } from '../ui/settings.ts';
 import { itemIcon, sign } from '../art/icons.ts';
@@ -227,9 +230,10 @@ export class Campaign {
                 return;
               page.close();
               if (!bring) return this.mode(n, go);
-              if (!settle(bring, n)) void this.full();
+              const kept = settle(bring, n);
+              if (!kept) await this.full();
               changed();
-              this.books('load', go, changed);
+              this.books('load', go, changed, kept ? undefined : bring);
             })(),
         );
         const row = el('div', 'bookrow', e);
@@ -288,11 +292,11 @@ export class Campaign {
     const page = sheet(app, bring ? 'Which slot should it go to?' : why === 'new' ? 'Choose a slot' : 'Load a game', body, () => {});
     paint();
   }
-  /** nothing is replaced as long as the old game can't be set aside */
+  /** nothing is replaced as long as there is no room for both, the old game and the new one */
   private full() {
     return notice(
       this.app,
-      "There is no room on this device to set the old game aside, so nothing was replaced. Erase a game you don't need, or copy it as text first.",
+      "There is no room on this device, so nothing was saved and nothing was replaced. Erase a game you don't need, or copy it as text first.",
     );
   }
   private mode(slot: number, go: (g: Game) => void) {
@@ -300,7 +304,11 @@ export class Campaign {
       page.close();
       const g = fresh(slot, casual);
       if (settle(g, slot)) go(g);
-      else void this.full();
+      else if (raw(slot)) void this.full();
+      else {
+        keep(g); // where nothing can be kept at all it can still be played, and that is said
+        go(g);
+      }
     };
     const way = (name: string, text: string, casual: boolean, id: string) => {
       const e = el('button', { class: 'path', type: 'button', id }, el('h3', {}, name), el('p', {}, text));
@@ -330,17 +338,20 @@ export class Campaign {
   }
   private async play(g: Game) {
     playing.cues.clear();
+    plays(g);
     recall(g);
     expectCountry(this.app, g.done); // (another game than the newest one may be in another season)
-    if (g.saved && Date.now() - g.saved > AWAY && !g.next && !this.app.manual) this.away = true;
+    // (nothing of the game that was played before this one)
+    this.heard = null;
+    this.away = !!g.saved && Date.now() - g.saved > AWAY && !g.next && !this.app.manual;
     for (;;) {
       if (g.defeat) {
         const d = g.defeat;
-        if ((await this.lost(g, d.id, d.picked, g.round, d.why)) === 'title') return;
+        if ((await this.lost(g, d.id, d.picked, g.round, d.why)) === 'title' && (await leaving(g))) return;
         continue;
       }
       if (g.battle) {
-        if ((await this.battle(g, true)) === 'title') return;
+        if ((await this.battle(g, true)) === 'title' && (await leaving(g))) return;
         continue;
       }
       if (g.next) {
@@ -352,8 +363,10 @@ export class Campaign {
           turnTo(g, p.troop);
           this.tell(g);
           welcome(g, p.joins ?? [], hero);
-          if (d.before && !g.done.includes(id) && this.heard !== id) await talk(this.app, d.before);
-          if ((await this.battle(g, false, picked)) === 'title') return;
+          const heard = this.heard === id;
+          this.heard = null;
+          if (d.before && !g.done.includes(id) && !heard) await talk(this.app, d.before);
+          if ((await this.battle(g, false, picked, heard)) === 'title' && (await leaving(g))) return;
           continue;
         }
         // (the country changes with the season: it is worked out while the scene is told)
@@ -386,7 +399,7 @@ export class Campaign {
       await this.app.fade(1, 0.45);
       a.close();
       this.atlas = null;
-      if (way === 'title') return;
+      if (way === 'title' && (await leaving(g))) return;
     }
   }
   /** the game was closed for hours: the story so far comes first */
@@ -398,7 +411,7 @@ export class Campaign {
     await this.app.wait(0.8);
     if (!g.news.told) await this.earned(g);
     if (!g.news.again) await this.evening(g);
-    if (g.news.id === last() && TO_COME.text) await notice(this.app, TO_COME.text);
+    if (g.news.id === last() && !finished(g.done)) await notice(this.app, TO_COME.text!);
     else if (g.news.id === last()) {
       g.news = { id: g.news.id, told: true };
       keep(g);
@@ -427,20 +440,14 @@ export class Campaign {
         `${names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)} have` : `${names[0]} has`} gone their own way, with everything they were carrying.`,
       );
     }
-    if (raised) {
-      const { level } = g.co.units.find((u) => u.id === raised)!;
+    for (const u of g.co.units.filter((q) => raised?.includes(q.id))) {
       sfx('level');
-      await notice(
-        this.app,
-        `${nameOf(raised)} is promoted. She rides, she may carry a lance as well, and ${
-          level > 1 ? `with everything she had saved up she is at level ${level} of her new class already.` : 'she starts again at level 1 with better numbers.'
-        }`,
-      );
+      await notice(this.app, risen(u, hero(u.id).cls));
     }
-    if (ring)
+    for (const h of ring ?? [])
       await notice(this.app, [
-        itemIcon(ring),
-        `${nameOf(p.raises!)} has been riding for a while already, so the company gives her a ${ITEMS[ring]!.name} instead. It's in the wagon now.`,
+        itemIcon(RING),
+        `${nameOf(h)} was promoted before this, so the company gives ${nameOf(h)} a ${ITEMS[RING]!.name}. It's in the wagon now.`,
       ]);
     const gone = again ? [] : (p.leaves ?? []).filter((h) => CAST[h]);
     for (const h of gone) await notice(this.app, `${nameOf(h)} is no longer with the company. The things they carried are in the wagon.`);
@@ -451,7 +458,12 @@ export class Campaign {
       );
     if (p.goods && p.battle && !again) await notice(this.app, `The shops of ${place(p.id).name} are open to you now.`);
   }
-  private battle(g: Game, resume: boolean, picked: string[] | null = null): Promise<'on' | 'title'> {
+  private battle(
+    g: Game,
+    resume: boolean,
+    picked: string[] | null = null,
+    /** what is said on the field first was heard a moment ago */ heard = false,
+  ): Promise<'on' | 'title'> {
     this.tell(g, true);
     return new Promise((done) => {
       const id = resume ? g.battle!.id : g.next!.id,
@@ -498,12 +510,17 @@ export class Campaign {
       f.dawn = () => g.round;
       f.eve = () => g.before;
       f.canChoose = g.done.length > 0;
-      f.onLeave = (why) => {
+      f.heard = heard;
+      f.onLeave = (why, early) => {
         this.fight = null;
         if (why === 'title') {
-          g.battle = f.b;
-          keep(g);
-          done('title');
+          // (a battle that hasn't begun isn't kept as one that has: whoever stays or comes back gives people their places)
+          if (early) {
+            this.heard = id;
+            g.battle = undefined;
+            g.next = { id, part: 'before', picked: who };
+          } else g.battle = f.b;
+          done('title'); // (`leaving` keeps it)
         } else if (why === 'map') {
           this.heard = id;
           g.battle = g.next = g.round = g.before = undefined;

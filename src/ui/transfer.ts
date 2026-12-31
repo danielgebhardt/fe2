@@ -39,6 +39,7 @@ function give(app: App, text: string, how: string) {
     note.textContent = 'Saved with your downloads.';
   };
   sheet(app, 'Copy this game', el('div', 'carry', el('p', {}, how), box, note), () => {}, {
+    top: true,
     foot: [button('Save as a file', save, { id: 'tofile' }), button('Copy the text', () => void copy(), { class: 'main', id: 'copy' })],
   });
 }

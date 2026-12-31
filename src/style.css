@@ -2504,7 +2504,8 @@ b.max {
   color: #6d4a3c;
   border-bottom: 1px solid #b98e4e80;
 }
-.letter mark {
+.letter mark,
+.said mark {
   color: #7a1c2c;
   background: #f2b8a066;
   text-decoration: underline wavy #b0343c 1.5px;
@@ -2883,6 +2884,52 @@ b.max {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+.saved.not {
+  margin-bottom: 10px;
+  justify-content: space-between;
+}
+.saved.not b {
+  color: var(--red);
+}
+/* the game couldn't be kept: this stays until it is, below the buttons in the corner */
+.btn.unsaved {
+  position: absolute;
+  top: calc(64px + var(--st));
+  right: calc(8px + var(--sr));
+  z-index: 4;
+  min-height: 44px;
+  color: #ffd9cf;
+  background: #7c2734;
+}
+#ui.telling > .unsaved {
+  z-index: 9;
+}
+.wide #ui:has(> .dock > .card.spot) > .unsaved {
+  top: calc(8px + var(--st));
+  right: calc(64px + var(--sr));
+}
+.veil.saving {
+  z-index: 10;
+}
+.saving > .ask {
+  max-height: 100%;
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+@media (max-height: 400px) {
+  .saving > .ask {
+    width: min(560px, 100%);
+    padding: 12px 14px;
+    font-size: 17px;
+  }
+  .saving > .ask p {
+    margin-bottom: 9px;
+  }
+  .saving > .ask .keys.col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
 }
 .saved .sign {
   color: var(--green);
@@ -4095,4 +4142,11 @@ p.knack {
 }
 .keys > .risk.deadly {
   box-shadow: inset 0 0 0 2px #ff7a63;
+}
+/* (only a critical hit could do it) */
+.keys > .risk.lucky {
+  box-shadow: inset 0 0 0 2px #e8b04a;
+}
+.keys > .risk .crits {
+  color: #ffd27a;
 }

@@ -105,7 +105,7 @@ export type Goal =
   /** everybody who still stands leaves by one of these tiles, one after the other; with a wall, the lead has to leave and the others only have to be south of it */
   | { kind: 'leave'; tiles: [number, number][]; wall?: number }
   /** this many of those who walk by themselves get where they are going, or no foe is left who could stop them */
-  | { kind: 'bring'; need: number; tiles: [number, number][] }
+  | { kind: 'bring'; need: number; tiles: [number, number][]; /** nobody counts as out before they are there, also when no foe is left */ arrive?: boolean }
   /** this many pens are opened before anybody hauls away what is in them */
   | { kind: 'free'; need: number }
   /** no foe may stand on this tile until these turns are over */
@@ -187,6 +187,7 @@ export type Battle = {
   /** how many of the company may go down before the next one ends it, as it stood when the battle began (`rules/stools.ts`) */ stools?: number;
   /** how many of theirs each of the company has brought down in this battle, for the diary */ felled?: Record<string, number>;
   /** on which turn somebody used up their personal rule (`rules/knacks.ts`) */ used?: Record<string, number>;
+  /** who has been put down (rule 8) and hasn't arrived yet: what comes of it is still to be told, also if the game was closed in between (`landed`) */ put?: string;
   /** notices of this turn that haven't been read to the end yet (`game/due.ts`) */ untold?: string[];
   /** what the others' turn brought, told in one go before the company's next one */ report?: News[];
 };
