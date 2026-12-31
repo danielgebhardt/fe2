@@ -31,7 +31,8 @@ export function foretold(id: string, co: Company, seed: number, max = 25) {
         n.all += q.dmg;
         if (q.crit) {
           lucky++;
-          expect(s.crit, at).toBe(true);
+          // (three times nothing is nothing, and nothing is said about it)
+          if (q.dmg) expect(s.crit, at).toBe(true);
         }
       }
       took.set(f.d, n);

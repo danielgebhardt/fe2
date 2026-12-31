@@ -385,7 +385,7 @@ For each battle: **Goal** and what loses it. **Ground** and the **decision** tha
 
 ## 3. The Other Shore: *See them across*. New: ice that breaks
 - **Ground:** the prologue's ice turned around, so that the lighthouse is in the north and Estmark's shore in the south. Two ridges, and an open lead with two bridges of ice. **Decision:** which of the two bridges, since only one of them will still be there on turn 5, and who carries.
-- **Begins:** Ragna, Morris, Kestrel, and Harriet (led for this battle). In the north the Three with two guards who fight by themselves. Pike and Lady Cressida walk three tiles a turn. **Abbess Sparrow walks one, and the ice goes two rows a turn. So she has to be carried, whatever else happens.** Everybody of ours can, she is small. This is where the player learns carrying: it is no rule of this game but a thing one can always do, and it gets its lesson when somebody first stands beside her.
+- **Begins:** Ragna, Morris, Kestrel, and Harriet (led for this battle). In the north the Three with two guards who fight by themselves. Pike and Lady Cressida walk three tiles a turn. **Abbess Sparrow walks one, and the ice goes two rows a turn. So she has to be carried.** (As long as there are foes on the ice. If none of them is left she just makes it by herself, on turn 9; that takes beating all of them first, and is no shorter way.) Everybody of ours can, she is small. This is where the player learns carrying: it is no rule of this game but a thing one can always do, and it gets its lesson when somebody first stands beside her.
 - **To read:** "Cracked ice is gone after the next turn."
 - **Worse:** the ice cracks from north to south, two rows a turn. That drives everybody the right way.
 - **Needs:** Ragna, and all of the Three have to reach the shore. Lost if one of them is struck down. **Before:** nothing.
@@ -402,7 +402,7 @@ For each battle: **Goal** and what loses it. **Ground** and the **decision** tha
 - Fern changes over on turn 2 (Ragna or anybody beside her; if nobody is, she does it by herself on turn 3).
 - **Leader: Captain Bolt,** splendid and harmless. Whoever strikes him down ends the reading, and has struck down one more. That is a temptation with a price.
 - **Needs:** Ragna. **Before:** 1 isn't needed; the rule has its lesson in both. **Late:** turn 5, riders on the north road.
-- **Few:** the ring closes two turns later. **Gives:** a horse for whoever rides. **Aim:** 1.0 sit down. *This is the first battle that asks for a plan.*
+- **Few:** the ring closes two turns later, and for each person missing two of the four at the sides of the pastures (`crowd`) stay away and the others are a level weaker. The turns alone did nothing for a company that had lost one person, since three people may lose only one: careful 73, plain 58, careless 47% on average over whoever is missing (a full company 98, 90, 92%). With both it is 94, 79 and 83%, and 95% or so with two or three missing. **Gives:** a horse for whoever rides. **Aim:** 1.0 sit down. *This is the first battle that asks for a plan.*
 
 ## 5. The Stone Field: *Get there*. One line
 - **Ground:** a high plain, open, with cairns as high as a man that nobody can cross or shoot over. The people of the clans sit in rows, and the rows are drawn and count as low walls. The way out is the sheep gate in the south. **Decision:** around the cairns by the west (longer, covered from archers) or straight through the middle.

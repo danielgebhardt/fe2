@@ -1,10 +1,11 @@
-/** What two outside reviews of the opening found (2026-12-31), one test for each kind of mistake. What needs a screen is in `e2e/hands.ts` and `e2e/kept.ts`. */
+/** What two outside reviews of the opening found (2026-12-31), one test for each kind of mistake. What needs a screen is in `e2e/hands.ts` and `e2e/saving.ts`. */
+import { readdirSync, readFileSync } from 'node:fs';
 import { afterAll, describe, expect, it } from 'vitest';
 import { notices } from '../src/game/due.ts';
 import { talked, talksOpen } from '../src/game/between.ts';
-import { enter, home, repair, settled } from '../src/game/save.ts';
+import { enter, home, repair, settled, type Game } from '../src/game/save.ts';
 import { trial } from '../src/game/trial.ts';
-import { canRescue, escaped, forecast, gain, promote, rescue, risen, verdict, weapons } from '../src/rules/battle.ts';
+import { begin, canRescue, endTurn, escaped, fight, forecast, gain, promote, rescue, risen, verdict, weapons } from '../src/rules/battle.ts';
 import { TOP } from '../src/rules/book.ts';
 import { capOf, CLASSES, STATS } from '../src/rules/data.ts';
 import { foreseen, riskText } from '../src/rules/foresee.ts';
@@ -20,6 +21,7 @@ import { SCENES } from '../src/story/scenes.ts';
 import { letterText } from '../src/ui/papers.ts';
 import { field, forget } from './field.ts';
 import { party } from './parties.ts';
+import { enemyTurn } from './sim.ts';
 
 afterAll(forget);
 const PLAIN = Array(8).fill('.'.repeat(10));
@@ -64,6 +66,18 @@ describe('a company that is short of people', () => {
     expect(one.g.lost.length).toBe(1);
     expect([whole.b.few ?? 0, one.b.few]).toEqual([0, 1]);
     expect(closes(one.b)! - closes(whole.b)!).toBe(2);
+    // and two foes fewer, since with three people only one may sit down: with the turns alone it was won half as often as with four
+    const foes = (b: Battle) => b.units.filter((u) => u.side === 'enemy').length;
+    expect(foes(whole.b) - foes(one.b)).toBe(2);
+  });
+  it('meets leaders with a notch less for every three, also where there is no crowd', () => {
+    // (one person, for a battle with places for so many more)
+    const notches = (short: number) => {
+      const f = field(PLAIN, { a: { at: [0, 0] } }, { p: { at: [5, 5], boss: true, notches: [[0.5, 'guard']] } }, { slots: 1 + short } as never);
+      expect([BATTLES[f.b.id]!.crowd, f.b.few ?? 0]).toEqual([undefined, short]);
+      return f.u('p').notches?.length ?? 0;
+    };
+    expect([0, 1, 2, 3, 4].map(notches)).toEqual([1, 1, 1, 0, 0]);
   });
 });
 describe('who can be carried', () => {
@@ -287,6 +301,50 @@ describe('What can hit me here?', () => {
     expect(strikes('r', bare)).toBeGreaterThan(Math.max(strikes('r', a), strikes('r', javelin)));
     expect(foreseen(f.b, 'a').n).toBeGreaterThanOrEqual(strikes('p', a) + strikes('q', javelin) + strikes('r', bare));
   });
+  it('allows for an attack first, which can leave another weapon in hand, or none', () => {
+    const make = (items: string[]) => {
+        const f = field(PLAIN, { a: { at: [2, 2], items } }, { p: { at: [2, 3], ai: 'charge', set: { hp: 60 } } }),
+          a = f.u('a');
+        for (const u of [a, f.u('p')]) u.stats.skl = u.stats.lck = 0;
+        f.u('p').stats.hp = 60;
+        a.stats.con = 5;
+        f.u('p').stats.con = 20;
+        f.u('p').stats.spd = a.stats.spd + 2;
+        return f;
+      },
+      after = (f: ReturnType<typeof make>, w: number) => {
+        const b = copy(f.b),
+          a = b.units.find((u) => u.id === 'a')!;
+        fight(
+          b,
+          a,
+          a.items[w]!,
+          b.units.find((u) => u.id === 'p')!,
+        );
+        a.done = true;
+        return foreseen(b, 'a').n;
+      };
+    // a heavy second weapon: whoever strikes with it is slower when the foe comes
+    const two = make(['ironsword', 'steelsword']),
+      heavy = after(two, 1);
+    expect(heavy).toBeGreaterThan(after(two, 0));
+    expect(foreseen(two.b, 'a')).toMatchObject({ n: heavy, drawn: true });
+    expect(riskText(two.u('a'), foreseen(two.b, 'a'), () => 'Somebody')).toMatch('an attack from here first');
+    // the last use of the only one
+    const last = make(['ironsword']);
+    last.u('a').items[0]!.uses = 1;
+    last.b.seed = 1;
+    const said = foreseen(last.b, 'a').n;
+    last.u('a').items = [];
+    expect(said).toBeGreaterThanOrEqual(foreseen(last.b, 'a').n);
+    // nobody to strike from here, or the turn is over: what is in hand stays there
+    const far = make(['ironsword', 'steelsword']);
+    far.u('p').y = 6;
+    expect(foreseen(far.b, 'a').drawn).toBeUndefined();
+    far.u('p').y = 3;
+    far.u('a').done = true;
+    expect(foreseen(far.b, 'a').drawn).toBeUndefined();
+  });
   it('counts the foe behind one who stands still and may fall', () => {
     const f = field(
       ['##########', 'a.........', '##########'].map((r) => r.replace('a', '.')),
@@ -309,4 +367,23 @@ describe('What can hit me here?', () => {
     a.stats.lck = 40;
     expect(foreseen(f.b, 'a').top).toBe(foreseen(f.b, 'a').n);
   });
+});
+
+describe('games that an older version kept in the middle of a battle', () => {
+  // written by `tools/keep.ts` in the version that was live before a part changed how battles are kept, never changed afterwards
+  const at = new URL('kept/', import.meta.url);
+  for (const f of readdirSync(at))
+    it(`go on as they were (${f})`, () => {
+      const old = JSON.parse(readFileSync(new URL(f, at), 'utf8')) as Game,
+        g = repair(copy(old), 1)!,
+        as = (b: Battle) => b.units.map((u) => [u.id, u.x, u.y, u.hp, !!u.done, u.notches?.length ?? 0]);
+      expect([g.done, g.next]).toEqual([old.done, old.next]);
+      expect([as(g.battle!), g.battle!.rows, g.battle!.turn]).toEqual([as(old.battle!), old.battle!.rows, 2]);
+      const b = g.battle!;
+      endTurn(b);
+      begin(b, 'enemy');
+      enemyTurn(b);
+      home(g, b);
+      expect(g.co.units.length).toBeGreaterThanOrEqual(old.co.units.length);
+    });
 });

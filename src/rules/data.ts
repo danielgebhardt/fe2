@@ -442,7 +442,7 @@ const C = (
 };
 /**
  * How far each number of a class can go. On the scale of 40 levels nobody ever stands still, with or without a crest: the first class has room for all of them, and the second for exactly what the promotion
- * adds on top of it. So it makes no difference in the end when somebody is promoted (`tests/levels.test.ts`). The shorter scale has the limits of the class itself.
+ * adds on top of it. So it makes no difference in the end when somebody is promoted (`tests/outside.test.ts`). The shorter scale has the limits of the class itself.
  */
 export const capOf = (c: Class): Stats => {
   if (!BOOK.long) return c.cap;

@@ -164,6 +164,17 @@ for (const [w, h] of [
   await js(`${F}.leave('title')`);
   await adv(1);
   must((await how('egil', true)) === '3,6 siv -' && (await how('siv', true)) === '3,6 - egil', 'leaving in the middle undoes all of it');
+  // and for somebody who hasn't walked at all
+  await battle('?done=b0,b1&next=b2', 2);
+  await set(`${rest} put('siv', 4, 6, { carriedBy: 'egil', done: true }); put('egil', 4, 6, { carries: 'siv' });`);
+  await tap(4, 6);
+  await tap(4, 6);
+  await act('Set down');
+  await tap(5, 6);
+  must((await how('siv')) === '5,6 - -', 'put down without a step before it');
+  await js(`${F}.leave('title')`);
+  await adv(1);
+  must((await how('egil', true)) === '4,6 siv -' && (await how('siv', true)) === '4,6 - egil', 'leaving undoes that as well');
 
   // (what follows is the same on every screen, so one is enough)
   if (w === 412) {
@@ -274,7 +285,13 @@ for (const [w, h] of [
     );
     await tap(3, 6);
     await tap(3, 6);
-    await p.waitForTimeout(500); // (the row slides in by the clock on the wall)
+    // (the row slides in by the clock on the wall, and on a busy computer that takes a while)
+    for (let i = 0, was = NaN; i < 30; i++) {
+      const at = await js<number>(`document.querySelector('#risk')?.getBoundingClientRect().top ?? NaN`);
+      if (at === was && i > 3) break;
+      was = at;
+      await p.waitForTimeout(100);
+    }
     const q = await js<{ text: string; cl: string; over: number; low: number; crits: string }>(
       `(() => { const e = document.querySelector('#risk'), r = e.getBoundingClientRect(); return { text: e.innerText, cl: e.className, crits: e.querySelector('.crits')?.textContent ?? '', over: Math.max(...[...e.children].map((c) => Math.max(c.scrollWidth - e.clientWidth, c.getBoundingClientRect().bottom - r.bottom))), low: r.bottom - innerHeight }; })()`,
     );

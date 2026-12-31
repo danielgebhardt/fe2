@@ -492,12 +492,12 @@ export const PART_ONE: Def[] = [
       '     p p p     ',
       '               ',
       '      p p      ',
-      '  r         r  ',
+      '               ',
       '      p        ',
       '        p      ',
       'p             p',
       '       r       ',
-      ' r           r ',
+      '               ',
       '            F  ',
       '       R       ',
       '     Z  M      ',
@@ -523,6 +523,13 @@ export const PART_ONE: Def[] = [
         plus: { pow: -4 },
       },
     },
+    // (a company of three may lose only one and one of four two: without this, whoever had lost somebody for good won half as often)
+    crowd: [
+      ['r', 2, 6],
+      ['r', 12, 6],
+      ['r', 1, 11],
+      ['r', 13, 11],
+    ],
     waves: [
       { turn: 3, side: 'player', who: [['octavia', 9, 0]], scene: 'b4d', note: 'Somebody with a stack of papers comes up the road.' },
       {
