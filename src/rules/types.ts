@@ -59,6 +59,11 @@ export type Unit = {
   mov?: number;
   bonus?: { stat: string; n: number }[];
   /** a personal rule (`rules/knacks.ts`) */ knack?: Knack;
+  /** would rather not fight: looks away, or stands in the road with a lowered spear (`rules/unwilling.ts`) */ idle?: 'back' | 'spear';
+  /** the story counts whether this one was struck down */ tender?: boolean;
+  /** was called up by name and has to fight */ called?: boolean;
+  /** stays where they are until this turn, and comes then */ stirs?: number;
+  /** goes for whoever bleeds most */ nose?: boolean;
   /** which of two groups that can't tell who is who (`Def.smoke`) */ group?: number;
   /** has somebody beside them who shows them the way, and walks by themselves (goal `ferry`) */ roused?: boolean;
   /** has just been in the water, and does nothing in their next turn */ soaked?: boolean;
@@ -85,8 +90,8 @@ export type Unit = {
   /** has raised a guard: every blow does half until their next turn begins */ guarded?: boolean;
   /** how many turns somebody has stood in the snow on one tile, and which */ frost?: { n: number; x: number; y: number };
 };
-/** falls back; changes places with one of theirs; calls some of theirs to stand around them; raises a guard */
-export type Answer = 'back' | 'swap' | 'rally' | 'guard';
+/** falls back; changes places with one of theirs; calls some of theirs to stand around them; raises a guard; jumps to a place of the battle's own and takes another weapon (`Def.leap`) */
+export type Answer = 'back' | 'swap' | 'rally' | 'guard' | 'leap';
 export type Notch = { at: number; does: Answer };
 /** `ear`: the one of the company whose word counts twice; `heard`: who has spoken to them already (`*blow` = was struck by the other side) */
 export type Lord = { ear: string; words: number; heard: string[] };
@@ -178,6 +183,8 @@ export type Battle = {
   /** how often the bell was rung, and which of their groups come sooner for it: number of the wave > turn */ rung?: number;
   early?: Record<number, number>;
   /** the others are finished, and the player's next turn has yet to begin (their report may still be on the screen) */ dawn?: boolean;
+  /** at the beginning of which turns nobody is called up (`Def.roll`) */ lifted?: number[];
+  /** how many of the company may go down before the next one ends it, as it stood when the battle began (`rules/stools.ts`) */ stools?: number;
   /** on which turn somebody used up their personal rule (`rules/knacks.ts`) */ used?: Record<string, number>;
   /** notices of this turn that haven't been read to the end yet (`game/due.ts`) */ untold?: string[];
   /** what the others' turn brought, told in one go before the company's next one */ report?: News[];

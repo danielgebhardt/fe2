@@ -26,6 +26,7 @@ import {
   type Reach,
 } from './battle.ts';
 import { scratch } from './notches.ts';
+import { closes } from './unwilling.ts';
 import type { Battle, Goal, Unit } from './types.ts';
 
 const D4 = [
@@ -198,7 +199,7 @@ export function sink(b: Battle): Sunk {
   b.rows.forEach((r, y) =>
     [...r].forEach((c, x) => {
       const n = goes(b, x, y) - b.turn,
-        to = n <= 0 ? '~' : n === 1 && '.,:sz'.includes(c) ? 'z' : c;
+        to = n <= 0 ? '~' : n === 1 && '*@/'.includes(c) ? '/' : n === 1 && '.,:sz'.includes(c) ? 'z' : c;
       if (to === c) return;
       setLetter(b, x, y, to);
       if (to === '~') out.tiles.push([x, y]);
@@ -412,7 +413,7 @@ export const freed = (b: Battle, id: string) => {
 /** how many turns there are, less one for every time the bell was rung */
 export const limit = (b: Battle): number => {
   const g: Goal = b.goal;
-  return 'turns' in g && g.turns ? g.turns - (g.kind === 'keep' ? (b.rung ?? 0) : 0) : 0;
+  return 'turns' in g && g.turns ? g.turns - (g.kind === 'keep' ? (b.rung ?? 0) : 0) : (closes(b) ?? 0);
 };
 /** can this one ring from here, or why not */
 export function canRing(b: Battle, u: Unit): true | string | undefined {

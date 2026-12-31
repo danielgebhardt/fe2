@@ -6,6 +6,7 @@ import { CLASSES } from '../rules/data.ts';
 import type { Flow, Works } from '../rules/ground.ts';
 import type { Rule } from '../rules/tower.ts';
 import type { Knack } from '../rules/knacks.ts';
+import type { Roll } from '../rules/unwilling.ts';
 import { paceOf, type Boats } from '../rules/feats.ts';
 import type { Corner } from '../rules/corners.ts';
 import { COUNT } from '../rules/words.ts';
@@ -48,6 +49,10 @@ export type Foe = {
   firm?: boolean;
   /** the id of the one this person has come for */ seeks?: string;
   /** the one of the company who knows this person's name */ heeds?: string;
+  idle?: Unit['idle'];
+  tender?: boolean;
+  stirs?: number;
+  nose?: boolean;
   knack?: Knack;
 };
 /** somebody out of a tale: their look and face stand under their id with everybody else's */
@@ -251,7 +256,16 @@ export type Def = {
   /** the size of the map, where the ground is under water from the start of that turn on (`1` to `9`, then `a` for turn 10, `b` for 11 …) */ sinks?: string[];
   /** everybody of the company has a rope */ ropes?: boolean;
   /** the one they want to carry off, where to, and where the bell stands */ prey?: { id: string; to: [number, number][]; bell: [number, number] };
-  /** nobody is lost for good here: whoever is struck down sits it out */ blunt?: boolean;
+  /** nobody is lost for good here: whoever is struck down sits it out. The battle is lost once more than a third are out, unless nobody counts (`free`) */ blunt?:
+    boolean | 'free';
+  /** from which turn on there is light in a window: turn, and the tile */ lamps?: [number, number, number][];
+  /** names are read, one a turn, and whoever hears theirs has to fight; `closes` = the last turn */ roll?: Roll;
+  /** nobody of theirs strikes this one, or strikes back at them */ untouched?: string;
+  /** where a leader jumps to at the notch (the first free one of these), and what they take in their hand there */ leap?: {
+    to: [number, number][];
+    item: string;
+  };
+  /** somebody of theirs who comes over at the start of this turn, if nobody has talked to them before */ turns?: { id: string; turn: number; scene: string };
   /** what the player is asked when it is over */ ask?: string[];
 };
 /** every battle by its name; `enroll` puts them in */

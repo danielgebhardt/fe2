@@ -15,6 +15,8 @@ import { BOOK, TOP } from './book.ts';
 import { joins } from './setup.ts';
 import { promised } from '../story/route.ts';
 import { braced, cost, evened, fresh, quick, slips, steady, tended, THIRD, uproots, useUp } from './knacks.ts';
+import { lostOne, stoolsLeft } from './stools.ts';
+import { bleeding, callUp, closes, provoked, regretted, rouse as turnRound, setOut, tells, TRAIL, untouched } from './unwilling.ts';
 import { apart, count, freed, isTrial, judge, keepsOff, limit, lostBy, rouseThem } from './trials.ts';
 import {
   aloof,
@@ -124,7 +126,7 @@ export function reach(
       if (!inside(b, nx, ny)) continue;
       const k = key(b, nx, ny),
         v = who.get(k);
-      if (v && foes(u, v) && !o.ignore && !past) continue;
+      if (v && foes(u, v) && !o.ignore && !past && v.idle !== 'back') continue; // (one may walk past somebody who looks away)
       const L = o.smash ? letter(b, nx, ny) : '',
         n = c + (L === 'B' ? 6 : L === 'b' ? 3 : cost(b, u, nx, ny)),
         nc = brake?.has(k) && !brake.has(key(b, x, y)) ? Math.max(n, max - 1) : n;
@@ -231,7 +233,7 @@ function odds(
 ): Odds {
   const i = w && item(w),
     vi = vw && item(vw),
-    can = !!i && inRange(i, d),
+    can = !!i && inRange(i, d) && (!i.trail || d <= TRAIL || bleeding(b)?.id === v.id),
     tri = evened(u, v, (b.rule === 'turned' ? -triangle(i, vi) || 0 : triangle(i, vi)) as -1 | 0 | 1),
     much = b.rule === 'triple' ? tri * 3 : tri,
     eff = effective(i, v),
@@ -309,7 +311,7 @@ export function forecast(b: Battle, a: Unit, w: Carried, d: Unit, x = a.x, y = a
   a.x = px;
   a.y = py;
   // on some floors of the tower nobody strikes back, and nobody of the company lifts a hand against people who only do as they are told, or for whom somebody has come
-  if (b.rule === 'polite' || ((a.home || missed(b, a)) && d.side !== 'enemy'))
+  if (b.rule === 'polite' || ((a.home || missed(b, a)) && d.side !== 'enemy') || (d.side === 'enemy' && (d.idle || untouched(b, a))))
     Object.assign(D, { can: false, dmg: 0, hit: 0, crit: 0, times: 0, tri: 0, eff: false });
   if (D.can && quick(b, d)) D.quick = true;
   return { a: A, d: D, dist: n };
@@ -340,6 +342,7 @@ export const whyLost = (b: Battle): string | undefined => {
   const d = BATTLES[b.id]!,
     m = meeting(b);
   if (b.units.some((u) => u.lead && u.hp <= 0)) return d.friendly || d.guests ? d.lostText : undefined;
+  if ((stoolsLeft(b) ?? 0) < 0) return 'Too many of your people are out of the fight.';
   if (spent(b)) return d.spentText ?? d.lostText;
   if (speechless(b)) return 'Nobody is left on the field who could talk to her.';
   return m && d.lostText ? `${tooLate(m)} ${d.lostText}` : d.lostText;
@@ -371,6 +374,7 @@ export type Fight = {
   ranks: { id: string; kind: Kind; rank: string }[];
   /** the Sworn who woke up because their captain fell */ woke?: string[];
   /** who was woken by the noise */ roused?: string[];
+  /** who doesn't look away any more */ turned?: string[];
   /** the first attack of their turn on somebody who takes only half of that one */ halved?: true;
   /** has had enough, and rides off */ left?: string;
   /** a leader was brought down to a notch, and this is what they did about it */ stirred?: Stirred;
@@ -488,7 +492,8 @@ export function fight(b: Battle, a: Unit, w: Carried, d: Unit): Fight {
       hpD0: d.hp,
       ranks: [],
     };
-  const slept = asleep(d);
+  const slept = asleep(d),
+    turned = a.side === 'player' ? provoked(b, d) : [];
   if (f.a.spends || f.d.quick) useUp(b, d);
   if (f.a.why === 'half') out.halved = true;
   const dw = f.d.can ? f.d.weapon : undefined;
@@ -575,6 +580,9 @@ export function fight(b: Battle, a: Unit, w: Carried, d: Unit): Fight {
       out.left = u.id;
       depart(b, u);
     }
+  // (whoever has seen it doesn't look away any more)
+  for (const u of turned) turnRound(u);
+  if (turned.some((u) => u.hp > 0)) out.turned = turned.filter((u) => u.hp > 0).map((u) => u.id);
   if (notched) out.stirred = answer(b, ...notched);
   const roused = a.side === 'player' ? startle(b, [a, d]).map((v) => v.id) : [];
   if (roused.length) out.roused = roused;
@@ -912,6 +920,7 @@ export type Dawn = {
   /** turns that one of two friends has been alone */ rage?: number;
   /** gets the paper everybody is after */ paper?: boolean;
   /** was told to act twice */ told?: boolean;
+  /** their name was read, and they have to fight now */ called?: boolean;
   /** stood too long in the snow */ cold?: boolean;
   /** was alone at the wrong corner */ alone?: boolean;
   /** can't leave the tile this turn */ fixed?: boolean;
@@ -919,7 +928,7 @@ export type Dawn = {
 }[];
 /** walls, houses and thickets stop a look */
 export const blind = (b: Battle, x: number, y: number) =>
-  'vVHM#DjAF'.includes(b.rows[y]![x]!) || (terrain(b, x, y).cost.fly >= 99 && !'RUYy'.includes(b.rows[y]![x]!));
+  'vVHM#DjAF(>'.includes(b.rows[y]![x]!) || (terrain(b, x, y).cost.fly >= 99 && !'RUYy'.includes(b.rows[y]![x]!));
 /** nothing stands between two tiles that would stop a look */
 export function clear(b: Battle, x0: number, y0: number, x1: number, y1: number): boolean {
   const k = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
@@ -983,6 +992,9 @@ export function begin(b: Battle, side: Side): Dawn {
   if (side === 'enemy' && BATTLES[b.id]?.scent) b.mark = scent(b)?.id;
   if (side === 'player') {
     breaking(b);
+    setOut(b);
+    const called = callUp(b);
+    if (called) out.push({ id: called.id, called: true });
     for (const u of command(b)) out.push({ id: u.id, told: true });
     dive(b);
     for (const n of freeze(b)) out.push({ ...n, cold: true });
@@ -1100,7 +1112,7 @@ export function escaped(b: Battle): { out: number; on: number; left: number } {
 }
 export function verdict(b: Battle): 'won' | 'lost' | undefined {
   if (isTrial(b)) return judge(b);
-  if (b.units.some((u) => u.lead && u.hp <= 0) || b.flags.lost || fallenLife(b)) return 'lost';
+  if (b.units.some((u) => u.lead && u.hp <= 0) || b.flags.lost || fallenLife(b) || lostOne(b) || (stoolsLeft(b) ?? 0) < 0) return 'lost';
   if (struckHome(b) > (BATTLES[b.id]?.house?.most ?? 99) || spent(b)) return 'lost';
   const g = b.goal,
     foesLeft = b.units.filter((u) => u.side === 'enemy' && u.hp > 0 && !u.carriedBy);
@@ -1154,6 +1166,7 @@ export function verdict(b: Battle): 'won' | 'lost' | undefined {
     if (!v || v.hp <= 0 || speechless(b)) return 'lost';
   }
   if (b.flags.seized || b.flags.escaped) return 'won';
+  if (b.turn > (closes(b) ?? Infinity)) return 'lost'; // (the ring is closed)
   return;
 }
 /** the pens nobody has opened or emptied yet */
@@ -1219,6 +1232,8 @@ export const witnessed = (b: Battle): string[] => [
     : [...joins(BATTLES[b.id]!)].filter((id) => promised(b.id).includes(id) && b.units.some((u) => u.id === id && u.side === 'player' && u.hp <= 0))
   ).map((id) => `fell:${id}`),
   ...wonOver(b).map((id) => `lord:${id}`),
+  // how many were struck down who didn't want to fight
+  ...(tells(b) ? [`struck:${regretted(b)}`] : []),
   ...pairs(b)
     .filter((p) => p.state === 'met')
     .map((p) => `found:${p.of.id}`),
@@ -1237,6 +1252,14 @@ export function tally(b: Battle): string {
   if (g.kind === 'leave' && g.wall !== undefined) {
     const n = behind(b).filter((u) => u.y <= g.wall!).length;
     return n ? `${n} still north of the wall` : 'Everybody is past the wall';
+  }
+  if (tells(b)) {
+    const n = regretted(b);
+    return n ? `${n} struck down who did not want to fight` : 'Nobody was struck down who did not want to fight';
+  }
+  if (g.kind === 'leave') {
+    const n = behind(b).length;
+    return n === 1 ? '1 of you is still here' : `${n} of you are still here`;
   }
   if (g.kind === 'bring') {
     const { out, on } = escaped(b),
@@ -1317,10 +1340,15 @@ export const mayGo = (b: Battle, u: Unit): boolean => {
   const g = b.goal;
   return g.kind === 'fetch' && b.read !== undefined && (g.who ? u.id === g.who : !!u.lead) && g.tiles.some(([x, y]) => x === u.x && y === u.y);
 };
+/** the talks this one could still have in this battle (`*` = anybody of the company can) */
+export const talksOf = (b: Battle, u: Unit) =>
+  (BATTLES[b.id]?.talks ?? []).filter((t) => (t.a === u.id || t.a === '*') && !b.flags[t.scene] && byId(b, t.b)?.side !== 'player');
 /** where somebody has been already: houses, villages and chests, as "x,y" */
 export const seen = (b: Battle) =>
-  new Set(
-    Object.keys(b.flags)
+  new Set([
+    ...Object.keys(b.flags)
       .filter((k) => k.startsWith('seen:'))
       .map((k) => k.slice(5)),
-  );
+    // windows where somebody has lit a lamp by now
+    ...(BATTLES[b.id]?.lamps ?? []).filter(([t]) => t <= b.turn).map(([, x, y]) => `${x},${y}`),
+  ]);

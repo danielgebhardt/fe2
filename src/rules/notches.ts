@@ -3,6 +3,7 @@
  * there, and the leader answers at once, each in a way of their own (`Foe.notches`). It costs nobody a turn, and nothing about it is hidden: the notches
  * stand on the bar, the forecast stops at them, and whatever the answer is can be seen.
  */
+import { BATTLES } from '../story/battles.ts';
 import { CLASSES } from './data.ts';
 import { threat } from './ai.ts';
 import { byId, dist, foes, inside, key, movement, path, reach, terrain, unitAt, unkey, weapons } from './battle.ts';
@@ -18,7 +19,7 @@ const RALLY = { steps: 5, most: 3 };
 
 /** a list of notches that makes sense (a kept game may have been damaged) */
 export const sane = (n: unknown): n is Notch[] =>
-  Array.isArray(n) && n.length > 0 && n.every((q) => q && q.at > 0 && q.at < 1 && ['back', 'swap', 'rally', 'guard'].includes(q.does));
+  Array.isArray(n) && n.length > 0 && n.every((q) => q && q.at > 0 && q.at < 1 && ['back', 'swap', 'rally', 'guard', 'leap'].includes(q.does));
 
 /** the health that no blow takes them below for now: the next notch, or nothing */
 export const floorOf = (u: Unit): number => marks(u).find((n) => n < u.hp) ?? 0;
@@ -183,6 +184,32 @@ function rally(b: Battle, u: Unit, by: Unit, was: Map<string, number>): Stirred 
   for (const [v, from] of put) [v.x, v.y] = from;
   return moved.length ? { id: u.id, does: 'rally', moved } : undefined;
 }
+/** goes where nobody would think of, and has something else in the hand there. The places are the battle's own (`Def.leap`), the first free one that is fair. */
+function leap(b: Battle, u: Unit, by: Unit, was: Map<string, number>): Stirred | undefined {
+  const d = BATTLES[b.id]?.leap,
+    from = at(u),
+    ai = u.ai,
+    bag = u.items;
+  if (!d) return;
+  // (they fight on from there with what they take, so what they could reach is asked with that in their hand)
+  const taken = () => [...bag.filter((c) => c.id === d.item), ...bag.filter((c) => c.id !== d.item)];
+  for (const [x, y] of d.to) {
+    if (unitAt(b, x, y)) continue;
+    [u.x, u.y] = [x, y];
+    u.items = taken();
+    for (const next of ['charge', 'hold'] as const) {
+      u.ai = next;
+      if (!fair(b, by, was)) continue;
+      delete u.stirs;
+      [u.x, u.y] = from;
+      return { id: u.id, does: 'leap', moved: [{ id: u.id, way: [from, [x, y]] }] };
+    }
+  }
+  [u.x, u.y] = from;
+  u.items = bag;
+  u.ai = ai;
+  return;
+}
 /**
  * Somebody has been brought down to a notch: it is used up, and they answer. In their own turn they only raise their guard, or a foe who has yet to move would
  * strike from a place that no danger mark has shown.
@@ -194,7 +221,7 @@ export function answer(b: Battle, u: Unit, by: Unit): Stirred {
   if (!u.notches.length) delete u.notches;
   if (does === 'guard' || b.phase !== 'player' || !foes(u, by)) return guard(u);
   const was = watched(b, by),
-    out = { back, swap, rally }[does](b, u, by, was);
+    out = { back, swap, rally, leap }[does](b, u, by, was);
   if (!out) return guard(u);
   for (const { id, way } of out.moved) [byId(b, id)!.x, byId(b, id)!.y] = way[way.length - 1]!;
   return out;

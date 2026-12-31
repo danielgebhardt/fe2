@@ -184,7 +184,8 @@ export function decide(b: Battle, u: Unit, pass: number): Plan {
     if (fetch && !goes && [[fetch.x, fetch.y], ...fetch.tiles].some(([i, j]) => x === i && y === j)) continue;
     if (fetch && goes && way!.get(k) === 0) put(1000, x, y, { k: out ? 'seize' : 'read' });
     if (d.goal.kind === 'free' && letter(b, x, y) === 'Q' && !b.flags[`seen:${x},${y}`]) put(70 - fear(x, y) * 0.6, x, y, { k: 'free' });
-    if (prey && dist(prey, { x, y }) === 1 && (d.talks ?? []).some((t) => t.a === u.id && t.b === prey.id)) put(900, x, y, { k: 'talk', v: prey });
+    if (prey && dist(prey, { x, y }) === 1 && (d.talks ?? []).some((t) => (t.a === u.id || t.a === '*') && t.b === prey.id))
+      put(900, x, y, { k: 'talk', v: prey });
     if (exits.has(k))
       put(90 - (u.lead ? near.filter((v) => !(d.goal.kind === 'leave' && d.goal.wall !== undefined && v.y > d.goal.wall)).length * 30 : 0), x, y, {
         k: 'leave',

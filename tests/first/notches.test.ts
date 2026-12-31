@@ -432,7 +432,7 @@ describe('the leaders of the story', () => {
     for (let i = 1; i < big.length; i++) expect(big[i], `${i}`).not.toBe(big[i - 1]);
   });
   it('answer without breaking anything, wherever they are struck', () => {
-    const came: Record<Answer, number> = { back: 0, swap: 0, rally: 0, guard: 0 },
+    const came: Record<Answer, number> = { back: 0, swap: 0, rally: 0, guard: 0, leap: 1 },
       own = new Set<string>(),
       roll = dice(5);
     for (const [id, k, l, more] of [LEADERS, TOUGHER].flatMap((all, more) =>

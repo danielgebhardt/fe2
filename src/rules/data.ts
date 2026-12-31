@@ -89,6 +89,17 @@ export const TERRAIN: Record<string, Terrain> = {
   ';': T('The loose end', 0, 0, 1, 1, 1, 1, 1),
   '[': T('Bookshelf', 1, 20, 2, 3, 3, 2, 2),
   ')': T('People in the snow', 1, 10, 1, 1, 2, 1, 1),
+  // the coast and its ice: `*` holds, `/` is gone after the next turn
+  '*': T('Ice', 0, 0, 1, 1, 1, 1, 1),
+  '/': T('Cracked ice', 0, 0, 1, 1, 1, 1, 1),
+  '@': T('Pressed ice', 0, 10, 2, 3, 3, 2, 2),
+  '}': T('Sledge', 1, 20, 2, 3, 3, 2, 2),
+  '0': T('Nets', 0, -20, 2, 3, 3, 2, 2),
+  '9': T('Roof', 1, 10, 3, X, X, 3, 3, { see: true }),
+  '<': T('Fishing boat', 0, 10, 1, 2, X, 1, 1, { see: true }),
+  '{': T('Sheep wall', 0, 0, X, X, 2, X, X, { see: true }),
+  '(': T('Longhouse', 0, 0, X, X, X, X, X, { see: true }),
+  '>': T('Lighthouse', 0, 0, X, X, X, X, X, { see: true }),
   L: T("Lord's tent", 2, 10, 1, 1, 1, 1, 1, { heal: 10 }),
 };
 
@@ -122,6 +133,7 @@ export type Item = {
   eff?: Trait[];
   brave?: boolean;
   drain?: boolean;
+  /** reaches farther than two tiles only at whoever of the company bleeds most (`rules/unwilling.ts`) */ trail?: boolean;
   reverse?: boolean;
   poison?: boolean;
   only?: string;

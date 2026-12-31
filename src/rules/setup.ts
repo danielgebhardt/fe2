@@ -1,4 +1,5 @@
 /** From a battle as it is written down to a battle that can be played. */
+import { stoolsFor } from './stools.ts';
 import { BATTLES, howOf, type Def, type Foe, type Wave } from '../story/battles.ts';
 import { CAST, type Hero } from '../story/cast.ts';
 import { CLASSES, ITEMS, STATS, type Kind } from './data.ts';
@@ -77,6 +78,10 @@ const own = (f: Foe): Partial<Unit> => ({
   ...(f.seeks && { seeks: f.seeks }),
   ...(f.heeds && { heeds: f.heeds }),
   ...(f.knack && { knack: f.knack }),
+  ...(f.idle && { idle: f.idle }),
+  ...((f.tender || f.idle === 'spear') && { tender: true }),
+  ...(f.stirs && { stirs: f.stirs }),
+  ...(f.nose && { nose: true }),
 });
 export function foe(f: Foe, x: number, y: number, key: string): Unit {
   if (f.hero) {
@@ -219,6 +224,7 @@ export function joined(u: Unit) {
   u.ai = u.sight = u.to = u.iron = u.mild = u.sworn = undefined;
   u.lord = u.hunts = u.leaves = u.clever = u.home = u.post = u.firm = undefined;
   u.seeks = u.heeds = u.frost = u.held = u.notches = u.guarded = undefined;
+  u.idle = u.tender = u.called = u.stirs = u.nose = undefined;
 }
 /** how many people can be chosen besides those who are there anyway; whoever has fallen for good takes nobody's place */
 export const seats = (d: Def, lost: string[]): number =>
@@ -438,6 +444,8 @@ export function start(
     for (const i of drift(b).came) aboard(b, i);
   }
   if (d.goal.kind === 'winch') b.wound = 0;
+  b.stools = stoolsFor(id, units.filter((u) => u.side === 'player').length);
+  if (b.stools === undefined) delete b.stools;
   for (const [w, i] of d.gives ?? []) {
     const u = units.find((q) => q.id === w);
     if (!u || u.items.some((c) => c.id === i)) continue;
@@ -633,7 +641,7 @@ function beside(b: Battle, x0: number, y0: number): [number, number] | null {
     x >= 0 &&
     x < b.rows[0]!.length &&
     !b.units.some((u) => u.hp > 0 && !u.carriedBy && u.x === x && u.y === y) &&
-    !'~^#KvcGBbRUYytZEI%&!'.includes(b.rows[y]![x]!);
+    !'~^#KvcGBbRUYytZEI%&!({>9<'.includes(b.rows[y]![x]!);
   for (let r = 0; r < 4; r++)
     for (let dx = -r; dx <= r; dx++) for (let dy = -(r - Math.abs(dx)); dy <= r - Math.abs(dx); dy++) if (free(x0 + dx, y0 + dy)) return [x0 + dx, y0 + dy];
   return null;
@@ -702,6 +710,17 @@ export function arrivals(b: Battle, side: 'enemy' | 'player', co?: Company): Arr
         return [u];
       });
     if (units.length) out.push({ units, note: d.rest.note });
+  }
+  // somebody who comes over by themselves, if nobody has talked to them yet
+  if (side === 'player' && d.turns?.turn === b.turn) {
+    const { id, scene } = d.turns,
+      u = byId(b, id);
+    if (u && u.hp > 0 && u.side !== 'player') {
+      joined(u);
+      u.done = false;
+      for (const t of d.talks ?? []) if (t.b === id) b.flags[t.scene] = true;
+      out.push({ units: [u], scene });
+    }
   }
   if (side === 'player') {
     const more = owed(b).flatMap((c, i) => {

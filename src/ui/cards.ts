@@ -1,4 +1,5 @@
 /** The panels that say something about a person, a weapon, a tile or a fight to come. */
+import { provoked } from '../rules/unwilling.ts';
 import { KNACKS } from '../rules/knacks.ts';
 import { BATTLES } from '../story/battles.ts';
 import { LAMP } from '../rules/dark.ts';
@@ -125,6 +126,9 @@ export function unitCard(u: Unit, o: { note?: Kid; /** the battle they are in */
             ),
             u.rage && el('em', 'st poison', `Alone for ${u.rage} turn${u.rage > 1 ? 's' : ''}: Strength +${u.rage * RAGE.pow}, Speed +${u.rage * RAGE.spd}`),
             u.guarded && el('em', 'st', 'On guard: blows do half'),
+            u.idle && el('em', 'st', u.idle === 'back' ? 'Looks the other way' : 'Lowered spear'),
+            u.called && el('em', 'st poison', 'Called up'),
+            u.stirs && u.boss && o.b && u.stirs > o.b.turn && el('em', 'st', 'Waits there'),
             u.carries && el('em', 'st', 'Carrying'),
             u.iron && el('em', 'st', "Can't be hurt"),
             o.b?.rule === 'once' && o.b.flags[`met:${u.id}`] && el('em', 'st', 'Has attacked the host'),
@@ -299,6 +303,19 @@ export function forecastCard(b: Battle, a: Unit, d: Unit, f: Forecast) {
           )
         : null,
       lossD > 0 && floorOf(d) && d.hp - lossD <= floorOf(d) ? el('p', 'warn', 'The fight ends at the notch.') : null,
+      (() => {
+        // (whoever looks away and is struck, and everybody near who sees it)
+        const n = a.side === 'player' ? provoked(b, d).length : 0;
+        return !n || !d.idle
+          ? null
+          : el(
+              'p',
+              'warn',
+              d.idle === 'back'
+                ? `This turns ${n === 1 ? `${d.name} around` : `${n} of them around`}. They fight from then on.`
+                : `${d.name} doesn't want to fight. ${lossD >= d.hp ? 'It will be remembered.' : 'After this they will.'}`,
+            );
+      })(),
       f.a.why === 'third' ? el('p', 'warn good', "A third more damage: this foe isn't hurt yet.") : null,
       f.a.why === 'half' ? el('p', 'warn good', `Halved: the first attack on ${d.name} this turn.`) : null,
       d.guarded ? el('p', 'warn', `${d.name} is on guard: blows do half.`) : null,

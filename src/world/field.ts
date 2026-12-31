@@ -9,6 +9,7 @@ import { leaves, bush, flower, pine, reeds, tree, tuft } from './plants.ts';
 import * as B from './houses.ts';
 import * as P from './places.ts';
 import * as W from './works.ts';
+import * as N from './north.ts';
 
 export type MapPicture = {
   rows: string[];
@@ -52,6 +53,25 @@ export const GROUNDS: Record<
     pine: 'pine',
     rock: 'rock',
     snow: true,
+    roof: 'slate',
+    style: { wall: 'stone', top: 'stone', floor: 'stone', inside: false, cave: false, banner: 'slate' },
+  },
+  /** the frozen sea and its shore */
+  floe: {
+    g: { ground: 'snow', road: 'rockwarm', sand: 'ice', bank: 'ice', cliff: 'rock', floor: 'ice' },
+    leaf: ['leafblue'],
+    pine: 'pine',
+    rock: 'rock',
+    snow: true,
+    roof: 'slate',
+    style: { wall: 'stone', top: 'stone', floor: 'stone', inside: false, cave: false, banner: 'slate' },
+  },
+  /** the first weeks after the snow: last year's grass, mud, hardly a leaf */
+  thaw: {
+    g: { ground: 'grassdry', road: 'mud', sand: 'rockwarm', bank: 'mud', cliff: 'rock', floor: 'mud' },
+    leaf: ['olive', 'olive', 'bark'],
+    pine: 'pine',
+    rock: 'rock',
     roof: 'slate',
     style: { wall: 'stone', top: 'stone', floor: 'stone', inside: false, cave: false, banner: 'slate' },
   },
@@ -270,10 +290,28 @@ export class Groundwork {
         } else if (k.white && c === '|') W.arch(m, x, y, g);
         else if (c === '=' || c === '|') B.bridge(m, x, y, c === '=', g);
         else if (c === 'I') W.wreck(m, x, y);
-        else if (c === 'J') W.landing(m, x, y, !'~JE'.includes(g.at(x - 1, y)));
+        else if (c === 'J') W.landing(m, x, y, !'~JE<'.includes(g.at(x - 1, y)));
+        else if (c === '<' && on) N.boat(m, x, y, '~<J'.includes(g.at(x, y + 1)) || !'~<J'.includes(g.at(x + 1, y)));
+        else if (c === '@') N.ridge(m, x, y, up(x + 0.5, y + 0.5));
+        else if (c === '/') N.cracked(m, x, y, up);
+        else if (c === '{') N.fold(m, g, x, y, up(x + 0.5, y + 0.5), k.snow);
+        else if (c === '0' && on) N.nets(m, x, y, up(x + 0.5, y + 0.5));
         if (!on && 'cC'.includes(c)) P.castle(m, g, x, y, up(x + 0.5, y + 0.5), S, false);
         if (on) {
-          if (c === 'H') B.house(m, rnd, ...put(0.5, 0.56), this.smoke, k.snow ? 'slate' : undefined, k.snow, map.seen?.has(`${x},${y}`));
+          if (c === '}') N.sledge(m, x, y, up(x + 0.5, y + 0.5));
+          else if ('9(>'.includes(c)) {
+            // one building over a whole field of tiles
+            if (g.at(x - 1, y) !== c && g.at(x, y - 1) !== c) {
+              let w = 1,
+                h = 1;
+              while (x + w < g.w && g.at(x + w, y) === c) w++;
+              while (y + h < g.h && g.at(x, y + h) === c) h++;
+              const at = up(x + w / 2, y + h / 2);
+              if (c === '9') N.loft(m, x, y, w, h, at);
+              else if (c === '(') N.longhouse(m, x, y, w, h, at, (i, j) => !!map.seen?.has(`${i},${j}`), this.smoke, this.lamps, k.snow);
+              else N.lighthouse(m, x, y, at, this.lamps, k.snow);
+            }
+          } else if (c === 'H') B.house(m, rnd, ...put(0.5, 0.56), this.smoke, k.snow ? 'slate' : undefined, k.snow, map.seen?.has(`${x},${y}`));
           else if (c === 'T') B.fort(m, rnd, ...put(0.5, 0.5));
           else if (c === 'V') P.village(m, rnd, x - 1, up(x, y), (y - 1) * DZ, this.smoke, false, map.seen?.has(`${x},${y}`));
           else if (c === 'r') P.village(m, rnd, x - 1, up(x, y), (y - 1) * DZ, this.smoke, true);

@@ -352,7 +352,9 @@ function decide(M: Mind, u: Unit, pass: number, canto = false): Pl {
     doorman = guard && last && !near.some((v) => v.hp + v.stats.def * 3 > u.hp + u.stats.def * 3),
     adrift = b.boats?.filter((q) => q.y !== undefined && !q.still && !q.off).length ?? 0;
   const tag = seize && u.lead && bossDead ? 'seat' : 'foe';
-  const talkT = (d.talks ?? []).find((t) => t.a === u.id && !b.flags[t.scene] && byId(b, t.b) && byId(b, t.b)!.side !== 'player' && byId(b, t.b)!.hp > 0),
+  const talkT = (d.talks ?? []).find(
+      (t) => (t.a === u.id || t.a === '*') && !b.flags[t.scene] && byId(b, t.b) && byId(b, t.b)!.side !== 'player' && byId(b, t.b)!.hp > 0,
+    ),
     tv = talkT && byId(b, talkT.b)!;
   // where somebody without anything to strike is going
   let aimF: Float64Array | null = null,
@@ -678,7 +680,7 @@ function doAct(b: Battle, u: Unit, p: Pl, c: Ctx, w: W) {
     pipe(b, u, A.v!);
     return;
   } else if (A.k === 'talk') {
-    const t = d.talks!.find((q) => q.a === u.id && q.b === A.v!.id)!;
+    const t = d.talks!.find((q) => (q.a === u.id || q.a === '*') && q.b === A.v!.id)!;
     b.flags[t.scene] = true;
     if (t.join) {
       joined(A.v!);

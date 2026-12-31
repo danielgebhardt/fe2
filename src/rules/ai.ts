@@ -23,6 +23,7 @@ import {
   type Reach,
 } from './battle.ts';
 import { braced } from './knacks.ts';
+import { bleeding, untouched } from './unwilling.ts';
 import { ebb, floods, lasts, marked } from './ground.ts';
 import { asleep } from './column.ts';
 import { aloof, payday, prey } from './feats.ts';
@@ -61,6 +62,7 @@ function worth(b: Battle, u: Unit, w: Carried, v: Unit, x: number, y: number): n
   s += v.lead ? 6 : 0;
   s += u.side === 'enemy' && marked(b) === v.id ? 60 : 0;
   s += u.hunts && prey(b, v) ? 50 : 0;
+  s += u.nose && bleeding(b) === v ? 60 : 0;
   s += cls(v).magic || !weapons(v).length ? 3 : 0;
   s -= f.d.can ? Math.min(u.hp, f.d.dmg * f.d.times) * (f.d.hit / 100) * 0.35 : -4;
   const t = terrain(b, x, y);
@@ -70,6 +72,7 @@ function worth(b: Battle, u: Unit, w: Carried, v: Unit, x: number, y: number): n
 const hidden = (b: Battle, v: Unit) => BATTLES[b.id]?.hidden?.id === v.id && b.turn < BATTLES[b.id]!.hidden!.until;
 /** whom somebody would go for at all: lords who haven't made up their mind are left alone, except by those who came for them */
 export const after = (b: Battle, u: Unit, v: Unit) => {
+  if ((u.side === 'enemy' && untouched(b, v)) || (v.idle && u.side !== 'player')) return false; // (nobody of ours but the player strikes somebody who doesn't want to fight)
   if (v.iron || v.held || v.seeks === u.id) return false; // (nobody strikes somebody who only stands there, or their own mother)
   if (isFetched(b, v) || v === wanted(b)) return false; // (nobody hurts the one they have come to carry off, nor people who only want to get to the rock)
   if (hidden(b, v) && u.ai !== 'seek') return false;
@@ -292,7 +295,7 @@ export function think(b: Battle, u: Unit): Order {
   const ai = u.ai ?? 'charge',
     here: [number, number][] = [[u.x, u.y]],
     wait: Order = { id: u.id, path: here, act: { kind: 'wait' } };
-  if (ai === 'none' || asleep(u) || aloof(u)) return wait;
+  if (ai === 'none' || u.idle || asleep(u) || aloof(u)) return wait;
   if (isFetched(b, u)) return { ...wait, path: trudge(b, u) };
   if (ai === 'grab') {
     const { path: way, act } = snatchOrder(b, u);
@@ -379,7 +382,7 @@ export function think(b: Battle, u: Unit): Order {
     );
     return p ? { id: u.id, path: p, act: { kind: 'wait' } } : wait;
   }
-  const named = u.side === 'enemy' ? targets.filter((v) => v.id === marked(b)) : [],
+  const named = u.side === 'enemy' ? targets.filter((v) => v.id === marked(b) || (u.nose && v === bleeding(b))) : [],
     p = toward(
       b,
       u,
@@ -420,7 +423,7 @@ export function ground(b: Battle, u: Unit): Reach {
   return u.paid || payday(b).has(u.id) ? walk(once.keys()) : once;
 }
 /** somebody who never strikes first, whoever is near: they only run, walk or stand there */
-export const meek = (u: Unit) => u.ai === 'none' || u.ai === 'flee' || u.ai === 'walk' || !!u.seeks;
+export const meek = (u: Unit) => !!u.idle || u.ai === 'none' || u.ai === 'flee' || u.ai === 'walk' || !!u.seeks;
 /** what somebody could do next turn: every tile they could hit, and every tile they could do it from */
 export type Menace = { u: Unit; t: Set<number>; from: number[] };
 export function menace(b: Battle, u: Unit): Menace {
@@ -452,8 +455,17 @@ export const threat = (b: Battle, u: Unit): Set<number> => menace(b, u).t;
  * `all` has to be worked out with them on that tile already: whoever leaves a place opens a way, and whoever stands on one shuts it.
  * Whoever has rule 18 takes one of these attacks at half, and nobody knows which: the one that loses the least by it. So each foe is asked twice, as the first one and as a later one, and may use another tile and weapon each time.
  */
-export function peril(b: Battle, all: Menace[], u: Unit, x = u.x, y = u.y): { n: number; by: number } {
-  const at: Unit = { ...u, x, y },
+export function peril(
+  b: Battle,
+  all: Menace[],
+  u: Unit,
+  x = u.x,
+  y = u.y,
+  /** and with every critical hit that could come, for the question who could be gone */ crit = false,
+): { n: number; by: number } {
+  // (somebody who is hurt before the bow is drawn can be the one who bleeds most by then)
+  const trail = all.some((q) => q.u.items.some((c) => item(c).trail)),
+    at: Unit = { ...u, x, y, ...(trail && { hp: Math.min(u.hp, u.stats.hp - 1) }) },
     // (rule 18 has been used up by the time all but one of them come)
     later: Battle = { ...b, used: { ...b.used, [u.id]: b.turn } },
     W = b.rows[0]!.length;
@@ -463,7 +475,7 @@ export function peril(b: Battle, all: Menace[], u: Unit, x = u.x, y = u.y): { n:
   const rich = all.length ? payday(b) : new Set<string>();
   for (const { u: f, t, from } of all) {
     // (whoever waits strikes at everybody within reach as well, however far they look: `sight` only says when they set out, see `think`)
-    if (!t.has(key(b, x, y))) continue;
+    if (!t.has(key(b, x, y)) || (f.side === 'enemy' && untouched(b, u))) continue;
     by++;
     const far = new Set(from.map((k) => Math.abs((k % W) - x) + Math.abs(Math.floor(k / W) - y))),
       mates = b.units.filter((q) => q.id !== f.id && q.id !== u.id && q.hp > 0 && !q.carriedBy && !foes(f, q)),
@@ -476,7 +488,7 @@ export function peril(b: Battle, all: Menace[], u: Unit, x = u.x, y = u.y): { n:
             // nothing but the distance decides from here on: everybody who helps this foe stands with them, and only the other half of a pair right beside them
             const units = [at, f, ...mates.map((q) => ({ ...q, x, y: y + d + (i.pair && q.items.some((c) => c.id === i.pair) ? 1 : 0) }))],
               o = forecast({ ...then, units }, f, w, at, x, y + d).a;
-            if (o.hit > 0) most = Math.max(most, o.dmg * landing(o));
+            if (o.hit > 0) most = Math.max(most, o.dmg * landing(o) * (crit && o.crit > 0 ? 3 : 1));
           }
         }
         return most;
@@ -505,17 +517,18 @@ export function harm(b: Battle, u: Unit, x = u.x, y = u.y): { n: number; by: num
     const all = foe.map(ways);
     let more = false;
     for (const v of ours) {
-      if (peril(here, all, v).n < v.hp) continue;
+      if (peril(here, all, v, v.x, v.y, true).n < v.hp) continue;
       for (const f of foe) {
         const g = gone.get(f.id)!;
         if (g.has(v.id)) continue;
         const others = f.paid || rich.has(f.id) ? all : all.filter((q) => q.u !== f);
-        if (peril(here, others, v).n >= v.hp) {
+        if (peril(here, others, v, v.x, v.y, true).n >= v.hp) {
           g.add(v.id);
           more = true;
         }
       }
     }
-    if (!more) return { ...peril(here, all, at), who: all.filter((q) => q.t.has(key(b, x, y))).map((q) => q.u.id) };
+    if (!more)
+      return { ...peril(here, all, at), who: all.filter((q) => q.t.has(key(b, x, y)) && !(q.u.side === 'enemy' && untouched(b, u))).map((q) => q.u.id) };
   }
 }

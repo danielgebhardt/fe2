@@ -49,11 +49,12 @@ export const grid = (rows: string[], levels?: string[]): Grid => {
 /** a bank is no more than a rim where water runs under a roof */
 const WATER = '~w=|';
 const ROAD = ':';
-const SAND = 'sz';
+const SAND = 'sz*/@'; // (ice lies as sand does, in the color its country gives it)
 /** a ship lies in whatever is around it: on the sand while the water is out, in the water otherwise */
 const under = (rows: string[]) => {
   const dry = rows.some((r) => r.includes('z'));
-  return (c: string) => (c === 'P' ? (dry ? 'z' : '~') : 'EJI'.includes(c) ? '~' : c);
+  const ice = rows.some((r) => r.includes('*'));
+  return (c: string) => (c === 'P' ? (dry ? 'z' : '~') : 'EJI<'.includes(c) ? '~' : c === '}' && ice ? '*' : c);
 };
 
 /** a field that is 1 on tiles that count and falls off softly around them */

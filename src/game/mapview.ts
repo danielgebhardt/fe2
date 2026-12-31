@@ -12,6 +12,7 @@ import { march, styleOf, wait } from '../figure/motion.ts';
 import { lookOf, toolOf } from '../story/looks.ts';
 import type { Battle, Unit } from '../rules/types.ts';
 import type { Drift } from '../rules/feats.ts';
+import { LOFT } from '../world/north.ts';
 import { SLAB, BARGE, barge } from '../world/works.ts';
 import type { Def } from '../story/battles.ts';
 import { isWeapon, item, canUse, spots } from '../rules/battle.ts';
@@ -584,15 +585,17 @@ export class MapView {
       const c = this.field.g.at(a, b);
       return c === 'P'
         ? deckAt(this.field.g.tidal) - this.field.land.height(a + 0.5, b + FEET)
-        : c === '|' || c === '=' || c === 'J'
-          ? 0.1 - this.field.land.height(a + 0.5, b + FEET)
-          : c === 'N'
-            ? SLAB
-            : c === '$' || c === ';'
-              ? 0.05
-              : 'iXxDpuS!'.includes(c)
-                ? 0.02
-                : 0;
+        : c === '9'
+          ? LOFT
+          : c === '|' || c === '=' || c === 'J' || c === '<'
+            ? 0.1 - this.field.land.height(a + 0.5, b + FEET)
+            : c === 'N'
+              ? SLAB
+              : c === '$' || c === ';'
+                ? 0.05
+                : 'iXxDpuS!'.includes(c)
+                  ? 0.02
+                  : 0;
     };
     const x0 = Math.floor(x),
       y0 = Math.floor(y),
@@ -680,7 +683,7 @@ export class MapView {
   private heights() {
     for (let y = 0; y < this.h; y++)
       for (let x = 0; x < this.w; x++) {
-        const v = Math.round((this.field.land.height(x + 0.5, y + 0.5) + 4) * 8192),
+        const v = Math.round((this.field.land.height(x + 0.5, y + 0.5) + (this.field.g.at(x, y) === '9' ? LOFT : 0) + 4) * 8192),
           n = Math.max(0, Math.min(65535, v));
         this.md.set([n >> 8, n & 255], (this.w * this.h + y * this.w + x) * 4);
       }
