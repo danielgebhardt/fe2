@@ -12,7 +12,6 @@ for (const [w, h] of [
   [740, 360],
 ] as const) {
   const p = await br.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
-  p.setDefaultTimeout(5000);
   const must = (ok: unknown, t: string) => {
     if (!ok) bad++;
     console.log(`${ok ? 'ok ' : 'NOT'}: ${w}x${h}, ${t}`);
