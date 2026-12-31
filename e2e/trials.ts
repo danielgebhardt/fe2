@@ -5,6 +5,7 @@
 import './story.ts';
 import type { Page } from 'playwright';
 import { item, reach, verdict } from '../src/rules/battle.ts';
+import { usedUp } from '../src/rules/knacks.ts';
 import type { Battle } from '../src/rules/types.ts';
 import { choose, KINDS, perform, rest } from '../tests/first/trialplay.ts';
 import { HOME, launch } from './browser.ts';
@@ -126,7 +127,7 @@ const gist = (b: Battle) =>
     b.out ?? {},
     b.units
       .filter((u) => u.hp > 0)
-      .map((u) => [u.id, u.x, u.y, u.hp, !!u.done, u.carries ?? '', u.carriedBy ?? '', !!u.roused, u.exp, b.used?.[u.id] ?? 0, u.items.map((i) => i.uses)]),
+      .map((u) => [u.id, u.x, u.y, u.hp, !!u.done, u.carries ?? '', u.carriedBy ?? '', !!u.roused, u.exp, usedUp(b, u), u.items.map((i) => i.uses)]),
   ]);
 /** every button at the foot of the screen can be seen whole */
 const whole = async (what: string, page = false) => {
