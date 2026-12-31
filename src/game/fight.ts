@@ -2617,10 +2617,10 @@ export class Fight implements Scene {
   private risk(u: Unit) {
     const f = foreseen(this.b, u.id, (v) => !this.hides(v)),
       n = f.who.length;
-    if (!n) return el('span', 'risk none', this.lost.size ? 'No foe in sight can hit this tile.' : 'No foe can hit this tile.');
+    if (!n) return el('span', 'risk none', this.lost.size ? 'No foe in sight can hit this tile now.' : 'No foe can hit this tile now.');
     return button(
       [
-        el('b', {}, n === 1 ? '1 foe can hit this tile' : `${n} foes can hit this tile`),
+        el('b', {}, n === 1 ? '1 foe can hit this tile now' : `${n} foes can hit this tile now`),
         el('span', {}, f.n ? `${f.n} damage at most, ${u.hp} HP` : 'They would do no damage'),
         // (said right here and not only after a tap, or the first number is a promise that one lucky blow breaks)
         f.top > f.n && el('span', 'crits', `Critical hits: up to ${f.top}`),
@@ -2633,7 +2633,12 @@ export class Fight implements Scene {
     this.light(new Map(f.who.map((id) => R.byId(this.b, id)!).map((v) => [R.key(this.b, v.x, v.y), 'hit'])), true);
     await notice(
       this.app,
-      riskText(u, f, (id) => R.byId(this.b, id)!.name),
+      riskText(
+        u,
+        f,
+        (id) => R.byId(this.b, id)!.name,
+        this.b.units.some((v) => v.idle && v.hp > 0 && !this.hides(v)),
+      ),
     );
     this.toMenu();
   }

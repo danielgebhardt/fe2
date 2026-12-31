@@ -299,6 +299,7 @@ describe('What can hit me here?', () => {
       javelin = { ...a, items: [a.items[1]!] },
       bare = { ...a, items: [] as Unit['items'] };
     expect(strikes('r', bare)).toBeGreaterThan(Math.max(strikes('r', a), strikes('r', javelin)));
+    a.done = true; // (or an attack of their own would break the first one as well)
     expect(foreseen(f.b, 'a').n).toBeGreaterThanOrEqual(strikes('p', a) + strikes('q', javelin) + strikes('r', bare));
   });
   it('allows for an attack first, which can leave another weapon in hand, or none', () => {
@@ -329,7 +330,10 @@ describe('What can hit me here?', () => {
       heavy = after(two, 1);
     expect(heavy).toBeGreaterThan(after(two, 0));
     expect(foreseen(two.b, 'a')).toMatchObject({ n: heavy, drawn: true });
-    expect(riskText(two.u('a'), foreseen(two.b, 'a'), () => 'Somebody')).toMatch('an attack from here first');
+    expect(riskText(two.u('a'), foreseen(two.b, 'a'), () => 'Somebody')).toMatch('after an attack from here');
+    // (what else an attack can change isn't in the number, and the words say so)
+    expect(riskText(two.u('a'), foreseen(two.b, 'a'), () => 'Somebody')).toMatch('leaves room for the next one.');
+    expect(riskText(two.u('a'), foreseen(two.b, 'a'), () => 'Somebody', true)).toMatch('doesn’t want to fight will once you hit them.');
     // the last use of the only one
     const last = make(['ironsword']);
     last.u('a').items[0]!.uses = 1;
@@ -337,6 +341,19 @@ describe('What can hit me here?', () => {
     const said = foreseen(last.b, 'a').n;
     last.u('a').items = [];
     expect(said).toBeGreaterThanOrEqual(foreseen(last.b, 'a').n);
+    // two uses left: one goes now, the other with the first answer, and the second foe meets bare hands
+    const worn = field(PLAIN, { a: { at: [2, 2], items: ['ironsword'] } }, { p: { at: [2, 3], ai: 'charge' }, q: { at: [3, 4], ai: 'charge' } }),
+      w = worn.u('a');
+    // (nobody is quick enough to strike twice)
+    for (const u of worn.b.units) Object.assign(u.stats, { skl: 0, con: 20, spd: 5 });
+    for (const id of ['p', 'q']) worn.u(id).hp = worn.u(id).stats.hp = 60;
+    w.items[0]!.uses = 1;
+    w.done = true;
+    const one = foreseen(worn.b, 'a').n;
+    w.items[0]!.uses = 2;
+    expect(foreseen(worn.b, 'a').n, 'whoever has finished has two answers left').toBeLessThan(one);
+    w.done = false;
+    expect(foreseen(worn.b, 'a')).toMatchObject({ n: one, drawn: true });
     // nobody to strike from here, or the turn is over: what is in hand stays there
     const far = make(['ironsword', 'steelsword']);
     far.u('p').y = 6;

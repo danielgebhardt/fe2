@@ -155,7 +155,7 @@ export const LESSONS: Record<string, { sign: string; title: string; text: (b?: B
       el(
         'p',
         {},
-        'After a step, the line at the bottom says how many foes can hit that tile and the most damage they could do together. Tap that line to see who they are.',
+        'After a step, the line at the bottom says how many foes can hit that tile and the most damage they could do together. That is how things stand now: a foe you bring down from there can make room for another one. Tap that line to see who they are.',
       ),
     ],
   },

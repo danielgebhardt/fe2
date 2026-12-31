@@ -72,6 +72,8 @@ Every blow is worked out by itself. So two blows of 9 that are halved do 5 and 5
 - A floor on which standing beside a friend halves a blow, together with a weapon that is stronger beside its other half: both are tried, alone and side by side, and the worse one counts.
 - Who moves first among the foes is asked of the one function that also moves them (`inOrder`), since whoever goes first leaves a tile.
 
+*What the number doesn't know (Fable, 2026-12-31), and the words beside it say:* it is about the field **as it stands now**. An attack that still comes from this tile can bring more foes: whoever falls leaves room for the next one, and somebody who doesn't want to fight does once they are hit. In the opening's battles that made it higher after 1 attack in 20. Only what the attack does to the weapon in hand is in it. If the number is ever shown on the page where an attack is chosen (ask Daniel after the opening), it has to be worked out there for that very attack: with the foe fallen and not fallen, and roused. An attack that isn't chosen yet doesn't belong into the line: "No foe can hit this tile" beside people who don't want to fight is worth knowing.
+
 ## Words that changed
 
 Nine cards say it more exactly now. The rules behind them are the ones that were agreed.

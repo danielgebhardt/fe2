@@ -63,21 +63,25 @@ export function foreseen(b: Battle, id: string, sees: (u: Unit) => boolean = () 
     crit: all.some((h) => h.crit),
   };
 }
-/** the same in words: who, how much, and what the number doesn't count */
-export function riskText(u: Unit, f: Foreseen, name: (id: string) => string): string {
+/**
+ * The same in words: who, how much, and what the number doesn't count. It is about the field as it stands. Of an attack that may still come from here it knows only what that does to the weapon (`drawn`), and not that a foe who falls
+ * makes room for the next one, or that somebody who doesn't want to fight does once they are hit (`calm` = there are such people here): the words say so.
+ */
+export function riskText(u: Unit, f: Foreseen, name: (id: string) => string, calm = false): string {
   const kinds = new Map<string, number>();
   for (const id of f.who) kinds.set(name(id), (kinds.get(name(id)) ?? 0) + 1);
   const l = [...kinds].map(([k, n]) => (n > 1 ? `${k} (${n})` : k)),
     all = l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l.at(-1)}` : l[0]!,
     one = f.who.length === 1;
   return [
-    `${one ? 'This foe' : 'These foes'} could strike ${u.name} here in the next enemy turn: ${all}.`,
+    `${one ? 'This foe' : 'These foes'} could strike ${u.name} here in the next enemy turn, as things stand now: ${all}.`,
     f.n
       ? `If ${one ? 'every blow lands' : 'all of them come and every blow lands'}, that is ${f.n} damage. ${u.name} has ${u.hp} HP.`
       : 'None of them would do any damage.',
-    f.drawn && `This allows for an attack from here first, since it can change which weapon ${u.name} has in hand when they come. Without one it is less.`,
+    f.drawn && `This allows for the weapon ${u.name} could have in hand after an attack from here. Without an attack it is less.`,
     f.top > f.n &&
       `A critical hit does three times as much, and there is a chance of one here. If ${one && f.n ? 'it is one' : 'every blow were one'}, that would be ${f.top}${f.top >= u.hp && f.n < u.hp ? `, enough to take ${u.name} out` : ''}.`,
+    `An attack from here can bring other foes: whoever falls leaves room for the next one${calm ? ', and whoever doesn’t want to fight will once you hit them' : ''}.`,
   ]
     .filter(Boolean)
     .join(' ');
