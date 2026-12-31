@@ -167,6 +167,7 @@ for (const [w, h] of [
     );
     await tap(3, 6);
     await tap(3, 6);
+    await p.waitForTimeout(500); // (the row slides in by the clock on the wall)
     const q = await js<{ text: string; cl: string; over: number; low: number; crits: string }>(
       `(() => { const e = document.querySelector('#risk'), r = e.getBoundingClientRect(); return { text: e.innerText, cl: e.className, crits: e.querySelector('.crits')?.textContent ?? '', over: Math.max(...[...e.children].map((c) => Math.max(c.scrollWidth - e.clientWidth, c.getBoundingClientRect().bottom - r.bottom))), low: r.bottom - innerHeight }; })()`,
     );

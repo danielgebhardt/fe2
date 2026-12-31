@@ -309,7 +309,7 @@ Nine cards say it more exactly now. The rules behind them are the ones that were
 - **"What can hit me here?"** counts the worst case, in which the attack is halved that loses the least by it, blow by blow. An attack that would do 1 loses nothing. With the crest, the second blow that this foe loses counts as well. Each foe is asked twice for its worst: as the first attacker, with this rule, and as a later one, without it. The best tile and weapon can differ between the two. The number is the worst of all choices of who comes first.
 - **Example 1:** a foe strikes twice for 9. That makes 5 and 5.
 - **Example 2:** three foes would do 14, 10 and 8. The number on the screen is 14 + 10 + 4 = 28.
-- **What the number means:** every foe who could come does come, every blow lands and none is critical. It never leaves out a foe because there seem to be too few tiles to strike from: whoever falls to a blow back frees the tile for the next one. The screen has to say that, for everybody and not only here.
+- **What the number means:** every foe who could come does come, every blow lands and none is critical. What it could be with critical hits stands right under it as a second number (after an outside review: the first one alone read like a promise), and the frame turns yellow where only a critical hit could be enough. It never leaves out a foe because there seem to be too few tiles to strike from: whoever falls to a blow back frees the tile for the next one. The screen has to say that, for everybody and not only here.
 - **For a holder on the foes' side** it is the first attack of ours in our turn. The sign stands beside them, and the forecast says "Halved: first attack."
 
 ### 19. Once in each foes' turn they strike first when attacked
