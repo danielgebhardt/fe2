@@ -152,6 +152,11 @@ export const LESSONS: Record<string, { sign: string; title: string; text: (b?: B
       el('p', {}, 'The Danger button at the top marks every tile the foes can reach on their next turn. It stays on until you tap it again.'),
       el('p', 'keysof', swatch('blue', 'safe to walk'), swatch('both', 'can walk, but foes reach it')),
       el('p', {}, 'Tap a single foe to see only where that one can go.'),
+      el(
+        'p',
+        {},
+        'After a step, the line at the bottom says how many foes can hit that tile and the most damage they could do together. Tap that line to see who they are.',
+      ),
     ],
   },
   ground: {

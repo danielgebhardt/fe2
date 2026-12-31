@@ -11,6 +11,7 @@ import { play } from '../audio/music.ts';
 import { BATTLES, type Def, type Gift } from '../story/battles.ts';
 import * as R from '../rules/battle.ts';
 import { handy, helped, mayRide, partners, sign as knackSign, swapPlaces, unswapped, usedUp, useUp } from '../rules/knacks.ts';
+import { foreseen, riskText, type Foreseen } from '../rules/foresee.ts';
 import { ground, inOrder, think, threat, type Order } from '../rules/ai.ts';
 import { bars, call, carryBar, coming, flowName, heir, lasts, marked, pull, shift, smash, turns, type Sailed } from '../rules/ground.ts';
 import {
@@ -2536,8 +2537,31 @@ export class Fight implements Scene {
         'div',
         'keys',
         button([sign('back'), this.left ? 'Done' : 'Back'], () => void this.takeBack(), { sound: 'back', id: 'back' }),
+        this.risk(u),
       ),
     );
+  }
+  /** what could hit somebody on this tile, before anything is final; a tap says who, and what the number leaves out */
+  private risk(u: Unit) {
+    const f = foreseen(this.b, u.id, (v) => !this.hides(v)),
+      n = f.who.length;
+    if (!n) return el('span', 'risk none', this.lost.size ? 'No foe in sight can hit this tile.' : 'No foe can hit this tile.');
+    return button(
+      [
+        el('b', {}, n === 1 ? '1 foe can hit this tile' : `${n} foes can hit this tile`),
+        el('span', {}, f.n ? `${f.n} damage at most, ${u.hp} HP` : 'They would do no damage'),
+      ],
+      () => void this.whoHits(u, f),
+      { class: `risk${f.n >= u.hp ? ' deadly' : ''}`, id: 'risk' },
+    );
+  }
+  private async whoHits(u: Unit, f: Foreseen) {
+    this.light(new Map(f.who.map((id) => R.byId(this.b, id)!).map((v) => [R.key(this.b, v.x, v.y), 'hit'])), true);
+    await notice(
+      this.app,
+      riskText(u, f, (id) => R.byId(this.b, id)!.name),
+    );
+    this.toMenu();
   }
   /** out of this battle and safe; the last one to go wins it */
   private async depart() {

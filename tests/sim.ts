@@ -29,10 +29,11 @@ import {
   verdict,
   views,
   weapons,
+  type Fight,
   type Reach,
 } from '../src/rules/battle.ts';
 declare const process: { env: Record<string, string | undefined> };
-import { think, threat } from '../src/rules/ai.ts';
+import { inOrder, think, threat } from '../src/rules/ai.ts';
 import { asleep } from '../src/rules/column.ts';
 import { call, coming, shift, smash } from '../src/rules/ground.ts';
 import { again, calls, runners, escape, featsAt, perform, type Feat } from '../src/rules/feats.ts';
@@ -78,9 +79,13 @@ const danger = (b: Battle) => {
 const spot = (_u: Unit, w: string, x: number, y: number): [number, number] => (inRange(item(w), 1) ? [x, y + 1] : [x, y + 2]);
 
 /** somebody who looks on: at the moment the player's turn is over, and at every blow of the others before it falls */
-export type Watch = { eve?: (b: Battle) => void; blow?: (b: Battle, u: Unit, v: Unit) => void };
+export type Watch = {
+  eve?: (b: Battle) => void;
+  blow?: (b: Battle, u: Unit, v: Unit) => void;
+  /** after a blow of theirs, with what came of it */ hit?: (b: Battle, f: Fight) => void;
+};
 export function enemyTurn(b: Battle, side: 'enemy' | 'ally' = 'enemy', watch: Watch = {}) {
-  for (const u of [...b.units]) {
+  for (const u of side === 'enemy' ? inOrder(b) : [...b.units]) {
     if (u.side !== side || u.hp <= 0 || u.done || u.carriedBy) continue;
     do {
       other(b, u, watch);
@@ -98,7 +103,8 @@ function other(b: Battle, u: Unit, watch: Watch) {
     const v = byId(b, o.act.target)!;
     watch.blow?.(b, u, v);
     if (process.env.TRACE) console.log('   foe', u.id, u.cls, `${u.x},${u.y}`, '->', v.id, v.hp);
-    fight(b, u, u.items.find((c) => c === (o.act as { weapon: unknown }).weapon) ?? u.items[0]!, v);
+    const f = fight(b, u, u.items.find((c) => c === (o.act as { weapon: unknown }).weapon) ?? u.items[0]!, v);
+    watch.hit?.(b, f);
   }
   if (o.act.kind === 'staff') heals(b, u, o.act.staff, byId(b, o.act.target)!);
   if (o.act.kind === 'raze') {

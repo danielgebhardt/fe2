@@ -240,14 +240,14 @@ describe('18: the first attack does half', () => {
           r,
         );
     r.stats.def = 0;
-    expect(now()).toEqual(tried(b, all, r));
+    expect(now()).toMatchObject(tried(b, all, r));
     expect(now().by).toBe(3);
     const halved = now().n;
     // two walls leave two free tiles beside them, and three foes can still strike there, one after the other
     b.rows[8] = b.rows[8]!.slice(0, 4) + '#.#' + b.rows[8]!.slice(7);
     expect(now().by).toBe(3);
     r.knack = undefined;
-    expect(now()).toEqual(tried(b, all, r));
+    expect(now()).toMatchObject(tried(b, all, r));
     expect(now().n).toBeGreaterThan(halved);
   });
   it('the most that can hit somebody is what the foes could really do from where they can stand, on every tile of the map and at its edge', () => {
@@ -299,7 +299,7 @@ describe('18: the first attack does half', () => {
     const bow = forecast(b, f, f.items[1]!, r, 5, 6).a,
       p = peril(b, [menace(b, f)], r);
     expect(bow.dmg).toBeGreaterThan(0);
-    expect(p).toEqual({ n: bow.dmg * bow.times, by: 1 });
+    expect(p).toMatchObject({ n: bow.dmg * bow.times, by: 1 });
     expect(forecast(b, f, f.items[0]!, r, 5, 7).a.dmg).toBeGreaterThan(bow.dmg);
     // and never more blows than the weapon has left
     f.stats.spd = 40;
@@ -344,7 +344,7 @@ describe('18: the first attack does half', () => {
           v,
         );
     const { b, me } = set(three, 3);
-    expect(plain(b, me)).toEqual({ n: 0, by: 0 });
+    expect(plain(b, me)).toMatchObject({ n: 0, by: 0 });
     const h = harm(b, me);
     expect([h.by, h.n > 0]).toEqual([3, true]);
     let lost = 0;
@@ -361,7 +361,7 @@ describe('18: the first attack does half', () => {
     // the friend can't fall: nobody comes through
     const safe = set(three, 99);
     Object.assign(u(safe.b, ALMA).stats, { hp: 99, def: 60, res: 60 });
-    expect(harm(safe.b, safe.me)).toEqual({ n: 0, by: 0, who: [] });
+    expect(harm(safe.b, safe.me)).toMatchObject({ n: 0, by: 0, who: [] });
     // one foe alone has struck by the time the way is open, unless it acts twice
     const one = set(three.slice(0, 1), 1);
     expect(harm(one.b, one.me).by).toBe(0);

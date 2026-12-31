@@ -4065,3 +4065,31 @@ p.knack {
   padding: 4px 0 14px;
   background: #1d1b3d;
 }
+
+/* what could hit somebody on this tile, beside Back */
+.keys > .risk {
+  flex: 2.4 1 0;
+  min-width: 0;
+  min-height: 46px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 3px 12px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.2;
+  white-space: normal;
+  color: #ffd9c9;
+}
+.keys > .risk b {
+  color: #ffb09c;
+}
+.keys > .risk.none {
+  color: #b9e4c0;
+  text-shadow: 0 1px 2px #000;
+}
+.keys > .risk.deadly {
+  box-shadow: inset 0 0 0 2px #ff7a63;
+}

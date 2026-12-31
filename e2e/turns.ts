@@ -190,6 +190,22 @@ await js(`${F}.view.look(${sx}, ${sy} - ${h > w ? 6 : 1}, true)`);
 await go(0.2);
 await tile(sx, sy);
 await click('#here');
+// what can hit somebody here, before anything is final (the foe right beside them, at least)
+must(/^\d+ foes? can hit this tile/.test(await p.locator('#risk').innerText()), 'the line beside Back says how many could strike here');
+must(
+  await js(
+    `[...document.querySelectorAll('#risk, #risk *')].every((e) => { const r = e.getBoundingClientRect(), o = document.querySelector('#risk').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight && r.top >= o.top - 1 && r.bottom <= o.bottom + 1 && e.scrollWidth <= e.clientWidth + 1; })`,
+  ),
+  'all of it can be read',
+);
+await click('#risk');
+await go(0.4);
+const said = await p.locator('.notice').innerText();
+must(said.includes(foe.name) && /damage/.test(said), 'a tap says who, and how much');
+await shot();
+await p.locator('.veil').last().tap();
+await go(0.6);
+must(await js(`${F}.state === 'menu'`), 'and then the choices are there again');
 await click('.act.red');
 await go(1.2);
 must(

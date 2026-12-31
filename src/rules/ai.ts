@@ -447,6 +447,17 @@ export function menace(b: Battle, u: Unit): Menace {
 }
 /** the tiles a unit could hit next turn */
 export const threat = (b: Battle, u: Unit): Set<number> => menace(b, u).t;
+export type Peril = {
+  n: number;
+  by: number;
+  /** one of them could land a critical hit */ crit: boolean;
+  /** what each of them could take, and how much less if theirs is the attack that rule 18 halves */ each: { id: string; most: number; less?: number }[];
+};
+/** all of these attacks together, but for the one that is halved */
+const sum = (each: Peril['each']) => {
+  const less = each.flatMap((q) => q.less ?? []);
+  return each.reduce((n, q) => n + q.most, 0) - (less.length ? Math.min(...less) : 0);
+};
 /**
  * The most that ordinary hits could take from somebody on this tile before they have moved again: everybody who can get there strikes with the worst they have from a tile they can really stand on, and every blow lands (none of them critical). Says how many could, too.
  * It is a bound and may be more than what can happen, never less, as long as the ways are as they are now (`all` says which; `harm` also counts the ways that open when somebody of ours falls):
@@ -462,16 +473,16 @@ export function peril(
   x = u.x,
   y = u.y,
   /** and with every critical hit that could come, for the question who could be gone */ crit = false,
-): { n: number; by: number } {
+): Peril {
   // (somebody who is hurt before the bow is drawn can be the one who bleeds most by then)
   const trail = all.some((q) => q.u.items.some((c) => item(c).trail)),
     at: Unit = { ...u, x, y, ...(trail && { hp: Math.min(u.hp, u.stats.hp - 1) }) },
     // (rule 18 has been used up by the time all but one of them come)
     later: Battle = { ...b, used: { ...b.used, [u.id]: b.turn } },
     W = b.rows[0]!.length;
-  let n = 0,
-    by = 0,
-    least = Infinity;
+  const each: Peril['each'] = [];
+  let by = 0,
+    lucky = false;
   const rich = all.length ? payday(b) : new Set<string>();
   for (const { u: f, t, from } of all) {
     // (whoever waits strikes at everybody within reach as well, however far they look: `sight` only says when they set out, see `think`)
@@ -485,26 +496,29 @@ export function peril(
           const i = item(w);
           for (let d = i.range![0]; d <= i.range![1]; d++) {
             if (!far.has(d)) continue;
-            // nothing but the distance decides from here on: everybody who helps this foe stands with them, and only the other half of a pair right beside them
-            const units = [at, f, ...mates.map((q) => ({ ...q, x, y: y + d + (i.pair && q.items.some((c) => c.id === i.pair) ? 1 : 0) }))],
-              o = forecast({ ...then, units }, f, w, at, x, y + d).a;
-            if (o.hit > 0) most = Math.max(most, o.dmg * landing(o) * (crit && o.crit > 0 ? 3 : 1));
+            // Nothing but the distance decides from here on: everybody who helps this foe stands with them, and only the other half of a pair right beside them.
+            // (Where standing beside a friend halves a blow, the pair is tried side by side and alone, and the worse one counts.)
+            for (const near of i.pair ? [1, 0] : [0]) {
+              const units = [at, f, ...mates.map((q) => ({ ...q, x, y: y + d + (near && q.items.some((c) => c.id === i.pair) ? 1 : 0) }))],
+                o = forecast({ ...then, units }, f, w, at, x, y + d).a;
+              if (o.hit > 0) most = Math.max(most, o.dmg * landing(o) * (crit && o.crit > 0 ? 3 : 1));
+              if (o.hit > 0 && o.dmg > 0 && o.crit > 0) lucky = true;
+            }
           }
         }
         return most;
       };
     const most = worst(later);
     // (whoever has been paid acts twice, and can strike twice)
-    n += most * (f.paid || rich.has(f.id) ? 2 : 1);
-    if (most > 0 && braced(b, at)) least = Math.min(least, most - worst(b));
+    each.push({ id: f.id, most: most * (f.paid || rich.has(f.id) ? 2 : 1), ...(most > 0 && braced(b, at) && { less: most - worst(b) }) });
   }
-  return { n: least < Infinity ? n - least : n, by };
+  return { n: sum(each), by, crit: lucky, each };
 }
 /**
  * What can hit somebody on this tile, for whoever asks before they confirm a step. The same count as `peril`, with the ways that can open while the foes move: whoever of the company could fall by this very count
  * is no wall for the foes who come after (asked again until nothing changes). A foe doesn't come through a gap that nobody but itself could have made, since it has struck by then, unless it acts twice.
  */
-export function harm(b: Battle, u: Unit, x = u.x, y = u.y): { n: number; by: number; who: string[] } {
+export function harm(b: Battle, u: Unit, x = u.x, y = u.y): Omit<Peril, 'each'> & { who: string[] } {
   const at: Unit = { ...u, x, y },
     here: Battle = { ...b, units: b.units.map((v) => (v.id === u.id ? at : v)) },
     foe = here.units.filter((f) => foes(u, f) && f.side === (u.side === 'enemy' ? 'player' : 'enemy') && f.hp > 0),
@@ -513,22 +527,25 @@ export function harm(b: Battle, u: Unit, x = u.x, y = u.y): { n: number; by: num
     // for each foe: who could be gone by the time it moves
     gone = new Map(foe.map((f) => [f.id, new Set<string>()])),
     ways = (f: Unit): Menace => ({ ...menace({ ...here, units: here.units.filter((v) => !gone.get(f.id)!.has(v.id)) }, f), u: f });
+  let all = foe.map(ways);
   for (;;) {
-    const all = foe.map(ways);
-    let more = false;
+    // (only those for whom a way has opened look again)
+    const more = new Set<Unit>();
     for (const v of ours) {
-      if (peril(here, all, v, v.x, v.y, true).n < v.hp) continue;
+      const { n, each } = peril(here, all, v, v.x, v.y, true);
+      if (n < v.hp) continue;
       for (const f of foe) {
         const g = gone.get(f.id)!;
         if (g.has(v.id)) continue;
-        const others = f.paid || rich.has(f.id) ? all : all.filter((q) => q.u !== f);
-        if (peril(here, others, v, v.x, v.y, true).n >= v.hp) {
+        if (f.paid || rich.has(f.id) || sum(each.filter((q) => q.id !== f.id)) >= v.hp) {
           g.add(v.id);
-          more = true;
+          more.add(f);
         }
       }
     }
-    if (!more)
-      return { ...peril(here, all, at), who: all.filter((q) => q.t.has(key(b, x, y)) && !(q.u.side === 'enemy' && untouched(b, u))).map((q) => q.u.id) };
+    all = all.map((q) => (more.has(q.u) ? ways(q.u) : q));
+    if (more.size) continue;
+    const { n, by, crit } = peril(here, all, at);
+    return { n, by, crit, who: all.filter((q) => q.t.has(key(b, x, y)) && !(q.u.side === 'enemy' && untouched(b, u))).map((q) => q.u.id) };
   }
 }
