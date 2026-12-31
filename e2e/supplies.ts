@@ -240,6 +240,57 @@ const open = async (url: string) => {
   ok('out of a crowded wagon', (await p.locator('.held').innerText()).includes('Wagon'));
   await p.close();
 }
+{
+  // a crest, and those it can never help: marked wherever it can be seen (their own row, the small faces, the wagon, the shop), and nobody else is
+  const { p, adv, tap } = await open('/?done=p0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13');
+  await adv(2.5);
+  const no = ['tamsin', 'hob', 'jory'],
+    yes = ['corbin', 'edda'],
+    who = [...no, ...yes];
+  await p.evaluate((l) => {
+    const c = (window as never as Hook).__bn.game.g.co;
+    for (const u of c.units as ((typeof c.units)[0] & { cls: string; level: number })[]) {
+      if (!l.includes(u.id)) continue;
+      u.items = [{ id: 'crest', uses: 1 }];
+      u.level = u.id === 'edda' ? 9 : 20;
+      if (u.id === 'hob') u.cls = 'halberdier';
+    }
+    c.convoy = [
+      { id: 'crest', uses: 1 },
+      { id: 'vulnerary', uses: 3 },
+    ];
+  }, who);
+  const marked = (s: string, c: string) => p.locator(s).evaluate((e, k) => e.classList.contains(k), c),
+    right = async (what: string, s: (id: string) => string, c: string, before = async (_: string) => {}) => {
+      for (const id of who) {
+        await before(id);
+        ok(`a crest is ${no.includes(id) ? 'of no use to' : 'something for'} ${id}: ${what}`, (await marked(s(id), c)) === no.includes(id));
+      }
+    };
+  await tap('#company');
+  await right('their own row', (id) => `.man[data-who=${id}] [data-item=crest]`, 'cant');
+  await right(
+    'the wagon',
+    () => '.cart [data-item=crest]',
+    'cant',
+    (id) => tap(`.rail [data-face=${id}]`),
+  );
+  // (the last face was tapped to look at the wagon for that person)
+  await tap('.cart [data-item=crest]');
+  await right('the small faces', (id) => `.rail [data-face=${id}]`, 'no');
+  await tap('.page.tall #close');
+  await p.waitForTimeout(300);
+  await p.evaluate(async () => {
+    const m = (await import(/* @vite-ignore */ '/src/ui/supplies.ts' as string)) as { shopPage: (...a: unknown[]) => void },
+      n = (window as never as Hook).__bn,
+      c = n.game.g.co;
+    c.gold = 90000;
+    m.shopPage(n.app, c, c.units, ['crest'], () => {});
+  });
+  await tap('.ware[data-item=crest]');
+  await right('the shop', (id) => `.buyer[data-who=${id}]`, 'no');
+  await p.close();
+}
 await b.close();
 console.log(bad ? `${bad} wrong` : 'all well');
 process.exit(bad ? 1 : 0);

@@ -318,7 +318,7 @@ export function suppliesPage(app: App, o: Supplies) {
       const full1 = piles(o.wagon),
         kinds = full1.map((q) => item(q[0]!).kind);
       if (!wide || !full1.some((q) => sorted(sort, q[0]!))) sort = 'all';
-      const fits = (c: Carried) => !eye || !!held || canUse(eye, item(c)),
+      const fits = (c: Carried) => !eye || !!held || suits(eye, item(c)),
         p = full1.filter((q) => sorted(sort, q[0]!)).sort((x, y) => Number(fits(y[0]!)) - Number(fits(x[0]!))),
         can = allowed('wagon');
       let list = cart.querySelector<HTMLElement>('.slots');
