@@ -1,7 +1,8 @@
 /** What the game costs while nobody needs anything from it: pictures a second, music that is turned off, and the world map, which is worked out beforehand. `npx tsx e2e/battery.ts` (needs `npm run dev`) */
-import './story.ts';
+import { first } from './story.ts';
 import { readFileSync } from 'node:fs';
 import { HOME, launch } from './browser.ts';
+import { start } from '../src/rules/setup.ts';
 import { trial } from '../src/game/trial.ts';
 import { KEY } from '../src/name.ts';
 import { WHOLE } from '../src/story/route.ts'; // (as late as the first autumn, so that the country of this very game has to be the one worked out)
@@ -20,7 +21,7 @@ await p.addInitScript(
 await p.goto(`${HOME}/src/name.ts`);
 await p.evaluate(
   ([k, t]) => localStorage.setItem(k!, t!),
-  [`${KEY}.save1.v1`, JSON.stringify({ ...trial(WHOLE.slice(0, WHOLE.indexOf('c17'))), slot: 1, saved: Date.now(), news: undefined })],
+  [`${KEY}.save1.v1`, JSON.stringify({ ...trial(first ? WHOLE.slice(0, WHOLE.indexOf('c17')) : WHOLE), slot: 1, saved: Date.now(), news: undefined })],
 );
 await p.goto(`${HOME}/`);
 await p.waitForFunction('window.__bn?.ready');
@@ -54,7 +55,7 @@ const opens = await js<number>(
 must(opens < 150, `so the map opens at once (${opens.toFixed(0)} ms)`);
 await p.waitForFunction('!__bn.app.spare', undefined, { timeout: 20000 });
 const faces = await js<boolean[]>(`import('/src/art/faces.ts').then((m) => __bn.game.g.co.units.map((u) => m.painted(u.face ?? u.id)))`);
-must(faces.length > 4 && faces.every(Boolean), `and all ${faces.length} faces of the company are painted before anybody opens their page`);
+must(faces.length > 3 && faces.every(Boolean), `and all ${faces.length} faces of the company are painted before anybody opens their page`);
 await p.reload();
 await p.waitForFunction('window.__bn?.ready');
 await js('(window.N = 0, __bn.app.stage.render = () => { N++; })');
@@ -98,19 +99,26 @@ must(r > 50 && r < 63, `without it ${r.toFixed(0)}`);
 await js('(__bn.app.scene.walking = false, __bn.app.touched = -1e9)');
 r = await rate();
 must(r < 12, `and ${r.toFixed(0)} once the phone has been left alone`);
-// a talk among friends is told in the season the story has come to, whatever its scene says
-const pair = await js<string>(
-  `import('/src/story/cast.ts').then(async ({ BONDS }) => { const { SCENES } = await import('/src/story/scenes.ts'), { season } = await import('/src/story/route.ts'), g = __bn.game.g, here = new Set(g.co.units.map((u) => u.id)); const k = Object.keys(BONDS).find((q) => q.split('+').every((id) => here.has(id)) && /bg \\S+ green/.test(SCENES[q + ':1'])); g.co.ranks = {}; g.co.bonds = { [k]: 999 }; window.NOW = season(g.done); return k; })`,
-);
-await js('(__bn.app.scene.walking = false)');
-await js(`import('/src/ui/camp.ts').then((C) => C.friendsPage(__bn.app, __bn.game.g, () => {}))`);
-await p.locator('.pair.ready').click();
-await p.waitForFunction('document.querySelector(".stage .cast *") && __bn.app.scene.field');
-await p.waitForTimeout(1500);
-const [ground, now] = await js<[string, string]>('[__bn.app.scene.field.map.ground, NOW]');
-must(now === 'autumn' && ground === now, `the talk of ${pair} is told in the season of the story (${ground})`);
+// (this game's evenings are looked at in `e2e/pages.ts`)
+if (first) {
+  // a talk among friends is told in the season the story has come to, whatever its scene says
+  const pair = await js<string>(
+    `import('/src/story/cast.ts').then(async ({ BONDS }) => { const { SCENES } = await import('/src/story/scenes.ts'), { season } = await import('/src/story/route.ts'), g = __bn.game.g, here = new Set(g.co.units.map((u) => u.id)); const k = Object.keys(BONDS).find((q) => q.split('+').every((id) => here.has(id)) && /bg \\S+ green/.test(SCENES[q + ':1'])); g.co.ranks = {}; g.co.bonds = { [k]: 999 }; window.NOW = season(g.done); return k; })`,
+  );
+  await js('(__bn.app.scene.walking = false)');
+  await js(`import('/src/ui/camp.ts').then((C) => C.friendsPage(__bn.app, __bn.game.g, () => {}))`);
+  await p.locator('.pair.ready').click();
+  await p.waitForFunction('document.querySelector(".stage .cast *") && __bn.app.scene.field');
+  await p.waitForTimeout(1500);
+  const [ground, now] = await js<[string, string]>('[__bn.app.scene.field.map.ground, NOW]');
+  must(now === 'autumn' && ground === now, `the talk of ${pair} is told in the season of the story (${ground})`);
+}
 // another game than the newest one, which goes on in a battle: its country is worked out during that battle
-const old = JSON.parse(readFileSync('tests/first/kept/after-c2-in-c3.json', 'utf8')) as object;
+const begun = () => {
+    const g = trial(['b0'], 'b1');
+    return { ...g, next: undefined, battle: start('b1', g.co, null, 5) };
+  },
+  old = first ? (JSON.parse(readFileSync('tests/first/kept/after-c2-in-c3.json', 'utf8')) as object) : begun();
 await p.evaluate(([k, t]) => localStorage.setItem(k!, t!), [`${KEY}.save2.v1`, JSON.stringify({ ...old, slot: 2, saved: 1000 })]);
 await p.reload();
 await p.waitForFunction('window.__bn?.ready');

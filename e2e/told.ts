@@ -4,9 +4,9 @@
  * Also: nothing on the map can be tapped before it has told its news, and no text there ever lies over the menu.
  * `npx tsx e2e/told.ts [412x892]` (needs `npm run dev`)
  */
-import './story.ts';
+import { first } from './story.ts';
 import { HOME, launch } from './browser.ts';
-import { notices } from '../src/game/due.ts';
+import { due, notices } from '../src/game/due.ts';
 import type { Game } from '../src/game/save.ts';
 import { trial } from '../src/game/trial.ts';
 import { KEY } from '../src/name.ts';
@@ -120,70 +120,82 @@ const turn = (id: string, kind: string) => {
   g.round = structuredClone(q);
   return { g, notices: q.untold ?? [] };
 };
-let aid = 0,
+let told1 = 0,
+  aid = 0,
   gave = 0;
-for (const [id, kind] of [
-  ['c25', 'half'],
-  ['c22', 'full'],
-  ['c10', 'full'],
-  ['c18', 'alone'],
-  ['c24', 'alone'],
-] as const) {
+for (const [id, kind] of (first
+  ? [
+      ['c25', 'half'],
+      ['c22', 'full'],
+      ['c10', 'full'],
+      ['c18', 'alone'],
+      ['c24', 'alone'],
+    ]
+  : WHOLE.map((q, i) => [q, i % 2 ? 'plain' : 'full'])) as [string, string][]) {
   const { g, notices: l } = turn(id, kind);
   if (l.some((q) => q.startsWith('aid'))) aid++;
   if (l.some((q) => q.startsWith('gave'))) gave++;
+  // (a battle without a new rule has nothing to tell, and `due` says so)
+  if (!first && !due(g.battle!).length) continue;
+  told1++;
   await twice(g, '#end', id);
 }
-must(aid && gave, 'both kinds of notices came up');
+must(told1 > 2, `${told1} battles have something to tell in their first turn`);
+if (first) must(aid && gave, 'both kinds of notices came up');
 
 // 2. the map: the news of a battle, and nothing to tap before they are over
-const map: Game = { ...trial(WHOLE.slice(0, WHOLE.indexOf('c14'))), next: undefined, news: { id: 'c13', practiced: [['edda', 9]] } };
+const map: Game = first
+  ? { ...trial(WHOLE.slice(0, WHOLE.indexOf('c14'))), next: undefined, news: { id: 'c13', practiced: [['edda', 9]] } }
+  : { ...trial(WHOLE.slice(0, 3)), next: undefined, evenings: 0, news: { id: WHOLE[2]!, practiced: [['bodil', 9]] } };
 await twice(map, '#company', 'the news after a battle', ['wear', 'friends', 'steep'], async () =>
   must(!(await p.locator('#march, #company, #shop').count()), 'nothing on the map can be tapped yet'),
 );
 
-// a floor of the tower that is fought again: only who has practiced is told, in one text as wide as the notice, also with many names on a small phone
-for (const [sw, sh] of [
-  [w, h],
-  [320, 484],
-] as const) {
-  await p.setViewportSize({ width: sw, height: sh });
-  const all = trial(WHOLE.slice(0, WHOLE.indexOf('c22'))),
-    many = all.co.units.slice(-17).map((u) => [u.id, 12] as [string, number]);
-  must(many.length === 17, 'seventeen people have practiced');
-  const l = await twice(
-    { ...all, next: undefined, news: { id: 't1', again: true, practiced: many } },
-    '#company',
-    `${sw}x${sh}, a floor again`,
-    ['wear', 'friends', 'steep'],
-    async () => {
-      const r = await p.evaluate(() => {
-        const box = document.querySelector('.notice')!.getBoundingClientRect(),
-          t = document.querySelector('.notice span')!,
-          range = document.createRange();
-        range.selectNodeContents(t);
-        const q = range.getBoundingClientRect();
-        return {
-          in: box.top >= 0 && box.bottom <= innerHeight && box.left >= 0 && box.right <= innerWidth,
-          share: q.width / box.width,
-          kids: t.children.length,
-          high: Math.round(box.height),
-        };
-      });
-      must(r.in && r.share > 0.75 && !r.kids, `all of them stand in one text (${r.high} pixels high)`);
-    },
-  );
-  must(l.length === 1 && l[0]!.includes('practiced'), 'and nothing else is told, since nothing else was earned');
+if (first) {
+  // a floor of the tower that is fought again: only who has practiced is told, in one text as wide as the notice, also with many names on a small phone
+  for (const [sw, sh] of [
+    [w, h],
+    [320, 484],
+  ] as const) {
+    await p.setViewportSize({ width: sw, height: sh });
+    const all = trial(WHOLE.slice(0, WHOLE.indexOf('c22'))),
+      many = all.co.units.slice(-17).map((u) => [u.id, 12] as [string, number]);
+    must(many.length === 17, 'seventeen people have practiced');
+    const l = await twice(
+      { ...all, next: undefined, news: { id: 't1', again: true, practiced: many } },
+      '#company',
+      `${sw}x${sh}, a floor again`,
+      ['wear', 'friends', 'steep'],
+      async () => {
+        const r = await p.evaluate(() => {
+          const box = document.querySelector('.notice')!.getBoundingClientRect(),
+            t = document.querySelector('.notice span')!,
+            range = document.createRange();
+          range.selectNodeContents(t);
+          const q = range.getBoundingClientRect();
+          return {
+            in: box.top >= 0 && box.bottom <= innerHeight && box.left >= 0 && box.right <= innerWidth,
+            share: q.width / box.width,
+            kids: t.children.length,
+            high: Math.round(box.height),
+          };
+        });
+        must(r.in && r.share > 0.75 && !r.kids, `all of them stand in one text (${r.high} pixels high)`);
+      },
+    );
+    must(l.length === 1 && l[0]!.includes('practiced'), 'and nothing else is told, since nothing else was earned');
+  }
 }
 await p.setViewportSize({ width: w, height: h });
 
-// 3. the last pages go on where they were left
-const end: Game = { ...trial(WHOLE), next: undefined, news: { id: last()! } };
-const pages = await twice(end, '#company', 'the last pages', ['wear', 'friends', 'steep']);
-must(pages.length > after(end).length, 'all of them were there');
-
+if (first) {
+  // 3. the last pages go on where they were left
+  const end: Game = { ...trial(WHOLE), next: undefined, news: { id: last()! } };
+  const pages = await twice(end, '#company', 'the last pages', ['wear', 'friends', 'steep']);
+  must(pages.length > after(end).length, 'all of them were there');
+}
 // 4. the text about a place never lies over the menu, on a small phone held sideways either
-const everything = [...WHOLE, ...FLOORS.map((d) => d.id)];
+const everything = first ? [...WHOLE, ...FLOORS.map((d) => d.id)] : WHOLE;
 let pulled = 0,
   seen = 0;
 for (const [sw, sh] of [
@@ -192,7 +204,7 @@ for (const [sw, sh] of [
   [320, 568],
 ] as const) {
   await p.setViewportSize({ width: sw, height: sh });
-  for (const done of [everything.slice(0, 2), WHOLE.slice(0, WHOLE.indexOf('c24')), everything]) {
+  for (const done of [everything.slice(0, 2), WHOLE.slice(0, first ? WHOLE.indexOf('c24') : 3), everything]) {
     await put({ ...trial(done), next: undefined }, ['wear', 'friends', 'steep']);
     await open();
     for (let i = 0; i < 40 && !(await p.locator('#company').count()); i++) await go(0.2);
@@ -220,5 +232,5 @@ for (const [sw, sh] of [
     if (bad.length) throw new Error(`NOT: at ${sw}x${sh} the menu is covered at ${bad.join(', ')}`);
   }
 }
-must(seen > 100 && pulled, `the menu can be reached at all ${seen} places, ${pulled} of them with a text to pull`);
+must(seen > (first ? 100 : 15) && pulled, `the menu can be reached at all ${seen} places, ${pulled} of them with a text to pull`);
 await b.close();

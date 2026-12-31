@@ -2,11 +2,13 @@
  * What the goal at the top of a battle covers: on every map the first row can be pulled out from under it, however many lines it has,
  * every tile has enough of it in sight for a finger, and the forecast tells only of blows that will be struck (`npx tsx e2e/top.ts [c1,c2,…]`, needs `npm run dev`).
  */
-import './story.ts';
+import { first } from './story.ts';
 import { availableParallelism } from 'node:os';
 import { HOME, launch } from './browser.ts';
 import { BATTLES } from '../src/story/battles.ts';
 const ids = process.argv[2]?.split(',') ?? Object.keys(BATTLES);
+/** the lead, somebody else, a battle to look at, and one more */
+const [LEAD, OTHER, EARLY, LATE] = first ? (['tamsin', 'hob', 'c2', 'c18'] as const) : (['arlo', 'bodil', 'b1', 'b4'] as const);
 const b = await launch();
 let bad = 0;
 const queue = [
@@ -61,11 +63,11 @@ await Promise.all(Array.from({ length: Math.max(1, availableParallelism() >> 1) 
 const p = await b.newPage({ viewport: { width: 360, height: 640 } });
 // a long page keeps its title and its way out in sight, wherever it is scrolled to
 await p.addInitScript('window.__name = (f) => f');
-await p.goto(`${HOME}/?map=c2&mid`);
+await p.goto(`${HOME}/?map=${EARLY}&mid`);
 await p.waitForFunction('window.__bn?.ready');
 const seen = await p.evaluate(`(async () => {
   const [{ saidPage }, { said }] = await Promise.all(['/src/ui/help.ts', '/src/game/said.ts'].map((q) => import(q)));
-  for (let i = 0; i < 100; i++) said().push({ who: 'edda', text: 'This is line number ' + i + ', and it is long enough to need more than one row on a phone.' });
+  for (let i = 0; i < 100; i++) said().push({ who: '${OTHER}', text: 'This is line number ' + i + ', and it is long enough to need more than one row on a phone.' });
   saidPage(__bn.app);
   await new Promise((r) => setTimeout(r, 300));
   const page = document.querySelector('.page'), at = [page.scrollHeight - page.clientHeight, 0].map((y) => { page.scrollTop = y; const c = document.querySelector('#close').getBoundingClientRect(), hit = document.elementFromPoint(c.x + c.width / 2, c.y + c.height / 2); return [y, c.top >= 0 && c.bottom <= innerHeight && !!hit?.closest('#close')]; });
@@ -76,11 +78,12 @@ for (const [y, there] of seen as [number, boolean][]) {
   console.log(there ? 'ok' : 'NO', `the way out of a long page, scrolled to ${y}`);
 }
 if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-await p.goto(`${HOME}/src/name.ts`);
+await p.goto(`${HOME}/?map=${EARLY}&mid`); // (the page that knows which story it is)
+await p.waitForFunction('window.__bn?.ready');
 const card = await p.evaluate(`(async () => {
   const [{ forecastCard }, R, S] = await Promise.all(['/src/ui/cards.ts', '/src/rules/battle.ts', '/src/rules/setup.ts'].map((q) => import(q)));
-  const b = S.start('c2', { units: [S.hero('tamsin')], convoy: [], gold: 0, bonds: {}, ranks: {}, casual: true }, null, 1),
-    a = R.byId(b, 'tamsin'), d = b.units.find((u) => u.side === 'enemy');
+  const b = S.start('${EARLY}', { units: [S.hero('${LEAD}')], convoy: [], gold: 0, bonds: {}, ranks: {}, casual: true }, null, 1),
+    a = R.byId(b, '${LEAD}'), d = b.units.find((u) => u.side === 'enemy');
   a.stats.skl = 200; a.stats.pow = 40; a.stats.spd = 40; d.stats.spd = d.stats.lck = 0; d.hp = 1; [d.x, d.y] = [a.x, a.y - 1];
   a.cls = 'duelist'; a.items = [{ id: 'steelsword', uses: 2 }]; a.wexp = { sword: 250 };
   const f = R.forecast(b, a, a.items[0], d);
@@ -94,8 +97,8 @@ console.log(ok ? 'ok' : 'NO', 'a first blow that is sure to be the last one', ti
 const rare = (await p.evaluate(`(async () => {
   const [{ forecastCard }, R, S] = await Promise.all(['/src/ui/cards.ts', '/src/rules/battle.ts', '/src/rules/setup.ts'].map((q) => import(q)));
   const card = (f0) => {
-    const b = S.start('c2', { units: [S.hero('tamsin')], convoy: [], gold: 0, bonds: {}, ranks: {}, casual: true }, null, 1),
-      a = R.byId(b, 'tamsin'), d = b.units.find((u) => u.side === 'enemy');
+    const b = S.start('${EARLY}', { units: [S.hero('${LEAD}')], convoy: [], gold: 0, bonds: {}, ranks: {}, casual: true }, null, 1),
+      a = R.byId(b, '${LEAD}'), d = b.units.find((u) => u.side === 'enemy');
     [d.x, d.y] = [a.x, a.y - 1]; a.stats.spd = 40; d.stats.spd = 0;
     f0(a, d);
     return forecastCard(b, a, d, R.forecast(b, a, a.items[0], d)).textContent;
@@ -123,15 +126,15 @@ for (const [width, height] of [
   [320, 484],
 ] as const) {
   await p.setViewportSize({ width, height });
-  await p.goto(`${HOME}/?map=c18&mid`);
+  await p.goto(`${HOME}/?map=${LATE}&mid`);
   await p.waitForFunction('window.__bn?.ready');
   const lines = (await p.evaluate(`(async () => {
     await Promise.all([...document.fonts].map((q) => q.load()));
     const [{ forecastCard }, R, S, { button, el }] = await Promise.all(['/src/ui/cards.ts', '/src/rules/battle.ts', '/src/rules/setup.ts', '/src/ui/dom.ts'].map((q) => import(q)));
     const keys = el('div', 'keys', button('Back', () => {}), button('Next', () => {}), button('Attack', () => {}, { class: 'main go red' })), dock = document.querySelector('.dock'), out = [];
     for (const [pow, uses, notches, guarded, theirs] of [[40, 9, true, false], [40, 9, true, true], [40, 1, true, true], [8, 1, false, true], [8, 1, false, true, 1]]) {
-      const b = S.start('c18', { units: [S.hero('tamsin')], convoy: [], gold: 0, bonds: {}, ranks: {}, casual: true }, null, 1), a = S.hero('tamsin'),
-        d = { ...S.hero('hob'), side: 'enemy', name: 'Somebody Longname', x: a.x, y: a.y - 1, ...(guarded && { guarded }), ...(notches && { notches: [{ at: 0.67, does: 'guard' }] }) };
+      const b = S.start('${LATE}', { units: [S.hero('${LEAD}')], convoy: [], gold: 0, bonds: {}, ranks: {}, casual: true }, null, 1), a = S.hero('${LEAD}'),
+        d = { ...S.hero('${OTHER}'), side: 'enemy', name: 'Somebody Longname', x: a.x, y: a.y - 1, ...(guarded && { guarded }), ...(notches && { notches: [{ at: 0.67, does: 'guard' }] }) };
       Object.assign(a.stats, { pow, spd: 40, skl: 1 }); Object.assign(d.stats, { hp: 30, def: 2, spd: 0 }); d.hp = 30; a.items = [{ id: 'ironsword', uses }]; if (theirs) { d.items = [{ id: 'ironsword', uses: 1 }]; Object.assign(d, { cls: 'duelist', wexp: { sword: 251 } }); }
       dock.replaceChildren(forecastCard(b, a, d, R.forecast(b, a, a.items[0], d)), keys);
       await new Promise((r) => setTimeout(r, 400)); // (the card slides in)
@@ -153,7 +156,7 @@ for (const [width, height] of [
   [740, 360],
 ] as const) {
   await p.setViewportSize({ width, height });
-  await p.goto(`${HOME}/?map=c18&mid`);
+  await p.goto(`${HOME}/?map=${LATE}&mid`);
   await p.waitForFunction('window.__bn?.ready');
   const [names, cut, high] = (await p.evaluate(`(async () => {
     // (a weight that nothing has used yet is only fetched once something does, and until then another, wider typeface stands in for it)
@@ -163,10 +166,10 @@ for (const [width, height] of [
     const dock = document.querySelector('.dock'), cut = [];
     let n = 0;
     for (const id of Object.keys(BATTLES)) {
-      const b = S.start(id, { units: [S.hero('tamsin')], convoy: [], gold: 0, bonds: {}, ranks: {}, casual: true }, null, 1),
-        a = S.hero('tamsin');
+      const b = S.start(id, { units: [S.hero('${LEAD}')], convoy: [], gold: 0, bonds: {}, ranks: {}, casual: true }, null, 1),
+        a = S.hero('${LEAD}');
       for (const name of new Set(Object.values(BATTLES[id].foes).map((f) => f.name).filter(Boolean))) {
-        const d = { ...S.hero('hob'), side: 'enemy', name, x: a.x, y: a.y - 1 };
+        const d = { ...S.hero('${OTHER}'), side: 'enemy', name, x: a.x, y: a.y - 1 };
         dock.replaceChildren(forecastCard(b, a, d, R.forecast(b, a, a.items[0], d)), keys);
         n++;
         const e = dock.querySelector('.names b'), lines = Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight));
@@ -177,7 +180,7 @@ for (const [width, height] of [
     }
     return [n, cut, document.querySelector('.goal b').getClientRects().length && Math.round(document.querySelector('.goal b').getBoundingClientRect().height)];
   })()`)) as [number, string[], number];
-  const fine = names > 100 && !cut.length && high > 0 && high < 30;
+  const fine = names > (first ? 100 : 8) && !cut.length && high > 0 && high < 30;
   if (!fine) bad++;
   console.log(fine ? 'ok' : 'NO', `${width}: ${names} names of foes in the forecast`, cut.join(', '), `the turn is ${high} high`);
   // the small card of everybody who can stand on a field: the level is there, whatever the class is called; and a bowl says what it is good for where it stands
@@ -186,7 +189,7 @@ for (const [width, height] of [
     const dock = document.querySelector('.dock'), short = [], bowls = {};
     let n = 0;
     for (const id of Object.keys(BATTLES)) {
-      const b = S.start(id, { units: [S.hero('tamsin')], convoy: [], gold: 0, bonds: {}, ranks: {}, casual: true }, null, 1);
+      const b = S.start(id, { units: [S.hero('${LEAD}')], convoy: [], gold: 0, bonds: {}, ranks: {}, casual: true }, null, 1);
       for (const f of Object.values(BATTLES[id].foes)) {
         const u = S.foe(f, 0, 0, 'q');
         dock.replaceChildren(unitCard(u, { b }));
@@ -201,7 +204,7 @@ for (const [width, height] of [
     return [n, short, bowls];
   })()`)) as [number, string[], Record<string, string>];
   const wrong = Object.entries(bowls).filter(([id, t]) => /lights/.test(t) !== !!BATTLES[id]!.dark || /warm/.test(t) !== !!BATTLES[id]!.cold);
-  const good = many > 200 && !short.length && Object.keys(bowls).length > 2 && !wrong.length;
+  const good = many > (first ? 200 : 20) && !short.length && (!first || Object.keys(bowls).length > 2) && !wrong.length;
   if (!good) bad++;
   console.log(
     good ? 'ok' : 'NO',

@@ -64,6 +64,7 @@ const R = {
   mage: '#1b1430 #33245a #523d86 #7760ae #a08ccc #cfc2ea',
   fire: '#5a1420 #a62a20 #e25a26 #fb9a38 #ffd366 #fffbd0',
   ice: '#1d3a6b #2f6aa6 #4fa3d0 #8fd3ea #c9f1f6 #ffffff',
+  /** ice on the sea, gray and dull, so that the blue of a mark can be seen on it */ seaice: '#36455c #5c7084 #879aa5 #b0bfc4 #d3dcdb #f3f6f2',
   magic: '#2a1b6b #4b39b0 #7c6be0 #aaa2f6 #d6d3ff #ffffff',
   light: '#7a5a30 #b98f45 #e8c766 #fbe797 #fffacb #ffffff',
   dark: '#0a0614 #1c0f33 #361b57 #5a2f82 #8a55b0 #c496dd',

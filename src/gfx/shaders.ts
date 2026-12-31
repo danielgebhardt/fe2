@@ -233,9 +233,9 @@ vec3 tint(vec3 col, vec2 q, vec4 m, float time){
   if (m.a <= 0.) return col;
   vec2 f = fract(q); vec2 e = min(f, 1. - f); float edge = min(e.x, e.y) * 32.;
   // somebody may stand here and the foes reach it too: danger is laid over the tile in stripes and as its frame
-  if (m.a > .85 && m.a < .95) { vec2 g = floor(f * 32.); vec3 pink = vec3(.886, .204, .588); m = vec4(mod(g.x + g.y, 16.) < 6. || edge < 2. ? pink : mix(m.rgb, pink, .06), 1.); }
+  if (m.a > .85 && m.a < .95) { vec2 g = floor(f * 32.); vec3 pink = vec3(.886, .204, .588); m = vec4(mod(g.x + g.y, 16.) < 7. || edge < 2. ? pink : mix(m.rgb, pink, .06), 1.); }
   float sheen = smoothstep(.0, 1., 1. - abs(fract((q.x + q.y) * .16 - time * .32) - .5) * 5.);
-  float al = edge < 1. ? .12 : edge < 2. ? .92 : edge < 3. ? .66 : .54 + .07 * sheen;
+  float al = edge < 1. ? .12 : edge < 2. ? .92 : edge < 3. ? .66 : .64 + .07 * sheen;
   float lum = dot(col, vec3(.3, .55, .15)); lum = lum < .42 ? lum : .42 + (lum - .42) * .45; col = mix(col, vec3(lum) * 1.12, (edge < 1. ? .25 : .72) * m.a); // the ground loses its own color first, or red on green turns to mud
   return mix(col, m.rgb * (edge >= 1. && edge < 2. ? 1.25 : 1.) * (.72 + .85 * lum), al * m.a);
 }`;

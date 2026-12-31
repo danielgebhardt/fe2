@@ -58,7 +58,7 @@ export const GROUNDS: Record<
   },
   /** the frozen sea and its shore */
   floe: {
-    g: { ground: 'snow', road: 'rockwarm', sand: 'ice', bank: 'ice', cliff: 'rock', floor: 'ice' },
+    g: { ground: 'snow', road: 'rockwarm', sand: 'seaice', bank: 'seaice', cliff: 'rock', floor: 'seaice' },
     leaf: ['leafblue'],
     pine: 'pine',
     rock: 'rock',

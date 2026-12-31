@@ -6,6 +6,7 @@ import './story.ts';
 import { HOME, PORT } from './browser.ts';
 import { spawn } from 'node:child_process';
 import { WHOLE } from '../tests/first/story/route.ts';
+import { WHOLE as OWN_WHOLE } from '../src/story/route.ts';
 /** everything that comes before this battle */
 const upTo = (id: string) => WHOLE.slice(0, WHOLE.indexOf(id)).join(',');
 /** the first game's battles, for the rules and pages that came along (`npm run e2e:first`) */
@@ -51,7 +52,16 @@ const FIRST: Record<string, string[]> = {
   late: ['tools/through.ts', '/?done=p0,c1,c2,c3,c4,c5,c6&next=c7', '--to=c8', '--ahead=6'],
 };
 /** this game's own */
-const OWN: Record<string, string[]> = {};
+const OWN: Record<string, string[]> = {
+  ...Object.fromEntries([1, 2, 3, 4].map((n) => [`closing${n}`, ['e2e/closing.ts', `--part=${n}/4`, '--each=1']])),
+  through: ['tools/through.ts', '/', `--to=${OWN_WHOLE.at(-1)}`, '--careful', '--scenes'],
+  ...Object.fromEntries(['412x892', '360x640', '320x568', '740x360', '568x320'].map((s) => [`pages-${s}`, ['e2e/pages.ts', s]])),
+  told: ['e2e/told.ts', '360x640'],
+  marks: ['e2e/marks.ts'],
+  top: ['e2e/top.ts'],
+  speech: ['tools/speech.ts'],
+  battery: ['e2e/battery.ts'],
+};
 const CHECKS = process.env.VITE_FIRST ? FIRST : OWN;
 const names = process.argv.slice(2),
   unknown = names.filter((n) => !CHECKS[n]);
