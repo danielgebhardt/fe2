@@ -23,11 +23,11 @@ Everybody in the company gets one rule of their own, chosen from the 20 candidat
 
 Three limits hold for every rule that moves people or gives something extra:
 
-- **No personal rule gives anybody a second turn.** Whoever has finished stays finished, no matter who carries them, gives them a drink or trades places with them.
-- **One deed and one extra a turn.** The extra is what the rule allows on top: trading places once, or picking up or putting down once. No rule gives back what has been used.
+- **No personal rule gives anybody a second turn.** Whoever has finished stays finished, no matter who carries them, gives them a drink or swaps places with them.
+- **One deed and one extra a turn.** The extra is what the rule allows on top: swapping places once, or picking up or putting down once. No rule gives back what has been used.
 - **Extra steps don't add up.** Whoever may walk on after a deed, by a rule or on a horse, uses the longer of the two, once a turn.
 
-Ordinary foes have no personal rules, so there is nothing extra to read about them. Their leaders have tricks of their own, as in Banneret.
+Ordinary foes have no personal rules, so there is nothing extra to read about them. Their leaders have tricks of their own, as in Banneret. In two places foes do have them, because there your own people stand on the other side: one late floor of the tower, and the six extra battles from the other side. So every rule is built for whichever side its holder is on, and [the rule pages](rule-pages.md#when-both-sides-have-rules) say what happens when both sides have some.
 
 ## The candidates
 
@@ -41,7 +41,7 @@ There are 20 for 16 to 18 people, and two spares. Thirteen of them are about whe
 | 2 | Walks past foes as if they weren't there. | May walk up to two tiles after attacking. | Goals that are won by reaching a tile |
 | 3 | May walk up to two tiles after helping somebody. | Their staves reach one tile farther. | Helping means healing, giving a drink, picking up or putting down, and nothing else. The crest is for somebody with staves |
 | 4 | May walk up to two tiles after beating a foe in their own turn. | May then still open a chest or a door, or visit a house. | Riders can do part of it already |
-| 5 | May trade places with a friend next to them, and then still attack or help. | With a friend up to two tiles away. | Ground the other one can't stand on, and goals that are won by reaching a tile |
+| 5 | May swap places with a friend next to them, and then still attack or help. | With a friend up to two tiles away. | Ground the other one can't stand on, and goals that are won by reaching a tile |
 | 6 | Foes who walk or ride have to stop when they come next to them. | Foes who fly, too. | Foes who plan a way over several turns have to know it. Whoever already stands there may walk away |
 
 ### For the others
@@ -101,7 +101,7 @@ There are 20 for 16 to 18 people, and two spares. Thirteen of them are about whe
 
 ## Where the rules can meet
 
-Foes have no personal rules, so most rules never meet each other. These are left to check, all of it on paper before any code:
+Ordinary foes have no personal rules, so most rules never meet each other. These are left to check, all of it on paper before any code:
 
 - **Help from a person nearby** (5, 11 and 12, and with a crest 13 and 16) together with each of the other rules.
 - **Every rule with what is there already:** riders who ride on, thieves, weapons that strike twice or heal, critical hits, weapons on their last use, and rescuing.
@@ -139,22 +139,22 @@ A rule that fails twice is replaced by a spare. The game also works with every r
 
 ## Crests: one at a time, enough for everybody in the end
 
-There are enough crests for everybody who needs one. Until about chapter 14, fewer than half of your people can have one. This was the first draft. Since then [the level plan](https://github.com/danielgebhardt/fe2/pull/3) has settled the exact places, a little earlier in the middle of the game, and its table counts. Two of the 18 people are promoted without a crest, and what a crest adds to their rule comes with that. So there are two crests to spare.
+There are enough crests for everybody who needs one. Until about chapter 14, fewer than half of your people can have one. This is the table of the level plan, which replaced the first draft. Two of the 18 people are promoted without a crest, both at the end of chapter 13, and what a crest adds to their rule comes with that. (Until December 30, 2026 that was planned for chapters 20 and 21, which was too late for the two people you can never leave at home.) So there are two crests to spare.
 
 | After chapter | Your people | From the story | From side battles and the tower | For sale | Crests in all |
 | --- | --- | --- | --- | --- | --- |
-| 8 | 11 | 1 | 1 | 0 | 2 |
-| 12 | 13 | 3 | 1 | 1 | 5 |
-| 16 | 15 | 4 | 3 | 2 | 9 |
-| 20 | 17 | 6 | 4 | 3 | 13 |
-| 24 | 18 | 8 | 6 | 4 | 18 |
+| 8 | 13 | 1 | 1 | 0 | 2 |
+| 12 | 16 | 3 | 2 | 1 | 6 |
+| 16 | 17 | 5 | 5 | 3 | 13 |
+| 20 | 18 | 7 | 6 | 4 | 17 |
+| 21 | 18 | 8 | 6 | 4 | 18 |
 
-- **Only the story:** eight crests, nearly enough for the people who fight in one battle.
-- **For sale:** four towns sell one crest each, and each costs more than the one before. The price is set by playing whole games on paper. Whoever does everything and saves up can afford all four. Whoever also buys the special weapons can afford about two.
+- **Only the story:** eight crests, and with the two who need none that makes ten of the twelve who fight in one battle. **Crests from the story come with the victory and can't be missed.** What lies in a chest on such a map is something extra. Whole games with nothing but the story are played on paper to the last battle.
+- **For sale:** one at a time in four chapters, and each costs more than the one before. The price is set by playing whole games on paper. Whoever does everything and saves up can afford all four. Whoever also buys the special weapons can afford about two.
 - **The game tells you** with the first crest that there will be enough for everybody who looks everywhere. So nobody holds on to them out of fear.
 - **What a crest gives:** a choice between two classes, better numbers at once, often a second kind of weapon, and the addition to the personal rule.
 - **Every class gains about the same from it.** In Banneret the better numbers are worth 3.5 levels for the lightest class and 10 for the heaviest. With scarce crests that would settle the order by itself, the heaviest first in every game. Here they are worth about four levels for everybody, so what somebody can do with a crest decides, and not how much their numbers grow.
-- **The numbers don't depend on when.** Everybody grows by a table of their own that a crest doesn't change, and nobody's experience starts over. Somebody promoted in chapter 8 and somebody promoted in chapter 24 end up with the same numbers. The first one has them for 16 chapters longer.
+- **The numbers don't depend on when.** Everybody grows by a table of their own that a crest doesn't change, and nobody's experience starts over. Somebody promoted in chapter 8 and somebody promoted in chapter 21 end up with the same numbers. The first one has them for 13 chapters longer.
 - **The limits fit 40 levels.** In Banneret the numbers that count in a fight stop at 20 before a promotion, and on paper most people reach that in their best one around level 24. Here everybody's limits are high enough for level 40 without a crest, and a crest raises them by exactly what it adds. So nobody stands still, and a late crest isn't cut off.
 - **Only between battles, and you can take it back until the next battle begins.** Everything is then as it was: class, numbers, experience, weapons. Nobody changes class in the middle of a fight.
 - **In Classic, the crest comes home when its wearer falls.** This is only for somebody who is lost for good, once the battle is over. Losing the person is the price. If the crest were lost, too, the best place for it would be somebody in the back row, and a company that plays only the story could run out of crests for good.
@@ -179,6 +179,7 @@ Three levels ahead is a fair reward for being chosen early, and it can't run awa
 
 - Somebody who joined late or stayed at home catches up quickly once you take them along.
 - Fighting the same tower floor again and again teaches less and less. It never stops completely: far above it, one level takes about 50 fights.
-- Everybody still gains levels at home as in Banneret, up to two behind the ones who fight, so nobody is too weak to be picked.
+- Everybody still gains levels at home, up to two behind the ones who fight, so nobody is too weak to be picked. The mark is the middle one of those who fought (of two in the middle the lower), minus two, and nobody gains more than two levels at a time. **Example:** those who fought have 21, 21, 20, 19, 18 and 18. The mark is 17, so somebody with 16 becomes 17 and somebody with 12 becomes 14.
+- **This isn't Banneret's code.** There it stops at level 20, because a promotion starts over at 1. Here it is written anew for levels 1 to 40 and tested at 19, 20, 21, 39 and 40.
 
 **To be measured before it is fixed:** that your best people reach about level 36 to 38 by the last chapter and nobody reaches 40 long before it, that all four crests for sale can be paid for, and that a company with only the story's eight crests can win everything in the story.

@@ -211,8 +211,18 @@ for (const id of ids) {
           return F.chosen.list.filter((q) => F.view.md[(q.y * F.view.w + q.x) * 4 + 3] !== 255).length;
         });
         if (striped) fail(`${striped} who can be chosen stand on striped tiles`);
+        // (the lower half of their tile is covered by the head of whoever stands right in front of them, and a tap there means that one if they can be chosen)
+        const front = await p.evaluate(
+          ([i, j]) =>
+            (window as never as { __bn: { game: { fight: { chosen: { list: { id: string; x: number; y: number }[] } } } } }).__bn.game.fight.chosen.list.find(
+              (q) => q.x === i && q.y === j! + 1,
+            )?.id,
+          [pl.x, pl.y],
+        );
         await tapTile(pl.x, pl.y);
-        if (await p.locator('#do').count()) fail(`${u.name} can be chosen by themselves`);
+        if (front) {
+          if ((await chosen()) !== front) fail(`a tap on the head of ${front} means somebody else`);
+        } else if (await p.locator('#do').count()) fail(`${u.name} can be chosen by themselves`);
         await whole(`${id}, a reason`);
         if (deeds % 3 === 0) await shot(`${id}-no${deeds}`);
         await tapTile(v!.x, v!.y);

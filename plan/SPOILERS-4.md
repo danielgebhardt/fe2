@@ -328,7 +328,7 @@ stellan: The sun is coming up.
 > Arlo's coat lies over the chair by the door, folded.
 stellan: "The guest of this house dies by the hand of this house." I said that. I laid the stone. It has to be whole.
 > Nobody says anything. In the kitchen something is boiling over, and nobody goes.
-> Arlo has read that sentence a hundred times. He has never heard it. *Of this house.* He looks at his coat on the chair.
+> Arlo has heard that sentence once, from a hill, at night. Since then he has only read it, a hundred times. *Of this house.* He looks at his coat on the chair.
 arlo: ...The second sentence.
 stellan: What?
 arlo: I'm sorry. It's only a habit. "The guest shall not be made one of the house." It's the second sentence of the Peace.

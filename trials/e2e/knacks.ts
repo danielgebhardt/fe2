@@ -65,13 +65,14 @@ for (const [w, h] of [
     /** the five and one foe, wherever they are wanted */
     set = async (s: string) => {
       await js(
-        `(() => { const b = ${F}.b, put = (id, x, y, o = {}) => Object.assign(b.units.find((u) => u.id === id), { x, y, done: false, spent: 0, past: undefined, ...o }), foes = b.units.filter((u) => u.side === 'enemy'); foes.forEach((u, i) => { u.x = i; u.y = 0; }); const foe = foes.find((u) => u.cls === 'fighter'); ${s}; ${F}.view.sync(b.units); for (const u of b.units) ${F}.view.pieces.get(u.id)?.place(u.x, u.y); ${F}.idle(); ${F}.keep(b); })()`,
+        `(() => { const b = ${F}.b, put = (id, x, y, o = {}) => Object.assign(b.units.find((u) => u.id === id), { x, y, done: false, spent: 0, past: undefined, swapped: undefined, ...o }), foes = b.units.filter((u) => u.side === 'enemy'); foes.forEach((u, i) => { u.x = i; u.y = 0; }); const foe = foes.find((u) => u.cls === 'fighter'); ${s}; ${F}.view.sync(b.units); for (const u of b.units) ${F}.view.pieces.get(u.id)?.place(u.x, u.y); ${F}.idle(); ${F}.keep(b); })()`,
       );
       await adv(0.3);
     },
     open = async () => {
-      await p.goto(`${HOME}/`);
-      await p.waitForFunction('window.__bn?.ready');
+      // (a busy machine needs longer for the page than for anything that is tapped on it)
+      await p.goto(`${HOME}/`, { timeout: 30000 });
+      await p.waitForFunction('window.__bn?.ready', undefined, { timeout: 30000 });
       await adv(0.3);
     };
   await open();
@@ -145,6 +146,10 @@ for (const [w, h] of [
   await js(`${F}.leave('title')`);
   await adv(1);
   must((await kept('x5b')) === '5,11' && (await kept('x5a')) === '5,8', 'leaving in the middle undoes the swap and the walk');
+  must(
+    await js(`JSON.parse(localStorage['fe2-trials.trials.v1']).battle.units.find((u) => u.id === 'x5b').swapped === undefined`),
+    'and leaves the swap of this turn to her',
+  );
   await p.locator('#continue').click({ force: true });
   await adv(1);
   await free();

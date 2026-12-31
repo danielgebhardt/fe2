@@ -20,7 +20,7 @@ import { settingsList } from '../ui/settings.ts';
 type Result = { won: number; lost: number; turn?: number; down?: number };
 type Kept = { v: 1; battle?: Battle; round?: Battle; before?: Battle; defeat?: string; done: Record<string, Result> };
 const PLACE = `${KEY}.trials.v1`,
-  /** a battle kept by an older version of a map can't go on: this number goes up when a map or a rule changes */ MAPS = 3;
+  /** a battle kept by an older version of a map can't go on: this number goes up when a map or a rule changes */ MAPS = 4;
 export const nobody = (): Company => ({ units: [], bonds: {}, ranks: {}, gold: 0, convoy: [], casual: true, even: true });
 
 const fresh = (): Kept => ({ v: 1, done: {} });
