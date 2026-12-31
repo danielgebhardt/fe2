@@ -92,10 +92,15 @@ describe('picking somebody up without giving up the deed (rule 8)', () => {
     return f;
   };
   it('goes back to how it was, up and down', () => {
-    for (const up of [true, false]) {
+    for (const [up, done] of [
+      [true, false],
+      [true, true],
+      [false, false],
+      [false, true],
+    ] as const) {
       const f = make();
       if (!up) rescue(f.u('a'), f.u('c'));
-      f.u('c').done = !up;
+      f.u('c').done = done;
       const was = copy(f.b),
         l: Load = { v: 'c', up, x: 3, y: 2 };
       shoulder(f.b, f.u('a'), l);
@@ -257,6 +262,30 @@ describe('What can hit me here?', () => {
     // a single foe finds the weapon whole
     f.u('q').hp = 0;
     expect(foreseen(f.b, 'a').n).toBe(strikes(a));
+  });
+  it('counts the blows of the weapon that takes the place of a broken one, also where the first could not reach', () => {
+    // one foe right beside, where the lance strikes back and breaks; one who throws from two tiles away, where only the javelin does and breaks too; then a sword, which meets bare hands
+    const f = field(
+      PLAIN,
+      { a: { at: [2, 2], cls: 'soldier', items: ['ironlance', 'javelin'] } },
+      {
+        p: { at: [2, 3], ai: 'hold', items: ['ironsword'], cls: 'mercenary' },
+        q: { at: [4, 2], ai: 'hold', items: ['shortbow'], cls: 'archer' },
+        r: { at: [3, 4], ai: 'charge', items: ['ironsword'], cls: 'mercenary' },
+      },
+    );
+    const a = f.u('a');
+    for (const id of ['a', 'p', 'q', 'r']) f.u(id).stats.skl = 0;
+    for (const c of a.items) c.uses = 1;
+    const strikes = (id: string, d: Unit, y = 3) => {
+        const q = f.u(id),
+          o = forecast({ ...f.b, units: [d, q] }, q, weapons(q)[0]!, d, id === 'q' ? 4 : 2, id === 'q' ? 2 : y).a;
+        return o.dmg * o.times;
+      },
+      javelin = { ...a, items: [a.items[1]!] },
+      bare = { ...a, items: [] as Unit['items'] };
+    expect(strikes('r', bare)).toBeGreaterThan(Math.max(strikes('r', a), strikes('r', javelin)));
+    expect(foreseen(f.b, 'a').n).toBeGreaterThanOrEqual(strikes('p', a) + strikes('q', javelin) + strikes('r', bare));
   });
   it('counts the foe behind one who stands still and may fall', () => {
     const f = field(

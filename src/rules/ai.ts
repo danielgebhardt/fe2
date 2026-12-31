@@ -532,24 +532,34 @@ export function peril(
       }
       return { most, back };
     },
-    first = come.map((q) => worst(q, later, at)),
-    // What they hold may break while they strike back at the others, and then the next foe meets the next weapon in the bag, or bare hands: `bare[k]` = without the first k of them.
-    // It goes on for as long as there could be enough blows to wear all of these out before this foe comes.
-    bare = come.map((q) => {
-      const out: Unit[] = [],
-        blows = come.reduce((n, o, j) => n + (o.times - Number(o === q)) * first[j]!.back, 0);
-      let now = at,
-        left = u.side === 'enemy' ? 0 : blows;
-      for (const c of weapons(at)) {
-        if (item(c).lasting || c.uses > left) break;
-        left -= c.uses;
-        now = { ...now, items: now.items.filter((o) => o !== c) };
-        out.push(now);
+    // What they hold may break while they strike back at the others, and then the next foe meets the next weapon in the bag, or bare hands: `bags[k]` = without the first k of them.
+    bags = [at],
+    wears = u.side === 'enemy' ? [] : weapons(at),
+    known = come.map(() => [] as ReturnType<typeof worst>[]),
+    /** the worst of one foe against each of the first bags */
+    against = (j: number, k: number) => (known[j]![k] ??= worst(come[j]!, later, bags[k]!));
+  for (const c of wears) bags.push({ ...at, items: bags.at(-1)!.items.filter((o) => o !== c) });
+  /**
+   * How many of their weapons can be gone before this foe comes. The next weapon may strike back at somebody whom the one before couldn't reach, and those blows wear it out as well:
+   * so the blows are counted again with every weapon that can be in their hands by then, until no more of them can break.
+   */
+  const broken = (i: number) => {
+    for (let k = 0; ;) {
+      let left = 0,
+        n = 0;
+      for (const [j, o] of come.entries()) {
+        let back = 0;
+        for (let m = 0; m <= k; m++) back = Math.max(back, against(j, m).back);
+        left += (o.times - Number(j === i)) * back;
       }
-      return out;
-    });
+      while (n < wears.length && !item(wears[n]!).lasting && wears[n]!.uses <= left) left -= wears[n++]!.uses;
+      if (n <= k) return k;
+      k = n;
+    }
+  };
   for (const [i, q] of come.entries()) {
-    const most = Math.max(first[i]!.most, ...bare[i]!.map((v) => worst(q, later, v).most));
+    let most = 0;
+    for (let k = broken(i); k >= 0; k--) most = Math.max(most, against(i, k).most);
     // (the attack that is halved is the first of the turn: nothing has broken by then)
     each.push({ id: q.f.id, most: most * q.times, ...(most > 0 && braced(b, at) && { less: most - worst(q, b, at).most }) });
   }

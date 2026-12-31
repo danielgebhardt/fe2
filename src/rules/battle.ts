@@ -899,6 +899,7 @@ export function drop(b: Battle, u: Unit, x: number, y: number) {
 /** what it brings about that somebody has been put down here: their turn is over, and maybe their way as well */
 export function landed(b: Battle, v: Unit) {
   const { x, y } = v;
+  if (b.put === v.id) delete b.put;
   v.done = true;
   // put down where they wanted to be: that is the end of their way
   const own = beside(b, v),

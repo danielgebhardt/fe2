@@ -284,6 +284,7 @@ function whole(b: Battle | undefined, g: Game): Battle | undefined {
   out.report = Array.isArray(out.report) ? out.report.filter((n) => n && out.units.some((u) => u.id === n.who) && (!n.item || ITEMS[n.item])) : undefined;
   out.untold = Array.isArray(out.untold) ? out.untold.filter((k) => Object.hasOwn(NOTICES, String(k).replace(/:\d+$/, ''))) : undefined;
   if (!out.untold?.length) delete out.untold;
+  if (!out.units.some((u) => u.id === out.put && u.hp > 0 && !u.carriedBy)) delete out.put;
   if (base.boats) out.boats = base.boats.map((q, i) => (typeof (out.boats?.[i]?.y ?? 0) === 'number' && out.boats?.[i] ? out.boats[i]! : q));
   for (const u of out.units) {
     const was = base.units.find((v) => v.id === u.id);

@@ -14,7 +14,7 @@ for (const [w, h] of [
   [320, 568],
   [568, 320],
 ] as const) {
-  let p: Page;
+  let p!: Page;
   const must = (ok: unknown, t: string) => {
     if (!ok) bad++;
     console.log(`${ok ? 'ok ' : 'NOT'}: ${w}x${h}, ${t}`);
@@ -54,6 +54,11 @@ for (const [w, h] of [
       await adv(0.5);
       await free();
     },
+    /** a button that opens a page, which stays open */
+    turn = async (t: string) => {
+      await p.locator('.act', { hasText: t }).first().click({ force: true });
+      await adv(0.3);
+    },
     key = async (id: string) => {
       await p.locator(id).last().click({ force: true });
       await adv(0.3);
@@ -73,8 +78,9 @@ for (const [w, h] of [
     },
     open = async (url: string) => {
       // (a page and a storage of its own each time, so that nothing of the one before comes in between)
-      await p?.context().close();
+      await (p as Page | undefined)?.context().close();
       p = await (await br.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2 })).newPage();
+      p.setDefaultTimeout(15000);
       p.on('pageerror', (e) => must(false, e.message));
       await p.addInitScript(`window.__manual = true; localStorage.setItem('fe2game.settings.v1', '{"autoEnd":false,"danger":true}')`);
       await p.goto(`${HOME}/${url}`, { timeout: 30000 });
@@ -158,6 +164,107 @@ for (const [w, h] of [
   await js(`${F}.leave('title')`);
   await adv(1);
   must((await how('egil', true)) === '3,6 siv -' && (await how('siv', true)) === '3,6 - egil', 'leaving in the middle undoes all of it');
+
+  // (what follows is the same on every screen, so one is enough)
+  if (w === 412) {
+    // a trade ends the walk, and whatever comes after it can still be taken back
+    const bag = `(() => { const e = b.units.find((u) => u.id === 'egil'); e.items = [e.items[0], { ...e.items[0], uses: 7 }, { id: 'vulnerary', uses: 3 }]; b.units.find((u) => u.id === 'tilda').items.length = 1; })(); put('tilda', 4, 7); b.units.find((u) => u.id === 'tilda').stats.con = 40;`,
+      items = () =>
+        js<string>(
+          `['egil', 'tilda'].map((id) => JSON.parse(localStorage.getItem('fe2game.save1.v1')).battle.units.find((u) => u.id === id).items.map((c) => c.id + c.uses).join(' ')).join(' / ')`,
+        ),
+      give = async () => {
+        await turn('Trade');
+        await p.locator('[data-who=egil] [data-item=vulnerary]').click();
+        await p.locator('[data-who=tilda] .give').click();
+        await p.locator('.page.tall #close').click();
+        await adv(0.5);
+        await free();
+      },
+      back = () => p.locator('#back').last().innerText();
+    for (const up1 of [true, false]) {
+      await battle('?done=b0,b1&next=b2', 2);
+      const name = up1 ? 'picking up' : 'putting down',
+        before = up1 ? ['4,6 - -', '5,6 - -'] : ['4,6 siv -', '4,6 - egil'],
+        now = async (kept = false) => [await how('egil', kept), await how('siv', kept)].join(),
+        do8 = async () => {
+          await act(up1 ? 'Rescue' : 'Set down');
+          if (!up1) await tap(5, 6);
+        };
+      await set((up1 ? up : down) + bag);
+      await walk();
+      await give();
+      must((await items()).endsWith(' vulnerary3') && (await now(true)) === before.join(), `${name}: a trade and the walk before it are kept`);
+      must((await back()) === 'Done', `${name}: after it there is no way back`);
+      await do8();
+      must(
+        (await now()) !== before.join() && (await now(true)) === before.join() && (await back()) === 'Back',
+        `${name} after a trade isn't kept yet, and there is a way back`,
+      );
+      await turn('Items');
+      await p.locator('.list .row, .list > *').nth(1).click();
+      await p.getByText('Take in hand').click();
+      must(/^\w+7 /.test(await items()) && (await now(true)) === before.join(), `${name}: another weapon in hand is kept, and nothing else with it`);
+      await p.locator('.page #close, .veil #close').last().click();
+      await adv(0.5);
+      await free();
+      await key('#back');
+      must((await now()) === before.join() && (await back()) === 'Done', `${name}: Back takes only that back, and the turn goes on`);
+      await do8();
+      await js(`${F}.leave('title')`);
+      await adv(1);
+      must((await now(true)) === before.join(), `${name}: whoever leaves then finds the trade done and that not`);
+    }
+    await battle('?done=b0,b1&next=b2', 2);
+    // a trade that rests on it makes it final
+    await set(down + bag + ` put('tilda', 1, 10); b.units.find((u) => u.id === 'siv').items.length = 1;`);
+    await walk();
+    await act('Set down');
+    await tap(5, 6);
+    await turn('Trade');
+    await p.locator('[data-who=egil] [data-item=vulnerary]').click();
+    await p.locator('[data-who=siv] .give').click();
+    await p.locator('.page.tall #close').click();
+    await adv(0.5);
+    await free();
+    must((await how('siv', true)) === '5,6 - -' && (await back()) === 'Done', 'a trade with whoever was put down makes it final');
+    await key('#back');
+    must(!(await js(`${F}.b.put`)) && (await js(`${F}.b.units.find((u) => u.id === 'egil').done`)), 'and Done ends the turn');
+
+    // put down beside the one they have come for, a blow, and the game is closed before the two have greeted each other
+    const ends: string[] = [];
+    for (const closed of [false, true]) {
+      if (closed) await battle('?done=b0,b1&next=b2', 2);
+      await set(
+        `${down} Object.assign(foes[1], { x: 6, y: 6 }); Object.assign(b.units.find((u) => u.id === 'siv'), { side: 'ally', ai: 'none', seeks: foes[1].id });`,
+      );
+      await walk();
+      await act('Set down');
+      await tap(5, 6);
+      await act('Attack');
+      await p.locator('#go').last().click({ force: true });
+      const kept = () =>
+        js<{ done: boolean; put?: string }>(
+          `(() => { const b = JSON.parse(localStorage.getItem('fe2game.save1.v1')).battle; return { done: b.units.find((u) => u.id === 'egil').done, put: b.put }; })()`,
+        );
+      for (let i = 0; i < 200 && !(await kept()).done; i++) await adv(0.05);
+      if (closed) {
+        must((await kept()).put === 'siv', 'the blow is kept, and that somebody is still to be greeted');
+        await p.goto(`${HOME}/`);
+        await p.waitForFunction('window.__bn?.ready', undefined, { timeout: 30000 });
+        await adv(1);
+        await p.locator('#continue').click({ force: true });
+        await adv(3);
+      } else await adv(6);
+      await free();
+      ends.push(
+        await js<string>(
+          `(() => { const b = JSON.parse(localStorage.getItem('fe2game.save1.v1')).battle; return JSON.stringify([b.put, b.flags, b.units.filter((u) => u.carriedBy === '*road' || u.id === 'siv').map((u) => [u.id, u.carriedBy, u.hp > 0]), b.units.find((u) => u.id === 'egil').done]); })()`,
+        ),
+      );
+    }
+    must(ends[0] === ends[1] && /found:/.test(ends[0]!), `closed in between, it ends the same way (${ends.join(' and ')})`);
+  }
 
   // the line beside Back
   await battle('?done=b0,b1&next=b2', 2);

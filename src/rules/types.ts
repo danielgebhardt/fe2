@@ -187,6 +187,7 @@ export type Battle = {
   /** how many of the company may go down before the next one ends it, as it stood when the battle began (`rules/stools.ts`) */ stools?: number;
   /** how many of theirs each of the company has brought down in this battle, for the diary */ felled?: Record<string, number>;
   /** on which turn somebody used up their personal rule (`rules/knacks.ts`) */ used?: Record<string, number>;
+  /** who has been put down (rule 8) and hasn't arrived yet: what comes of it is still to be told, also if the game was closed in between (`landed`) */ put?: string;
   /** notices of this turn that haven't been read to the end yet (`game/due.ts`) */ untold?: string[];
   /** what the others' turn brought, told in one go before the company's next one */ report?: News[];
 };

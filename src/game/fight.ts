@@ -107,6 +107,7 @@ type Plan = {
   friends: Set<string>;
   /** has traded places with this one, which can still be taken back */ swap?: Unit;
   /** has picked somebody up or put them down by rule 8, which can still be taken back */ load?: Load;
+  /** something has been done since that rests on where they are now (a deed, a trade): neither can be taken back */ firm?: boolean;
 };
 
 /** which of several things that look the same is meant: where it stands from here */
@@ -134,6 +135,11 @@ export class Fight implements Scene {
   /** walks no further from here, with or without a way back */
   private get still() {
     return this.left || !!this.plan?.swap || !!this.plan?.load;
+  }
+  /** a swap or somebody picked up or put down (5 and 8) that can still be taken back: nothing has been done since that rests on it */
+  private get loose() {
+    const P = this.plan;
+    return !!P && (!!P.swap || !!P.load) && !P.firm;
   }
   private set left(on: boolean) {
     // (whoever has acted and only rides on may not act again)
@@ -826,6 +832,11 @@ export class Fight implements Scene {
     } else {
       await this.app.fade(0, 0.5);
       // (the game may have been closed before the words about a corner were over)
+      // (nor before somebody who was put down had been greeted)
+      if (b.put) {
+        await this.landing();
+        if (!R.verdict(b)) this.keep(b);
+      }
       if (b.phase === 'player' && !b.dawn && (await this.holds())) this.keep(b);
       if (await this.check()) return;
       if (b.dawn) await this.phase('player');
@@ -2036,7 +2047,7 @@ export class Fight implements Scene {
       return true;
     }
     if (this.state === 'menu') {
-      if (this.left)
+      if (this.left && !this.loose)
         void this.ask(`${this.plan!.u.name} can't walk back any more. Is this turn over for ${this.plan!.u.name}?`, 'Yes, done', 'Not yet').then((ok) => {
           if (ok && this.state === 'menu') void this.takeBack();
         });
@@ -2152,11 +2163,11 @@ export class Fight implements Scene {
     const P = this.plan!,
       u = P.u;
     sfx('back');
-    if (this.left) {
+    const v = this.loose && (P.swap ?? R.byId(this.b, P.load!.v)!);
+    if (this.left && !v) {
       this.rest();
       return;
     }
-    const v = P.swap ?? (P.load && R.byId(this.b, P.load.v)!);
     if (v) {
       // (first the swap, or whoever was picked up or put down, and then the walk)
       this.unswap();
@@ -2183,26 +2194,28 @@ export class Fight implements Scene {
     const P = this.plan!;
     shoulder(this.b, P.u, l);
     P.load = l;
+    P.firm = false;
     this.view.sync(this.b.units);
     for (const id of [P.u.id, l.v]) this.view.pieces.get(id)?.rest();
     this.view.pieces.get(P.u.id)!.keen = true;
     this.top();
     this.toMenu();
   }
-  /** whoever was put down and leaves by this does so before the battle is judged; if they have somebody to greet, that is told first (`landing`) */
-  private settle() {
-    const l = this.plan!.load,
-      v = l && !l.up ? R.byId(this.b, l.v)! : undefined;
-    if (!v || facing(this.b, v)) return;
-    R.landed(this.b, v);
-    this.plan!.load = undefined;
+  /**
+   * Whoever was put down has arrived now that the deed is done, before the battle is judged. If they have somebody to greet, that is told first (`landing`), as with every talk:
+   * until then the battle itself says that it is still to come (`put`), so that it is told also if the game is closed in between. Answers whether that is so.
+   */
+  private settle(): boolean {
+    const v = this.b.put ? R.byId(this.b, this.b.put)! : undefined;
+    if (v && facing(this.b, v)) return true;
+    if (v) R.landed(this.b, v);
+    return false;
   }
-  /** whoever was put down by rule 8 has arrived for good, now that the deed is done; says whether that brought anything about */
+  /** whoever was put down by rule 8 has arrived for good; says whether that brought anything about */
   private async landing(): Promise<boolean> {
     const b = this.b,
-      l = this.plan!.load,
-      v = l && !l.up ? R.byId(b, l.v)! : undefined;
-    this.plan!.load = undefined;
+      v = b.put ? R.byId(b, b.put)! : undefined;
+    if (this.plan) this.plan.load = undefined;
     if (!v) return false;
     const own = facing(b, v);
     if (own) {
@@ -2234,6 +2247,7 @@ export class Fight implements Scene {
     await Promise.all([this.view.pieces.get(u.id)!.walk([a, z]), this.view.pieces.get(v.id)!.walk([z, a])]);
     swapPlaces(this.b, u, v);
     P.swap = v;
+    P.firm = false;
     this.view.pieces.get(v.id)!.rest();
     this.view.pieces.get(u.id)!.keen = true;
     this.view.sync(this.b.units);
@@ -2244,17 +2258,14 @@ export class Fight implements Scene {
     Object.assign(u, { x, y, spent });
     if (u.carries) Object.assign(R.byId(this.b, u.carries)!, { x, y });
   }
-  /** what somebody carries has changed, and that counts at once; a walk that can still be taken back isn't kept with it */
+  /** what somebody carries has changed, and that counts at once; whatever can still be taken back isn't kept with it: the walk, a swap, whoever was picked up or put down */
   private stow() {
     const P = this.plan!,
       { u, from, spent, swap, load } = P;
-    if (this.left) {
-      this.settle();
-      return this.keep(this.b);
-    }
+    if (P.firm) return this.keep(this.b);
     this.unswap();
     const here = [u.x, u.y, u.spent] as const;
-    this.stand(u, ...from, spent);
+    if (!this.left) this.stand(u, ...from, spent);
     this.keep(this.b);
     this.stand(u, ...here);
     if (swap) swapPlaces(this.b, u, swap);
@@ -2270,13 +2281,15 @@ export class Fight implements Scene {
     const u = this.plan?.u,
       b = this.b;
     if (!u || b.phase !== 'player') return;
-    this.settle();
+    this.plan!.firm = true;
+    const told = !this.settle();
     swing(b);
     if (this.rides(u)) u.past = 'ride';
     else if (u.hp > 0) u.done = true;
     b.over = R.verdict(b);
-    if (b.over === 'lost') this.onLost?.();
-    else this.keep(b);
+    if (b.over === 'lost') return this.onLost?.();
+    if (!told) b.over = undefined; // (judged as soon as those two have found each other)
+    this.keep(b);
   }
   /** a rider who has done something and may still go on */
   private rides(u: Unit) {
@@ -2506,7 +2519,7 @@ export class Fight implements Scene {
     else if (gate && R.weapons(u).length) push('door', 'Break', () => void this.batter(...gate));
     if (d.shops?.[here])
       push('shop', c === 'a' ? 'Armory' : 'Shop', () => {
-        const was = this.left;
+        const was = [this.left, P.firm] as const;
         shopPage(
           this.app,
           b,
@@ -2514,7 +2527,9 @@ export class Fight implements Scene {
           d.shops![here]!,
           () => this.toMenu(),
           (did) => {
-            this.left = was || did;
+            this.left = was[0] || did;
+            // (a trade rests on where everybody stands by now)
+            P.firm = was[1] || did;
             this.stow();
           },
         );
@@ -2567,7 +2582,7 @@ export class Fight implements Scene {
     const mates = near.beside.filter((v) => v.side === 'player' && !v.carriedBy && !apart(u, v));
     if (mates.length)
       push('trade', 'Trade', () => {
-        const was = this.left;
+        const was = [this.left, P.firm] as const;
         tradePage(
           this.app,
           u,
@@ -2577,7 +2592,9 @@ export class Fight implements Scene {
             this.toMenu();
           },
           (did) => {
-            this.left = was || did;
+            this.left = was[0] || did;
+            // (a trade rests on where everybody stands by now)
+            P.firm = was[1] || did;
             this.stow();
           },
         );
@@ -2591,7 +2608,7 @@ export class Fight implements Scene {
       el(
         'div',
         'keys',
-        button([sign('back'), this.left ? 'Done' : 'Back'], () => void this.takeBack(), { sound: 'back', id: 'back' }),
+        button([sign('back'), this.left && !this.loose ? 'Done' : 'Back'], () => void this.takeBack(), { sound: 'back', id: 'back' }),
         this.risk(u),
       ),
     );
@@ -2632,6 +2649,7 @@ export class Fight implements Scene {
     await this.vanish(u);
     R.depart(b, u);
     this.view.sync(b.units);
+    await this.landing();
     if (await this.check()) return;
     this.keep(b);
     this.idle();
@@ -3697,8 +3715,8 @@ export class Fight implements Scene {
   leave(why: Leave) {
     const P = this.plan,
       u = P?.u;
-    if (P && u && !this.left && !P.canto && (this.moved || P.load)) {
-      this.unswap();
+    if (this.loose) this.unswap();
+    if (P && u && !this.left && !P.canto && this.moved) {
       u.x = P.from[0];
       u.y = P.from[1];
       u.spent = P.spent;

@@ -122,6 +122,7 @@ export interface Load {
   up: boolean;
   x: number;
   y: number;
+  /** whether whoever was put down had finished their turn before */ done?: boolean;
 }
 /** Picks somebody up or puts them down, and nothing that follows from it yet: that comes with the deed or with Wait (`landed`). */
 export function shoulder(b: Battle, u: Unit, l: Load) {
@@ -129,6 +130,8 @@ export function shoulder(b: Battle, u: Unit, l: Load) {
   useUp(b, u);
   if (l.up) hold(u, v);
   else {
+    l.done = v.done;
+    b.put = v.id;
     u.carries = v.carriedBy = undefined;
     Object.assign(v, { x: l.x, y: l.y, done: true });
   }
@@ -137,7 +140,11 @@ export function shoulder(b: Battle, u: Unit, l: Load) {
 export function unshoulder(b: Battle, u: Unit, l: Load) {
   const v = byId(b, l.v)!;
   giveBack(b, u);
-  if (!l.up) return hold(u, v);
+  if (!l.up) {
+    delete b.put;
+    v.done = l.done!;
+    return hold(u, v);
+  }
   u.carries = v.carriedBy = undefined;
   Object.assign(v, { x: l.x, y: l.y });
 }
