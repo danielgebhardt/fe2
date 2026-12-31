@@ -508,7 +508,8 @@ describe('the leaders of the story', () => {
         }
       }
     }
-    for (const [k, n] of Object.entries(came)) expect(n, `answers of the kind: ${k}`).toBeGreaterThan(20);
+    // (a leap needs a place to land that only the new game has: `tests/unwilling.test.ts`)
+    for (const [k, n] of Object.entries(came)) if (k !== 'leap') expect(n, `answers of the kind: ${k}`).toBeGreaterThan(20);
     // (one that never comes would be a guard for ever, whatever the list says)
     const all = [LEADERS, TOUGHER].flatMap((q, more) =>
       Object.entries(q).flatMap(([id, who]) => Object.entries(who).flatMap(([k, l]) => l.map((_, n) => `${id} ${k} ${n}${more ? ' ahead' : ''}`))),

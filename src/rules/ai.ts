@@ -23,7 +23,7 @@ import {
   type Reach,
 } from './battle.ts';
 import { braced } from './knacks.ts';
-import { bleeding, untouched } from './unwilling.ts';
+import { bleeding, TRAIL, untouched } from './unwilling.ts';
 import { ebb, floods, lasts, marked } from './ground.ts';
 import { asleep } from './column.ts';
 import { aloof, payday, prey } from './feats.ts';
@@ -88,9 +88,9 @@ function bestHit(b: Battle, u: Unit, stop: Reach): { s: number; o: Order } | nul
     for (const k of stop.keys()) {
       const [x, y] = unkey(b, k),
         d = dist({ x, y }, v);
-      if (d > 3) continue;
+      if (d > 4) continue;
       for (const w of ws) {
-        if (!inRange(item(w), d)) continue;
+        if (!inRange(item(w), d) || (item(w).trail && d > TRAIL && bleeding(b) !== v)) continue;
         // (those who have only come to look for somebody are struck when nobody of the company is near)
         const s = worth(b, u, w, v, x, y) - stop.get(k)!.cost * 0.02 - (v.seeks ? 80 : 0);
         if (!best || s > best.s) best = { s, o: { id: u.id, path: path(b, stop, x, y), act: { kind: 'attack', target: v.id, weapon: w } } };

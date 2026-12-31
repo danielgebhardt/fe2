@@ -135,6 +135,9 @@ export function classLook(cls: string, t: Team, n: number): Look {
     warden: { armor: 3, skirt: 'tabard', cape: t.cape, hat: 'plume', hatTrim: t.trim, broad: 1.15 },
     squire: { armor: 1, skirt: 'coat', cape: t.cape },
     banneret: { armor: 2, skirt: 'coat', cape: t.cape, mount: horse('horsewhite', t.main, t.trim) },
+    ward: { armor: 1, skirt: 'coat', cape: t.cape, capeLen: 0.7 },
+    drover: { skirt: 'tunic', fur: 'linen', scarf: t.main },
+    huntsman: { armor: 1, metal: 'leather', skirt: 'coat', quiver: true, fur: 'hide', hat: 'hood', hatRamp: t.main, beard: 'full', broad: 1.12 },
     heir: { armor: 2, skirt: 'coat', cape: t.cape },
   };
   return { ...b, ...m[cls] };

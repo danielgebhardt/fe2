@@ -214,6 +214,41 @@ W('ironbow', 'Iron Bow', 'bow', 'E', 6, 85, 0, 5, R2, 45, 540, 'Hits from two ti
 W('steelbow', 'Steel Bow', 'bow', 'D', 9, 75, 0, 6, R2, 30, 720, 'A stiffer bow. Strong against fliers.', { eff: ['fly'] });
 W('shortbow', 'Short Bow', 'bow', 'D', 5, 85, 10, 3, R2, 22, 440, 'Quick to draw, light, and good for a lucky shot. Strong against fliers.', { eff: ['fly'] });
 W('longbow', 'Longbow', 'bow', 'D', 5, 75, 0, 10, [2, 3], 20, 2000, 'Hits from up to three tiles away. Strong against fliers.', { eff: ['fly'] });
+W(
+  'huntbow',
+  'Hunting Bow',
+  'bow',
+  'E',
+  7,
+  80,
+  0,
+  6,
+  [2, 4],
+  40,
+  900,
+  'Hits from two tiles away, and whoever of the other side has lost the most blood from up to four. Strong against fliers.',
+  {
+    eff: ['fly'],
+    trail: true,
+  },
+);
+W(
+  'sealbow',
+  'Seal Bow',
+  'bow',
+  'E',
+  8,
+  90,
+  5,
+  5,
+  R2,
+  45,
+  2400,
+  'Horn and driftwood, bound with sinew. It shoots straight in any wind. Strong against fliers.',
+  {
+    eff: ['fly'],
+  },
+);
 W('silverbow', 'Silver Bow', 'bow', 'A', 13, 75, 0, 6, R2, 20, 1600, 'A fine bow for an expert. Strong against fliers.', { eff: ['fly'] });
 W('ember', 'Ember', 'anima', 'E', 5, 90, 0, 4, R12, 40, 560, 'A tongue of flame.', { magic: true, look: 'fire' });
 W('bolt', 'Skybolt', 'anima', 'D', 8, 80, 5, 6, R12, 35, 700, 'Calls lightning down on one foe.', { magic: true, look: 'bolt' });
@@ -452,6 +487,40 @@ C(
   [75, 45, 40, 40, 35, 35, 20, 0],
   'A lord of the Marches in full armor.',
   { gain: stats(4, 3, 2, 2, 0, 3, 3, 2) },
+);
+// the two who lead: what they become later is a matter of the story
+C(
+  'ward',
+  'Ward',
+  1,
+  5,
+  'foot',
+  { sword: 1 },
+  [17, 4, 5, 6, 0, 3, 2, 7],
+  [70, 40, 50, 50, 40, 30, 30, 0],
+  'Raised in a house that is not their own, and taught the sword there.',
+);
+C(
+  'drover',
+  'Drover',
+  1,
+  5,
+  'foot',
+  { axe: 1 },
+  [19, 6, 3, 5, 0, 3, 0, 9],
+  [80, 50, 40, 45, 35, 25, 15, 0],
+  'Has kept sheep, dogs and strangers in order, and swings an axe.',
+);
+C(
+  'huntsman',
+  'Huntsman',
+  1,
+  5,
+  'foot',
+  { bow: 1, axe: 1 },
+  [20, 5, 5, 5, 0, 4, 1, 9],
+  [80, 45, 45, 45, 25, 25, 15, 0],
+  'Follows a trail for days. A bow from far away, an axe up close.',
 );
 C('soldier', 'Soldier', 1, 5, 'foot', { lance: 1 }, [18, 4, 1, 1, 0, 3, 0, 7], [70, 45, 35, 35, 20, 25, 10, 0], 'A trained man or woman with a spear.', {
   to: ['halberdier', 'general'],
