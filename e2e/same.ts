@@ -13,12 +13,13 @@ const sorted = (v: unknown): unknown =>
         );
 /** the same thing in the same letters, in whatever order its parts were written */
 export const letters = (v: unknown) => JSON.stringify(sorted(v));
-/** a kept game without what may differ: the clock */
+/** a kept game without what may differ: the clock, and the number a game gets by luck when it is put into a slot */
 export function plain(text: string): string {
   const g = JSON.parse(text) as Partial<Game>;
   delete g.saved;
   delete g.seconds;
   delete g.born;
+  delete g.branch;
   return letters(g);
 }
 /** where two things that should be the same differ, in a few words */
