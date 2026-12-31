@@ -4097,3 +4097,10 @@ p.knack {
 .keys > .risk.deadly {
   box-shadow: inset 0 0 0 2px #ff7a63;
 }
+/* (only a critical hit could do it) */
+.keys > .risk.lucky {
+  box-shadow: inset 0 0 0 2px #e8b04a;
+}
+.keys > .risk .crits {
+  color: #ffd27a;
+}
