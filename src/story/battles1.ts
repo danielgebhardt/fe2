@@ -212,7 +212,7 @@ export const PART_ONE: Def[] = [
     before: 'b1a',
     opening: 'b1b',
     after: 'b1c',
-    quotes: { torsten: { fight: 'I am sorry about this, lad. A word is a word.', hurts: 'That was well struck. Go on, then. I will be along.' } },
+    quotes: { torsten: { fight: 'I am sorry about this. But a word is a word.', hurts: 'That was well struck. Go on, then. I will be along.' } },
     gold: 1000,
   },
   {
@@ -330,7 +330,7 @@ export const PART_ONE: Def[] = [
     },
     quotes: {
       torsten: {
-        fight: 'You are bleeding. I have been following that since the hill.',
+        fight: 'I have never lost a trail, and I did not lose this one.',
         hurts: 'Enough. My arm is no good for today. I will find you again. You know that I will.',
       },
     },
@@ -485,12 +485,12 @@ export const PART_ONE: Def[] = [
     ],
     marks: [
       '               ',
-      '      a        ',
+      '     ra  r     ',
       '       B       ',
       '     p p p     ',
       '               ',
-      '      p        ',
-      '  r    p    r  ',
+      '      p p      ',
+      '  r         r  ',
       '      p        ',
       '        p      ',
       'p             p',

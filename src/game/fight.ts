@@ -585,7 +585,7 @@ export class Fight implements Scene {
         R.tally(b) ? el('em', 'flow', R.tally(b)) : null,
         who.length ? el('em', 'flow musts', ...who.map((m) => el('span', m.state, `${m.name}${m.by ? ` (call: ${m.by})` : ''}`))) : null,
         b.rule ? el('em', 'flow', RULES[b.rule].short) : null,
-        nextUp(b) && b.phase === 'player' ? el('em', 'flow soon', `Called up next: ${nextUp(b)!.name}`) : null,
+        nextUp(b) && b.phase === 'player' ? el('em', 'flow soon', 'The red list marks who is called up next') : null, // (they all have the same name)
         spare !== undefined && isDown(b)
           ? el('em', 'flow soon', spare > 0 ? `You can lose ${['', 'one', 'two', 'three'][spare] ?? spare} more of your people` : "You can't lose anybody else")
           : null,

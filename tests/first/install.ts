@@ -35,7 +35,7 @@ const swap = (own: object, first: object) => {
   list = <T>(own: T[], first: T[]) => own.splice(0, own.length, ...first);
 export function install() {
   BOOK.long = BOOK.evenings = false;
-  Object.assign(BEGINS, { season: 'green', name: 'Estmark', pass: [27, 6], steep: 'c4' });
+  Object.assign(BEGINS, { season: 'green', name: 'Estmark', pass: [27, 6], steep: 'c4', ice: undefined });
   delete TO_COME.text;
   swap(TROOPS, {});
   delete FIRST.troop;

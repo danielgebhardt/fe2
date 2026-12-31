@@ -32,5 +32,6 @@ export const isKnown = (g: Game | null, id: string) => !!g && WHO.some((w) => w.
 export function whoCard(app: App, g: Game, id: string) {
   const w = WHO.find((q) => q.id === id)!;
   sfx('open');
-  sheet(app, titled(w), el('div', 'whoswho', entry(g, w)), () => {}, { class: 'small' });
+  // (people are talking behind it, and they stand above ordinary pages)
+  sheet(app, titled(w), el('div', 'whoswho', entry(g, w)), () => {}, { class: 'small' }).veil.classList.add('over');
 }

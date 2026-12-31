@@ -139,7 +139,7 @@ export const PLACES: Place[] = [
     joins: ['zeb'],
     then: ['fern', 'octavia'],
     goods: [...PLAIN, 'slimsword', 'slimlance', 'javelin', 'handaxe', 'heal'],
-    text: 'The farm of the Hales, two days from the coast of Estmark. Ragna has lived here since she was six.',
+    text: 'The farm of the Hales, in the middle of Estmark, ten days from the ice. Ragna has lived here since she was six.',
     after: 'The village around the farm of the Hales. The people here look at their shoes when they see you, and sell you what you need.',
   },
 ];
@@ -165,13 +165,26 @@ export const latest = (p: Place, done: string[], missing: string[] = []): Place 
 };
 /** what the country looks like by now: from the first thaw to the next winter */
 export const season = (done: string[]) => SEASONS.filter(([id]) => done.includes(id)).at(-1)?.[1] ?? BEGINS.season;
+/** The world map as it is by now: in the cold months there is ice on the sea, and all of it is gone in summer. (Nothing on it can be walked on: the roads go by the letters of `LAND`.) */
+export function landNow(done: string[]): { rows: string[]; ground: string } {
+  const now = season(done),
+    share = BEGINS.ice?.[now];
+  if (!share) return { rows: LAND, ground: now };
+  // (pieces of a few tiles each, always the same ones)
+  const wave = (x: number, y: number) => (Math.sin(x * 1.31 + y * 0.57) + Math.sin(y * 1.73 - x * 0.41 + 2) + Math.sin((x + y) * 0.93 + 4)) / 3,
+    sea = LAND.flatMap((r, y) => [...r].flatMap((c, x) => (c === '~' ? [wave(x, y)] : []))).sort((p, q) => q - p),
+    from = sea[Math.min(sea.length - 1, Math.floor(sea.length * share))]!;
+  return { rows: LAND.map((r, y) => [...r].map((c, x) => (c === '~' && wave(x, y) > from ? '*' : c)).join('')), ground: `${now}sea` };
+}
 /** and before the first of these */
 export const BEGINS: {
   season: string;
   /** what stands over the map if there is only one company */ name: string;
   /** a pass on the world map that can be walked through */ pass?: [number, number];
   /** after this battle a word about how much harder it gets */ steep?: string;
+  /** how much of the sea lies under ice, by season */ ice?: Partial<Record<string, number>>;
 } = {
+  ice: { snow: 0.92, thaw: 0.42 },
   season: 'snow',
   name: 'Vardal and Estmark',
 };

@@ -2,6 +2,7 @@
  * People talking: over the map, or in a place of their own. A scene is a small play in lines:
  * `bg H green morning` (a place: letter of the ground, kind of country, light), `left edda` / `right garrick sad` (somebody comes in), `out edda` / `out all`,
  * `letter caption | line | {changed} line` (held up to be read; what somebody has changed is marked), `card arlo | title | when and where | what they want` (whose company it goes on with),
+ * `known arlo` (from here on nothing in the next text about this one in `story/who.ts` is ahead of the story),
  * `> text` (told, not said), `edda(angry): text` (`*so*` is stressed), `hob|edda: text` (the first of them who is there), `song night`, `sfx door`, `wait 1`, `shake`, `black`.
  */
 import type { App, Scene } from './app.ts';
@@ -237,11 +238,12 @@ export async function talk(
     const [k, ...r] = l.split(' ') as [string, ...string[]];
     if (k === '>') hear('', r.join(' '));
     else if (k === 'letter') hear('', plainLetter(r.join(' ')));
+    else if (k === 'known') playing.cues.add(`${what as string}:${r[0]}`);
     else {
       const m = /^([\w:]+)(?:\(\w+\))?: (.*)$/.exec(l);
       if (m) hear(m[1]!, m[2]!);
     }
-    if (skip && !/^(song|black)$/.test(k)) continue;
+    if (k === 'known' || (skip && !/^(song|black)$/.test(k))) continue;
     if (k === 'bg') {
       if (field) {
         await app.fade(1, 0.25);

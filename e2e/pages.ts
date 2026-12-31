@@ -45,7 +45,7 @@ const must = (ok: unknown, t: string) => {
 };
 /** what is wrong with the page on top: runs in the browser */
 const LOOK = `(() => {
-  const stage = [...document.querySelectorAll('.stage')].find((v) => !v.closest('.out')), top = stage ?? [...document.querySelectorAll('.veil')].filter((v) => !v.closest('.out')).pop(), page = stage ? null : top?.querySelector('.page, .unitpage, .ask, .notice, .lesson') ?? top, out = [];
+  const stage = document.querySelector('.veil.over:not(.out)') ? null : [...document.querySelectorAll('.stage')].find((v) => !v.closest('.out')), top = stage ?? [...document.querySelectorAll('.veil')].filter((v) => !v.closest('.out')).pop(), page = stage ? null : top?.querySelector('.page, .unitpage, .ask, .notice, .lesson') ?? top, out = [];
   const root = page ?? stage ?? document.body, name = (e) => (e.id ? '#' + e.id : '') + '.' + [...e.classList].join('.') + ' "' + (e.textContent ?? '').trim().slice(0, 30) + '"';
   const shown = (e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && !e.closest('.out');
   if (root.scrollWidth > root.clientWidth + 1) out.push('the page can be pulled sideways by ' + (root.scrollWidth - root.clientWidth));
@@ -113,7 +113,7 @@ for (const size of SIZES) {
       await p.waitForTimeout(230);
       await go(0.2);
     },
-    open = async (g: Game) => {
+    open = async (g: Game, first = '#company') => {
       await p.goto(`${HOME}/src/name.ts`);
       await p.evaluate(
         ([k, t]) => {
@@ -126,7 +126,7 @@ for (const size of SIZES) {
       await p.waitForFunction('window.__bn?.ready');
       await go(1);
       await tap('#continue');
-      if (!(await until('#company'))) throw new Error(`${size}: the map never comes`);
+      if (!(await until(first))) throw new Error(`${size}: ${first} never comes`);
     };
   const at = (id: string) =>
     p
@@ -223,6 +223,44 @@ for (const size of SIZES) {
     must(!(await there('.pair.ready')), `${size}: and nobody else can be asked`);
     await shut();
   }
+  // somebody's name is tapped while they talk: who that is stands in front of the scene, says no more than the scene has said so far, and the scene goes on where it was
+  await open({ ...trial([WHOLE[0]!]), slot: 1, next: { id: WHOLE[1]!, part: 'before', picked: null }, news: undefined, saved: Date.now() }, '.stage');
+  // (what is told first has no name on it)
+  for (let i = 0; i < 12 && !(await there('.tag.ask')); i++) {
+    await p.touchscreen.tap(w / 2, h / 2);
+    await go(1);
+  }
+  await go(4);
+  const line = () => p.locator('.speech:not(.out) p').last().innerText(),
+    cards = () => p.locator('.veil.over:not(.out)').count(),
+    said1 = await line();
+  let begun = '';
+  for (const way of ['its button', 'Back', 'a tap beside it']) {
+    await tap('.tag.ask');
+    must((await cards()) === 1, `${size}: a tap on a name while somebody talks opens one card`);
+    await look('who is talking');
+    begun ||= await p.locator('.veil.over .whois small').innerText();
+    if (way === 'its button') await tap('.veil.over #close');
+    else if (way === 'Back') await p.evaluate('history.back()');
+    else await p.touchscreen.tap(4, h / 2);
+    await p.waitForTimeout(260);
+    await go(0.4);
+    must((await cards()) === 0 && (await line()) === said1, `${size}: ${way} closes it, and the scene is where it was`);
+  }
+  const name = await p.locator('.tag.ask').innerText();
+  let later = begun;
+  for (let i = 0; i < 60 && later === begun && (await there('.stage:not(.out)')); i++) {
+    await p.touchscreen.tap(w / 2, h / 2);
+    await go(1.2);
+    await p.touchscreen.tap(w / 2, h / 2);
+    await go(0.6);
+    if (!(await there('.tag.ask')) || (await p.locator('.tag.ask').innerText()) !== name) continue;
+    await tap('.tag.ask');
+    later = await p.locator('.veil.over .whois small').innerText();
+    await tap('.veil.over #close');
+    await p.waitForTimeout(260);
+  }
+  must(later !== begun, `${size}: the card says more once the scene has told more`);
   // over to the other company and back again, with everything each of them has
   const two: Game = { ...trial(WHOLE), slot: 1, next: undefined, news: undefined, saved: Date.now() };
   must(two.other, `${size}: there are two companies by the end`);

@@ -56,6 +56,13 @@ describe('11: beside a surgeon', () => {
     begin(f.b, 'player');
     expect([f.u('s').hp, f.u('a').hp, f.u('far').hp]).toEqual([5, 9, 5]);
   });
+  it('gives nothing to the other side', () => {
+    const f = make();
+    Object.assign(f.u('p'), { x: 1, y: 2 });
+    f.u('p').hp = 5;
+    begin(f.b, 'enemy');
+    expect(f.u('p').hp).toBe(5);
+  });
   it('never adds to a fort: whichever is more counts', () => {
     const f = make(['.......', '..T....', '.......', '.......']);
     f.u('a').hp = 5;

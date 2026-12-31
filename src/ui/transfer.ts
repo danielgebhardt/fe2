@@ -2,7 +2,7 @@
 import type { App } from '../game/app.ts';
 import type { Game } from '../game/save.ts';
 import { GAME_NAME } from '../name.ts';
-import { pack, unpack } from '../game/transfer.ts';
+import { elder, pack, unpack } from '../game/transfer.ts';
 import { sfx } from '../audio/sfx.ts';
 import { button, el } from './dom.ts';
 import { sheet } from './pages.ts';
@@ -54,7 +54,9 @@ export function bringIn(app: App, got: (g: Game) => void) {
       return;
     }
     sfx('warn');
-    note.textContent = 'That isn\u2019t a whole game. Make sure that all of the text was copied.';
+    note.textContent = elder(s)
+      ? 'That is a game of the first Banneret. It can only be opened there.'
+      : 'That isn\u2019t a whole game. Make sure that all of the text was copied.';
   };
   file.addEventListener('change', () => {
     const f = file.files?.[0];

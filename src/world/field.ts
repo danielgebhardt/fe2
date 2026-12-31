@@ -66,6 +66,24 @@ export const GROUNDS: Record<
     roof: 'slate',
     style: { wall: 'stone', top: 'stone', floor: 'stone', inside: false, cave: false, banner: 'slate' },
   },
+  /** the same two countries seen from far away, with ice on the sea between them */
+  snowsea: {
+    g: { ground: 'snow', road: 'rockwarm', sand: 'seaice', bank: 'rock', cliff: 'rock', floor: 'ice' },
+    leaf: ['leafblue'],
+    pine: 'pine',
+    rock: 'rock',
+    snow: true,
+    roof: 'slate',
+    style: { wall: 'stone', top: 'stone', floor: 'stone', inside: false, cave: false, banner: 'slate' },
+  },
+  thawsea: {
+    g: { ground: 'grassdry', road: 'mud', sand: 'seaice', bank: 'mud', cliff: 'rock', floor: 'mud' },
+    leaf: ['olive', 'olive', 'leaf'],
+    pine: 'pine',
+    rock: 'rock',
+    roof: 'slate',
+    style: { wall: 'stone', top: 'stone', floor: 'stone', inside: false, cave: false, banner: 'slate' },
+  },
   /** the first weeks after the snow: last year's grass, mud, hardly a leaf */
   thaw: {
     g: { ground: 'grassdry', road: 'mud', sand: 'rockwarm', bank: 'mud', cliff: 'rock', floor: 'mud' },

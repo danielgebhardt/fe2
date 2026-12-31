@@ -329,6 +329,7 @@ export class Campaign {
     playing.g = g;
   }
   private async play(g: Game) {
+    playing.cues.clear();
     recall(g);
     expectCountry(this.app, g.done); // (another game than the newest one may be in another season)
     if (g.saved && Date.now() - g.saved > AWAY && !g.next && !this.app.manual) this.away = true;

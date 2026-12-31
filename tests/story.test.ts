@@ -6,14 +6,13 @@ import { BONDS, CAST } from '../src/story/cast.ts';
 import { nameOf, PEOPLE } from '../src/story/people.ts';
 import { COMES, FIRST, nextOf, PLACES, pressing, promised, season, WHOLE } from '../src/story/route.ts';
 import { RECAP } from '../src/story/recap.ts';
-import { WHO } from '../src/story/who.ts';
+import { about, heard, known as met, playing, WHO } from '../src/story/who.ts';
 import { linesFor } from '../src/story/script.ts';
 import { told, fresh, turnTo } from '../src/game/save.ts';
 import { VIEWS } from '../src/world/arena.ts';
 import { MOODS as MOOD } from '../src/game/moods.ts';
 import { hero, start } from '../src/rules/setup.ts';
 import { witnessed } from '../src/rules/battle.ts';
-import { reached } from '../src/story/who.ts';
 import { loose } from './loose.ts';
 
 const GROUNDS = ['snow', 'floe', 'thaw', 'green', 'autumn', 'loft', 'hall', 'keep'],
@@ -79,6 +78,11 @@ describe('scenes', () => {
           for (const q of r[0]!.split(/[|&]/)) expect(/^saw:(b\d+:)?(struck:\d+|down:\w+|fell:\w+)$/.test(q) || /^won:\w+$/.test(q) || !!CAST[q], l).toBe(true);
         } else if (k === 'fi') open--;
         else if (k === 'letter' || k === 'card') expect(r.join(' ').split('|').length, l).toBeGreaterThan(2);
+        else if (k === 'known')
+          expect(
+            WHO.some((w) => w.id === r[0] && w.told.some((t) => [t.from].flat().includes(id))),
+            l,
+          ).toBe(true);
         else if (['else', 'song', 'sfx', 'wait', 'shake', 'black'].includes(k)) continue;
         else {
           expect(even(l), l).toBe(true);
@@ -263,23 +267,67 @@ describe('what has been told', () => {
     expect(Object.keys(RECAP)).toEqual(WHOLE);
     for (const [id, t] of Object.entries(RECAP)) for (const h of mortal(id, true)) expect(t, id).not.toMatch(new RegExp(`\\b${CAST[h]!.name}\\b`));
   });
-  it('everybody who speaks has an entry, and it is there from the first scene in which they do', () => {
+  it('everybody who speaks has an entry, and it is there by the first battle in which they do (but for one who only speaks if others are lost)', () => {
     for (const w of new Set(said.flatMap((l) => l.who)))
-      if (!/:/.test(w)) {
+      if (!/:/.test(w) && w !== 'winnie') {
         const e = WHO.find((q) => q.id === w),
           first = Math.min(...said.filter((l) => l.who.includes(w) && !Number.isNaN(at(l.id))).map((l) => at(l.id)));
         expect(e, w).toBeTruthy();
-        const g = { done: WHOLE.slice(0, first + 1) };
         expect(
-          e!.told.some((t) => reached(g, t.from)),
-          w,
-        ).toBe(true);
-        // and none is there before the story has come to them
-        expect(
-          e!.told.every((t) => WHOLE.indexOf(t.from.replace('+', '')) >= 0),
+          e!.told.some((t) => [t.from].flat().some((s) => at(s) <= first)),
           w,
         ).toBe(true);
       }
+  });
+  it('whatever is told about somebody has its place in the scene that tells it, and is there from then on', () => {
+    const scenes = new Set<string>();
+    for (const w of WHO)
+      for (const t of w.told)
+        for (const scene of [t.from].flat()) {
+          scenes.add(scene);
+          expect(SCENES[scene], scene).toBeTruthy();
+          expect(SCENES[scene]!.split('\n').filter((l) => l === `known ${w.id}`).length, `${scene}: known ${w.id}`).toBe(1);
+          // (never inside a question that may be answered with no)
+          const before = SCENES[scene]!.split(`\nknown ${w.id}\n`)[0]!.split('\n');
+          expect(before.filter((l) => l.startsWith('if ')).length, `${scene}: known ${w.id}`).toBe(before.filter((l) => l === 'fi').length);
+        }
+    expect(scenes.size).toBeGreaterThan(8);
+  });
+  it('nobody reads more about somebody than has been said by then', () => {
+    const who = (id: string) => WHO.find((w) => w.id === id)!,
+      g = { ...fresh(1, false), done: ['b0'], next: { id: 'b1', part: 'before' as const, picked: null } };
+    playing.g = g;
+    playing.cues.clear();
+    const begun = about(g, who('arlo'));
+    expect(begun).toBeTruthy();
+    expect(begun).not.toMatch(/run away/);
+    expect(about(g, who('siv'))).toBeUndefined();
+    playing.cues.add('b1a:arlo');
+    expect(about(g, who('arlo'))).toMatch(/run away/);
+    // it was only heard in this game
+    expect(about({ ...g }, who('arlo'))).toBe(begun);
+    playing.cues.clear();
+    // a scene before a battle lies behind whoever fights it, and the one after it only when all of it is over
+    const b = start('b1', g.co, null, 5);
+    expect([heard({ ...g, next: undefined, battle: b }, 'b1a'), heard({ ...g, next: undefined, battle: b }, 'b1c')]).toEqual([true, false]);
+    expect([
+      heard({ ...g, next: { id: 'b1', part: 'after', picked: null } }, 'b1a'),
+      heard({ ...g, next: { id: 'b1', part: 'after', picked: null } }, 'b1c'),
+    ]).toEqual([true, false]);
+    expect(heard({ ...g, done: ['b0', 'b1'], next: undefined }, 'b1c')).toBe(true);
+    // whoever comes along in the middle of a battle is known as soon as they stand on our side
+    const h = { ...fresh(1, false), done: ['b0', 'b1', 'b2', 'b3'] };
+    turnTo(h, 'ragna');
+    const c = start('b4', h.co, null, 5),
+      fern = c.units.find((u) => u.id === 'fern')!;
+    expect(met({ ...h, battle: c }).map((w) => w.id)).not.toContain('fern');
+    fern.side = 'player';
+    expect(met({ ...h, battle: c }).map((w) => w.id)).toContain('fern');
+    playing.g = null;
+  });
+  it('a number that is said in a scene is the one on the map', () => {
+    const lowered = BATTLES.b4!.marks!.join('').split('p').length - 1;
+    expect(SCENES.b4b).toContain(`${['', '', '', '', '', '', '', '', 'Eight', 'Nine', 'Ten'][lowered]} of them have lowered their spears`);
   });
   it('an evening says nothing about where the story is, and names nobody who may be gone', () => {
     for (const [id, t] of Object.entries(SCENES).filter(([k]) => k.includes('+'))) {

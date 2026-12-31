@@ -84,7 +84,7 @@ describe('those with lowered spears', () => {
   it('can be spared a turn by a point of order: nobody is called, and the ring closes later', () => {
     const f = make(),
       w = f.u('w');
-    expect([canLift(f.b, w), canLift(f.b, w, 0, 5), closes(f.b)]).toEqual([true, false, 5]);
+    expect([canLift(f.b, w), canLift(f.b, w, 5, 4), canLift(f.b, w, 0, 5), closes(f.b)]).toEqual([true, false, false, 5]); // (from beside the reader only)
     lift(f.b);
     expect([points(f.b), closes(f.b), nextUp(f.b), canLift(f.b, w)]).toEqual([0, 6, undefined, false]);
     next(f);
@@ -182,6 +182,10 @@ describe('a hunter who follows blood', () => {
       t = f.u('t'),
       w = weapons(t)[0]!;
     expect(bleeding(f.b)).toBeUndefined();
+    // two tiles away he strikes anybody, three tiles away only that one
+    const far = [2, 3].map((d) => (Object.assign(f.u('c'), { y: d }), forecast(f.b, t, w, f.u('c')).a.can));
+    expect(far).toEqual([true, false]);
+    f.u('c').y = 4;
     expect([forecast(f.b, t, w, f.u('a')).a.can, forecast(f.b, t, w, f.u('c')).a.can]).toEqual([false, false]);
     f.u('c').hp -= 3;
     expect([forecast(f.b, t, w, f.u('a')).a.can, forecast(f.b, t, w, f.u('c')).a.can]).toEqual([false, true]);

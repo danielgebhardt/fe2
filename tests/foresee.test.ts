@@ -48,6 +48,31 @@ describe('What can hit me here?', () => {
     expect(foreseen(f.b, 'a').n).toBe(2 * alone.dmg * alone.times);
     expect(together).toBeGreaterThan(2 * alone.dmg * alone.times);
   });
+  it('sees the ground as it will be: a gate that nobody holds open any more falls first', () => {
+    const f = field(
+        ['.....#....', '1....G....', '.....#....'],
+        { a: { at: [4, 1] }, c: { at: [0, 1] } },
+        { p: { at: [7, 1], ai: 'charge' } },
+        { plates: { '1': [5, 1] } },
+      ),
+      open = () => (f.b.rows[1] = `${f.b.rows[1]!.slice(0, 5)}O${f.b.rows[1]!.slice(6)}`);
+    open();
+    expect(foreseen(f.b, 'a').who).toEqual(['p']);
+    f.u('c').x = 1;
+    expect(foreseen(f.b, 'a').who).toEqual([]);
+    expect(f.b.rows[1]![5]).toBe('O'); // (the copy only)
+  });
+  it('knows that foes who come at the end of the turn stand in the way of others, and do nothing yet', () => {
+    const f = field(
+      ['#####.....', 'a.........', '#####.....'].map((r) => r.replace('a', '.')),
+      { a: { at: [0, 1] } },
+      { p: { at: [5, 1], ai: 'charge' }, w: { at: [9, 0], ai: 'hold' } },
+      { waves: [{ turn: 2, who: [['B', 1, 1]] }] },
+    );
+    expect(foreseen(f.b, 'a').who).toEqual(['p']);
+    f.b.turn = 2;
+    expect(foreseen(f.b, 'a').who).toEqual([]);
+  });
   it('says who could come, leaves out whoever the player can’t see, and says when a critical hit is possible', () => {
     const f = field(PLAIN, { a: { at: [2, 2] } }, { p: { at: [2, 4], ai: 'charge' }, q: { at: [9, 7], ai: 'hold' }, r: { at: [2, 5], ai: 'charge' } });
     expect(foreseen(f.b, 'a').who).toEqual(['p', 'r']);

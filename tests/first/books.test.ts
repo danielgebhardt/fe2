@@ -78,6 +78,9 @@ describe('the slots', () => {
     expect(plain(await unpack(`Here it is:\n${t.replace(/(.{70})/g, '$1\n')}\nBye`))).toEqual(plain(again(g)));
     expect(await unpack(t.slice(0, 200))).toBeNull();
     expect(await unpack('hello')).toBeNull();
+    // the first game writes the same kind of text about other people
+    expect(t).toContain('FE2GAME1.');
+    expect(await unpack(t.replace('FE2GAME1.', 'BANNERET1.'))).toBeNull();
   });
 });
 describe('a game with a part missing', () => {

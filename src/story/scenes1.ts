@@ -16,6 +16,9 @@ bodil(angry): You be quiet. And look at the floor! Feet!
 stellan(glad): Fourteen years. Every morning he says that it's wonderful, and every morning I get told about my feet.
 > Arlo has lived in this house since he was six. His own country, Estmark, gave him to Vardal, so that there would be peace between the two.
 > Vardal gave a child as well, on the same day: a girl named Ragna, from this very house. She lives with Arlo's parents.
+known arlo
+known bodil
+known stellan
 > Today both of them are going home.
 right gunnar
 gunnar: It is time.
@@ -37,9 +40,11 @@ arlo: At the very bottom of my bag. It's no trouble. My hands are hardly cold at
 einar: Take mine. Send them back.
 arlo: With the first letter. Thank you, Einar.
 einar(glad): This summer I'm going to learn to swim. Stellan says that he'll teach me, and that I'm going to hate it.
+known einar
 out einar
 right gunnar
 > Gunnar Krag is the Lawspeaker of Vardal. He knows every promise in the country by heart, word for word.
+known gunnar
 > The first of March is the day of the Peace, and he says it aloud, as he does every year.
 gunnar: "Each country gives the other a child, to live as a guest in the other's house until the children are grown."
 gunnar: "The guest shall want for nothing, and shall not be made one of the house, for the guest goes home at the end."
@@ -48,26 +53,37 @@ gunnar: "If a country breaks this peace, the guest whom it gave shall die by the
 bg ice floe morning
 song field
 > The strait between Vardal and Estmark is called the Sunder. In a hard winter it freezes from shore to shore, and people can walk across.
+known sunder
 > In the middle lies the small island of Halfway, with a lighthouse. The Light is burning, although it is morning, in honor of the day.
+known light
 > The Queen of Vardal has come from the north, and the three rulers of Estmark have come from the south.
-> Between them stands a table with the Long Peace on it. It will be signed today, and it doesn't need any guests.
+known queen
+> Today they want to sign a new treaty, the Long Peace. It lies on a table between them. It takes the place of the old Peace, and it doesn't ask for any guests. That is why both of them may go home.
 left arlo
 right stellan
-stellan: So that is my little sister. When I saw her last, she was as tall as that sledge.
+stellan: So that is my little sister. When I saw her last, she was as tall as that sledge. In all the other years the families had to stay at home on this day.
 > A hundred steps away stands a girl in a green coat. That is Ragna. Arlo has never been closer to her than this.
 > On this day the two guests are shown to their own countries, every year. In fourteen years they have never spoken. They write to each other four times a year.
+known ragna
+known letters
 > When either of them says "the other one," they mean this one person. There is nobody else in the world to whom the same thing has happened.
 > Ragna bows, very politely. Arlo sticks out his tongue.
 stellan(shock): Did you just stick your tongue out at my *sister?*
 arlo: Yes. She likes it.
-> He will see his mother and father tonight, in Larkmoor. In every one of Ragna's letters there were greetings from his father.
+> Over there, behind Ragna, his mother and father must be waiting for him. In every one of Ragna's letters there were greetings from his father.
 out stellan
 right bodil
 arlo: Where is Josephine? Her chair is empty.
 > Behind the chair stands a young lieutenant in a white coat, with a tray of cups. She doesn't say anything.
+> She belongs to the Strait Guard. Those are people from both countries who live on Halfway, and keep the peace on the ice and at sea.
+known lieutenant
+known guard
 bodil: Up there, in the lighthouse, dear. She said that this year both sides should be able to see her.
 > Everybody knows Josephine Lamb. Fourteen years ago the two countries were at war. The Ice War ended in a single night, when the ice broke, and nine thousand soldiers drowned.
+known thaw
 > Afterwards Josephine went to both countries and made the Peace. She brought both children across the ice herself. Everybody calls her the Peacemaker.
+known josephine
+known peace
 > High up in the lighthouse, at the window of the lamp room, somebody waves a white cloth.
 gunnar: That is the sign. You may walk now, and so may Ragna.
 arlo: Thank you for having me, sir.
@@ -80,7 +96,7 @@ left arlo
 arlo: That's strange. It's getting *warm.*
 > For a moment it is as warm on his face as in summer. Then the ice between the two of them breaks.
 shake
-> The table goes into the water, with the Long Peace on it. So does Arlo.
+> The table goes into the water, and so does the Long Peace. Nobody has signed it yet. Arlo falls in as well.
 song siege
 left stellan shock
 stellan(shock): ARLO!
@@ -101,6 +117,7 @@ song grief
 left arlo
 right stellan
 stellan: I've lived beside this ice for twenty-four years, and I fall down on it twice a day. Did you see those men run?
+known stellan
 stellan: None of them ever slipped.
 arlo: None of them ever came at *me.*
 left bodil
@@ -109,6 +126,7 @@ bodil: Stellan. Show me that hand.
 arlo: Where's Einar? I still have his gloves.
 > Nobody answers.
 > Einar lies beside the sledges. He was nineteen years old. He looked after the horses, and he didn't have a sword.
+known einar
 > Arlo sits down beside him. He is still wearing the gloves.
 wait 0.6
 bg krag snow snowdusk
@@ -156,6 +174,8 @@ song night
 > In Vardal a promise is a stone. Whoever gives their word lays one in front of the house, and there it stays until the word has been kept.
 > The whole house is awake, and stands at the windows. Gunnar walks out into the snow to the cairn, the heap where the stones lie. He picks up his own, and takes it off.
 > Nobody alive has ever seen anybody do that.
+known gunnar
+known word
 left arlo
 right bodil
 bodil(angry): Don't stand there, dear! Here's bread, and here's your bag. I'm coming with you.
@@ -167,11 +187,14 @@ siv: Not the boat. Watched.
 arlo: Who is watching it?
 siv: Torsten. And two dogs.
 > Torsten is the huntsman of Krag Hall. He believes that a word has to be kept, whatever it says.
+known torsten
 bodil: And the word was given for this whole house. So everybody who lives here has to stop you, Arlo, whether they like it or not.
 siv: Hill path. I'll come along.
+known arlo
 arlo: Siv, you really don't have to.
-siv: You read Mother her letter.
-> Siv's mother couldn't read. That was nine years ago.
+siv: You brought Mother her letter.
+> Nine years ago Arlo carried a letter up the hill to Siv's mother. She couldn't read, so he read it to her, too.
+known siv
 `,
   b1b: `
 bodil: Look at them. They've turned their backs, so that they don't have to see you. That's as much as they can do for you.
@@ -199,6 +222,7 @@ bodil(sad): Whoever takes his stone off the cairn has broken his promise. That's
 bodil(sad): And somebody of the same house may pick the stone up and lay it again, as his own promise. Nobody can be made to.
 arlo: So nobody made him.
 bodil(sad): No, dear. Now it's Stellan who has sworn to kill you. He'll come after us, and he'll bring Torsten.
+known stellan
 > Arlo looks down at the hall for a while.
 arlo: He said it shorter than his father did.
 bodil: He's cold. He was in the water.
@@ -222,6 +246,7 @@ right tilda glad
 tilda(glad): You're Arlo Hale! You're the guest from Krag Hall! Everybody is looking for you, and Stellan Krag has sworn to kill you, and you're standing here by the herring!
 bodil(angry): Be quiet, girl!
 tilda: I can't. I've tried. I'm Tilda, I'm the healer here, and I've never kept a secret in my life, I always say so beforehand.
+known tilda
 tilda: My cousin Lisbet told me one once. She lives in the mountains now.
 siv: She comes with us.
 bodil: Siv is right. If this one stays here, the whole coast will know by tonight.
@@ -235,6 +260,7 @@ egil: You can sleep in my net loft. It's dry, and nobody ever looks for anybody 
 arlo: Thank you. That's very kind. Shall we walk across? The harbor is still frozen.
 egil(shut): You walk. I'll row around.
 > The ice in the harbor would still hold a horse. Egil takes the boat, where there is water, and never looks at the ice.
+known egil
 bg room loft gold
 song home
 > In the evening somebody knocks on the door of the loft.
@@ -251,8 +277,10 @@ josephine: Nobody will lay a hand on Ragna while I can help it. Have some cake.
 arlo: Have you seen the Queen?
 josephine: I have, dear. She is mourning.
 josephine: Come to Halfway with me. There's a room ready for you, with a fire in it. Nobody will find you there, and you could be asleep in a warm bed tonight.
+known josephine
 > It is cold in the loft. Bodil is asleep, sitting up, with her hands on her knees.
 arlo: On April 10 the clans meet on the Stone Field, ma'am. Everybody thinks that the Queen will give her word for war there.
+known queen
 arlo: Once she has given it, nobody can stop the war. Not even she can.
 arlo: I'd like to tell her before that what I saw. It got warm before the ice broke. And the men in the red coats never slipped. So perhaps they weren't from Estmark at all.
 arlo: The Queen weighs every word. I believe that she would weigh that.
@@ -262,6 +290,7 @@ out all
 > In the night he writes to Ragna. It is his fifty-seventh letter to her.
 letter Arlo's letter, as he wrote it | Dear Ragna, | I am alive, and I hope very much that you are, too. | Please tell everyone that you have heard from me. I believe it might help. | I am coming home to show them. I could be in Sandwick in the first week of May. | Could you meet me there? I know that this is a lot to ask. | Yours, Arlo
 > Sandwick is a harbor in Estmark. He puts the letter into the mailbag on the pier. Josephine's people collect the mail there, as they have done for fourteen years.
+known letters
 > When Josephine knocks in the morning, the loft is empty. On a nail hangs a note. It says that he is very grateful for the offer, and that she shouldn't go to any trouble.
 > The four of them don't get farther than the harbor.
 `,
@@ -315,6 +344,9 @@ bg ice floe morning
 song home
 > Ragna Krag comes from Vardal. When she was six, her country gave her to Estmark, so that there would be peace. She has lived on the farm of the Hales ever since, in Larkmoor.
 > Harriet Hale raised her. Harriet is Arlo's mother. Today Ragna is going home to Krag Hall, and Arlo is coming home to Larkmoor.
+known ragna
+known harriet
+known peace
 left ragna
 right harriet
 > Harriet does up a button on Ragna's coat. It was already done up.
@@ -326,9 +358,11 @@ harriet(shut): He'll be hungry.
 right morris
 morris: This ice won't hold. Lovely morning, though.
 > Morris is the gardener of the Hales. He always expects the worst.
+known morris
 right kestrel
 kestrel: If anybody falls in, I'll fish them out, and they'll owe me one sensible decision. Everybody here owes me one already.
 > Kestrel is a surgeon from the abbey of Saint Avis. She has come in case anybody gets hurt.
+known kestrel
 out all
 left pike glad
 right cressida
@@ -338,6 +372,10 @@ cressida(sad): Has anybody measured how thick this ice is, Mr. Pike? I'd like to
 right sparrow
 sparrow: You *are* standing on it, child.
 > Barnard Pike speaks for the city, and Lady Cressida for the lords. Abbess Sparrow of Saint Avis is eighty-one, and has voted no on nearly everything.
+known three
+known pike
+known cressida
+known sparrow
 out all
 left ragna
 right kestrel
@@ -346,10 +384,12 @@ ragna(angry): No! I'm not speaking to him! Four years ago I had to write to him 
 kestrel: And what did he write back?
 ragna(angry): Something about a *seal!* It stole his fish! Not one word about Leonard! He never said a single word about it!
 > Leonard Hale was Arlo's father, and Harriet's husband. He has been dead for four years.
+known leonard
 right harriet shut
 harriet(shut): Perhaps he didn't know what to say, Ragna.
 ragna(angry): Then he could have said *that!*
 > A hundred steps away stands Arlo. She has never been closer to him than this. When she says "the other one," she means him.
+known arlo
 > She bows, very politely, as she does every year. He sticks out his tongue.
 > For a moment she forgets that she is angry.
 > In the window of the lamp room, high up in the lighthouse, somebody waves a white cloth. That is Josephine Lamb, the Peacemaker. Now they may walk.
@@ -389,7 +429,7 @@ ragna(shock): Somebody jumped in after him! I saw it!
 harriet(sad): Come away from there, Ragna. I'm not going to lose two of you in one day.
 out all
 > People from the lighthouse have come across the ice to help. A small woman helps everybody up, one after the other, and asks whether they've eaten. It is Josephine, the Peacemaker.
-> A ribbon was tied to Ragna's axe. It lies on the ice. Josephine picks it up, and puts it into her pocket.
+> The ribbon from Ragna's axe has come off in the fight. It lies on the ice. Josephine picks it up, and puts it into her pocket.
 left pike angry
 right cressida shock
 pike(angry): Those were Vardish furs! Everybody saw it! Vardal has broken the Peace!
@@ -418,6 +458,7 @@ song field
 > The end of March. Larkmoor, in Estmark. The first green is coming up between the sheep walls.
 > Josephine, the Peacemaker, has been to see the Three. She laid a coat button in front of them, and said: "I have brought you his button. I took it from the ice myself. I am so sorry."
 > Since then all of Estmark has believed that the Krags have killed Arlo Hale. People wear buttons on their coats for him.
+known josephine
 > Barnard Pike has stood up in Calloway, the capital, and said, "War!" A new army is being raised. They call themselves the Volunteers.
 left ragna angry
 right harriet shut
@@ -434,7 +475,7 @@ right kestrel
 kestrel(sad): It's because of the third sentence. At Saint Avis every child has to copy the Peace out by hand.
 else
 right winnie
-winnie: What does the third sentence mean? I found it in Father's papers. Nobody will tell me. Is it bad?
+winnie(sad): It's because of the third sentence. I found it in Father's papers.
 > Winnie is Harriet's daughter. She is thirteen. She was born eight months after Arlo had gone.
 fi
 fi
@@ -446,6 +487,7 @@ morris|kestrel|winnie(sad): Vardal says that Estmark broke the Peace. Then the g
 ragna(shut): And *we* say that Vardal broke it.
 morris|kestrel|winnie(sad): Yes.
 ragna(shut): Then it's me. By the hand of the house where I live.
+known peace
 bg room loft gold
 > Leonard's papers are in the chest under the stairs. She finds the Peace at the bottom. Two names stand under it: *Leonard Hale* and *Harriet Hale.*
 left ragna angry
@@ -454,6 +496,7 @@ ragna(angry): I would have been *killed?* In this *kitchen?*
 harriet(shock): Nobody here ever meant that!
 ragna(angry): You *signed* it!
 harriet(sad): It was only paper, Ragna. They'd have taken him anyway.
+known harriet
 ragna(angry): I'm not a guest. I'm a hostage with a *bedroom!*
 > Harriet doesn't answer. She has a potato in her hand, and she looks at it.
 sfx door
@@ -474,6 +517,7 @@ right zeb
 zeb: That letter's been opened. And closed again, really neatly. I know every kind of seal there is.
 ragna: Who are *you?*
 zeb: Zeb. I'm only here because of the cake.
+known zeb
 > Nobody listens to him, since he was in the pantry.
 bg H thaw dusk
 > Josephine and Harriet are drinking tea. Ragna has been asked not to tell anybody. So she tells everybody at once, at the top of her voice.
@@ -507,17 +551,18 @@ winnie: Will you ask him if he likes sheep? And will you write down what he says
 fi
 fi
 ragna: He says that he's staying where he is, and that's Krag Hall. So that's where I'm going! I'll go over there and fetch him, and then they can all *look* at him!
-morris|kestrel|winnie: Until May the strait is full of ice, and only the Guard's boats can get through.
+morris|kestrel|winnie: Until May the strait is full of ice, and only the boats of the Strait Guard can get through.
 ragna: Then we'll wait at the coast! I'm not waiting in *there!*
 right zeb
 zeb: I'm coming, too. They've noticed about the cake.
 `,
   b4b: `
 bolt: Halt! I am Captain Rufus Bolt, of the Volunteers! Miss Krag, I am to take you into custody. It's for your own safety!
+known bolt
 ragna: Those are farm boys! That's Robin over there! I taught him how to milk!
 bolt: I have here the roll of all the men who were too young for the last war. We only take those, so that nobody has to go twice. It was the Peacemaker's idea.
 bolt: When I read out a name, that man steps forward and does his duty! Attention!
-> Eight of them are standing in the road with lowered spears. They are wearing buttons for Arlo, and they look at their boots.
+> Nine of them have lowered their spears. They stand in the road and out on the pastures, they are wearing buttons for Arlo, and they look at their boots.
 zeb: Those there don't want to fight. Go around them, up the road and out. And be quick, because the longer he reads, the more of them have to join in.
 ragna: And don't hurt them! They're from *here!*
 `,
@@ -526,7 +571,8 @@ fern: Ragna! I'm supposed to arrest you!
 ragna|morris|kestrel|zeb: Are you going to, Fern?
 fern(glad): I haven't decided! I've been sitting on this horse for an hour, not deciding!
 > Fern has known Ragna since they were children. She has been engaged to Linus for six years, because the two of them can't agree on a date.
-fern(sad): Linus has joined up. He tied a ribbon to the Volunteers, for Arlo's sake. He has never even *met* Arlo.
+known fern
+fern(sad): Linus has joined the Volunteers. He did it for Arlo's sake. He has never even *met* Arlo.
 fern(angry): He's standing over there, with a button on. I told him not to, and he said that I can't forbid him. And I can't!
 ragna|morris|kestrel|zeb: Then be angry on our side.
 fern(angry): Yes! I think I will!
@@ -535,12 +581,14 @@ fern(angry): Yes! I think I will!
 > A rider among the Volunteers has been turning her horse in circles. Now she comes across the field.
 fern: Ragna! It's me! I'm supposed to arrest you, and I've decided that I won't!
 > Fern has known Ragna since they were children. She has been engaged to Linus for six years, because the two of them can't agree on a date.
+known fern
 fern(angry): Linus is standing over there, with a button on. He has joined the Volunteers, and I told him not to. We're not speaking. So I'm on your side!
 `,
   b4d: `
 octavia: Excuse me! What is going on here? By what right is this lady being arrested?
 bolt: Madam, this is a military matter!
 octavia(glad): Oh, good. I'm an advocate. Octavia. I was only passing through, but I do have three objections.
+known octavia
 octavia: Bring me close to the captain. While I raise a point of order, he can't read out any names, and nobody else has to join in.
 octavia: I have three of them, so choose well when I use them.
 `,
@@ -555,7 +603,7 @@ if saw:b4:struck:0
 ragna: Nobody got hurt, Fern. Not one of them. He'll have seen that, too.
 fi
 right octavia
-octavia: He had no right to do it. On the other hand, he did have thirty men. I'd like to come along, if I may. I want to see how this case ends.
+octavia: He had no right to do it. On the other hand, he did have more than twenty men. I'd like to come along, if I may. I want to see how this case ends.
 ragna: It's not a *case!* It's Arlo!
 octavia: Everything is a case, Miss Krag. That's why I sleep so badly.
 right zeb

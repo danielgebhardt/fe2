@@ -5,7 +5,7 @@ import type { App, Scene } from './app.ts';
 import { MapView, picture } from './mapview.ts';
 import { finish } from '../world/land.ts';
 import { Groundwork, type MapPicture } from '../world/field.ts';
-import { BEGINS, LAND, latest, nextOf, ones, place, season, shopOf, type Place } from '../story/route.ts';
+import { BEGINS, LAND, landNow, latest, nextOf, ones, place, shopOf, type Place } from '../story/route.ts';
 import { BATTLES, type Def } from '../story/battles.ts';
 import type { Game } from './save.ts';
 import { button, edge, el, fades } from '../ui/dom.ts';
@@ -35,7 +35,7 @@ const COUNTRY: Def = {
   mood: 'day',
   song: 'road',
 };
-const country = (done: string[]): Def => ({ ...COUNTRY, ground: season(done) });
+const country = (done: string[]): Def => ({ ...COUNTRY, ...landNow(done) });
 const FLAG = [
   '.oooooo.',
   'oaaaabbo',
@@ -76,7 +76,7 @@ function ready(map: MapPicture): Groundwork {
   return ground;
 }
 export function expectCountry(app: App, done: string[]) {
-  const map = picture(app.stage, country(done), LAND, 22);
+  const map = picture(app.stage, country(done), country(done).rows, 22);
   if (!fits(map)) begin(map);
   app.spare = () => {
     const k = kept;
@@ -112,7 +112,7 @@ export class Atlas implements Scene {
     private g: Game,
   ) {
     app.haste = 1;
-    this.view = new MapView(app.stage, country(g.done), LAND, 22, undefined, 0, ready);
+    this.view = new MapView(app.stage, country(g.done), landNow(g.done).rows, 22, undefined, 0, ready);
     this.at = this.sel = latest(place(g.at), g.done, [...g.lost, ...g.away.map((u) => u.id)]);
     const L = g.co.units.find((u) => u.lead)!;
     this.view.sync([{ ...L, x: this.at.at[0], y: this.at.at[1], done: false }]);
