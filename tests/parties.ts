@@ -5,6 +5,7 @@ import { CLASSES, ITEMS } from '../src/rules/data.ts';
 import { canUse, promote } from '../src/rules/battle.ts';
 import { carried, hero } from '../src/rules/setup.ts';
 import { ROOM } from '../src/rules/supplies.ts';
+import { TOP } from '../src/rules/book.ts';
 import { byBattle, FIRST, WHOLE } from '../src/story/route.ts';
 import { BATTLES } from '../src/story/battles.ts';
 import { CAST } from '../src/story/cast.ts';
@@ -68,8 +69,8 @@ export const PARTIES: Record<string, (g: Game) => void> = {
     for (const u of everybody(g)) {
       if (CLASSES[u.cls]!.to && !u.lead) promote(u, CLASSES[u.cls]!.to![u.id.length % CLASSES[u.cls]!.to!.length]!);
       // (the lead is at the last level already, so that what she learns is put aside)
-      u.level = u.lead && CLASSES[u.cls]!.tier === 1 ? 20 : 19;
-      u.exp = u.level === 20 ? 0 : 99;
+      u.level = u.lead && CLASSES[u.cls]!.tier === 1 ? TOP() : TOP() - 1;
+      u.exp = u.level === TOP() ? 0 : 99;
       const best = Object.values(ITEMS).filter((i) => i.mt && !i.only && canUse(u, i));
       if (best[0] && u.items.length < ROOM) u.items.push(carried(best.sort((p, q) => q.mt! - p.mt!)[0]!.id));
     }

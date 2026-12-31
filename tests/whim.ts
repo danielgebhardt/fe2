@@ -7,6 +7,7 @@ import { decide, inTurn, type Plan } from './sim.ts';
 import * as R from '../src/rules/battle.ts';
 import { expected } from '../src/rules/setup.ts';
 import { ROOM } from '../src/rules/supplies.ts';
+import { TOP } from '../src/rules/book.ts';
 import { ITEMS } from '../src/rules/data.ts';
 import { BATTLES } from '../src/story/battles.ts';
 import { nextOf, place } from '../src/story/route.ts';
@@ -130,7 +131,7 @@ function field(b: Battle): string[] {
     at = new Map<string, string>();
   for (const u of b.units) {
     if (!Number.isInteger(u.hp) || u.hp > u.stats.hp || u.hp < 0) out.push(`${u.id} has ${u.hp} of ${u.stats.hp} health`);
-    if (u.exp < 0 || u.exp >= 100 || u.level > 20) out.push(`${u.id} has ${u.exp} experience at level ${u.level}`);
+    if (u.exp < 0 || u.exp >= 100 || u.level > TOP()) out.push(`${u.id} has ${u.exp} experience at level ${u.level}`);
     if (u.stored !== undefined && !(u.stored > 0 && R.stores(u))) out.push(`${u.id} has put aside ${u.stored} at level ${u.level}`);
     if (Object.values(u.stats).some((n) => !Number.isFinite(n))) out.push(`${u.id} has a number that is none`);
     if (u.items.some((c) => !(c.uses > 0))) out.push(`${u.id} holds something that is used up`);
