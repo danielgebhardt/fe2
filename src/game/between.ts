@@ -3,26 +3,43 @@
  * Whoever plays by other rules than these measures a game that nobody can play.
  */
 import { BATTLES } from '../story/battles.ts';
-import { BONDS } from '../story/cast.ts';
+import { BONDS, SINCE } from '../story/cast.ts';
+import { BOOK } from '../rules/book.ts';
 import { ones, pressing, shopOf, type Place } from '../story/route.ts';
 import { SCENES } from '../story/scenes.ts';
 import { ways, type Game } from './save.ts';
 
 export type Talk = { key: string; rank: number; a: string; b: string };
-/** pairs who have something to say to each other now */
+/** the longest an evening waits for somebody to spend it: more of them than this are forgotten */
+export const MOST_EVENINGS = 3;
+/** pairs who have something to say to each other now; with evenings, only as long as there is one to spend */
 export function talksOpen(g: Game): Talk[] {
-  if (pressing(g.done)) return [];
+  if (pressing(g.done) || (BOOK.evenings && !g.evenings)) return [];
+  return talksAhead(g);
+}
+/** the same, whether there is an evening for it or not */
+export function talksAhead(g: Game): Talk[] {
   const here = new Set(g.co.units.map((u) => u.id)),
     out: Talk[] = [];
   for (const [key, at] of Object.entries(BONDS)) {
     const [a, b] = key.split('+') as [string, string],
       r = g.co.ranks[key] ?? 0;
-    if (r < 3 && here.has(a) && here.has(b) && (g.co.bonds[key] ?? 0) >= at[r]! && SCENES[`${key}:${r + 1}`]) out.push({ key, rank: r + 1, a, b });
+    if (
+      r < 3 &&
+      here.has(a) &&
+      here.has(b) &&
+      (BOOK.evenings ? g.done.includes(SINCE[key]?.[r] ?? '') : (g.co.bonds[key] ?? 0) >= at[r]!) &&
+      SCENES[`${key}:${r + 1}`]
+    )
+      out.push({ key, rank: r + 1, a, b });
   }
   return out;
 }
 /** they have had their talk */
-export const talked = (g: Game, t: Talk) => (g.co.ranks[t.key] = t.rank);
+export function talked(g: Game, t: Talk) {
+  g.co.ranks[t.key] = t.rank;
+  if (BOOK.evenings) g.evenings = Math.max(0, g.evenings - 1);
+}
 /** the battle that is still to be fought at a place */
 export const toFight = (g: Game, p: Place): string | undefined => (p.battle && !g.done.includes(p.battle) ? p.battle : undefined);
 /** the shop somebody finds at a place now: none before its battle, unless there was a battle and a shop here earlier */

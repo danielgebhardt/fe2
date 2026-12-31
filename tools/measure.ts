@@ -7,6 +7,7 @@
 import '../e2e/story.ts';
 import { fork } from 'node:child_process';
 import { availableParallelism } from 'node:os';
+import { byBattle } from '../src/story/route.ts';
 import { reunited } from '../src/game/save.ts';
 import { battle, choose, KIND, life, way } from './person.ts';
 
@@ -23,13 +24,13 @@ if (process.send) {
     for (let seed = 1; seed <= Number(games); seed++) {
       if (n++ % parts !== part) continue;
       const w = { ...KIND[kind]!, ...(process.env.CREST && { crest: Number(process.env.CREST) }) },
-        sides = process.env.ONLY ? process.env.ONLY === 'sides' : seed % 2 === 0 || ids.every((id) => id.startsWith('s')),
+        sides = process.env.ONLY ? process.env.ONLY === 'sides' : seed % 2 === 0 || ids.every((id) => byBattle(id).side),
         out: Line[] = [];
       life(w, {
         sides,
         casual: true,
         seed,
-        tower: ids.some((id) => id.startsWith('t')),
+        tower: ids.some((id) => byBattle(id).floors),
         until: ids.at(-1),
         each: (g, id) => {
           if (!ids.includes(id)) return;

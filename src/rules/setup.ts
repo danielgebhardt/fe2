@@ -734,7 +734,7 @@ export function arrivals(b: Battle, side: 'enemy' | 'player', co?: Company): Arr
     if (more.length)
       out.push({
         units: more,
-        note: `${more.length > 1 ? 'Some more people come' : 'Somebody else comes'} out of the crowd, and onto the First Banner. There is a corner that nobody is standing on.`,
+        note: `${more.length > 1 ? 'Some more people come' : 'Somebody else comes'} out of the crowd. There is a corner that nobody is standing on.`,
       });
   }
   for (const w of d.waves ?? []) {

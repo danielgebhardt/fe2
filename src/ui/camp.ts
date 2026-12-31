@@ -6,6 +6,7 @@ import { keep, lately, reunited } from '../game/save.ts';
 import type { Battle, Carried, Unit } from '../rules/types.ts';
 import type { Def } from '../story/battles.ts';
 import { BATTLES } from '../story/battles.ts';
+import { BOOK } from '../rules/book.ts';
 import { BONDS, CAST } from '../story/cast.ts';
 import { everyPlace, howAhead, hurt, joins, missing, outlook, seats } from '../rules/setup.ts';
 import { advice } from './advice.ts';
@@ -61,7 +62,15 @@ export function friendsPage(app: App, g: Game, back: () => void) {
         .map(([k, at]) => ({ k, at, r: g.co.ranks[k] ?? 0, n: g.co.bonds[k] ?? 0 }))
         .sort((x, y) => Number(open.has(y.k)) - Number(open.has(x.k)) || y.r - x.r || y.n / y.at[Math.min(2, y.r)]! - x.n / x.at[Math.min(2, x.r)]!);
     body.replaceChildren(
-      el('p', 'dim', 'People who fight side by side grow close. Friends within three tiles of each other hit and dodge better.'),
+      el(
+        'p',
+        'dim',
+        !BOOK.evenings
+          ? 'People who fight side by side grow close. Friends within three tiles of each other hit and dodge better.'
+          : g.evenings && open.size
+            ? `Choose two people who spend the evening together. ${g.evenings > 1 ? `You have ${g.evenings} evenings left.` : 'After each battle there is one evening.'} Friends within three tiles of each other hit and dodge better.`
+            : 'After each battle there is one evening in camp, and you choose two people who spend it together. Friends within three tiles of each other hit and dodge better.',
+      ),
       hurry ? el('p', 'dim', 'There is no time for a talk before the next battle.') : '',
       el(
         'div',
@@ -71,7 +80,7 @@ export function friendsPage(app: App, g: Game, back: () => void) {
             ready = open.has(k),
             goal = at[Math.min(2, r)]!,
             was = r ? at[r - 1]! : 0,
-            part = r >= 3 ? 1 : Math.max(0, Math.min(1, (n - was) / (goal - was)));
+            part = r >= 3 ? 1 : BOOK.evenings ? r / 3 : Math.max(0, Math.min(1, (n - was) / (goal - was)));
           const e = el(
             'button',
             { class: `row pair${ready ? ' ready' : ''}`, type: 'button' },
@@ -82,7 +91,13 @@ export function friendsPage(app: App, g: Game, back: () => void) {
               'label',
               el('b', {}, `${here.get(a)!.name} and ${here.get(b)!.name}`),
               el('div', 'heart', el('i', { style: `width:${part * 100}%` })),
-              !ready && !hurry && r < 3 && part >= 0.4 ? el('small', {}, part >= 0.75 ? 'Almost ready to talk' : 'Getting closer') : null,
+              BOOK.evenings
+                ? ready
+                  ? el('small', {}, r ? 'They have more to say to each other' : 'They have never really talked')
+                  : null
+                : !ready && !hurry && r < 3 && part >= 0.4
+                  ? el('small', {}, part >= 0.75 ? 'Almost ready to talk' : 'Getting closer')
+                  : null,
             ),
             ready ? el('span', 'talkit', sign('talk'), 'Talk') : el('b', 'rk', RANK[r]!),
           );
@@ -93,9 +108,13 @@ export function friendsPage(app: App, g: Game, back: () => void) {
                 app,
                 r >= 3
                   ? `${here.get(a)!.name} and ${here.get(b)!.name} have told each other everything.`
-                  : hurry
-                    ? 'There is no time for a talk before the next battle.'
-                    : `${here.get(a)!.name} and ${here.get(b)!.name} need more time side by side first.`,
+                  : BOOK.evenings && !hurry
+                    ? g.evenings
+                      ? 'They have nothing to say to each other yet. That comes later in the story.'
+                      : 'There is one evening after each battle, and this one has been spent.'
+                    : hurry
+                      ? 'There is no time for a talk before the next battle.'
+                      : `${here.get(a)!.name} and ${here.get(b)!.name} need more time side by side first.`,
               );
               return;
             }
@@ -111,7 +130,8 @@ export function friendsPage(app: App, g: Game, back: () => void) {
               page.veil.style.display = '';
               sfx('join');
               await notice(app, `${here.get(a)!.name} and ${here.get(b)!.name} are closer now: rank ${RANK[t.rank]}.`);
-              paint();
+              if (BOOK.evenings && !talksOpen(g).length) page.end();
+              else paint();
             })();
           });
           return e;
@@ -120,7 +140,7 @@ export function friendsPage(app: App, g: Game, back: () => void) {
       rows.length ? '' : el('p', 'dim', 'Nobody here knows anybody else well yet.'),
     );
   };
-  const page = sheet(app, 'Friends', body, back);
+  const page = sheet(app, BOOK.evenings && talksOpen(g).length ? 'An evening in camp' : 'Friends', body, back);
   paint();
 }
 /** everybody and what they carry, and the wagon; a tap on a face opens the page about that person */

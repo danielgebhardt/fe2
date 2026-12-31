@@ -6,12 +6,12 @@ import { SITTERS } from '../../src/art/faces.ts';
 import { ALWAYS, BEFORE, FATES, GONE, OTHERS, TOGETHER } from '../../src/story/after.ts';
 import { BATTLES, enroll } from '../../src/story/battles.ts';
 import { BOOK } from '../../src/rules/book.ts';
-import { BONDS, CAST } from '../../src/story/cast.ts';
+import { BONDS, CAST, SINCE } from '../../src/story/cast.ts';
 import { BOSSES, LIKE, MOUNTS } from '../../src/story/looks.ts';
 import { HARD, PACE } from '../../src/story/pacing.ts';
 import { PEOPLE } from '../../src/story/people.ts';
 import { RECAP } from '../../src/story/recap.ts';
-import { COMES, FIRST, LAND, PLACES, SEASONS, WHOLE } from '../../src/story/route.ts';
+import { BEGINS, COMES, FIRST, LAND, PLACES, SEASONS, TO_COME, TROOPS, WHOLE } from '../../src/story/route.ts';
 import { FOUND, SCENES, WOKEN } from '../../src/story/scenes.ts';
 import * as after from './story/after.ts';
 import * as battles from './story/battles.ts';
@@ -34,7 +34,12 @@ const swap = (own: object, first: object) => {
   },
   list = <T>(own: T[], first: T[]) => own.splice(0, own.length, ...first);
 export function install() {
-  BOOK.long = false;
+  BOOK.long = BOOK.evenings = false;
+  Object.assign(BEGINS, { season: 'green', name: 'Estmark', pass: [27, 6], steep: 'c4' });
+  delete TO_COME.text;
+  swap(TROOPS, {});
+  delete FIRST.troop;
+  swap(SINCE, {});
   swap(BATTLES, {});
   enroll(Object.values(battles.BATTLES), leaders.LEADERS, leaders.TOUGHER);
   // (asked for by name only: the checks that go through all battles leave them alone)

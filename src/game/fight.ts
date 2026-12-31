@@ -1,4 +1,5 @@
 /** A battle as it is played: what a tap does, what is lit, whose turn it is. The rules are in rules/, the picture in mapview.ts. */
+import { leadName } from '../story/lead.ts';
 import { RULES } from '../rules/tower.ts';
 import type { App, Scene } from './app.ts';
 import { below, HEIGHT, MapView, type Tint } from './mapview.ts';
@@ -1569,7 +1570,7 @@ export class Fight implements Scene {
     this.fx.cast(this.at(v));
     await notice(
       this.app,
-      `${v.name} is with you.${n === need ? ` That is enough. ${this.first().lead ? this.first().name : 'Tamsin'} can speak from the stone in the middle now.` : n < need ? ` ${need - n} more.` : ''}`,
+      `${v.name} is with you.${n === need ? ` That is enough. ${this.first().lead ? this.first().name : leadName()} can speak from the stone in the middle now.` : n < need ? ` ${need - n} more.` : ''}`,
     );
   }
   /** their captain has fallen: the tin goes out of their eyes, and they leave the field */

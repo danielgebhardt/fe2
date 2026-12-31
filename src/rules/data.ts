@@ -485,7 +485,7 @@ C(
   { lance: 71, axe: 31 },
   [22, 9, 8, 7, 0, 8, 4, 10],
   [75, 45, 40, 40, 35, 35, 20, 0],
-  'A lord of the Marches in full armor.',
+  'A lord of the country in full armor.',
   { gain: stats(4, 3, 2, 2, 0, 3, 3, 2) },
 );
 // the two who lead: what they become later is a matter of the story

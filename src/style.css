@@ -2423,6 +2423,54 @@ b.max {
     inset 0 0 0 1px #d8a65a,
     0 2px 6px #05040c80;
 }
+.speech .tag.ask {
+  cursor: pointer;
+}
+.speech .tag.ask::before {
+  content: '';
+  position: absolute;
+  inset: -12px -10px -8px;
+}
+.speech .tag.ask::after {
+  content: '?';
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  margin: 0 -8px 0 8px;
+  border-radius: 50%;
+  font: 700 12px/15px var(--sans);
+  vertical-align: 4px;
+  background: #d8a65a;
+  color: #51152f;
+}
+.whois {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 8px 0;
+  border-bottom: 1px solid #ffffff1c;
+}
+.whois .mug {
+  flex: none;
+}
+.whois b {
+  display: block;
+}
+.whois small {
+  display: block;
+  font-size: 16px;
+  line-height: 1.3;
+}
+.diary .day {
+  padding: 8px 0;
+  border-bottom: 1px solid #ffffff1c;
+}
+.diary .day > * {
+  display: block;
+}
+.btn.round.other {
+  overflow: hidden;
+}
 .speech .tag.left {
   left: 14px;
 }

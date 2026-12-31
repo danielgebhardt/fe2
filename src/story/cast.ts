@@ -35,8 +35,8 @@ export const CAST: Record<string, Hero> = {
     full: 'Arlo Hale',
     cls: 'ward',
     level: 1,
-    stats: s(18, 5, 6, 7, 5, 4, 2, 7),
-    grow: s(70, 45, 50, 50, 45, 30, 30, 0),
+    stats: s(20, 5, 6, 7, 5, 5, 2, 7),
+    grow: s(75, 45, 50, 50, 45, 35, 30, 0),
     wexp: { sword: 1 },
     items: [it('ironsword'), it('vulnerary', 3)],
     text: 'Sees what other people need, and is no trouble to anybody.',
@@ -377,4 +377,13 @@ export const CAST: Record<string, Hero> = {
   },
 };
 /** how fast two people grow close: C, B and A at these numbers */
+/** who has something to say to each other. (The numbers are the first game's: how close they had to be. Here an evening in camp does it, `SINCE`.) */
 export const BONDS: Record<string, [number, number, number]> = {};
+/** From which battle on two people can spend an evening together: for the first talk, the second and the third. */
+export const SINCE: Record<string, [string, string, string]> = {
+  'arlo+siv': ['b1', 'b1', 'b1'],
+  'siv+tilda': ['b2', 'b2', 'b2'],
+  'kestrel+morris': ['b3', 'b3', 'b3'],
+  'fern+octavia': ['b4', 'b4', 'b4'],
+};
+for (const k of Object.keys(SINCE)) BONDS[k] = [0, 0, 0];

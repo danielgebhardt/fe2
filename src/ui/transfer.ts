@@ -53,7 +53,7 @@ export function bringIn(app: App, got: (g: Game) => void) {
       return;
     }
     sfx('warn');
-    note.textContent = 'That isn\u2019t a whole game of Banneret. Make sure that all of the text was copied.';
+    note.textContent = 'That isn\u2019t a whole game. Make sure that all of the text was copied.';
   };
   file.addEventListener('change', () => {
     const f = file.files?.[0];

@@ -34,8 +34,12 @@ export type Roll = {
 const reader = (b: Battle) => def(b)?.roll && byId(b, def(b)!.roll!.by);
 /** the roll is read as long as whoever reads it stands */
 export const reads = (b: Battle): boolean => there(reader(b));
-/** whose names are still to come, in this order */
-const waiting = (b: Battle) => b.units.filter((u) => u.idle === 'spear' && there(u));
+/** whose names are still to come, in this order: the reader begins with whoever is farthest away, since those have to be shouted at anyway */
+const waiting = (b: Battle) => {
+  const r = reader(b),
+    far = (u: Unit) => (r ? dist(r, u) : 0);
+  return b.units.filter((u) => u.idle === 'spear' && there(u)).sort((p, q) => far(q) - far(p));
+};
 /** the turn at whose beginning the next name is read */
 const nextCall = (b: Battle) => Math.max(b.turn + 1, def(b)!.roll!.first);
 export const lifted = (b: Battle, turn: number) => !!b.lifted?.includes(turn);

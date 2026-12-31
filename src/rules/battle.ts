@@ -555,7 +555,10 @@ export function fight(b: Battle, a: Unit, w: Carried, d: Unit): Fight {
       const r = train(u, kind, learned[u.id]!);
       if (r) out.ranks.push({ id: u.id, kind, rank: r });
     }
-    if (v.hp <= 0) u.wins = (u.wins ?? 0) + 1;
+    if (v.hp <= 0) {
+      u.wins = (u.wins ?? 0) + 1;
+      if (u.side === 'player') (b.felled ??= {})[u.id] = (b.felled[u.id] ?? 0) + 1;
+    }
     if (u.side !== 'player' || u.side === v.side) continue; // (nobody learns anything from striking a friend in the smoke)
     const n = !x || slept ? 0 : v.back ? 1 : expFor(u, v, dealt > 0, v.hp <= 0); // nobody learns anything from striking a sleeper, and little from somebody who gets up again and again
     const e = earn(b, u, n);

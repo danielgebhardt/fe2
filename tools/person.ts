@@ -11,12 +11,15 @@ import {
   byId,
   canDrink,
   canHelp,
+  canRescue,
+  rescue,
   canSteal,
   canUse,
   cls,
   depart,
   dist,
   drink,
+  drop,
   endTurn,
   fight,
   foes,
@@ -52,17 +55,18 @@ import { HALT, halted, think, threat } from '../src/rules/ai.ts';
 import { asleep } from '../src/rules/column.ts';
 import { call, coming, heir, pull, shift, smash } from '../src/rules/ground.ts';
 import { again, burned, calls, escape, featsAt, perform, type Feat } from '../src/rules/feats.ts';
-import { FLOORS } from '../tests/first/story/tower.ts';
 import { BATTLES } from '../src/story/battles.ts';
 import { found, pairs } from '../src/rules/names.ts';
 import { arrivals, carried, hero, hurt, joined, joins, missing, reads, seats, start, type Company } from '../src/rules/setup.ts';
 import { mayFight, rarities, talked, talksOpen, wares } from '../src/game/between.ts';
-import { homecoming, fresh, newcomers, part, raise, reunited, welcome, type Game } from '../src/game/save.ts';
-import { byBattle, WHOLE } from '../src/story/route.ts';
+import { homecoming, fresh, newcomers, part, raise, reunited, turnTo, welcome, type Game } from '../src/game/save.ts';
+import { byBattle, FIRST, PLACES, WHOLE } from '../src/story/route.ts';
 import { CAST } from '../src/story/cast.ts';
 import { floorOf } from '../src/rules/notches.ts';
 import { ITEMS, CLASSES } from '../src/rules/data.ts';
 import { suggest } from '../src/rules/suggest.ts';
+import { stays } from '../src/rules/trials.ts';
+import { canLift, lift } from '../src/rules/unwilling.ts';
 import { unseen } from '../src/rules/dark.ts';
 import { useful } from '../src/rules/tower.ts';
 import type { Battle, Carried, Unit } from '../src/rules/types.ts';
@@ -79,6 +83,7 @@ export type W = {
   shop: 'good' | 'some' | 'none';
   pick: 'strong' | 'first';
   plan?: number;
+  /** picks people up who are too slow by themselves */ carries?: boolean;
   heal: number;
   /** nobody is promoted before this level (10 is the earliest) */ crest?: number;
 };
@@ -169,6 +174,7 @@ function field(b: Battle, type: string, goals: [number, number][], doors: boolea
     d = new Float64Array(w * h).fill(999),
     q: number[] = [],
     D = BATTLES[b.id]!,
+    stood = new Set(b.units.filter((u) => u.idle === 'spear' && u.hp > 0).map((u) => u.y * w + u.x)),
     planks =
       D.flow?.kind === 'planks'
         ? [D.rows, D.flow.rows].flatMap((m) => m.flatMap((r, y) => [...r].flatMap((c, x) => ('=|'.includes(c) ? [`${x},${y}`] : []))))
@@ -181,7 +187,8 @@ function field(b: Battle, type: string, goals: [number, number][], doors: boolea
     const c = terrain(b, x, y).cost[type as 'foot'];
     // (planks that lie there every other time are a way as well)
     if (c >= 90 && planks?.includes(`${x},${y}`)) return 2;
-    return c >= 90 ? 999 : c;
+    // (somebody with a lowered spear stands in the way, and one goes around rather than through)
+    return c >= 90 ? 999 : stood.has(y * w + x) ? c + 9 : c;
   };
   for (const [x, y] of goals) {
     d[y * w + x] = 0;
@@ -340,9 +347,24 @@ function decide(M: Mind, u: Unit, pass: number, canto = false): Pl {
       ((t.heal ?? 0) && u.hp < u.stats.hp * 0.7 ? 6 : 0)
     );
   };
-  const exits = leave ? M.far(u, 'exit', () => (fetch ? fetch.tiles : spots(g))) : null;
+  const guardsOut = leave && w.fear ? b.units.filter((v) => v.boss && v.side === 'enemy' && v.hp > 0 && v.ai === 'hold') : [],
+    // (whoever looks at the field doesn't walk to the way out that a leader stands beside, as long as there is another one)
+    open = leave ? (fetch ? fetch.tiles : spots(g)).filter(([i, j]) => !guardsOut.some((v) => dist(v, { x: i, y: j }) <= 4)) : [],
+    exits = leave ? M.far(u, `exit${guardsOut.length}`, () => (open.length ? open : fetch ? fetch.tiles : spots(g))) : null;
   // (the way leads toward all of them, as one looks for people in the dark; what is weighed and struck are those who can be seen)
-  const foesAll = b.units.filter((v) => v.side === 'enemy' && v.hp > 0 && !v.carriedBy && !v.iron && !v.home && !wanted.has(v.id) && !asleep(v)),
+  const foesAll = b.units.filter(
+      (v) =>
+        v.side === 'enemy' &&
+        v.hp > 0 &&
+        !v.carriedBy &&
+        !v.iron &&
+        !v.home &&
+        !wanted.has(v.id) &&
+        !asleep(v) &&
+        (!v.idle ||
+          g.kind === 'rout' ||
+          (leave && v.idle === 'spear' && b.turn > 2 && !!exits && exits[key(b, v.x, v.y)]! < exits[key(b, u.x, u.y)]! + 9 && dist(u, v) <= 3)),
+    ),
     foesHere = foesAll.filter((v) => !M.hid.has(v.id)),
     wants = calls(b, u),
     herd = g.kind === 'herd' ? foesHere.filter((v) => v.ai === 'flee') : [];
@@ -447,7 +469,14 @@ function decide(M: Mind, u: Unit, pass: number, canto = false): Pl {
       me = f[key(b, u.x, u.y)]!;
     if (me < 25 && !near.some((v) => M.far(v, 'lever', () => [])[key(b, v.x, v.y)]! < me)) gifts = f;
   }
-  const plays = !!cls(u).plays && !canto;
+  const plays = !!cls(u).plays && !canto,
+    // people who walk across by themselves and can be carried: the ones who are slowest and the water is closest to
+    walkers = carts.filter((v) => !cls(v).thing && canRescue(u, v)),
+    late = (v: Unit) => {
+      const f = M.far(v, 'over', () => spots(g))[key(b, v.x, v.y)]!;
+      return f / Math.max(1, movement(v)) - Math.max(0, stays(b, v.x, v.y));
+    },
+    over = u.carries && carts.length + 1 && g.kind === 'bring' ? M.far(u, 'over', () => spots(g)) : null;
   for (const k of r.stop.keys()) {
     if (M.wet.has(k) && d.flow?.kind === 'tide') continue;
     const [x, y] = unkey(b, k),
@@ -459,6 +488,17 @@ function decide(M: Mind, u: Unit, pass: number, canto = false): Pl {
     }
     if (fetch && !goes && [[fetch.x, fetch.y], ...fetch.tiles].some(([i, j]) => x === i && y === j)) continue;
     if (fetch && !out && u.lead && x === fetch.x && y === fetch.y) put(1000, x, y, { k: 'read' });
+    if (d.sinks && stays(b, x, y) <= 1) continue;
+    if (over) {
+      // (whoever has somebody on their back runs for the shore, and nothing else)
+      const shore = spots(g).filter(([i, j]) => dist({ x: i, y: j }, { x, y }) === 1 && !unitAt(b, i, j))[0];
+      if (shore) put(900 - fear(x, y) * 0.3, x, y, { k: 'put', at: shore });
+      else put(300 - over[k]! * 4 - fear(x, y) * 0.3, x, y, { k: 'wait' });
+      continue;
+    } else if (!canto)
+      for (const v of walkers)
+        if (dist(v, { x, y }) === 1 && w.carries !== false) put((movement(v) <= 2 ? 60 : -60) + late(v) * 12 - fear(x, y) * 0.5, x, y, { k: 'pick', v });
+    if (canLift(b, u, x, y)) put(140 - fear(x, y) * 0.5, x, y, { k: 'order' });
     if (canto) {
       put(-fear(x, y) * 1.1 + f0 - (exits ? exits[k]! * 2 : 0) - r.stop.get(k)!.cost * 0.01, x, y, { k: 'wait' });
       continue;
@@ -479,7 +519,7 @@ function decide(M: Mind, u: Unit, pass: number, canto = false): Pl {
         if (dist(v, { x, y }) === 1 && canSteal(u, v) && v.items.some((c) => c.id === 'purse')) put(75 - fear(x, y) * 0.6, x, y, { k: 'steal', v });
     if (tv && dist(tv, { x, y }) === 1) put(tv === M.prey ? 900 : 80 - fear(x, y) * 0.5, x, y, { k: 'talk', v: tv });
     if (mayGo(b, { ...u, x, y })) put(1000, x, y, { k: 'seize' });
-    else if (exits && !fetch && exits[k] === 0)
+    else if (exits && !fetch && g.kind === 'leave' && g.tiles.some(([i, j]) => i === x && j === y))
       put(
         u.lead
           ? 90 - near.filter((v) => !(g.kind === 'leave' && g.wall !== undefined && v.y > g.wall)).length * 30
@@ -520,6 +560,9 @@ function decide(M: Mind, u: Unit, pass: number, canto = false): Pl {
           (kill ? 22 * p : 0) -
           w.counter * (o.d.can ? ((o.d.dmg * o.d.times * o.d.hit) / 100) * (o.d.dmg * o.d.times >= u.hp ? 7 : 1) : 0) -
           fear(x, y) * (kill ? 0.6 : 1) -
+          (v.tender ? 14 : 0) -
+          (v.idle ? 12 : 0) -
+          (leave && !fetch && v.boss && w.fear ? 40 : 0) -
           (d.column ? noise(b, x, y, v) * (w.fear ? 1 : 0.3) : 0) -
           (d.goal.kind === 'leave' && v.ai === 'watch' && !b.flags.alarm && !(kill && p > 0.8) ? 40 : 0) +
           f +
@@ -664,7 +707,10 @@ function doAct(b: Battle, u: Unit, p: Pl, c: Ctx, w: W) {
   } else if (A.k === 'drink') {
     drink(b, u, A.w!);
     if (R) R.pots++;
-  } else if (A.k === 'seize') b.flags.seized = true;
+  } else if (A.k === 'pick') rescue(u, A.v!);
+  else if (A.k === 'put') drop(b, u, ...A.at!);
+  else if (A.k === 'order') lift(b);
+  else if (A.k === 'seize') b.flags.seized = true;
   else if (A.k === 'feat') perform(b, u, A.f!);
   else if (A.k === 'steal') {
     const i = A.v!.items.findIndex((c) => c.id === 'purse');
@@ -1142,12 +1188,13 @@ export function after(g: Life, id: string, r: Rec) {
 }
 /** the battles in the order somebody plays them, each part of the tower as soon as its door is open */
 export function way(o: { sides: boolean; tower?: boolean }): string[] {
-  const p = byBattle(FLOORS[0]!.id),
-    ids = p.floors!,
+  const p = PLACES.find((q) => q.floors);
+  if (!p?.higher) return WHOLE.filter((q) => o.sides || !byBattle(q).side);
+  const ids = p.floors!,
     steps = [{ floor: ids[0]!, needs: p.needs }, ...p.higher!].map((h) => ids.indexOf(h.floor)),
     last = [p.needs, ...p.higher!.map((h) => h.needs)].map((n) => n.reduce((a, c) => (WHOLE.indexOf(a) > WHOLE.indexOf(c) ? a : c)));
   return WHOLE.flatMap((q) => [q, ...(o.tower && last.includes(q) ? ids.slice(steps[last.indexOf(q)]!, steps[last.indexOf(q) + 1]) : [])]).filter(
-    (q) => o.sides || !q.startsWith('s'),
+    (q) => o.sides || !byBattle(q).side,
   );
 }
 /** the whole game once; a battle that is lost is tried again, up to `tries` times, then played by the careful one */
@@ -1169,10 +1216,11 @@ export function life(
   for (const id of route) {
     // (a place that stays shut, or a floor nobody waits on any more)
     if (!mayFight(g, id)) {
-      if (!id.startsWith('c') && id !== 'p0') continue;
+      if (byBattle(id).side || byBattle(id).floors) continue;
       throw new Error(`${id} can't be gone to, with ${g.done.join(' ')} won`);
     }
-    if (id !== 'p0') camp(g, w, id);
+    turnTo(g, byBattle(id).troop);
+    if (id !== FIRST.battle) camp(g, w, id);
     before(g, id);
     o.each?.(g, id);
     let r: Rec | null = null,
@@ -1202,10 +1250,12 @@ export function life(
         });
         if (q.won) best = q;
       }
+    // (GO=1 goes on in any case, to look at a battle behind one that is still too hard)
+    if (!best && process.env.GO) best = r;
     if (!best) {
       g.log.push({ id, dead: true });
       // nobody has to win a battle at the side: it is left alone, and the story goes on
-      if (id.startsWith('s')) continue;
+      if (byBattle(id).side) continue;
       return g;
     }
     const lv = Object.fromEntries(g.co.units.map((u) => [u.id, u.level + (cls(u).tier === 2 ? 20 : 0)]));

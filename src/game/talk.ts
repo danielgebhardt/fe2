@@ -6,6 +6,8 @@
 import type { App, Scene } from './app.ts';
 import { button, el, hide, show, spoken } from '../ui/dom.ts';
 import { picture, type Mood } from '../art/faces.ts';
+import { playing } from '../story/who.ts';
+import { isKnown, whoCard } from '../ui/who.ts';
 import { nameOf } from '../story/people.ts';
 import { SCENES } from '../story/scenes.ts';
 import { linesFor } from '../story/script.ts';
@@ -168,6 +170,17 @@ export async function talk(
     seats();
   };
   const pause = (t: number) => (skip ? Promise.resolve() : app.wait(t));
+  /** the name of whoever is talking; a tap on it says who that is */
+  const plate = (p: Speaker) => {
+    const known = isKnown(playing.g, p.id),
+      e = el('div', `tag ${p.side}${known ? ' ask' : ''}`, nameOf(p.id));
+    if (known)
+      e.addEventListener('click', (q) => {
+        q.stopPropagation();
+        whoCard(app, playing.g!, p.id);
+      });
+    return e;
+  };
   const say = async (p: Speaker | null, text: string) => {
     saying = p;
     seats();
@@ -178,7 +191,7 @@ export async function talk(
       p.box.classList.add('hop');
     }
     const { text: t, nodes, upto } = spoken(text),
-      sp = el('div', `speech${p ? '' : ' note'}`, p && el('div', `tag ${p.side}`, nameOf(p.id)), el('p', {}, ...nodes), el('i', 'more'));
+      sp = el('div', `speech${p ? '' : ' note'}`, p && plate(p), el('p', {}, ...nodes), el('i', 'more'));
     box.append(sp);
     void sp.offsetWidth;
     sp.classList.add('in');

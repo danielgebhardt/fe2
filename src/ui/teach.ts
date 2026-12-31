@@ -1,4 +1,5 @@
 /** What a newcomer needs to know, told once, when it first matters. Kept for all games together, so nobody is told twice. */
+import { leadName } from '../story/lead.ts';
 import type { App } from '../game/app.ts';
 import { KEY } from '../name.ts';
 import { settings } from '../game/settings.ts';
@@ -68,7 +69,7 @@ export const LESSONS: Record<string, { sign: string; title: string; text: (b?: B
     title: 'Rules of their own',
     text: () => [
       el('p', {}, 'Each of these five has one rule that nobody else has. Tap somebody to read theirs under their name.'),
-      el('p', {}, 'Two more things to see: the shield beside Rolf is full while the next attack on him does half, and empty once that is used up.'),
+      el('p', {}, 'Two more things to see: the shield beside some people is full while the next attack on them does half, and empty once that is used up.'),
       el('p', {}, 'A foe without a health bar isn’t hurt yet. That is what Petra looks for.'),
     ],
   },
@@ -128,7 +129,7 @@ export const LESSONS: Record<string, { sign: string; title: string; text: (b?: B
     sign: 'support',
     title: 'Level 20',
     text: () => [
-      el('p', {}, "Level 20 is as far as anybody gets in the same class. A Knight's Crest helps the others then, but not Tamsin."),
+      el('p', {}, `Level 20 is as far as anybody gets in the same class. A Knight's Crest helps the others then, but not ${leadName()}.`),
       el('p', {}, 'What she learns from now on is saved up for her and counts later. Her page shows how much it is.'),
     ],
   },
@@ -181,7 +182,7 @@ export const LESSONS: Record<string, { sign: string; title: string; text: (b?: B
     sign: 'escape',
     title: 'Everybody has to get away',
     text: () => [
-      el('p', {}, 'Bring Tamsin to a tile with gold corners and choose Leave. The goal says how far everybody else has to get.'),
+      el('p', {}, `Bring ${leadName()} to a tile with gold corners and choose Leave. The goal says how far everybody else has to get.`),
       el('p', {}, 'Others can leave by those tiles, too. Whoever has left is safe.'),
     ],
   },
@@ -252,7 +253,7 @@ export const LESSONS: Record<string, { sign: string; title: string; text: (b?: B
     sign: 'seize',
     title: 'Four corners',
     text: () => [
-      el('p', {}, 'Somebody of yours has to stand on each of the four gold corners at the same time. Then Tamsin can pull the loose end in the middle.'),
+      el('p', {}, `Somebody of yours has to stand on each of the four gold corners at the same time. Then ${leadName()} can pull the loose end in the middle.`),
       el('p', {}, 'Pink tiles show how far the word at each corner reaches. Pick somebody, and only the tiles that are a danger to them stay pink.'),
       el('p', {}, 'The words get up again two turns after they have fallen. They stay down as long as somebody holds their corner.'),
     ],
@@ -275,7 +276,7 @@ export const LESSONS: Record<string, { sign: string; title: string; text: (b?: B
     title: 'Somebody who takes the blows for others',
     text: () => [
       el('p', {}, 'Whoever stands right beside him wears a small shield, and every blow against them does only half the damage. The forecast knows about it.'),
-      el('p', {}, 'He walks toward Tamsin, and nobody else interests him. So where she goes, he goes.'),
+      el('p', {}, `He walks toward ${leadName()}, and nobody else interests him.`),
     ],
   },
   crates: {
@@ -445,7 +446,7 @@ export const LESSONS: Record<string, { sign: string; title: string; text: (b?: B
     title: 'The water rises',
     text: () => [
       el('p', {}, 'Tiles with blue corners will be under water when the next turn begins. Whoever stands there is washed onto dry ground and loses 5 health.'),
-      el('p', {}, 'Bring Tamsin to a tile with gold corners and choose Leave. Everybody else gets out with her.'),
+      el('p', {}, `Bring ${leadName()} to a tile with gold corners and choose Leave. Everybody else gets out at the same time.`),
     ],
   },
   bells: {
@@ -491,7 +492,7 @@ export const LESSONS: Record<string, { sign: string; title: string; text: (b?: B
         {},
         'Everybody can talk to each lord once. If the right person does it, one word is enough. A lord who gets hurt by the others thinks about it, too.',
       ),
-      el('p', {}, 'Three lords have to be with you. Then bring Tamsin to the stone in the middle.'),
+      el('p', {}, `Three lords have to be with you. Then bring ${leadName()} to the stone in the middle.`),
     ],
   },
   winch: {
@@ -515,7 +516,7 @@ export const LESSONS: Record<string, { sign: string; title: string; text: (b?: B
     title: 'People of the house',
     text: () => [
       el('p', {}, 'People with a small house over their head only do as they are told. When they strike, none of you strikes back.'),
-      el('p', {}, 'Lucan, or anybody else of his family, can walk up to them and choose Send home. The goal says how many may be hurt.'),
+      el('p', {}, 'Anybody of their family can walk up to them and choose Send home. The goal says how many may be hurt.'),
     ],
   },
   life: {
@@ -587,7 +588,7 @@ export const LESSONS: Record<string, { sign: string; title: string; text: (b?: B
     title: 'Riders and wyverns',
     text: () => [
       el('p', {}, 'The riders with a small house over their head belong to the old wing. They have sworn. Nobody has asked their wyverns.'),
-      el('p', {}, 'Rhosyn can fly up beside one of them and choose Whistle. Then the wyvern goes home and takes the rider along.'),
+      el('p', {}, 'A rider who flies can come up beside one of them and choose Whistle. Then the wyvern goes home and takes the rider along.'),
       el('p', {}, 'None of you strikes back at them. The goal says how many may be struck down.'),
     ],
   },

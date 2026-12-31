@@ -1,4 +1,5 @@
 /** Pages over the map: what somebody carries, and the way to a new class. */
+import { BOOK } from '../rules/book.ts';
 import type { App } from '../game/app.ts';
 import { button, el, hide, show, type Kid } from './dom.ts';
 import { itemRow, weaponFacts } from './cards.ts';
@@ -156,7 +157,7 @@ export const why = (u: Unit, c: Carried) => {
         ? `${u.name} isn't poisoned.`
         : i.use === 'promote'
           ? u.lead
-            ? "Tamsin's time will come in another way."
+            ? `${u.name}'s time will come in another way.`
             : cls(u).tier === 2
               ? `${u.name} has been promoted already.`
               : `${u.name} has to reach level 10 first.`
@@ -170,7 +171,13 @@ export function choosePath(app: App, u: Unit, pick: (to: string) => void) {
     body = el(
       'div',
       'paths',
-      el('p', 'forgood', `This is for good. ${u.name} gets stronger at once, starts again at level 1, and learns less than half as fast from then on.`),
+      el(
+        'p',
+        'forgood',
+        BOOK.long
+          ? `This is for good. ${u.name} gets stronger at once and keeps their level.`
+          : `This is for good. ${u.name} gets stronger at once, starts again at level 1, and learns less than half as fast from then on.`,
+      ),
     );
   const s = sheet(app, `A new path for ${u.name}`, body, () => {});
   body.append(

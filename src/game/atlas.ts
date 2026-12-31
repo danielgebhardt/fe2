@@ -1,18 +1,20 @@
 /** The country between battles: a small landscape the company walks through, with a flag at every place that is open. */
+import { leadName } from '../story/lead.ts';
 import { needy } from '../rules/ready.ts';
 import type { App, Scene } from './app.ts';
 import { MapView, picture } from './mapview.ts';
 import { finish } from '../world/land.ts';
 import { Groundwork, type MapPicture } from '../world/field.ts';
-import { LAND, latest, nextOf, ones, place, season, shopOf, type Place } from '../story/route.ts';
+import { BEGINS, LAND, latest, nextOf, ones, place, season, shopOf, type Place } from '../story/route.ts';
 import { BATTLES, type Def } from '../story/battles.ts';
 import type { Game } from './save.ts';
 import { button, edge, el, fades } from '../ui/dom.ts';
-import { picture as portrait } from '../art/faces.ts';
+import { face as portraitOf, picture as portrait } from '../art/faces.ts';
 import { sign } from '../art/icons.ts';
 import { sfx } from '../audio/sfx.ts';
 import { play } from '../audio/music.ts';
 import { shopPage } from '../ui/supplies.ts';
+import { BOOK } from '../rules/book.ts';
 import { shopAt, talksOpen, toFight } from './between.ts';
 import { campMenu, companyPage, friendsPage, prepare, towerPage } from '../ui/camp.ts';
 import { quotes } from '../ui/dom.ts';
@@ -51,7 +53,7 @@ const FLAG = [
   'oo......',
 ];
 const BAG = ['..oo...', '.obbo..', '..oo...', '.oaao..', 'oaaaao.', 'oabbao.', 'oaaaao.', '.oooo..'];
-type Pick = { go: string; picked: string[] | null } | 'title';
+type Pick = { go: string; picked: string[] | null } | 'title' | 'other';
 /** The land takes long to work out, so that is done once, bit by bit while nobody is waiting (`expectCountry`), and kept as long as the game is open. */
 let kept: { ground: Groundwork; work: Generator<void, Groundwork> | null } | null = null;
 const fits = (m: MapPicture) => {
@@ -144,6 +146,10 @@ export class Atlas implements Scene {
   }
   drag(dx: number, dy: number) {
     if (!this.walking) this.view.drag(dx, dy);
+  }
+  /** whoever leads the company that isn't being played */
+  private others() {
+    return this.g.other?.units.find((u) => u.lead);
   }
   private flags() {
     return ways(this.g);
@@ -243,7 +249,7 @@ export class Atlas implements Scene {
       ] as const) {
         const u = x + i2,
           v = y + j2;
-        if (':|=C'.includes(LAND[v]?.[u] ?? '#') && !from.has(k(u, v)) && !(LAND[v]![u] === 'C' && !(u === 27 && v === 6))) {
+        if (':|=C'.includes(LAND[v]?.[u] ?? '#') && !from.has(k(u, v)) && !(LAND[v]![u] === 'C' && !(u === BEGINS.pass?.[0] && v === BEGINS.pass?.[1]))) {
           from.set(k(u, v), k(x, y));
           q.push([u, v]);
         }
@@ -278,7 +284,7 @@ export class Atlas implements Scene {
       const g = this.g,
         news = !n
           ? []
-          : ['wear', ...(g.done.length > 1 ? ['friends'] : []), ...(g.done.includes('c4') && !g.done.includes('c5') ? ['steep'] : [])].filter(untold);
+          : ['wear', ...(g.done.length > 1 ? ['friends'] : []), ...(BEGINS.steep && g.done.at(-1) === BEGINS.steep ? ['steep'] : [])].filter(untold);
       if (n) {
         await this.app.wait(0.5);
         this.sel = n;
@@ -306,7 +312,7 @@ export class Atlas implements Scene {
       shut = this.walking || this.telling,
       talks = talksOpen(g).length;
     this.bar.replaceChildren(
-      el('div', 'goal', el('b', {}, 'Estmark'), el('span', {}, `${g.co.gold.toLocaleString('en-US')} gold`)),
+      el('div', 'goal', el('b', {}, quotes(g.troop ? `${leadName()}'s company` : BEGINS.name)), el('span', {}, `${g.co.gold.toLocaleString('en-US')} gold`)),
       button(
         sign('menu'),
         () => {
@@ -314,6 +320,17 @@ export class Atlas implements Scene {
         },
         { class: 'round', id: 'menu' },
       ),
+      ...(this.others()
+        ? [
+            button(
+              portraitOf(this.others()!.id),
+              () => {
+                if (!shut) this.end('other');
+              },
+              { class: 'round other', id: 'other' },
+            ),
+          ]
+        : []),
     );
     if (shut) {
       this.dock.replaceChildren();
@@ -322,8 +339,16 @@ export class Atlas implements Scene {
     }
     this.dock.classList.remove('empty');
     const here = p === this.at,
-      keys: HTMLElement[] = [];
-    if (d)
+      keys: HTMLElement[] = [],
+      theirs = !!d && !!g.troop && !!p.troop && p.troop !== g.troop;
+    // (the story's next battle belongs to the other company: they take over first, or set out now if nobody has met them yet)
+    if (theirs)
+      keys.push(
+        g.other
+          ? button([sign('next'), `Go over to ${this.others()!.name}'s company`], () => this.end('other'), { class: 'main go', id: 'over' })
+          : button([sign('next'), 'Go on with the story'], () => this.end({ go: d.id, picked: null }), { class: 'red go', id: 'march' }),
+      );
+    else if (d)
       keys.push(
         button(
           [sign('attack'), 'March'],
@@ -359,7 +384,7 @@ export class Atlas implements Scene {
           { class: 'red go', id: 'tower' },
         ),
       );
-    const shop = shopAt(g, p);
+    const shop = theirs ? undefined : shopAt(g, p);
     if (shop)
       keys.push(
         button(
@@ -390,7 +415,7 @@ export class Atlas implements Scene {
           { class: d ? 'go' : 'main go', id: 'shop' },
         ),
       );
-    if (!keys.length && !here) keys.push(button('Go there', () => void this.travel(p).then(() => this.paint()), { class: 'go', id: 'walk' }));
+    if (!keys.length && !here && !theirs) keys.push(button('Go there', () => void this.travel(p).then(() => this.paint()), { class: 'go', id: 'walk' }));
     const card = fades(
       el(
         'div',
@@ -417,7 +442,7 @@ export class Atlas implements Scene {
           () => companyPage(this.app, g, () => this.paint()),
           { id: 'company' },
         ),
-        button(['Friends', talks ? el('em', 'count', talks) : null], () => friendsPage(this.app, g, () => this.paint()), {
+        button([BOOK.evenings && talks ? 'Evening' : 'Friends', talks ? el('em', 'count', talks) : null], () => friendsPage(this.app, g, () => this.paint()), {
           id: 'friends',
           class: talks ? 'pulse' : '',
         }),

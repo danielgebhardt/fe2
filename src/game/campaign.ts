@@ -23,6 +23,7 @@ import {
   settled,
   SLOTS,
   told,
+  turnTo,
   type Game,
 } from './save.ts';
 import { bringIn, sendOut, sendRaw } from '../ui/transfer.ts';
@@ -36,7 +37,11 @@ import { hero } from '../rules/setup.ts';
 import { BATTLES } from '../story/battles.ts';
 import { CAST } from '../story/cast.ts';
 import type { Battle } from '../rules/types.ts';
-import { byBattle, last, nextOf, place, season } from '../story/route.ts';
+import { byBattle, last, nextOf, place, season, TO_COME, TROOPS } from '../story/route.ts';
+import { BOOK } from '../rules/book.ts';
+import { talksOpen } from './between.ts';
+import { friendsPage } from '../ui/camp.ts';
+import { playing } from '../story/who.ts';
 import { nameOf } from '../story/people.ts';
 import { button, el, hide, quotes, show } from '../ui/dom.ts';
 import { sheet } from '../ui/pages.ts';
@@ -174,7 +179,7 @@ export class Campaign {
         );
       };
       paint();
-      box.append(el('div', 'logo', el('i', 'pole'), el('h1', {}, GAME_NAME), el('p', {}, 'A tale of the Marches')), keys);
+      box.append(el('div', 'logo', el('i', 'pole'), el('h1', {}, GAME_NAME), el('p', {}, 'A tale of two shores')), keys);
     });
   }
   private books(why: 'new' | 'load', go: (g: Game) => void, changed: () => void, /** a game that was brought in and needs a slot */ bring?: Game) {
@@ -310,8 +315,8 @@ export class Campaign {
         'paths',
         way('Classic', 'Whoever falls in battle is gone for the rest of the story.', false, 'classic'),
         way('Casual', 'Whoever falls sits out the battle and is back for the next one.', true, 'casual'),
-        el('p', 'dim', "This can't be changed later. The battle is lost if Tamsin falls, either way."),
-        el('p', 'dim', 'The first four chapters are there to learn from. From chapter 5 on, the battles are clearly harder.'),
+        el('p', 'dim', "This can't be changed later. The battle is lost if whoever leads the company falls, either way."),
+        el('p', 'dim', 'In some battles nobody means to kill anybody. Whoever falls there only sits down, in Classic as well.'),
       ),
       () => {},
     );
@@ -321,6 +326,7 @@ export class Campaign {
   /** tells the scenes who is there and who is gone */
   private tell(g: Game, field = false) {
     atHome(...told(g, field));
+    playing.g = g;
   }
   private async play(g: Game) {
     recall(g);
@@ -342,6 +348,8 @@ export class Campaign {
           d = BATTLES[id]!,
           p = byBattle(id);
         if (part === 'before') {
+          turnTo(g, p.troop);
+          this.tell(g);
           welcome(g, p.joins ?? [], hero);
           if (d.before && !g.done.includes(id) && this.heard !== id) await talk(this.app, d.before);
           if ((await this.battle(g, false, picked)) === 'title') return;
@@ -364,7 +372,13 @@ export class Campaign {
           }
           await this.news(g);
         });
-      if (way !== 'title') {
+      if (way === 'other') {
+        turnTo(
+          g,
+          Object.keys(TROOPS).find((t) => t !== g.troop),
+        );
+        keep(g);
+      } else if (way !== 'title') {
         g.next = { id: way.go, part: 'before', picked: way.picked };
         keep(g);
       }
@@ -382,13 +396,19 @@ export class Campaign {
     if (!g.news) return;
     await this.app.wait(0.8);
     if (!g.news.told) await this.earned(g);
-    if (g.news.id === last()) {
+    if (!g.news.again) await this.evening(g);
+    if (g.news.id === last() && TO_COME.text) await notice(this.app, TO_COME.text);
+    else if (g.news.id === last()) {
       g.news = { id: g.news.id, told: true };
       keep(g);
       await new Promise<void>((done) => afterPages(this.app, g, done));
     }
     g.news = undefined;
     keep(g); // told to the end; whoever closes the game before that hears it again
+  }
+  /** two people spend the evening together, if there are any who have something to say */
+  private async evening(g: Game) {
+    if (BOOK.evenings && talksOpen(g).length) await new Promise<void>((done) => friendsPage(this.app, g, done));
   }
   /** what a battle has brought, one notice after the other */
   private async earned(g: Game) {
@@ -491,6 +511,7 @@ export class Campaign {
         } else if (why === 'round' || why === 'before') void this.again(g, why === 'round' ? g.round! : g.before!).then(done);
         else {
           g.battle = undefined;
+          tried(g, id, 'anew');
           g.next = { id, part: 'before', picked: who };
           void this.battle(g, false, who).then(done);
         }
@@ -500,6 +521,7 @@ export class Campaign {
   }
   /** the battle goes on from where the player's turn began */
   private again(g: Game, round: Battle): Promise<'on' | 'title'> {
+    tried(g, round.id, 'back');
     g.next = g.defeat = undefined;
     if (round === g.before) g.before = undefined;
     g.round = round;
@@ -507,13 +529,7 @@ export class Campaign {
     keep(g);
     return this.battle(g, true);
   }
-  private lost(
-    g: Game,
-    id: string,
-    picked: string[] | null,
-    round?: Battle,
-    why = "The banner has fallen. This isn't how it was meant to end.",
-  ): Promise<'on' | 'title'> {
+  private lost(g: Game, id: string, picked: string[] | null, round?: Battle, why = "This isn't how it was meant to end."): Promise<'on' | 'title'> {
     this.app.stage.fade = 1;
     return new Promise((done) => {
       const v = show(this.app.ui, el('div', 'veil')),
@@ -536,6 +552,7 @@ export class Campaign {
               'Start the battle over',
               () =>
                 end(() => {
+                  tried(g, id, 'anew');
                   g.next = { id, part: 'before', picked };
                   void this.battle(g, false, picked).then(done);
                 }),
@@ -559,6 +576,11 @@ export class Campaign {
       );
     });
   }
+}
+/** how often this battle was begun again, or a turn of it: for the diary */
+function tried(g: Game, id: string, what: 'back' | 'anew') {
+  if (g.tries?.id !== id) g.tries = { id, back: 0, anew: 0 };
+  g.tries![what]++;
 }
 /** after this long the story so far is told on Continue */
 const AWAY = 3 * 3600e3;

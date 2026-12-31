@@ -1,4 +1,5 @@
 /** The menu during a battle, in three parts: how it stands, who is here, settings. */
+import { leadName } from '../story/lead.ts';
 import type { Fight } from '../game/fight.ts';
 import { button, el } from './dom.ts';
 import { sheet } from './pages.ts';
@@ -12,7 +13,7 @@ import { howOf, type Def } from '../story/battles.ts';
 import type { Unit } from '../rules/types.ts';
 
 /** how it is lost: always said, also where another text explains how the battle works */
-export const losing = (d: Def) => d.lose ?? 'Lost if Tamsin falls.';
+export const losing = (d: Def) => d.lose ?? `Lost if ${leadName()} falls.`;
 const PARTS = [
   ['goal', 'Goal'],
   ['people', 'People'],

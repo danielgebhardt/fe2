@@ -9,7 +9,29 @@ import type { Battle, Carried, Unit } from '../rules/types.ts';
 import { BONDS, CAST } from '../story/cast.ts';
 import { BATTLES } from '../story/battles.ts';
 import { ITEMS, CLASSES } from '../rules/data.ts';
-import { byBattle, FIRST, latest, nextOf, open, PLACES, promised, type Place } from '../story/route.ts';
+import { byBattle, FIRST, landOf, latest, nextOf, open, PLACES, promised, TROOPS, type Place } from '../story/route.ts';
+import { MOST_EVENINGS } from './between.ts';
+/** the company that isn't being played now, with everything that is its own */
+export type Half = {
+  units: Unit[];
+  gold: number;
+  convoy: Carried[];
+  at: string;
+  last: string[];
+  fought: string[];
+  evenings: number;
+};
+/** what is written down about a battle that was won: for the diary, and for whoever makes the battles */
+export type Entry = {
+  id: string;
+  turns: number;
+  /** who was on the field */ went: string[];
+  /** and who was down at the end */ fell: string[];
+  /** how often a turn was taken back */ back: number;
+  /** begun anew */ anew: number;
+  /** who brought down the most, and how many */ most?: [id: string, n: number];
+  level: number;
+};
 export type Game = {
   v: 1;
   slot: number;
@@ -49,7 +71,31 @@ export type Game = {
   /** the last pages, as far as they have been read */ page?: number;
   /** who fell for good */ lost: string[];
   /** who has gone their own way for a while, with everything they have */ away: Unit[];
+  /** whose company is being played, where a story has two */ troop?: string;
+  /** and the other one, once it has set out */ other?: Half;
+  /** evenings in camp that nobody has spent yet */ evenings: number;
+  /** every battle that was won */ diary: Entry[];
+  /** in the battle that is going on: turns taken back, and how often it was begun again */ tries?: { id: string; back: number; anew: number };
 };
+/** the other company takes over: it sets out now if it hasn't been seen before */
+export function turnTo(g: Game, troop: string | undefined) {
+  if (!troop || !TROOPS[troop] || g.troop === troop) return;
+  const t = TROOPS[troop],
+    { units, gold, convoy } = g.co,
+    { at, last, fought, evenings } = g,
+    q = g.other ?? { units: t.units.map(hero), gold: t.gold, convoy: [], at: t.at, last: [], fought: [], evenings: 0 };
+  g.other = { units, gold, convoy, at, last, fought, evenings };
+  g.co.units = q.units;
+  g.co.gold = q.gold;
+  g.co.convoy = q.convoy;
+  g.at = q.at;
+  g.last = q.last;
+  g.fought = q.fought;
+  g.evenings = q.evenings;
+  g.troop = troop;
+}
+/** everybody there is, in either company or on their own way */
+export const everybody = (g: Game): Unit[] => [...g.co.units, ...g.away, ...(g.other?.units ?? [])];
 export const SLOTS = [1, 2, 3];
 const key = (n: number) => `${KEY}.save${n}.v1`; // book 0 is only for trials
 export const fresh = (slot: number, casual: boolean): Game => ({
@@ -68,6 +114,9 @@ export const fresh = (slot: number, casual: boolean): Game => ({
   last: [],
   fought: [],
   known: [],
+  evenings: 0,
+  diary: [],
+  ...(FIRST.troop && { troop: FIRST.troop }),
   next: { id: FIRST.battle, part: 'before', picked: null },
 });
 /** puts a kept game right, whatever version wrote it; nothing at all = it can't be read */
@@ -88,6 +137,27 @@ export function repair(q: unknown, slot: number): Game | null {
     rested(u); // older versions kept what was left of somebody's last turn
   }
   out.co.convoy = things(out.co.convoy);
+  if (out.troop && !TROOPS[out.troop]) out.troop = FIRST.troop;
+  if (out.other !== undefined) {
+    const q: Half = { ...out.other };
+    if (!PLACES.some((p) => p.id === q.at)) q.at = FIRST.at;
+    for (const [k, v] of Object.entries({ units: [], convoy: [], last: [], fought: [] })) if (!Array.isArray(q[k as 'last'])) q[k as 'last'] = v;
+    for (const k of ['gold', 'evenings'] as const) if (!(Number.isFinite(q[k]) && q[k] >= 0)) q[k] = 0;
+    q.units = q.units.filter((u) => u && CLASSES[u.cls] && !out.co.units.some((v) => v.id === u.id));
+    for (const u of q.units) {
+      person(u);
+      joined(u);
+      rested(u);
+    }
+    q.convoy = things(q.convoy);
+    if (out.troop && q.units.some((u) => u.lead)) {
+      heirloom(q.units, q.convoy);
+      out.other = q;
+    } else delete out.other;
+  }
+  if (!(Number.isInteger(out.evenings) && out.evenings >= 0)) out.evenings = 0;
+  out.diary = out.diary.filter((e) => e && BATTLES[e.id] && Array.isArray(e.went) && Array.isArray(e.fell) && Number.isFinite(e.turns));
+  if (out.tries && !(Number.isInteger(out.tries.back) && Number.isInteger(out.tries.anew))) delete out.tries;
   out.done = out.done.filter((d) => BATTLES[d]);
   if (!PLACES.some((p) => p.id === out.at)) out.at = FIRST.at;
   if (!out.co.units.some((u) => u.lead)) return null;
@@ -444,7 +514,7 @@ export function told(g: Game, /** on the field, and not in the scene before it *
     hurt = g.lost.filter((id) => CAST[id]?.plot),
     // struck down by the company before they could come along
     fell = (id: string) => !CAST[id]!.plot && saw.some((q) => q.endsWith(`fell:${id}`)),
-    met = (id: string) => g.lost.includes(id) || [...g.co.units, ...g.away].some((u) => u.id === id);
+    met = (id: string) => g.lost.includes(id) || everybody(g).some((u) => u.id === id);
   return [
     [
       ...[...g.co.units, ...(back ? g.away : [])].map((u) => u.id),
@@ -457,7 +527,7 @@ export function told(g: Game, /** on the field, and not in the scene before it *
       ...hurt.map((id) => `hurt:${id}`),
       ...(g.next ? convinced(g, g.next.id).map((id) => `comes:${id}`) : []),
     ],
-    [...g.lost.filter((id) => !hurt.includes(id)), ...(back ? [] : g.away.map((u) => u.id))],
+    [...g.lost.filter((id) => !hurt.includes(id)), ...(back ? [] : g.away.map((u) => u.id)), ...(g.other?.units.map((u) => u.id) ?? [])],
   ];
 }
 /** those who come along after a battle only if the company has given them a reason to (`Place.trusts`) */
@@ -474,7 +544,13 @@ export const ways = (g: Game): Place[] => {
   const missing = [...g.lost, ...g.away.map((u) => u.id)];
   const now = nextOf(g.done);
   if (now?.now) return [now];
-  return PLACES.filter((p) => open(p, g.done, missing) && latest(p, g.done, missing) === p);
+  const land = g.troop && landOf(g.troop, g.done);
+  return PLACES.filter(
+    (p) =>
+      open(p, g.done, missing) &&
+      latest(p, g.done, missing) === p &&
+      (!land || p === now || (p.land === land && (!p.troop || p.troop === g.troop || g.done.includes(p.battle!)))),
+  );
 };
 /** a battle begins as this game has it: with those who are there, and in the tower without what has been taken from a floor before */
 export function enter(g: Game, id: string, picked: string[] | null, seed: number): Battle {
@@ -492,6 +568,23 @@ export const lately = (g: Game): string[] => {
     l = here(g.fought);
   return l.length ? l : here(g.last);
 };
+/** what the diary says about a battle */
+function entry(g: Game, b: Battle): Entry {
+  const ours = b.units.filter((u) => u.side === 'player'),
+    most = Object.entries(b.felled ?? {}).sort((p, q) => q[1] - p[1])[0],
+    lv = ours.map((u) => u.level),
+    t = g.tries?.id === b.id ? g.tries : undefined;
+  return {
+    id: b.id,
+    turns: b.turn,
+    went: ours.map((u) => u.id),
+    fell: ours.filter((u) => u.hp <= 0).map((u) => u.id),
+    back: t?.back ?? 0,
+    anew: t?.anew ?? 0,
+    ...(most && { most }),
+    level: Math.round((lv.reduce((p, q) => p + q, 0) / Math.max(1, lv.length)) * 10) / 10,
+  };
+}
 /** a battle is over: who comes home, and with what */
 export function homecoming(g: Game, b: Battle): { fell: string[]; came: string[]; practiced: [id: string, level: number][] } {
   const co = g.co,
@@ -499,7 +592,7 @@ export function homecoming(g: Game, b: Battle): { fell: string[]; came: string[]
     before = new Set(co.units.map((u) => u.id)),
     fell: string[] = [],
     came: string[] = [],
-    casual = co.casual || !!BATTLES[b.id]!.friendly,
+    casual = co.casual || !!BATTLES[b.id]!.friendly || !!BATTLES[b.id]!.blunt,
     sure = new Set(promised(b.id).filter((id) => !before.has(id)));
   const tale = !!BATTLES[b.id]!.guests; // it was only told: nobody of the company was in it
   for (const u of b.units) {
@@ -567,6 +660,10 @@ export function homecoming(g: Game, b: Battle): { fell: string[]; came: string[]
   // (whose a thing was, or that it could be won, belongs to the battle)
   for (const l of [co.convoy, ...co.units.map((u) => u.items)]) l.splice(0, l.length, ...l.map(({ id, uses }) => ({ id, uses })));
   if (extra) g.seen.push(`all:${b.id}`);
+  if (!again) {
+    if (BOOK.evenings) g.evenings = Math.min(MOST_EVENINGS, g.evenings + 1);
+    g.diary.push(entry(g, b));
+  }
   // (a chest in the tower that nobody has opened is still full the next time)
   if (b.rule) g.seen.push(...Object.keys(BATTLES[b.id]!.chests ?? {}).flatMap((at) => (b.flags[`took:${at}`] ? [`took:${b.id}:${at}`] : [])));
   // `kept` = this version wrote down how it went; without it a later scene can't know (`if saw:c8:kept`)

@@ -1,12 +1,17 @@
 /** What can be read again at any time: how things work, what was said, the story so far. */
+import { leadName } from '../story/lead.ts';
 import type { App } from '../game/app.ts';
 import type { Game } from '../game/save.ts';
 import { said } from '../game/said.ts';
 import { nameOf } from '../story/people.ts';
 import { afterPages } from './after.ts';
 import { last } from '../story/route.ts';
+import { known as met, playing } from '../story/who.ts';
+import { whoPage } from './who.ts';
+import { diaryPage } from './diary.ts';
 import { recap } from '../story/recap.ts';
 import { sign } from '../art/icons.ts';
+import { BOOK } from '../rules/book.ts';
 import { again, known, LESSONS, wheel } from './teach.ts';
 import { button, el, quotes, spoken, type Kid } from './dom.ts';
 import { sheet } from './pages.ts';
@@ -55,14 +60,16 @@ export const TOPICS: Topic[] = [
   {
     id: 'near',
     sign: 'support',
-    title: 'The banner and friends',
+    title: 'Near each other',
     text: () => [
-      p('Whoever stands within two tiles of Tamsin has 10 more Hit and 5 more Avoid.'),
+      p(`Whoever stands within two tiles of ${leadName()} has 10 more Hit and 5 more Avoid.`),
       p(
         'Friends within three tiles help each other as well: 5 more Hit and 5 more Avoid for each rank, and some Crit. From rank B on they also hit harder and take less damage.',
       ),
       p(
-        'People grow close when they fight side by side, end their turns next to each other, or heal each other. Going into the same battle helps a little, too.',
+        BOOK.evenings
+          ? 'After a battle two people spend the evening in camp together. You choose who, and that is how they become friends.'
+          : 'People grow close when they fight side by side, end their turns next to each other, or heal each other. Going into the same battle helps a little, too.',
       ),
     ],
   },
@@ -72,12 +79,22 @@ export const TOPICS: Topic[] = [
     title: 'Experience and promotion',
     text: () => [
       p('A new level takes 100 experience. The stronger the foe, the more there is to learn, and whoever strikes the last blow learns the most.'),
-      p('Somebody of level 10 or higher can be promoted with a ', b("Knight's Crest"), '. They get stronger at once, and begin again at level 1.'),
-      p('Nobody gets past level 20 in the same class. Tamsin has no use for a crest, so what she learns at level 20 is saved up for her and counts later.'),
-      p('After a promotion people learn less than half as fast, so those who joined late can still catch up.'),
-      p(
-        'From chapter 10 on, foes are somewhat better when your company is far ahead of the story, for example after many side battles. How far is told by your eight strongest people, also by those who stay at home. The page before a battle says how much better the foes are. From chapter 13 on, many leaders have up to three more defense and resistance on top of that, and some have a second notch.',
-      ),
+      ...(BOOK.long
+        ? [
+            p('A promotion makes somebody stronger at once. They keep their level and go on learning as before. Nobody gets past level 40.'),
+            p('Whoever stays far behind the others while they fight practices in the meantime, so nobody is left behind for good.'),
+            p('Foes are somewhat better when your company is far ahead of the story. The page before a battle says how much.'),
+          ]
+        : [
+            p('Somebody of level 10 or higher can be promoted with a ', b("Knight's Crest"), '. They get stronger at once, and begin again at level 1.'),
+            p(
+              'Nobody gets past level 20 in the same class. The one who leads has no use for a crest, so what they learn at level 20 is saved up and counts later.',
+            ),
+            p('After a promotion people learn less than half as fast, so those who joined late can still catch up.'),
+            p(
+              'From chapter 10 on, foes are somewhat better when your company is far ahead of the story, for example after many side battles. How far is told by your eight strongest people, also by those who stay at home. The page before a battle says how much better the foes are. From chapter 13 on, many leaders have up to three more defense and resistance on top of that, and some have a second notch.',
+            ),
+          ]),
     ],
   },
   {
@@ -85,7 +102,7 @@ export const TOPICS: Topic[] = [
     sign: 'fight',
     title: 'Leaders with a notch',
     text: () => [
-      p('From chapter 13 on, the health bar of some leaders has a notch in it, or two. No blow takes more than down to the next notch, however hard it is.'),
+      p('The health bar of some leaders has a notch in it, or two. No blow takes more than down to the next notch, however hard it is.'),
       p(
         'The fight ends there, and the leader answers at once: they fall back, trade places with one of their own, call others to their side, or raise their guard.',
       ),
@@ -172,13 +189,16 @@ export function recapPage(app: App, g: Game, back: () => void = () => {}) {
     foot: [button('What was said', () => saidPage(app), { id: 'said2' }), button('Go on', () => page.end(), { class: 'main', id: 'goon' })],
   });
 }
-/** the three of them, as they stand in both menus */
+const known2 = () => (playing.g ? met(playing.g) : []);
+/** as they stand in both menus */
 export const readKeys = (app: App, g: Game | null) =>
   el(
     'div',
     'keys three',
     button([sign('visit'), 'Help'], () => helpPage(app), { id: 'help' }),
     button([sign('talk'), 'What was said'], () => saidPage(app), { id: 'said' }),
+    known2().length ? button('Who is who', () => whoPage(app, playing.g!), { id: 'who' }) : (null as never),
+    g?.diary.length ? button('Battle diary', () => diaryPage(app, g), { id: 'diary' }) : (null as never),
     g && recap(g) ? button('Story so far', () => recapPage(app, g), { id: 'recap' }) : (null as never),
     g?.done.includes(last()!) ? button('What became of them', () => afterPages(app, g), { id: 'after' }) : (null as never),
   );
