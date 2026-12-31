@@ -67,6 +67,11 @@ Every blow is worked out by itself. So two blows of 9 that are halved do 5 and 5
 
 *Test:* in fields put together by chance, with and without a wall with one gap in it, the foes' turn is really played, and nobody ever loses more than the number said. The tiles come from the game, never from the test. (`trials/` has points 1, 2 and 5; the critical hits in 2 and the ground in 3 come with the real game, each with a field on which it decides.)
 
+*What was found last (Jarvis and Fable, 2026-12-30), a test each when the number is built for the real game, or a sentence that the thing isn't taken over from Banneret:*
+- Whatever makes a foe stronger at the beginning of its turn is in the number already (in Banneret: the one who is left of two who always fought together).
+- A floor on which standing beside a friend halves a blow, together with a weapon that is stronger beside its other half: both are tried, alone and side by side, and the worse one counts.
+- Who moves first among the foes is asked of the one function that also moves them (`inOrder`), since whoever goes first leaves a tile.
+
 ## Words that changed
 
 Nine cards say it more exactly now. The rules behind them are the ones that were agreed.

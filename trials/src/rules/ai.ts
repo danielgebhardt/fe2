@@ -400,12 +400,13 @@ export function think(b: Battle, u: Unit): Order {
 /** the tiles a unit could get to in its next turn: twice as far for somebody who has been paid, and also where one of its own stands who moves before it and may make room */
 export function ground(b: Battle, u: Unit): Reach {
   if (u.ai === 'hold' || u.ai === 'none') return new Map([[key(b, u.x, u.y), { cost: 0, from: null }]]);
-  const leaves = b.units
+  const line = inOrder(b),
+    leaves = line
       .slice(
         0,
         Math.max(
           0,
-          b.units.findIndex((v) => v.id === u.id),
+          line.findIndex((v) => v.id === u.id),
         ),
       )
       .filter((v) => v.hp > 0 && !v.carriedBy && v.side === u.side && v.ai !== 'hold' && v.ai !== 'none' && !asleep(v)),

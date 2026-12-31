@@ -70,8 +70,9 @@ for (const [w, h] of [
       await adv(0.3);
     },
     open = async () => {
-      await p.goto(`${HOME}/`);
-      await p.waitForFunction('window.__bn?.ready');
+      // (a busy machine needs longer for the page than for anything that is tapped on it)
+      await p.goto(`${HOME}/`, { timeout: 30000 });
+      await p.waitForFunction('window.__bn?.ready', undefined, { timeout: 30000 });
       await adv(0.3);
     };
   await open();

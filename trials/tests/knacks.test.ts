@@ -372,6 +372,20 @@ describe('18: the first attack does half', () => {
     u(one.b, ALMA).hp = 0;
     expect(twice.n).toBe(2 * harm(one.b, one.me).n);
   });
+  it('what can hit somebody knows who of the foes moves first and leaves a tile for the others', () => {
+    // one tile to shoot from, and somebody who comes to carry people off stands on it, later in the list and first to move
+    const { b, r, f, g } = field(),
+      first = b.units.indexOf(f) < b.units.indexOf(g) ? f : g,
+      last = first === f ? g : f;
+    b.rows = b.rows.map((row, y) => (y >= 6 && y <= 8 ? '#'.repeat(5) + '.' + '#'.repeat(row.length - 6) : '.'.repeat(row.length)));
+    put(r, 5, 8);
+    put(last, 5, 7);
+    put(first, 5, 5);
+    last.ai = 'grab';
+    expect(menace(b, first).from).toContain(key(b, 5, 7));
+    last.ai = undefined;
+    expect(menace(b, first).from).not.toContain(key(b, 5, 7));
+  });
   it('nobody ever loses more in the foes’ turn than what can hit them, wherever everybody stands', () => {
     let hits = 0,
       through = 0,
