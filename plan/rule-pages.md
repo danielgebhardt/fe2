@@ -60,11 +60,12 @@ Every blow is worked out by itself. So two blows of 9 that are halved do 5 and 5
 **"What can hit me here?"**
 
 1. It adds up every foe who could strike here in its next turn, each with the strongest attack it really has: from a tile it can stand on, with a weapon that reaches from there, and with no more blows than the weapon has left. Every blow lands and none is critical. Whoever acts twice counts twice.
-2. **What protects somebody counts only as long as it can't fall.** That is one principle for everything of ours: a friend who stands in the way, a holder of 6 who stops foes, a holder of 12 beside you, and friends whose friendship makes you harder to hurt. If this same count says that they could fall in this turn, the number is worked out as if they weren't there, and that is asked again until nothing changes. A foe doesn't use a gap that only it could have made, unless it acts twice.
-3. So it is a bound: often more than what happens, never less. The foes' pink tiles show the ways as they are now, so somebody can stand on a tile without pink and still have a number.
-4. **Foes who have rules** walk with them, so 1, 2 and 9 are in their tiles already. What has to be used on purpose (5, 7, 8, or letting somebody act again) the game's side never uses.
+2. **What protects somebody counts only as long as it can't fall.** That is one principle for everything of ours: a friend who stands in the way, a holder of 6 who stops foes, a holder of 12 beside you, and friends whose friendship makes you harder to hurt. If this same count says that they could fall in this turn, the number is worked out as if they weren't there, and that is asked again until nothing changes. A foe doesn't use a gap that only it could have made, unless it acts twice. When it is asked whether somebody of ours could fall, a foe with any chance of a critical hit counts three times: the sign for critical hits is about foes who can strike *you*, and nobody would see that one of them can open the way.
+3. **The ground is taken as it will be when the foes move,** not as it is while you think: what the game shows beforehand (water, a floor that goes, a gate whose plate somebody is about to leave) has happened by then.
+4. So it is a bound: often more than what happens, never less. The foes' pink tiles show the ways as they are now, so somebody can stand on a tile without pink and still have a number.
+5. **Foes who have rules** walk with them, so 1, 2 and 9 are in their tiles already. What has to be used on purpose (5, 7, 8, or letting somebody act again) the game's side never uses.
 
-*Test:* in fields put together by chance, with and without a wall with one gap in it, the foes' turn is really played, and nobody ever loses more than the number said. The tiles come from the game, never from the test.
+*Test:* in fields put together by chance, with and without a wall with one gap in it, the foes' turn is really played, and nobody ever loses more than the number said. The tiles come from the game, never from the test. (`trials/` has points 1, 2 and 5; the critical hits in 2 and the ground in 3 come with the real game, each with a field on which it decides.)
 
 ## Words that changed
 
