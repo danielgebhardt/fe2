@@ -453,8 +453,9 @@ export const threat = (b: Battle, u: Unit): Set<number> => menace(b, u).t;
  * Whoever has rule 18 takes one of these attacks at half, and nobody knows which: the one that loses the least by it. So each foe is asked twice, as the first one and as a later one, and may use another tile and weapon each time.
  */
 export function peril(b: Battle, all: Menace[], u: Unit, x = u.x, y = u.y): { n: number; by: number } {
-  const later: Unit = { ...u, x, y, braced: b.turn },
-    first: Unit = { ...u, x, y },
+  const at: Unit = { ...u, x, y },
+    // (rule 18 has been used up by the time all but one of them come)
+    later: Battle = { ...b, used: { ...b.used, [u.id]: b.turn } },
     W = b.rows[0]!.length;
   let n = 0,
     by = 0,
@@ -466,7 +467,7 @@ export function peril(b: Battle, all: Menace[], u: Unit, x = u.x, y = u.y): { n:
     by++;
     const far = new Set(from.map((k) => Math.abs((k % W) - x) + Math.abs(Math.floor(k / W) - y))),
       mates = b.units.filter((q) => q.id !== f.id && q.id !== u.id && q.hp > 0 && !q.carriedBy && !foes(f, q)),
-      worst = (at: Unit) => {
+      worst = (then: Battle) => {
         let most = 0;
         for (const w of weapons(f)) {
           const i = item(w);
@@ -474,7 +475,7 @@ export function peril(b: Battle, all: Menace[], u: Unit, x = u.x, y = u.y): { n:
             if (!far.has(d)) continue;
             // nothing but the distance decides from here on: everybody who helps this foe stands with them, and only the other half of a pair right beside them
             const units = [at, f, ...mates.map((q) => ({ ...q, x, y: y + d + (i.pair && q.items.some((c) => c.id === i.pair) ? 1 : 0) }))],
-              o = forecast({ ...b, units }, f, w, at, x, y + d).a;
+              o = forecast({ ...then, units }, f, w, at, x, y + d).a;
             if (o.hit > 0) most = Math.max(most, o.dmg * landing(o));
           }
         }
@@ -483,7 +484,7 @@ export function peril(b: Battle, all: Menace[], u: Unit, x = u.x, y = u.y): { n:
     const most = worst(later);
     // (whoever has been paid acts twice, and can strike twice)
     n += most * (f.paid || rich.has(f.id) ? 2 : 1);
-    if (most > 0 && braced(b, first)) least = Math.min(least, most - worst(first));
+    if (most > 0 && braced(b, at)) least = Math.min(least, most - worst(b));
   }
   return { n: least < Infinity ? n - least : n, by };
 }

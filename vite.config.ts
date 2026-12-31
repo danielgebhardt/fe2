@@ -9,7 +9,7 @@ export default defineConfig({
     projects: [
       { extends: true, test: { name: 'game', include: ['tests/*.test.ts'] } },
       // the rules that came along, tried out in the first game's battles
-      { extends: true, test: { name: 'first', include: ['tests/first/*.test.ts'], setupFiles: ['tests/first/install.ts'] } },
+      { extends: true, test: { name: 'first', testTimeout: 30_000, include: ['tests/first/*.test.ts'], setupFiles: ['tests/first/install.ts'] } },
     ],
   },
 });

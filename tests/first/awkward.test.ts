@@ -83,8 +83,6 @@ describe('every company in every battle', () => {
             ai: 'hold',
             sight: 3,
             hp: 1,
-            braced: 3,
-            swapped: 3,
           } satisfies Partial<Unit>);
         const people = [...g.co.units, ...g.away].map((u) => u.id),
           // (nobody of the company is in a tale, and nothing that happens in it reaches the one at home)

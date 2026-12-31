@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { begin, byId, canPlay, fight, forecast, heals, key, landing, movement, pair, pipe, reach, rescue, verdict, weapons } from '../../src/rules/battle.ts';
 import { harm, menace, peril } from '../../src/rules/ai.ts';
-import { cost, helped, KNACKS, mayRide, partners, swapPlaces, unswapped, worn, type Knack } from '../../src/rules/knacks.ts';
+import { cost, helped, KNACKS, mayRide, partners, swapPlaces, unswapped, usedUp, type Knack } from '../../src/rules/knacks.ts';
 import { start } from '../../src/rules/setup.ts';
 import type { Battle, Unit } from '../../src/rules/types.ts';
 import { TRIALS } from './story/trials.ts';
@@ -175,16 +175,16 @@ describe('18: the first attack does half', () => {
     expect(hit(f)).toMatchObject({ why: 'half', dmg: Math.ceil(whole / 2) });
     b.phase = 'enemy';
     expect(hit(f)).toMatchObject({ why: 'half', dmg: Math.ceil(whole / 2) });
-    expect(worn(b, r)).toBe(false);
+    expect(usedUp(b, r)).toBe(false);
     const was = r.hp,
       o = fight(b, f, weapons(f)[0]!, r);
     expect(o.halved).toBe(true);
     for (const x of o.blows) if (x.by === 'a' && x.hit && !x.crit) expect(x.dmg).toBe(Math.ceil(whole / 2));
     expect(was - r.hp).toBeLessThanOrEqual(whole * 2);
-    expect(worn(b, r)).toBe(true);
+    expect(usedUp(b, r)).toBe(true);
     if (g.hp > 0) expect(hit(g).why).toBeUndefined();
     b.turn++;
-    expect(worn(b, r)).toBe(false);
+    expect(usedUp(b, r)).toBe(false);
     if (g.hp > 0) expect(hit(g).why).toBe('half');
   });
   it('holds for a foe who has it in the same way: once in each turn of the company, whoever comes first', () => {
@@ -198,32 +198,32 @@ describe('18: the first attack does half', () => {
       plain = forecast(b, r, weapons(r)[0]!, { ...f, knack: undefined }).a.dmg;
     expect(hit(r)).toMatchObject({ why: 'half', dmg: Math.ceil(plain / 2) });
     expect(fight(b, r, weapons(r)[0]!, f).halved).toBe(true);
-    expect([worn(b, f), hit(i).why]).toEqual([true, undefined]);
+    expect([usedUp(b, f), hit(i).why]).toEqual([true, undefined]);
     // (when f attacks in between, nothing of it is used or given back)
     b.phase = 'enemy';
     fight(b, f, weapons(f)[0]!, r);
-    expect(worn(b, f)).toBe(true);
+    expect(usedUp(b, f)).toBe(true);
     b.turn++;
     begin(b, 'player');
-    expect([worn(b, f), hit(i).why]).toEqual([false, 'half']);
+    expect([usedUp(b, f), hit(i).why]).toEqual([false, 'half']);
   });
   /** what the foes could really do on this field, tried out: each from every tile it can stand on with everything it carries, one of them as the first */
   const tried = (b: Battle, all: Unit[], r: Unit) => {
     const W = b.rows[0]!.length,
       most = all.map((f) => {
         const { from } = menace(b, f),
-          of = (at: Unit) =>
+          of = (then: Battle) =>
             Math.max(
               0,
               ...from.flatMap((k) =>
                 weapons(f).map((w) => {
                   const [x, y] = [k % W, Math.floor(k / W)],
-                    o = forecast(b, f, w, at, x, y).a;
+                    o = forecast(then, f, w, r, x, y).a;
                   return o.hit > 0 ? o.dmg * landing(o) : 0;
                 }),
               ),
             );
-        return { later: of({ ...r, braced: b.turn }), first: of(r) };
+        return { later: of({ ...b, used: { ...b.used, [r.id]: b.turn } }), first: of(b) };
       }),
       sum = most.reduce((n, q) => n + q.later, 0),
       can = most.filter((q) => q.later > 0);
@@ -465,7 +465,7 @@ describe('18: the first attack does half', () => {
         const o = forecast(q.b, q.f, weapons(q.f)[0]!, q.r).a,
           out = fight(q.b, q.f, weapons(q.f)[0]!, q.r);
         expect([!!o.spends, o.why === 'half'], name).toEqual([used, half]);
-        expect([worn(q.b, q.r), !!out.halved], name).toEqual([used, half]);
+        expect([usedUp(q.b, q.r), !!out.halved], name).toEqual([used, half]);
         // whoever comes next finds it as the first one has left it
         const next = forecast(q.b, q.g, weapons(q.g)[0]!, Object.assign(q.r, { guarded: undefined })).a;
         if (next.dmg > 0 && next.hit > 0) expect(next.why === 'half', name).toBe(!used);
@@ -487,7 +487,7 @@ describe('18: the first attack does half', () => {
     r.stats.def = 60;
     expect(forecast(b, f, weapons(f)[0]!, r).a.why).toBeUndefined();
     fight(b, f, weapons(f)[0]!, r);
-    expect(r.braced).toBeUndefined();
+    expect(usedUp(b, r)).toBe(false);
   });
 });
 describe('the battle', () => {
@@ -530,7 +530,7 @@ describe('the battle', () => {
         }
         const t = b.turn,
           over = verdict(b) ?? rest(b);
-        if (u(b, ROLF).braced === t) came.half = (came.half ?? 0) + 1;
+        if (b.used?.[ROLF] === t) came.half = (came.half ?? 0) + 1;
         if (over) break;
       }
     }

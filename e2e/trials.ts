@@ -126,7 +126,7 @@ const gist = (b: Battle) =>
     b.out ?? {},
     b.units
       .filter((u) => u.hp > 0)
-      .map((u) => [u.id, u.x, u.y, u.hp, !!u.done, u.carries ?? '', u.carriedBy ?? '', !!u.roused, u.exp, u.braced ?? 0, u.items.map((i) => i.uses)]),
+      .map((u) => [u.id, u.x, u.y, u.hp, !!u.done, u.carries ?? '', u.carriedBy ?? '', !!u.roused, u.exp, b.used?.[u.id] ?? 0, u.items.map((i) => i.uses)]),
   ]);
 /** every button at the foot of the screen can be seen whole */
 const whole = async (what: string, page = false) => {

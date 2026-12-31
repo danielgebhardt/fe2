@@ -64,7 +64,7 @@ for (const [w, h] of [
     /** the five and one foe, wherever they are wanted */
     set = async (s: string) => {
       await js(
-        `(() => { const b = ${F}.b, put = (id, x, y, o = {}) => Object.assign(b.units.find((u) => u.id === id), { x, y, done: false, spent: 0, past: undefined, swapped: undefined, ...o }), foes = b.units.filter((u) => u.side === 'enemy'); foes.forEach((u, i) => { u.x = i; u.y = 0; }); const foe = foes.find((u) => u.cls === 'fighter'); ${s}; ${F}.view.sync(b.units); for (const u of b.units) ${F}.view.pieces.get(u.id)?.place(u.x, u.y); ${F}.idle(); ${F}.keep(b); })()`,
+        `(() => { const b = ${F}.b; b.used = {}; const put = (id, x, y, o = {}) => Object.assign(b.units.find((u) => u.id === id), { x, y, done: false, spent: 0, past: undefined, ...o }), foes = b.units.filter((u) => u.side === 'enemy'); foes.forEach((u, i) => { u.x = i; u.y = 0; }); const foe = foes.find((u) => u.cls === 'fighter'); ${s}; ${F}.view.sync(b.units); for (const u of b.units) ${F}.view.pieces.get(u.id)?.place(u.x, u.y); ${F}.idle(); ${F}.keep(b); })()`,
       );
       await adv(0.3);
     },
@@ -145,10 +145,7 @@ for (const [w, h] of [
   await js(`${F}.leave('title')`);
   await adv(1);
   must((await kept('x5b')) === '5,11' && (await kept('x5a')) === '5,8', 'leaving in the middle undoes the swap and the walk');
-  must(
-    await js(`JSON.parse(localStorage['fe2game.trials.v1']).battle.units.find((u) => u.id === 'x5b').swapped === undefined`),
-    'and leaves the swap of this turn to her',
-  );
+  must(await js(`JSON.parse(localStorage['fe2game.trials.v1']).battle.used?.x5b === undefined`), 'and leaves the swap of this turn to her');
   await p.locator('#continue').click({ force: true });
   await adv(1);
   await free();
@@ -196,9 +193,9 @@ for (const [w, h] of [
   let empty = false;
   for (let i = 0; i < 60 && (await js(`${F}.b.turn`)) === 1; i++) {
     await free().catch(() => 0);
-    if (await js(`${F}.b.units.find((u) => u.id === 'x5a').braced === 1`)) empty = true;
+    if (await js(`${F}.b.used?.x5a === 1`)) empty = true;
   }
-  must(empty || (await js(`${F}.b.units.find((u) => u.id === 'x5a').braced === 1`)), 'the first attack has used it up');
+  must(empty || (await js(`${F}.b.used?.x5a === 1`)), 'the first attack has used it up');
   must((await js<string[]>('window.__said')).includes('Halved!'), 'and it was said over his head');
   await p.close();
 }

@@ -9,7 +9,7 @@ import { sfx } from '../audio/sfx.ts';
 import { play } from '../audio/music.ts';
 import { BATTLES, type Def, type Gift } from '../story/battles.ts';
 import * as R from '../rules/battle.ts';
-import { helped, mayRide, partners, swapPlaces, unswapped, worn } from '../rules/knacks.ts';
+import { handy, helped, mayRide, partners, sign as knackSign, swapPlaces, unswapped, usedUp, useUp } from '../rules/knacks.ts';
 import { ground, inOrder, think, threat, type Order } from '../rules/ai.ts';
 import { bars, call, carryBar, coming, flowName, heir, lasts, marked, pull, shift, smash, turns, type Sailed } from '../rules/ground.ts';
 import {
@@ -380,9 +380,9 @@ export class Fight implements Scene {
       if (tied.has(u.id) && !this.talkTo.has(u.id))
         badge('#5a1c34', tied.get(u.id)!, ['.........', '.##...##.', '.#.#.#.#.', '.##.#.##.', '...###...', '..#...#..', '.........'], 0, -9);
       if (this.talkTo.has(u.id)) badge('#fff6dc', '#3a2436', ['.........', '...#.#.#.', '.........', '  ..     '], 0, -6 - T);
-      // rule 18 beside the health: a full shield as long as the next attack does half, an empty one once that is used up
-      if (u.knack === 18 && !p.moving) {
-        const spent = worn(this.b, u);
+      // a rule that can be used once a turn, beside the health: a full shield as long as it is there, an empty one once it is used up
+      if (knackSign(this.b, u) && !p.moving) {
+        const spent = knackSign(this.b, u) === 'hollow';
         badge(
           '#14304a',
           spent ? '#5f7488' : '#fff2d8',
@@ -2373,7 +2373,7 @@ export class Fight implements Scene {
     if ((d as { ropes?: boolean }).ropes && u.side === 'player' && !u.carries)
       push('support', 'Rope', () => void this.lesson('rope').then(() => this.pullIn(ropes.map((r) => r.v))), ropes.length ? 'gold' : 'off');
     // (offered where nobody can swap, too: that is where somebody asks why)
-    if (u.knack === 5 && u.swapped !== b.turn && !this.left) {
+    if (u.knack === 5 && !usedUp(b, u) && !this.left) {
       const l = partners(b, u);
       push('swap', 'Swap places', () => void this.lesson('swap').then(() => this.swap(l)), l.length ? 'gold' : 'off');
     }
@@ -3204,13 +3204,19 @@ export class Fight implements Scene {
     const u = this.plan!.u,
       b = this.b,
       v = R.byId(b, u.carries!)!,
-      own = facing(b, { ...v, x, y, carriedBy: undefined });
+      own = facing(b, { ...v, x, y, carriedBy: undefined }),
+      free = handy(b, u);
     this.panel();
     this.light(new Map());
     sfx('land');
     // put down beside the one they have come for: what they say to each other comes first, as with every talk
     const down = () => {
       R.drop(b, u, x, y);
+      if (free) {
+        useUp(b, u);
+        this.left = true;
+        return this.keep(b);
+      }
       helped(u);
       this.seal();
     };
@@ -3219,7 +3225,15 @@ export class Fight implements Scene {
     this.view.sync(b.units);
     this.top();
     if (own) await this.together(own, v);
+    if (free) return this.goOn();
     await this.after();
+  }
+  /** Rule 8: somebody was picked up or put down, and the deed is still to come. What was done counts at once, so the walk is over. */
+  private async goOn(): Promise<void> {
+    this.cover();
+    await this.swung();
+    if (await this.check()) return;
+    this.toMenu();
   }
   private async lift(list: Unit[]) {
     const u = this.plan!.u;
@@ -3256,6 +3270,13 @@ export class Fight implements Scene {
       this.top();
       if (R.verdict(this.b)) return void (await this.check());
       return this.toMenu();
+    }
+    if (handy(this.b, u)) {
+      useUp(this.b, u);
+      this.left = true;
+      this.keep(this.b);
+      this.top();
+      return this.goOn();
     }
     helped(u);
     await this.after();

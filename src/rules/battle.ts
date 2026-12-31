@@ -14,7 +14,7 @@ import { spares } from './ready.ts';
 import { BOOK, TOP } from './book.ts';
 import { joins } from './setup.ts';
 import { promised } from '../story/route.ts';
-import { braced, cost, fresh, THIRD } from './knacks.ts';
+import { braced, cost, evened, fresh, quick, slips, steady, tended, THIRD, uproots, useUp } from './knacks.ts';
 import { apart, count, freed, isTrial, judge, keepsOff, limit, lostBy, rouseThem } from './trials.ts';
 import {
   aloof,
@@ -105,6 +105,7 @@ export function reach(
     }
   // whoever comes near one of the corners has one step left (a way that is only planned doesn't stop there)
   const brake = o.steps === undefined ? grip(b, u, 'stop') : undefined,
+    past = slips(u),
     who = new Map<number, Unit>();
   for (const v of b.units) if (v.hp > 0 && !v.carriedBy) who.set(key(b, v.x, v.y), v);
   while (open.length) {
@@ -123,7 +124,7 @@ export function reach(
       if (!inside(b, nx, ny)) continue;
       const k = key(b, nx, ny),
         v = who.get(k);
-      if (v && foes(u, v) && !o.ignore) continue;
+      if (v && foes(u, v) && !o.ignore && !past) continue;
       const L = o.smash ? letter(b, nx, ny) : '',
         n = c + (L === 'B' ? 6 : L === 'b' ? 3 : cost(b, u, nx, ny)),
         nc = brake?.has(k) && !brake.has(key(b, x, y)) ? Math.max(n, max - 1) : n;
@@ -212,6 +213,7 @@ export type Odds = {
   /** the one who strikes gets back what the blow takes */ drain?: boolean;
   /** a personal rule has changed the damage: a third more, or half of it */ why?: 'third' | 'half';
   /** this attack uses up rule 18 of whoever is attacked, whatever else halves it */ spends?: true;
+  /** rule 19: their first blow comes before everything else */ quick?: true;
 };
 export type Forecast = { a: Odds; d: Odds; dist: number };
 /** what each half of a pair gains beside the other */
@@ -230,7 +232,7 @@ function odds(
   const i = w && item(w),
     vi = vw && item(vw),
     can = !!i && inRange(i, d),
-    tri = (b.rule === 'turned' ? -triangle(i, vi) || 0 : triangle(i, vi)) as -1 | 0 | 1,
+    tri = evened(u, v, (b.rule === 'turned' ? -triangle(i, vi) || 0 : triangle(i, vi)) as -1 | 0 | 1),
     much = b.rule === 'triple' ? tri * 3 : tri,
     eff = effective(i, v),
     as = speed(u, i),
@@ -239,7 +241,7 @@ function odds(
   const at = { x: ux, y: uy },
     h = aid(b, u, at.x, at.y),
     g = aid(b, v),
-    t = has(v, 'fly') ? { def: 0, avo: 0 } : terrain(b, v.x, v.y);
+    t = has(v, 'fly') || (first && uproots(u)) ? { def: 0, avo: 0 } : terrain(b, v.x, v.y);
   // the two halves of one weapon, side by side
   const both =
     !!i.pair && b.units.some((q) => q !== u && q.hp > 0 && !q.carriedBy && !foes(u, q) && dist(q, at) === 1 && q.items.some((c) => c.id === i.pair)) ? 1 : 0;
@@ -266,7 +268,7 @@ function odds(
     dmg: harmless ? 0 : half || brace ? Math.ceil(full / 2) : full,
     hit: chance,
     crit: Math.min(100, Math.max(0, crit)),
-    times: (as - vas >= 4 ? 2 : 1) * (i.brave ? 2 : 1),
+    times: (as - vas >= 4 && !steady(v) ? 2 : 1) * (i.brave ? 2 : 1),
     can,
     tri,
     eff,
@@ -309,6 +311,7 @@ export function forecast(b: Battle, a: Unit, w: Carried, d: Unit, x = a.x, y = a
   // on some floors of the tower nobody strikes back, and nobody of the company lifts a hand against people who only do as they are told, or for whom somebody has come
   if (b.rule === 'polite' || ((a.home || missed(b, a)) && d.side !== 'enemy'))
     Object.assign(D, { can: false, dmg: 0, hit: 0, crit: 0, times: 0, tri: 0, eff: false });
+  if (D.can && quick(b, d)) D.quick = true;
   return { a: A, d: D, dist: n };
 }
 /** the top floor: everybody may attack the host only once, and any more attacks do nothing */
@@ -417,6 +420,11 @@ export function strikes(f: Forecast): ('a' | 'd')[] {
     order.push('d');
     if (brave(f.d)) order.push('d');
   }
+  // (their first blow moves to the front, and all the others stay in their places)
+  if (f.d.quick) {
+    order.splice(order.indexOf('d'), 1);
+    order.unshift('d');
+  }
   return order;
 }
 export type Toll = {
@@ -481,7 +489,7 @@ export function fight(b: Battle, a: Unit, w: Carried, d: Unit): Fight {
       ranks: [],
     };
   const slept = asleep(d);
-  if (f.a.spends) d.braced = b.turn;
+  if (f.a.spends || f.d.quick) useUp(b, d);
   if (f.a.why === 'half') out.halved = true;
   const dw = f.d.can ? f.d.weapon : undefined;
   if (dw && d.items[0] !== dw) {
@@ -941,11 +949,6 @@ export function rested(u: Unit) {
   u.past = undefined;
   u.paid = undefined;
 }
-/** a battle is over, or a new one begins: the marks of what a personal rule has used up are numbers of turns, and turn 3 of this battle isn't turn 3 of the next */
-export function unused(u: Unit) {
-  u.braced = undefined;
-  u.swapped = undefined;
-}
 /** what every turn alone gives to one of two who have never fought alone */
 export const RAGE = { pow: 2, skl: 2, spd: 1, most: 5 };
 /** the one who is left of the two */
@@ -1033,8 +1036,10 @@ export function begin(b: Battle, side: Side): Dawn {
     u.guarded = undefined;
     if (rich.has(u.id)) u.paid = true;
     const t = terrain(b, u.x, u.y);
-    if (t.heal && b.rule !== 'bare' && u.hp < u.stats.hp && !u.carriedBy) {
-      const n = Math.min(u.stats.hp - u.hp, Math.max(1, Math.floor((u.stats.hp * t.heal) / 100)));
+    // (the ground or a surgeon beside them, whichever gives more, and never both)
+    const mends = Math.max(t.heal ? Math.max(1, Math.floor((u.stats.hp * t.heal) / 100)) : 0, tended(b, u));
+    if (mends && b.rule !== 'bare' && u.hp < u.stats.hp && !u.carriedBy) {
+      const n = Math.min(u.stats.hp - u.hp, mends);
       u.hp += n;
       out.push({ id: u.id, heal: n });
     }

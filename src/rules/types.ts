@@ -58,9 +58,7 @@ export type Unit = {
   fights?: number;
   mov?: number;
   bonus?: { stat: string; n: number }[];
-  /** a personal rule (`rules/knacks.ts`), and the turn on which rule 18 or rule 5 was used up */ knack?: Knack;
-  braced?: number;
-  swapped?: number;
+  /** a personal rule (`rules/knacks.ts`) */ knack?: Knack;
   /** which of two groups that can't tell who is who (`Def.smoke`) */ group?: number;
   /** has somebody beside them who shows them the way, and walks by themselves (goal `ferry`) */ roused?: boolean;
   /** has just been in the water, and does nothing in their next turn */ soaked?: boolean;
@@ -180,6 +178,7 @@ export type Battle = {
   /** how often the bell was rung, and which of their groups come sooner for it: number of the wave > turn */ rung?: number;
   early?: Record<number, number>;
   /** the others are finished, and the player's next turn has yet to begin (their report may still be on the screen) */ dawn?: boolean;
+  /** on which turn somebody used up their personal rule (`rules/knacks.ts`) */ used?: Record<string, number>;
   /** notices of this turn that haven't been read to the end yet (`game/due.ts`) */ untold?: string[];
   /** what the others' turn brought, told in one go before the company's next one */ report?: News[];
 };
