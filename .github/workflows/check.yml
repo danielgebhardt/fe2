@@ -22,6 +22,8 @@ jobs:
         env: { VITE_FIRST: 1 }
       - run: npx tsx tools/classic.ts
         env: { VITE_FIRST: 1 }
+      # whole games of this story with every loss accepted: nobody gets stuck
+      - run: npx tsx tools/classic.ts
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npx tsx e2e/phone.ts
