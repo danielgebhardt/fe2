@@ -53,6 +53,7 @@ function made(h: Hero): Unit {
     spent: 0,
     lead: h.lead,
     face: id,
+    ...(h.knack && { knack: h.knack }),
   };
 }
 let n = 0;

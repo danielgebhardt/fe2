@@ -15,6 +15,11 @@ export const TEAM: Record<string, Team> = {
   sworn: { main: 'slate', second: 'black', trim: 'crimson', cape: 'slate', metal: 'iron' },
   ally: { main: 'green', second: 'linen', trim: 'gold', cape: 'green', metal: 'steel' },
   player: { main: 'blue', second: 'cloth', trim: 'gold', cape: 'blue', metal: 'steel' },
+  coat: { main: 'crimson', second: 'black', trim: 'bronze', cape: 'crimson', metal: 'iron' },
+  fur: { main: 'slate', second: 'leather', trim: 'bronze', cape: 'hide', metal: 'iron' },
+  krag: { main: 'brick', second: 'linen', trim: 'leather', cape: 'brick', metal: 'iron' },
+  hunter: { main: 'olive', second: 'leather', trim: 'hide', cape: 'hide', metal: 'leather' },
+  volunteer: { main: 'yellow', second: 'linen', trim: 'crimson', cape: 'yellow', metal: 'bronze' },
   tourney: { main: 'orange', second: 'white', trim: 'gold', cape: 'orange', metal: 'steel' },
 };
 export const horse = (coat: Ramp, cloth: Ramp, trim: Ramp, mane: Ramp = 'hairblack', barding?: Ramp): Mount => ({
@@ -319,9 +324,22 @@ export function lookOf(u: Pick<Unit, 'id' | 'cls' | 'side' | 'sworn'> & Partial<
   // (somebody out of the crowd looks the same on the field and in the speech box)
   if (u.face?.startsWith('villager:')) {
     const own = villager(u.face).look,
-      main = ({ blue: 'blue', green: 'green', red: 'crimson' } as Record<string, Ramp>)[u.look ?? ''];
+      main = ({ blue: 'blue', green: 'green', red: 'crimson' } as Record<string, Ramp>)[u.look ?? ''],
+      team = TEAM[u.look ?? ''];
+    if (team)
+      return {
+        ...classLook(u.cls, team, seedOf(u.face)),
+        skin: own.skin,
+        hair: own.hair,
+        ...(own.female && { female: true, beard: 'none', style: own.style }),
+      };
     // (one of two groups: dressed for what they do, in the color of their own)
     return main ? { ...own, ...classLook(u.cls, { ...TEAM.player!, main, cape: main }, seedOf(u.id)), skin: own.skin, hair: own.hair, style: own.style } : own;
+  }
+  if (TEAM[u.look ?? '']) {
+    const L = classLook(u.cls, TEAM[u.look!]!, seedOf(u.id));
+    // (in furs, whoever they are)
+    return u.look === 'fur' ? { ...L, fur: 'hide', bare: false, ...(L.hat === 'band' && { hat: 'hood', hatRamp: 'hide' }) } : { ...L, bare: false };
   }
   const t = o.tourney
       ? 'tourney'

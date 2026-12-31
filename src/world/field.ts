@@ -301,11 +301,12 @@ export class Groundwork {
           if (c === '}') N.sledge(m, x, y, up(x + 0.5, y + 0.5));
           else if ('9(>'.includes(c)) {
             // one building over a whole field of tiles
-            if (g.at(x - 1, y) !== c && g.at(x, y - 1) !== c) {
+            const there = (i: number, j: number) => map.rows[j]?.[i] === c; // (at the edge the ground goes on as it was, the building doesn't)
+            if (!there(x - 1, y) && !there(x, y - 1)) {
               let w = 1,
                 h = 1;
-              while (x + w < g.w && g.at(x + w, y) === c) w++;
-              while (y + h < g.h && g.at(x, y + h) === c) h++;
+              while (there(x + w, y)) w++;
+              while (there(x, y + h)) h++;
               const at = up(x + w / 2, y + h / 2);
               if (c === '9') N.loft(m, x, y, w, h, at);
               else if (c === '(') N.longhouse(m, x, y, w, h, at, (i, j) => !!map.seen?.has(`${i},${j}`), this.smoke, this.lamps, k.snow);

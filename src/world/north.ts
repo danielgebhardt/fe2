@@ -278,7 +278,7 @@ export function longhouse(
     W = w - 0.3,
     Z = h * D - 0.34,
     zf = z + Z / 2,
-    H = 0.62,
+    H = 0.84,
     rise = 0.62 + h * 0.1;
   m.box(x, y - 0.1, z, W + 0.1, 0.2, Z + 0.1, { ramp: 'stone', pat: 'masonry', id });
   m.box(x, y, z, W, H, Z, { ramp: 'timber', pat: 'planks', tone: 0.2, id });
@@ -295,7 +295,20 @@ export function longhouse(
       [s, 0, 0],
     );
   gable(m, x, y + H, z, W, Z, rise, 'thatch', id + 1, { over: 0.16, thick: 0.09, pat: 'thatch' });
-  if (snow) snowed(m, x, y + H, z, W, Z, rise, id + 1);
+  // snow that has slid off here and stayed there, thick at the ridge and ragged toward the eaves
+  if (snow)
+    for (const q of [-1, 1]) {
+      const n = Math.max(4, Math.round(w * 2.4)),
+        at = (i: number) => x - W / 2 + (i / n) * W,
+        low = (i: number) => 0.36 + hash2(i, q + 5, tx + 3) * 0.5,
+        p = (i: number, t: number): V3 => [at(i), y + H + rise * (1 - t) + 0.13, z + q * (Z / 2) * t];
+      for (let i = 0; i < n; i++) {
+        const a = low(i),
+          b = low(i + 1),
+          l: V3[] = [p(i, 0), p(i + 1, 0), p(i + 1, b), [(at(i) + at(i + 1)) / 2, ...(p(i, Math.max(a, b) + 0.06).slice(1) as [number, number])], p(i, a)];
+        m.face(q > 0 ? l : l.reverse(), { ramp: 'snow', tone: 0.9 + hash2(i, 7, q) * 0.5, id: id + 3 }, undefined, [0, 0.8, q * 0.5]);
+      }
+    }
   // carved beams that cross over both ends of the roof
   for (const s of [-1, 1])
     for (const q of [-1, 1])
@@ -311,13 +324,13 @@ export function longhouse(
     const wx = tx + i + 0.5;
     if (i === mid) {
       const q = newId();
-      m.box(wx, y - 0.02, zf + 0.01, 0.46, 0.54, 0.05, { ramp: 'wood', tone: 0.6, id: q });
-      m.box(wx, y - 0.01, zf + 0.03, 0.36, 0.48, 0.03, { ramp: 'timber', pat: 'planks', tone: -0.4, id: q });
+      m.box(wx, y - 0.02, zf + 0.01, 0.52, 0.72, 0.05, { ramp: 'wood', tone: 0.6, id: q });
+      m.box(wx, y - 0.01, zf + 0.03, 0.4, 0.65, 0.03, { ramp: 'timber', pat: 'planks', tone: -0.4, id: q });
       continue;
     }
     const on = lit(tx + i, ty + h - 1);
-    m.box(wx, y + 0.22, zf + 0.004, 0.3, 0.24, 0.05, { ramp: 'wood', tone: 0.5, id });
-    m.box(wx, y + 0.255, zf + 0.012, 0.23, 0.17, 0.05, on ? { ramp: 'glow', pat: 'glow', tone: 0.6, id } : { ramp: 'black', tone: -0.6, id });
+    m.box(wx, y + 0.24, zf + 0.004, 0.36, 0.36, 0.05, { ramp: 'wood', tone: 0.5, id });
+    m.box(wx, y + 0.28, zf + 0.012, 0.28, 0.28, 0.05, on ? { ramp: 'glow', pat: 'glow', tone: 0.6, id } : { ramp: 'black', tone: -0.6, id });
     if (on) lamps.push({ x: wx, y: y + 0.3, z: zf + 0.5, r: 2.2, color: '#ffb060', flicker: 0.04 });
   }
   smoke.push([x + W * 0.2, y + H + rise + 0.12, z]);

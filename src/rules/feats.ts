@@ -243,7 +243,8 @@ export const struckOf = (b: Battle): number =>
 
 // ------------------------------------------------------------------ whom some of them have come for
 /** those who `hunts` have come for this one: a lord at a moot, or the one whose life the battle is about */
-export const prey = (b: Battle, v: Unit) => !!v.lord || v.id === BATTLES[b.id]?.life || v.id === BATTLES[b.id]?.quarry;
+export const prey = (b: Battle, v: Unit) =>
+  !!v.lord || v.id === BATTLES[b.id]?.life || v.id === BATTLES[b.id]?.quarry || (b.goal.kind === 'bring' && v.side === 'ally' && !!v.to);
 
 // ------------------------------------------------------------------ a line that breaks
 /** those who held it turn and walk */

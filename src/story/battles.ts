@@ -12,6 +12,7 @@ import type { Corner } from '../rules/corners.ts';
 import { COUNT } from '../rules/words.ts';
 import { askedFor } from '../rules/names.ts';
 import { CAST } from './cast.ts';
+import { PART_ONE } from './battles1.ts';
 
 /** a foe: class, level, what it carries (`!` in front = falls to whoever beats it) */
 export type Foe = {
@@ -301,3 +302,5 @@ export const howOf = (
       ),
     )
     .replace('{drift}', () => (paceOf(b ?? d) === 1 ? 'one tile' : `${COUNT[paceOf(b ?? d)]!} tiles`));
+
+enroll(PART_ONE);
