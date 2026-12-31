@@ -110,7 +110,7 @@ Estmark's marshal, who gave the other order. Funny and kind by day. He couldn't 
 ## People from Vardal
 
 ### Siv, 27, seal hunter
-- **Before:** her father gave his word to stay with a man who turned out to be a thief, kept it for thirty years, and died of it. In a country where every word counts she has decided to use as few as possible. She helps Arlo in 1 because he once carried a letter for her mother, who couldn't read.
+- **Before:** her father gave his word to stay with a man who turned out to be a thief, kept it for thirty years, and died of it. In a country where every word counts she has decided to use as few as possible. She helps Arlo in 1 because he once brought her mother a letter and read it to her, since her mother couldn't read.
 - **Voice: never more than five words at a time.** (A test can check that.) "Wind's wrong." "He's lying. Look, feet."
 - **Her way:** at the very end she makes a speech. It has eleven words.
 
@@ -235,7 +235,7 @@ The eleven who can be lost are never needed for a fact, a goal or a turn of the 
 |---|---|---|
 | 2, 6 | "Small feet. Spiked soles." / singing and boat | Siv, Bodil / Egil's boat is there in any case; if he is gone, his cousin sails it |
 | 4 | the letter has been opened / the captain has no right to do this | Zeb and Octavia join here and are there. |
-| 4 | tells Ragna what the third sentence of the Peace says (she reads the two names under it herself) | Morris; Kestrel (at Saint Avis every child had to copy the Peace out by hand); Winnie, who has found it among her father's papers and asks at supper what the third sentence means |
+| 4 | tells Ragna what the third sentence of the Peace says (she reads the two names under it herself) | Morris; Kestrel (at Saint Avis every child had to copy the Peace out by hand); Winnie, who has found it among her father's papers. (Only then is she seen in this chapter. Her card in Who is who comes with the first scene in which everybody meets her.) |
 | 4 | stands in the yard at night with the horses | Morris; Kestrel; Winnie, who isn't allowed to come and has saddled them all the same |
 | 5, 9 | the soup that was traded on the ice, the first time one hears of it | Egil, Bodil (she has it from the fishermen) / Morris, Gunnar |
 | 7 | first look at Estmark | Tilda, Isak, Bodil / under the table: Siv, or nobody |

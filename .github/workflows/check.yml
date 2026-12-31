@@ -1,10 +1,8 @@
 name: Check
 on:
   pull_request:
-    paths: ['trials/**', '.github/workflows/check.yml']
-defaults:
-  run:
-    working-directory: trials
+  push:
+    branches: [main]
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -13,30 +11,52 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version-file: trials/.nvmrc
+          node-version-file: .nvmrc
           cache: npm
-          cache-dependency-path: trials/package-lock.json
       - run: npm ci
       - run: npx prettier --check .
       - run: npm test
+      # the rules, tried out in the first game's battles (`tests/first/`)
+      - run: npm run test:first
+      - run: npx tsx tools/levels.ts
+        env: { VITE_FIRST: 1 }
+      - run: npx tsx tools/classic.ts
+        env: { VITE_FIRST: 1 }
+      # whole games of this story with every loss accepted: nobody gets stuck
+      - run: npx tsx tools/classic.ts
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npx tsx e2e/phone.ts
-  # the battles played by taps
+  # everything that is checked by tapping, side by side: this story, and then the rules and pages in the first game's battles
   play:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        checks: [trials, trials-small, trials-wide, turns, round, books pace rope knacks, told, closing1, closing5]
+        checks: [closing1, closing2, closing3, closing4, through, pages-412x892 pages-360x640, pages-320x568 pages-740x360 pages-568x320, told marks top, speech battery]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version-file: trials/.nvmrc
+          node-version-file: .nvmrc
           cache: npm
-          cache-dependency-path: trials/package-lock.json
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e -- ${{ matrix.checks }}
+  first:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        checks: [trials, trials-small, trials-wide, rope knacks, turns turns-small turns-wide, round, books pace top, between, between-small, bags, supplies battery speech, told, marks, through late, tomb column, apart pages, supper, moot tower, river, finale top12, closing1, closing2, closing3, closing4, closing5, closing6, closing7, closing8, closing9]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e:first -- ${{ matrix.checks }}
