@@ -13,6 +13,7 @@ import {
   newest,
   onClash,
   onTrouble,
+  plays,
   raw,
   repair,
   retry,
@@ -29,13 +30,16 @@ import { start } from '../../src/rules/setup.ts';
 import { open, PLACES } from '../../src/story/route.ts';
 
 const box = new Map<string, string>();
-let full: (k: string) => boolean = () => false;
+let full: (k: string) => boolean = () => false,
+  /** what another window does right after (or instead of) a write that is refused */ then: (k: string) => void = () => {};
 Object.assign(globalThis, {
   localStorage: {
     getItem: (k: string) => box.get(k) ?? null,
     setItem: (k: string, v: string) => {
-      if (full(k)) throw new Error('QuotaExceededError');
-      box.set(k, v);
+      const no = full(k);
+      if (!no) box.set(k, v);
+      then(k);
+      if (no) throw new Error('QuotaExceededError');
     },
     removeItem: (k: string) => void box.delete(k),
   },
@@ -47,6 +51,7 @@ const plain = <T>(x: T) => JSON.parse(JSON.stringify(x)) as T,
 beforeEach(() => {
   box.clear();
   full = () => false;
+  then = () => {};
   left();
   onClash(() => {});
   onTrouble(() => {});
@@ -197,6 +202,57 @@ describe('a game that cannot be kept', () => {
     elsewhere();
     expect(unsaved(), 'on the first page nobody is asked').toBeNull();
   });
+  it('knows what it wrote itself, whatever another window writes a moment later', () => {
+    for (const by of [0, 1])
+      for (const how of ['keep', 'retry', 'insist', 'plays'] as const) {
+        box.clear();
+        left();
+        const g = game('p0');
+        keep(g);
+        let asked = 0;
+        if (how === 'retry' || how === 'insist') {
+          full = () => true;
+          keep(g);
+          full = () => false;
+        }
+        onClash(() => asked++);
+        const other = () => box.set(key(1), JSON.stringify({ ...(JSON.parse(box.get(key(1))!) as Game), turns: 77, saved: g.saved + by }));
+        let q = g;
+        if (how === 'plays') {
+          left();
+          q = load(1)!;
+          other(); // (while the title fades)
+          plays(q);
+        } else {
+          then = (k) => {
+            if (k !== key(1)) return;
+            then = () => {};
+            other();
+          };
+          expect({ keep: () => keep(g), retry, insist }[how](), how).toBe(true);
+          elsewhere();
+        }
+        expect(asked, `${how} ${by}`).toBe(1);
+        expect(insist()).toBe(true);
+        expect([load(1)!.turns, aside()!.turns]).toEqual([q.turns, 77]);
+      }
+  });
+  it('leaves alone what another window writes while this one finds no room', () => {
+    const g = game('p0');
+    keep(g);
+    const mine = { ...plain(g), turns: 5 };
+    let once = true; // (there would be room to put the old one back)
+    full = (k) => k === key(1) && once;
+    then = (k) => {
+      if (k === key(1) && once) box.set(k, JSON.stringify({ ...g, turns: 77, saved: g.saved + 1 }));
+      if (k === key(1)) once = false;
+    };
+    expect(settle(mine, 1)).toBe(false);
+    then = () => {};
+    full = () => false;
+    expect(load(1)!.turns).toBe(77);
+    expect(aside()!.turns, 'what was there before is still set aside').toBe(g.turns);
+  });
   it('can be begun in a slot that was erased, also without any room', () => {
     keep(game('p0'));
     erase(1);
@@ -265,6 +321,45 @@ it('what was said is never written beside a game that it does not belong to', ()
   keepSaid();
   recall(load(1)!);
   expect(said()).toEqual([]);
+});
+it('nor when somebody leaves a game that could not be kept', () => {
+  const g = game('p0');
+  keep(g);
+  recall(g);
+  hear('tamsin', 'Early.');
+  keepSaid();
+  onTrouble((bad) => bad || keepSaid()); // (as `ui/keeping.ts` does)
+  full = (k) => k.includes('.save1.');
+  keep(g);
+  hear('tamsin', 'Later.');
+  left();
+  keepSaid(); // (and once more as the page is closed)
+  recall(load(1)!);
+  expect(said().map((l) => l.text)).toEqual(['Early.']);
+});
+it('nor is it taken for the past of an earlier copy when it is written only after that one came back', () => {
+  const g = game('p0');
+  keep(g);
+  recall(g);
+  hear('tamsin', 'Later.');
+  const copy = plain(g);
+  // another window brings the copy back between the look at the slot and the write
+  full = (k) => {
+    if (k.includes('.said.')) {
+      full = () => false;
+      settle(copy, 1);
+    }
+    return false;
+  };
+  keepSaid();
+  expect([...box.keys()].some((k) => k.includes('.said.'))).toBe(true);
+  recall(load(1)!);
+  expect(said()).toEqual([]);
+  // while the lines of the game itself stay, also those of an older version, and after going on here
+  const old = game('p0');
+  box.set(`${KEY}.said.1.v1`, JSON.stringify({ born: old.born, list: [{ who: 'tamsin', text: 'Early.' }] }));
+  recall(again({ ...old, branch: undefined }));
+  expect(said()).toHaveLength(1);
 });
 it('a kept battle remembers every kind of notice that has not been read', () => {
   const g = game('p0', 'c1'),
