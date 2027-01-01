@@ -323,12 +323,14 @@ export class Fight implements Scene {
           c.fillRect(at, y0 - z, z, h + 2 * z);
         }
       }
-      const top = Y - Math.round(HEIGHT * 32 * 0.86) * z - (p.flies ? 12 * z : 0);
-      const low = dip(p, this.view.pieces.values());
+      // (a sign goes along when they lean forward to strike)
+      const [ax, ay] = s.screenAt(p.x + 0.5 + p.nudge.x, p.y + 0.7 + p.nudge.z / DZ, g),
+        SX = Math.round((ax * k) / z) * z;
+      const top = Math.round((ay * k) / z) * z - Math.round(HEIGHT * 32 * 0.86) * z - (p.flies ? 12 * z : 0);
       const badge = (bg: string, fg: string, art: string[], dx = 0, dy = 0) => {
         const w = art[0]!.length,
-          x0 = X + (dx - Math.floor(w / 2)) * z,
-          y0 = top + (dy + (dx ? 0 : low)) * z;
+          x0 = SX + (dx - Math.floor(w / 2)) * z,
+          y0 = top + (dy + (dx ? 0 : dip(p, this.view.pieces.values(), dy))) * z;
         for (let j = 0; j < art.length; j++)
           for (let i = 0; i < w; i++) {
             const q = art[j]![i];
