@@ -3,6 +3,7 @@ import { leadName } from '../story/lead.ts';
 import { RULES } from '../rules/tower.ts';
 import type { App, Scene } from './app.ts';
 import { below, HEIGHT, MapView, type Tint } from './mapview.ts';
+import { dip } from './signs.ts';
 import { button, clear, el, hide, quotes, show, type Kid } from '../ui/dom.ts';
 import { act, faceOf, forecastCard, groundCard, tooFar, itemRow, unitCard, unitPage, usesOf, weaponFacts } from '../ui/cards.ts';
 import { itemIcon, sign } from '../art/icons.ts';
@@ -323,10 +324,11 @@ export class Fight implements Scene {
         }
       }
       const top = Y - Math.round(HEIGHT * 32 * 0.86) * z - (p.flies ? 12 * z : 0);
+      const low = dip(p, this.view.pieces.values());
       const badge = (bg: string, fg: string, art: string[], dx = 0, dy = 0) => {
         const w = art[0]!.length,
           x0 = X + (dx - Math.floor(w / 2)) * z,
-          y0 = top + dy * z;
+          y0 = top + (dy + (dx ? 0 : low)) * z;
         for (let j = 0; j < art.length; j++)
           for (let i = 0; i < w; i++) {
             const q = art[j]![i];
