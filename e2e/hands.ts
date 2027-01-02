@@ -305,6 +305,24 @@ for (const [w, h] of [
     await shot(name);
     return q;
   };
+  // the shield of a rule stays beside the health when its owner leans forward to strike
+  const shield = await js<number[]>(`(() => {
+    const f = ${F}, c = window.__bn.app.g, out = [], all = [...f.view.pieces.values()].filter((q) => q.u.knack && !q.hidden),
+      left = (ground) => {
+        const was = c.fillRect, xs = [];
+        c.fillRect = function (x, y, w, h) { if (c.fillStyle === ground) xs.push(x); return was.call(c, x, y, w, h); };
+        window.__bn.app.frame(.001, true);
+        c.fillRect = was;
+        return xs.length ? Math.min(...xs) : -1;
+      };
+    const old = all.map((q) => q.u.hp);
+    all.forEach((q) => (q.u.hp = 1));
+    out.push(left('#14304a'));
+    all.forEach((q) => q.nudge.set(.5, 0, 0));
+    out.push(left('#14304a'));
+    all.forEach((q, i) => { q.nudge.set(0, 0, 0); q.u.hp = old[i]; });
+    return out; })()`);
+  must(shield[0]! >= 0 && shield[0] === shield[1], `a shield stays beside the health of whoever strikes to the right (${shield.join(' to ')})`);
   const strong = `foes.forEach((u) => { u.stats.skl = 40; });`,
     q = await line(`${strong} e.stats.hp = e.hp = 60;`, 'critical', 'lucky');
   must(/^Critical hits: up to \d+$/.test(q.crits), 'what critical hits could do stands beside it');

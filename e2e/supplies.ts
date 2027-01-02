@@ -289,6 +289,17 @@ const open = async (url: string) => {
   });
   await tap('.ware[data-item=crest]');
   await right('the shop', (id) => `.buyer[data-who=${id}]`, 'no');
+  const buyers = await p
+    .locator('.buyer')
+    .evaluateAll((l) => l.map((e) => ({ no: e.classList.contains('no'), says: (e as HTMLElement).innerText.includes("can't use") })));
+  ok(
+    'whoever a crest is of no use to can read that in the shop, and nobody else',
+    buyers.every((x) => x.no === x.says),
+  );
+  ok(
+    `with ${buyers.length} people, those it can help come first`,
+    buyers.length > 12 && buyers.some((x) => x.no) && buyers.every((x, n) => !x.no || buyers.slice(n).every((y) => y.no)),
+  );
   await p.close();
 }
 await b.close();
