@@ -332,6 +332,7 @@ describe('What can hit me here?', () => {
     expect(foreseen(two.b, 'a')).toMatchObject({ n: heavy, drawn: true });
     expect(riskText(two.u('a'), foreseen(two.b, 'a'), () => 'Somebody')).toMatch('after an attack from here');
     // (what else an attack can change isn't in the number, and the words say so)
+    expect(riskText(two.u('a'), foreseen(two.b, 'a'), () => 'Somebody')).toMatch('as things stand now');
     expect(riskText(two.u('a'), foreseen(two.b, 'a'), () => 'Somebody')).toMatch('leaves room for the next one.');
     expect(riskText(two.u('a'), foreseen(two.b, 'a'), () => 'Somebody', true)).toMatch('doesn’t want to fight will once you hit them.');
     // the last use of the only one

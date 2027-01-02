@@ -833,6 +833,11 @@ export const canHelp = (c: Carried, v: Unit) => {
 /** how much a thing that raises a number for good would really do for somebody: nobody gets past what their class can reach */
 export const raises = (u: Unit, i: Item): number =>
   i.stat === 'mov' ? i.amount! : Math.max(0, Math.min(i.amount!, capOf(cls(u))[i.stat as Stat] - u.stats[i.stat as Stat]));
+/** whether a crest does anything for somebody, and why not: `done` = promoted already, `lead` = the story does it, `never` = their class has no second one, `level` = not yet */
+export const climbs = (u: Unit): 'now' | 'done' | 'lead' | 'never' | 'level' =>
+  cls(u).tier === 2 ? 'done' : u.lead ? 'lead' : !cls(u).to?.length ? 'never' : u.level < 10 ? 'level' : 'now';
+/** whether a thing can ever be of use to somebody as they are: a crest is one that not everybody can use */
+export const suits = (u: Unit, i: Item) => canUse(u, i) && (i.use !== 'promote' || ['now', 'level'].includes(climbs(u)));
 export const canDrink = (u: Unit, i: Item, b?: Battle | null) =>
   i.kind === 'use' &&
   canUse(u, i) &&
@@ -845,7 +850,7 @@ export const canDrink = (u: Unit, i: Item, b?: Battle | null) =>
         : i.use === 'boost'
           ? raises(u, i) > 0
           : i.use === 'promote'
-            ? cls(u).tier === 1 && u.level >= 10 && !!cls(u).to?.length && !u.lead
+            ? climbs(u) === 'now'
             : false);
 export function drink(b: Battle, u: Unit, c: Carried): { hp: number; stat?: string; n?: number } {
   const i = item(c),

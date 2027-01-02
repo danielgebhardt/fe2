@@ -366,7 +366,7 @@ for (const [id, name, stat, n, text] of [
 ] as const)
   U(id, name, 1, 8000, 'boost', text, { stat, amount: n });
 U('thedoor', 'The Door', 1, 4000, 'carry', 'The door of a candle shop. As long as somebody carries it, arrows do no harm to them.');
-U('crest', "Knight's Crest", 1, 10000, 'promote', 'Promotes any unit of level 10 or higher.');
+U('crest', "Knight's Crest", 1, 10000, 'promote', 'Promotes somebody of level 10 or higher.');
 U('ruby', 'Ruby', 1, 5000, 'sell', 'Worth 2,500 gold in a shop.');
 U('bluegem', 'Sapphire', 1, 10000, 'sell', 'Worth 5,000 gold in a shop.');
 U('purse', "Purser's Purse", 1, 12000, 'sell', 'Very heavy, and none of it was his. Worth 6,000 gold in a shop.');
@@ -792,9 +792,20 @@ C('cleric', 'Cleric', 1, 5, 'mage', { staff: 1 }, [16, 2, 2, 3, 0, 0, 6, 4], [50
   magic: true,
   power: 2,
 });
-C('piper', 'Piper', 1, 5, 'foot', {}, [15, 1, 3, 8, 0, 1, 2, 5], [60, 10, 40, 65, 60, 20, 35, 0], "Doesn't fight. Whoever hears the pipe can act once more.", {
-  plays: true,
-});
+C(
+  'piper',
+  'Piper',
+  1,
+  5,
+  'foot',
+  {},
+  [15, 1, 3, 8, 0, 1, 2, 5],
+  [60, 10, 40, 65, 60, 20, 35, 0],
+  "Doesn't fight. Whoever hears the pipe can act once more. Pipers are never promoted.",
+  {
+    plays: true,
+  },
+);
 C(
   'almoner',
   'Almoner',

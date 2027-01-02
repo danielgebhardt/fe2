@@ -3,6 +3,7 @@ import { leadName } from '../story/lead.ts';
 import { RULES } from '../rules/tower.ts';
 import type { App, Scene } from './app.ts';
 import { below, HEIGHT, MapView, type Tint } from './mapview.ts';
+import { dip } from './signs.ts';
 import { button, clear, el, hide, quotes, show, type Kid } from '../ui/dom.ts';
 import { act, faceOf, forecastCard, groundCard, tooFar, itemRow, unitCard, unitPage, usesOf, weaponFacts } from '../ui/cards.ts';
 import { itemIcon, sign } from '../art/icons.ts';
@@ -322,11 +323,14 @@ export class Fight implements Scene {
           c.fillRect(at, y0 - z, z, h + 2 * z);
         }
       }
-      const top = Y - Math.round(HEIGHT * 32 * 0.86) * z - (p.flies ? 12 * z : 0);
-      const badge = (bg: string, fg: string, art: string[], dx = 0, dy = 0) => {
+      // (a sign goes along when they lean forward to strike)
+      const [ax, ay] = s.screenAt(p.x + 0.5 + p.nudge.x, p.y + 0.7 + p.nudge.z / DZ, g),
+        SX = Math.round((ax * k) / z) * z;
+      const top = Math.round((ay * k) / z) * z - Math.round(HEIGHT * 32 * 0.86) * z - (p.flies ? 12 * z : 0);
+      const badge = (bg: string, fg: string, art: string[], dx = 0, dy = 0, mid = SX) => {
         const w = art[0]!.length,
-          x0 = X + (dx - Math.floor(w / 2)) * z,
-          y0 = top + dy * z;
+          x0 = mid + (dx - Math.floor(w / 2)) * z,
+          y0 = top + (dy + (dx ? 0 : dip(p, this.view.pieces.values(), dy))) * z;
         for (let j = 0; j < art.length; j++)
           for (let i = 0; i < w; i++) {
             const q = art[j]![i];
@@ -424,6 +428,7 @@ export class Fight implements Scene {
             : ['.........', '.#######.', '.#######.', '.#######.', '.#######.', '.#######.', '..#####..', '...###...', '.........'],
           -16,
           Math.round((Y - top) / z) + 1,
+          X, // (it belongs to the health, which stays where it is when they lean forward)
         );
       }
     }

@@ -2,7 +2,26 @@
 import { describe, expect, it } from 'vitest';
 import { brings, RULES, type Rule } from '../../src/rules/tower.ts';
 import { menace, peril, think } from '../../src/rules/ai.ts';
-import { aid, byId, dist, fight, forecast, item, letter, rob, seen, tally, toll, turnLine, unlock, verdict, whyLost } from '../../src/rules/battle.ts';
+import {
+  aid,
+  byId,
+  canDrink,
+  climbs,
+  dist,
+  fight,
+  forecast,
+  item,
+  letter,
+  rob,
+  seen,
+  suits,
+  tally,
+  toll,
+  turnLine,
+  unlock,
+  verdict,
+  whyLost,
+} from '../../src/rules/battle.ts';
 import { CLASSES, ITEMS } from '../../src/rules/data.ts';
 import { rank } from '../../src/rules/pace.ts';
 import { remedies, worry } from '../../src/rules/ready.ts';
@@ -12,6 +31,7 @@ import { catchUp, enter, home, homecoming, repair, settled, type Game } from '..
 import { FATES } from '../../src/story/after.ts';
 import { BATTLES } from '../../src/story/battles.ts';
 import { CAST } from '../../src/story/cast.ts';
+import { why } from '../../src/ui/pages.ts';
 import { LESSONS } from '../../src/ui/teach.ts';
 import { byBattle, PLACES } from '../../src/story/route.ts';
 import { FLOORS } from './story/tower.ts';
@@ -625,4 +645,27 @@ it('no goal speaks of beating every foe where one of them can never be beaten', 
     expect(d.how, id).not.toMatch(/no foe is left|all (the )?foes are|every foe (is|has)/i);
   }
   expect(iron).toBeGreaterThan(0);
+});
+
+it('a crest is refused for the true reason, and only where it can never help it is marked as of no use', () => {
+  const crest = carried('crest'),
+    seen = new Set<string>();
+  for (const c of Object.values(CLASSES))
+    for (const lead of [undefined, true] as const)
+      for (const level of [1, 9, 10, 20]) {
+        const u = { ...hero('jory'), cls: c.id, level, lead },
+          ok = canDrink(u, item(crest)),
+          said = why(u, crest),
+          at = `${c.id} ${level} ${lead}: ${said}`;
+        expect(ok, at).toBe(c.tier === 1 && !!c.to?.length && level >= 10 && !lead);
+        if (ok) continue;
+        // (it asks for a level only if that level would really do it)
+        expect(/has to reach level/.test(said), at).toBe(canDrink({ ...u, level: 20 }, item(crest)));
+        expect(/promoted already/.test(said), at).toBe(c.tier === 2);
+        expect(suits(u, item(crest)), at).toBe(/has to reach level/.test(said));
+        seen.add(climbs(u));
+      }
+  expect([...seen].sort()).toEqual(['done', 'lead', 'level', 'never']);
+  // whoever reads about it beforehand hears it, too
+  for (const p of Object.values(CAST)) if (climbs({ ...hero(p.id), lead: undefined }) === 'never') expect(CLASSES[p.cls]!.text, p.id).toMatch(/never promoted/);
 });

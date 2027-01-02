@@ -129,7 +129,7 @@ export const LESSONS: Record<string, { sign: string; title: string; text: (b?: B
     sign: 'support',
     title: 'Level 20',
     text: () => [
-      el('p', {}, `Level 20 is as far as anybody gets in the same class. A Knight's Crest helps the others then, but not ${leadName()}.`),
+      el('p', {}, `Level 20 is as far as anybody gets in the same class. A Knight's Crest helps nearly everybody else then, but not ${leadName()}.`),
       el('p', {}, `What ${leadName()} learns from now on is saved up and counts later. The page about ${leadName()} shows how much it is.`),
     ],
   },

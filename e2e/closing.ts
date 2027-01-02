@@ -84,7 +84,8 @@ async function goOn(p: Page, { text, set, tries, rounds }: Kept, until: string):
       go.click();
       return play({ until, seconds });
     },
-    [until, 150] as const,
+    // (real seconds, so this is only there for a player who hangs: one who can't win gives up after 40 tries. The longest case takes up to 150 on a slow computer.)
+    [until, 360] as const,
   )) as Run;
 }
 let bad = 0;

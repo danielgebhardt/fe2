@@ -418,6 +418,47 @@ must(
   hall.battle.units.some((u) => u.home && u.name === tag),
   `and is called what their card says (${tag})`,
 );
+// the house over somebody of the household lies on their own head, and not on the chest of whoever stands behind them
+const houses = (await p.evaluate(`(() => {
+  const f = ${F}, a = f.b.units.find((q) => q.home && !q.carriedBy), g = f.b.units.find((q) => q.cls === 'general'), c = __bn.app.g, out = [],
+    low = (ground = '#20304a') => {
+      // (the top of its dark ground, in small pixels above the feet of the one it belongs to)
+      const was = c.fillRect, ys = [], z = __bn.app.stage.zoom;
+      c.fillRect = function (x, y, w, h) { if (c.fillStyle === ground) ys.push(y); return was.call(c, x, y, w, h); };
+      const others = f.b.units.filter((q) => q.home && q !== a), old = others.map((q) => q.home);
+      others.forEach((q) => (q.home = undefined));
+      f.view.sync(f.b.units); __bn.app.frame(.001, true);
+      c.fillRect = was; others.forEach((q, i) => (q.home = old[i]));
+      const q = f.view.pieces.get(a.id), at = __bn.app.stage.screenAt(q.x + .5, q.y + .7, f.view.field.land.height(q.x + .5, q.y + .7) + f.view.deck(q.x, q.y));
+      return (at[1] * devicePixelRatio - Math.min(...ys)) / z;
+    };
+  out.push(low());
+  for (const q of f.b.units) if (q.x === a.x && q.y === a.y - 1) q.carriedBy = '*road';
+  [g.x, g.y] = [a.x, a.y - 1];
+  out.push(low());
+  // (the two that hang highest: the paper over a leader, and the flames over somebody left alone)
+  const paper = f.b.paper;
+  a.boss = true; a.rage = 2; f.b.paper = { by: a.id, got: [] };
+  out.push(low('#4a0f18'), low('#5a3a10'));
+  a.boss = a.rage = undefined; f.b.paper = paper;
+  // (and it goes along when its owner leans forward to strike)
+  const n = f.view.pieces.get(a.id).nudge;
+  n.set(0, 0, .5); out.push(low()); n.set(0, 0, 0);
+  return out; })()`)) as number[];
+must(
+  houses[0]! > 40 && houses[1]! <= 38,
+  `the house over a servant comes down onto their own head when a general stands right behind (${houses.slice(0, 2).map(Math.round).join(' to ')})`,
+);
+must(houses[2]! <= 38 && houses[3]! <= 38, `and so do the flames and the paper that hang above a crown (${houses.slice(2, 4).map(Math.round).join(', ')})`);
+must(houses[4]! < houses[1]! - 5, `and a sign goes along with whoever leans forward (${Math.round(houses[4]!)})`);
+must(
+  (
+    (await p.evaluate(
+      `(() => { const f = ${F}; const u = f.b.units.find((q) => q.home && !q.carriedBy); f.tapIdle(u.x, u.y); return document.body.innerText; })()`,
+    )) as string
+  ).includes('Belongs to'),
+  'the card says whose servant this is',
+);
 // somebody stands where one who has fallen for good would have stood, and can be given another place like anybody else
 const herd: Game = { ...trial(before('s9'), 's9'), slot: 1 };
 herd.co.casual = false;

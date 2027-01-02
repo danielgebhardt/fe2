@@ -4,7 +4,7 @@ import { add, button, edge, el, fades, quotes, type Kid } from './dom.ts';
 import { faceOf, usesOf, weaponFacts } from './cards.ts';
 import { itemIcon, kindIcon, sign } from '../art/icons.ts';
 import { sfx } from '../audio/sfx.ts';
-import { armed, canDrink, canUse, cls, drink, isWeapon, item, promote, stat } from '../rules/battle.ts';
+import { armed, canDrink, canUse, cls, drink, isWeapon, item, promote, stat, suits } from '../rules/battle.ts';
 import { rank } from '../rules/pace.ts';
 import { buy, change, full, move, piles, ROOM, sell, snapshot, takeUp, worth, type Purse } from '../rules/supplies.ts';
 import type { Battle, Carried, Unit } from '../rules/types.ts';
@@ -42,7 +42,7 @@ const tone = (n: number) => (n > 0 ? 'upp' : n < 0 ? 'down' : 'dim');
 /** what a thing would mean for somebody, in a few letters */
 function gain(u: Unit, id: string): HTMLElement[] {
   const g = change(u, id);
-  if (!g) return canUse(u, item(id)) ? [] : [el('em', 'dim', "can't use")];
+  if (!g) return suits(u, item(id)) ? [] : [el('em', 'dim', "can't use")];
   if (g.bare) return [el('em', 'upp', `Atk ${stat(u, 'pow') + g.atk}`)];
   return [el('em', tone(g.atk), `Atk ${signed(g.atk)}`), ...(g.spd ? [el('em', tone(g.spd), `Spd ${signed(g.spd)}`)] : [])];
 }
@@ -230,7 +230,7 @@ export function suppliesPage(app: App, o: Supplies) {
       'slots',
       ...u.items.map((c) =>
         slot(c, {
-          class: `${c === held?.c ? 'pick ' : ''}${c === hand ? 'hand ' : ''}${c === fresh ? 'fresh ' : ''}${canUse(u, item(c)) ? '' : 'cant'}`,
+          class: `${c === held?.c ? 'pick ' : ''}${c === hand ? 'hand ' : ''}${c === fresh ? 'fresh ' : ''}${suits(u, item(c)) ? '' : 'cant'}`,
           on: () => pick(c, u),
         }),
       ),
@@ -271,7 +271,7 @@ export function suppliesPage(app: App, o: Supplies) {
   const small = (u: Unit) => {
     const can = allowed(u),
       g = can ? change(u, held!.c.id) : null,
-      use = !held || canUse(u, item(held.c.id)),
+      use = !held || suits(u, item(held.c.id)),
       up = g ? (g.bare ? 1 : g.atk) : 0;
     return el(
       'button',
@@ -318,7 +318,7 @@ export function suppliesPage(app: App, o: Supplies) {
       const full1 = piles(o.wagon),
         kinds = full1.map((q) => item(q[0]!).kind);
       if (!wide || !full1.some((q) => sorted(sort, q[0]!))) sort = 'all';
-      const fits = (c: Carried) => !eye || !!held || canUse(eye, item(c)),
+      const fits = (c: Carried) => !eye || !!held || suits(eye, item(c)),
         p = full1.filter((q) => sorted(sort, q[0]!)).sort((x, y) => Number(fits(y[0]!)) - Number(fits(x[0]!))),
         can = allowed('wagon');
       let list = cart.querySelector<HTMLElement>('.slots');
@@ -671,7 +671,7 @@ export function shopPage(
         'button',
         {
           type: 'button',
-          class: `buyer${canUse(u, i) ? '' : ' no'}${full(u) || dear ? ' off' : ''}${last === u ? ' fresh' : ''}`,
+          class: `buyer${suits(u, i) ? '' : ' no'}${full(u) || dear ? ' off' : ''}${last === u ? ' fresh' : ''}`,
           'data-who': u.id,
           on: () => buyFor(u),
         },
@@ -686,7 +686,7 @@ export function shopPage(
     };
     const inWagon = purse.convoy.filter((c) => c.id === id).length;
     // with many people, those who can use it come first
-    const order = people.length > 12 ? [...people].sort((a, b) => Number(canUse(b, i)) - Number(canUse(a, i))) : people,
+    const order = people.length > 12 ? [...people].sort((a, b) => Number(suits(b, i)) - Number(suits(a, i))) : people,
       y = foot.querySelector('.buyers')?.scrollTop ?? 0,
       buyers = fades(el('div', `buyers${people.length > 6 ? ' many' : ''}`, ...order.map(tile))),
       words = fades(el('p', {}, isWeapon(i) ? [el('b', {}, weaponFacts(null, { id, uses: i.uses })), el('br'), i.text] : i.text));
