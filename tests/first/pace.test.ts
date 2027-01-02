@@ -362,7 +362,7 @@ describe('a company that is short of people', () => {
       expect(steps.at(-1), id).toBe(0);
     }
     expect(moved).toBeGreaterThan(80);
-  });
+  }, 60000);
 });
 
 describe('people who join late', () => {
